@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1382,7 +1393,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">36:24</span>
   </div>
   <div class="t">Battling OCD and Creating Divine Art | The Story Behind My New Album</div>
-  <div class="meta">6K views (28d) · 1 month ago</div>
+  <div class="meta">6K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FaBv4M2WyZY" target="_blank" rel="noopener" data-pub="1788447608000" data-views="112411" data-out="3.71" data-r50="" data-analysed="0">
@@ -1392,7 +1403,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">25:01</span>
   </div>
   <div class="t">The Haircut You&#39;ve All Been Asking For | with Andrew Scites</div>
-  <div class="meta">112K views (28d) · 1 month ago</div>
+  <div class="meta">112K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iguecaXYlGE" target="_blank" rel="noopener" data-pub="1787842839000" data-views="24617" data-out="0.58" data-r50="" data-analysed="0">
@@ -1402,7 +1413,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">12:25</span>
   </div>
   <div class="t">Starting A New Career In My 20s | A Day In The Life At Barber School</div>
-  <div class="meta">25K views (28d) · 2 months ago</div>
+  <div class="meta">25K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tQSA80J3DRA" target="_blank" rel="noopener" data-pub="1782396001000" data-views="50636" data-out="1.59" data-r50="" data-analysed="0">
@@ -1412,7 +1423,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">25:38</span>
   </div>
   <div class="t">The Haircut You&#39;ve Been Waiting For | Cutting Leb</div>
-  <div class="meta">51K views · 4 months ago</div>
+  <div class="meta">51K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1Zg2udaDA6g" target="_blank" rel="noopener" data-pub="1781622032000" data-views="38006" data-out="1" data-r50="" data-analysed="0">
@@ -1422,7 +1433,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">18:25</span>
   </div>
   <div class="t">Starting Over at 27 | My First Day Cutting Hair As A Barber Student</div>
-  <div class="meta">38K views · 4 months ago</div>
+  <div class="meta">38K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4G7aVpjVAm0" target="_blank" rel="noopener" data-pub="1775161867000" data-views="59248" data-out="1.86" data-r50="" data-analysed="0">
@@ -1432,7 +1443,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">8:01</span>
   </div>
   <div class="t">What Now? (Some Big Life Changes)</div>
-  <div class="meta">59K views · 6 months ago</div>
+  <div class="meta">59K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yJVim9RPbss" target="_blank" rel="noopener" data-pub="1773853024000" data-views="341331" data-out="10.73" data-r50="" data-analysed="0">
@@ -1442,7 +1453,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">24:58</span>
   </div>
   <div class="t">The Real Reason Jstu Ended (My Perspective) </div>
-  <div class="meta">341K views · 7 months ago</div>
+  <div class="meta">341K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ywjt75CI4CM" target="_blank" rel="noopener" data-pub="1760454121000" data-views="9922" data-out="0.22" data-r50="" data-analysed="0">
@@ -1541,7 +1552,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1666,7 +1677,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:44</span>
   </div>
   <div class="t">Fading My Hair Dye With The PUREST Form Of Vitamin C (Pure Ascorbic Acid Experiment!)</div>
-  <div class="meta">12K views · 2 years ago</div>
+  <div class="meta">12K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-GN9poQ1wBk" target="_blank" rel="noopener" data-pub="1699472880000" data-views="5663" data-out="0.92" data-r50="" data-analysed="0">
@@ -1676,7 +1687,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:16</span>
   </div>
   <div class="t">GRWM For The Most Incredible Themed Date of My Life (2 Year Anniversary)</div>
-  <div class="meta">6K views · 2 years ago</div>
+  <div class="meta">6K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lLLbVKVRQps" target="_blank" rel="noopener" data-pub="1699300462000" data-views="2869" data-out="0.46" data-r50="" data-analysed="0">
@@ -1686,7 +1697,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:27</span>
   </div>
   <div class="t">GRWM For My 2 Year Anniversary Surprise!</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vN5YJdabzmc" target="_blank" rel="noopener" data-pub="1699131856000" data-views="4233" data-out="0.67" data-r50="" data-analysed="0">
@@ -1696,7 +1707,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:24</span>
   </div>
   <div class="t">Ice Spice Transformation + How To Install a Wig!</div>
-  <div class="meta">4K views · 2 years ago</div>
+  <div class="meta">4K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4UoxkpLvs-0" target="_blank" rel="noopener" data-pub="1688586051000" data-views="6484" data-out="0.88" data-r50="" data-analysed="0">
@@ -1906,7 +1917,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:14</span>
   </div>
   <div class="t">Bleaching My Hair With FAKE Olaplex that’s 17x Cheaper - Does it actually work?</div>
-  <div class="meta">36K views · 5 years ago</div>
+  <div class="meta">36K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PPBxEZ2K3kY" target="_blank" rel="noopener" data-pub="1604514666000" data-views="115562" data-out="5.44" data-r50="" data-analysed="0">
@@ -1916,7 +1927,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:08</span>
   </div>
   <div class="t">I Dyed My Hair Green! + Hair Dye Hack For Dyeing Your Own Hair Ombre</div>
-  <div class="meta">116K views · 5 years ago</div>
+  <div class="meta">116K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2GpQGXwbriU" target="_blank" rel="noopener" data-pub="1603311553000" data-views="287204" data-out="13.52" data-r50="" data-analysed="0">
@@ -2056,7 +2067,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:00</span>
   </div>
   <div class="t">THE BEST BLEACHING HAIR TUTORIAL I&#39;VE EVER MADE (AFTER 7 YEARS OF RESEARCH AND TESTING)</div>
-  <div class="meta">1.1M views · 6 years ago</div>
+  <div class="meta">1.1M views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=I3_AOalDcuc" target="_blank" rel="noopener" data-pub="1570913569000" data-views="14316" data-out="0.34" data-r50="" data-analysed="0">
@@ -2166,7 +2177,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:51</span>
   </div>
   <div class="t">My Go-To Winter Makeup - Simple, Easy, Moisturizing, Great for the Holidays!</div>
-  <div class="meta">14K views · 7 years ago</div>
+  <div class="meta">14K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Bpfs0TqpKUc" target="_blank" rel="noopener" data-pub="1539973020000" data-views="16775" data-out="0.89" data-r50="" data-analysed="0">
@@ -2316,7 +2327,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:00</span>
   </div>
   <div class="t">THE BEST BLEACHING HAIR TUTORIAL I&#39;VE EVER MADE (AFTER 7 YEARS OF RESEARCH AND TESTING)</div>
-  <div class="meta">1.1M views · 6 years ago</div>
+  <div class="meta">1.1M views · 7 years ago</div>
   
 </a></div>
 </details>
@@ -2338,7 +2349,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:44</span>
   </div>
   <div class="t">Fading My Hair Dye With The PUREST Form Of Vitamin C (Pure Ascorbic Acid Experiment!)</div>
-  <div class="meta">12K views · 2 years ago</div>
+  <div class="meta">12K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cQJ_ZtuQZsY" target="_blank" rel="noopener" data-pub="1687885072000" data-views="67055" data-out="10.18" data-r50="" data-analysed="0">
@@ -2390,7 +2401,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:08</span>
   </div>
   <div class="t">I Dyed My Hair Green! + Hair Dye Hack For Dyeing Your Own Hair Ombre</div>
-  <div class="meta">116K views · 5 years ago</div>
+  <div class="meta">116K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iABJhU9t3eU" target="_blank" rel="noopener" data-pub="1576364389000" data-views="187648" data-out="13.89" data-r50="" data-analysed="0">
@@ -2608,7 +2619,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:24</span>
   </div>
   <div class="t">Ice Spice Transformation + How To Install a Wig!</div>
-  <div class="meta">4K views · 2 years ago</div>
+  <div class="meta">4K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6cHxj5PL3SE" target="_blank" rel="noopener" data-pub="1659635948000" data-views="5032" data-out="0.34" data-r50="" data-analysed="0">
@@ -2750,7 +2761,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:16</span>
   </div>
   <div class="t">GRWM For The Most Incredible Themed Date of My Life (2 Year Anniversary)</div>
-  <div class="meta">6K views · 2 years ago</div>
+  <div class="meta">6K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lLLbVKVRQps" target="_blank" rel="noopener" data-pub="1699300462000" data-views="2869" data-out="0.46" data-r50="" data-analysed="0">
@@ -2760,7 +2771,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:27</span>
   </div>
   <div class="t">GRWM For My 2 Year Anniversary Surprise!</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4UoxkpLvs-0" target="_blank" rel="noopener" data-pub="1688586051000" data-views="6484" data-out="0.88" data-r50="" data-analysed="0">
@@ -2860,7 +2871,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:14</span>
   </div>
   <div class="t">Bleaching My Hair With FAKE Olaplex that’s 17x Cheaper - Does it actually work?</div>
-  <div class="meta">36K views · 5 years ago</div>
+  <div class="meta">36K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8sie9MrWCTE" target="_blank" rel="noopener" data-pub="1594403356000" data-views="12716" data-out="0.25" data-r50="" data-analysed="0">
@@ -2985,7 +2996,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

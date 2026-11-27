@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1578,7 +1589,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:39:53</span>
   </div>
   <div class="t">We&#39;re FINALLY making a profit in our zoo! (streamed 10/16/2026)</div>
-  <div class="meta">190 views · 1 day ago</div>
+  <div class="meta">190 views · 29 days ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9XZjLEniHzU" target="_blank" rel="noopener" data-pub="1793134803000" data-views="279" data-out="0.52" data-r50="" data-analysed="0">
@@ -1588,7 +1599,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:24</span>
   </div>
   <div class="t">InKonbini is truly my FAVORTITE cozy game! (episode 3.0)</div>
-  <div class="meta">279 views · 1 day ago</div>
+  <div class="meta">279 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PgXFULmLmSk" target="_blank" rel="noopener" data-pub="1793048415000" data-views="281" data-out="0.53" data-r50="" data-analysed="0">
@@ -1598,7 +1609,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:12:24</span>
   </div>
   <div class="t">Attempting to recreate the Pride Lands from Lion King (streamed 10/15/2026)</div>
-  <div class="meta">281 views · 2 days ago</div>
+  <div class="meta">281 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Yq7CbvTRIls" target="_blank" rel="noopener" data-pub="1792962034000" data-views="728" data-out="2.12" data-r50="" data-analysed="0">
@@ -1608,7 +1619,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">49:11</span>
   </div>
   <div class="t">The PERFECT senior living community for my sims in The Sims 2!</div>
-  <div class="meta">728 views · 3 days ago</div>
+  <div class="meta">728 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oqDF33uCnhw" target="_blank" rel="noopener" data-pub="1792616406000" data-views="407" data-out="0.87" data-r50="" data-analysed="0">
@@ -1618,7 +1629,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:32:46</span>
   </div>
   <div class="t">I Played Planet Zoo 2! First Impressions &amp; New Features (streamed 10/13/2026)</div>
-  <div class="meta">407 views · 7 days ago</div>
+  <div class="meta">407 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Tx7IrUnCg64" target="_blank" rel="noopener" data-pub="1790715625000" data-views="659" data-out="1.92" data-r50="" data-analysed="0">
@@ -1628,7 +1639,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:57</span>
   </div>
   <div class="t">I tried building a beachside house in Paralives!</div>
-  <div class="meta">659 views (28d) · 29 days ago</div>
+  <div class="meta">659 views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FpXbQ1zmm7Q" target="_blank" rel="noopener" data-pub="1788552016000" data-views="1051" data-out="2.77" data-r50="" data-analysed="0">
@@ -1638,7 +1649,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:46</span>
   </div>
   <div class="t">Building the Perfect Rec Center in The Sims 2!</div>
-  <div class="meta">1K views (28d) · 1 month ago</div>
+  <div class="meta">1K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HdVLtooMvbU" target="_blank" rel="noopener" data-pub="1787601604000" data-views="213" data-out="0.45" data-r50="" data-analysed="0">
@@ -1648,7 +1659,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:19</span>
   </div>
   <div class="t">This 90&#39;s Japan Store Is SO COZY |  inKONBINI: Episode 2</div>
-  <div class="meta">213 views · 2 months ago</div>
+  <div class="meta">213 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qjeVQGR1874" target="_blank" rel="noopener" data-pub="1787256018000" data-views="687" data-out="1.81" data-r50="" data-analysed="0">
@@ -1658,7 +1669,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:32</span>
   </div>
   <div class="t">I haven&#39;t played Paralives in 70 days... so I built this!</div>
-  <div class="meta">687 views · 2 months ago</div>
+  <div class="meta">687 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l3thXkGFa3Y" target="_blank" rel="noopener" data-pub="1787083213000" data-views="512" data-out="1.48" data-r50="" data-analysed="0">
@@ -1668,7 +1679,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:42</span>
   </div>
   <div class="t">I Built A Cottage Home For A WARLOCK In The Sims 2!</div>
-  <div class="meta">512 views · 2 months ago</div>
+  <div class="meta">512 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0_x8Vsb7kTA" target="_blank" rel="noopener" data-pub="1786903214000" data-views="147" data-out="0.36" data-r50="" data-analysed="0">
@@ -1678,7 +1689,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:54:38</span>
   </div>
   <div class="t">Relaxing Minecraft Hobbit Home Build | Medieval Starter House/Server Tour</div>
-  <div class="meta">147 views · 2 months ago</div>
+  <div class="meta">147 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YgfvrpnCc5Y" target="_blank" rel="noopener" data-pub="1785348038000" data-views="441" data-out="1.24" data-r50="" data-analysed="0">
@@ -1688,7 +1699,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">44:28</span>
   </div>
   <div class="t">giving winston&#39;s friend group new looks for fall semester (o&#39;connor diaries)</div>
-  <div class="meta">441 views · 3 months ago</div>
+  <div class="meta">441 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kDshPozOK8k" target="_blank" rel="noopener" data-pub="1785002402000" data-views="317" data-out="0.89" data-r50="" data-analysed="0">
@@ -1698,7 +1709,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:32</span>
   </div>
   <div class="t">a new generation is arriving soon! // The Sims 2: Durbin Legacy Challenge EP 3</div>
-  <div class="meta">317 views · 3 months ago</div>
+  <div class="meta">317 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LWZkYZLjDwc" target="_blank" rel="noopener" data-pub="1783879215000" data-views="206" data-out="0.63" data-r50="" data-analysed="0">
@@ -1708,7 +1719,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:44</span>
   </div>
   <div class="t">I love being Airport Security ✈️ | Nothing To Declare demo</div>
-  <div class="meta">206 views · 3 months ago</div>
+  <div class="meta">206 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=--c6rHgDP38" target="_blank" rel="noopener" data-pub="1783706424000" data-views="377" data-out="1.44" data-r50="" data-analysed="0">
@@ -1718,7 +1729,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:44</span>
   </div>
   <div class="t">I built an ABANDONED library in The Sims 2!</div>
-  <div class="meta">377 views · 3 months ago</div>
+  <div class="meta">377 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bv3OpRPm_Ro" target="_blank" rel="noopener" data-pub="1783533615000" data-views="336" data-out="1.72" data-r50="" data-analysed="0">
@@ -1728,7 +1739,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:53</span>
   </div>
   <div class="t">My Sim Found His True &quot;LOVE&quot; // The Sims 2: Durbin Legacy Challenge Ep 2</div>
-  <div class="meta">336 views · 3 months ago</div>
+  <div class="meta">336 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bQ04gbkHSa4" target="_blank" rel="noopener" data-pub="1783108834000" data-views="499" data-out="2.55" data-r50="" data-analysed="0">
@@ -1738,7 +1749,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:38</span>
   </div>
   <div class="t">Family Is The Best Medicine // The Sims 2: Durbin Legacy Challenge Ep 1</div>
-  <div class="meta">499 views · 3 months ago</div>
+  <div class="meta">499 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PyoI9-JQteU" target="_blank" rel="noopener" data-pub="1782928815000" data-views="142" data-out="0.53" data-r50="" data-analysed="0">
@@ -1748,7 +1759,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">49:31</span>
   </div>
   <div class="t">I opened a Y2K repair shop in Japan | Restory: Chill Electronic Repairs</div>
-  <div class="meta">142 views · 3 months ago</div>
+  <div class="meta">142 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GfOwoRb-jnA" target="_blank" rel="noopener" data-pub="1782756001000" data-views="185" data-out="0.56" data-r50="" data-analysed="0">
@@ -1758,7 +1769,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:10</span>
   </div>
   <div class="t">My Sims family is making some MAJOR life changes In The Sims 4! // The O&#39;Connor Diaries Ep 7</div>
-  <div class="meta">185 views · 4 months ago</div>
+  <div class="meta">185 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uOrfZBNpgCY" target="_blank" rel="noopener" data-pub="1782151222000" data-views="142" data-out="0.82" data-r50="" data-analysed="0">
@@ -1768,7 +1779,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:29</span>
   </div>
   <div class="t">the most heartwarming narrative game I&#39;ve found - Deer &amp; Boy Demo Playthrough</div>
-  <div class="meta">142 views · 4 months ago</div>
+  <div class="meta">142 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F3240SyKqVg" target="_blank" rel="noopener" data-pub="1781931622000" data-views="79" data-out="0.46" data-r50="" data-analysed="0">
@@ -1778,7 +1789,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:03:25</span>
   </div>
   <div class="t">the end is near? | south of midnight Part 4 | First Playthrough</div>
-  <div class="meta">79 views · 4 months ago</div>
+  <div class="meta">79 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CMs6VJ9Wifw" target="_blank" rel="noopener" data-pub="1781892028000" data-views="330" data-out="2.18" data-r50="" data-analysed="0">
@@ -1788,7 +1799,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:43</span>
   </div>
   <div class="t">I could spend HOURS creating characters in Paralives! | NEW Let&#39;s Play</div>
-  <div class="meta">330 views · 4 months ago</div>
+  <div class="meta">330 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XVQ8Gy_rnrk" target="_blank" rel="noopener" data-pub="1781807406000" data-views="428" data-out="2.83" data-r50="" data-analysed="0">
@@ -1798,7 +1809,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:42</span>
   </div>
   <div class="t">Among Us Story: On Guard is SO GOOD! - Demo Playthrough</div>
-  <div class="meta">428 views · 4 months ago</div>
+  <div class="meta">428 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VLcqv0DTMkI" target="_blank" rel="noopener" data-pub="1781373623000" data-views="51" data-out="0.2" data-r50="" data-analysed="0">
@@ -1808,7 +1819,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:41:11</span>
   </div>
   <div class="t">I made a HUGE mistake with this creature! | South of Midnight Part 3 | First Playthrough</div>
-  <div class="meta">51 views · 4 months ago</div>
+  <div class="meta">51 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6X_EgMXZLiQ" target="_blank" rel="noopener" data-pub="1781287210000" data-views="161" data-out="0.49" data-r50="" data-analysed="0">
@@ -1818,7 +1829,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:08:55</span>
   </div>
   <div class="t">delivering milk has never been this cozy! | Milki Delivery Demo Gameplay</div>
-  <div class="meta">161 views · 4 months ago</div>
+  <div class="meta">161 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-cn18txHAow" target="_blank" rel="noopener" data-pub="1781200834000" data-views="324" data-out="1.32" data-r50="" data-analysed="0">
@@ -1828,7 +1839,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:21</span>
   </div>
   <div class="t">I built the perfect family home for FOUR kids in The Sims 4!</div>
-  <div class="meta">324 views · 4 months ago</div>
+  <div class="meta">324 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mN55sEtQzBM" target="_blank" rel="noopener" data-pub="1780600921000" data-views="827" data-out="2.53" data-r50="" data-analysed="0">
@@ -1838,7 +1849,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:48:42</span>
   </div>
   <div class="t">When Simmers Try to Play Among Us...You Can&#39;t Trust Them!</div>
-  <div class="meta">827 views · 4 months ago</div>
+  <div class="meta">827 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X_3tJMA-Jrg" target="_blank" rel="noopener" data-pub="1779840024000" data-views="700" data-out="2.89" data-r50="" data-analysed="0">
@@ -1848,7 +1859,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:03:01</span>
   </div>
   <div class="t">I&#39;ve become OBSESSED with Paralives! (NEW LIFE SIMUALTION)</div>
-  <div class="meta">700 views · 5 months ago</div>
+  <div class="meta">700 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cz37ChY8Eus" target="_blank" rel="noopener" data-pub="1779233416000" data-views="2320" data-out="5.96" data-r50="" data-analysed="0">
@@ -1858,7 +1869,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">51:03</span>
   </div>
   <div class="t">PARALIVES has a new gameplay trailer! (trailer reaction)</div>
-  <div class="meta">2K views · 5 months ago</div>
+  <div class="meta">2K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oDn9VV8PQ-c" target="_blank" rel="noopener" data-pub="1778965241000" data-views="81" data-out="0.15" data-r50="" data-analysed="0">
@@ -1868,7 +1879,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:47:42</span>
   </div>
   <div class="t">This Story Just Got So Much Deeper! | South of Midnight: Part 2 | First Playthrough</div>
-  <div class="meta">81 views · 5 months ago</div>
+  <div class="meta">81 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8lBelGR71Aw" target="_blank" rel="noopener" data-pub="1778349612000" data-views="635" data-out="1.84" data-r50="" data-analysed="0">
@@ -1878,7 +1889,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:33:36</span>
   </div>
   <div class="t">DEEP SOUTH LORE - South of Midnight: Part 1 | First Playthrough</div>
-  <div class="meta">635 views · 5 months ago</div>
+  <div class="meta">635 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JnI4WbiHCKY" target="_blank" rel="noopener" data-pub="1778176818000" data-views="139" data-out="0.4" data-r50="" data-analysed="0">
@@ -1888,7 +1899,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:02</span>
   </div>
   <div class="t">Spending my days decorating my cottagecore island - Animal Crossing #3</div>
-  <div class="meta">139 views · 5 months ago</div>
+  <div class="meta">139 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZTK47gkdL64" target="_blank" rel="noopener" data-pub="1778004028000" data-views="122" data-out="0.35" data-r50="" data-analysed="0">
@@ -1898,7 +1909,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:40:04</span>
   </div>
   <div class="t">New Houses, New Miis, New Drama - Tomodachi Life: Living The Dream | Episode 4</div>
-  <div class="meta">122 views · 5 months ago</div>
+  <div class="meta">122 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lejB8YbWDXA" target="_blank" rel="noopener" data-pub="1777831247000" data-views="454" data-out="2.35" data-r50="" data-analysed="0">
@@ -1908,7 +1919,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:47</span>
   </div>
   <div class="t">no more rags only RICHES in the sims 2! - The Sims 2: Rags To Riches #4</div>
-  <div class="meta">454 views · 5 months ago</div>
+  <div class="meta">454 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8djjMW-n_3Q" target="_blank" rel="noopener" data-pub="1776967213000" data-views="235" data-out="0.7" data-r50="" data-analysed="0">
@@ -1918,7 +1929,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:52:11</span>
   </div>
   <div class="t">tomodachi life: living the dream but it&#39;s a nightmare for Shrek! - Ep 3</div>
-  <div class="meta">235 views · 6 months ago</div>
+  <div class="meta">235 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=N-oi5HgaYvs" target="_blank" rel="noopener" data-pub="1776880831000" data-views="763" data-out="2.96" data-r50="" data-analysed="0">
@@ -1928,7 +1939,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:17</span>
   </div>
   <div class="t">I ran a convenience store in 90&#39;s japan | inKONBINI prologue demo gameplay</div>
-  <div class="meta">763 views · 6 months ago</div>
+  <div class="meta">763 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wt8aPNADGNc" target="_blank" rel="noopener" data-pub="1776708051000" data-views="152" data-out="0.38" data-r50="" data-analysed="0">
@@ -1938,7 +1949,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:53</span>
   </div>
   <div class="t">tomodachi life: living the dream is EVERYTHING! - Ep 2</div>
-  <div class="meta">152 views · 6 months ago</div>
+  <div class="meta">152 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MBw6gLEbz5E" target="_blank" rel="noopener" data-pub="1776621632000" data-views="281" data-out="0.71" data-r50="" data-analysed="0">
@@ -1948,7 +1959,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:58:49</span>
   </div>
   <div class="t">tomodachi life living the dream but I started a love triangle with Shrek! - Ep 1</div>
-  <div class="meta">281 views · 6 months ago</div>
+  <div class="meta">281 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BRm9_rfJHQc" target="_blank" rel="noopener" data-pub="1776542407000" data-views="386" data-out="1.12" data-r50="" data-analysed="0">
@@ -1958,7 +1969,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:03</span>
   </div>
   <div class="t">my sim finally came to RICHES in the sims 2! - The Sims 2: Rags To Riches #3</div>
-  <div class="meta">386 views · 6 months ago</div>
+  <div class="meta">386 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bjefdsUhPrE" target="_blank" rel="noopener" data-pub="1776189642000" data-views="409" data-out="1.23" data-r50="" data-analysed="0">
@@ -1968,7 +1979,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:07:18</span>
   </div>
   <div class="t">Can I Build The Same House In the Sims 3? | Week 3</div>
-  <div class="meta">409 views · 6 months ago</div>
+  <div class="meta">409 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cwuJ5b8JZ3Q" target="_blank" rel="noopener" data-pub="1775498427000" data-views="699" data-out="1.76" data-r50="" data-analysed="0">
@@ -1978,7 +1989,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:37</span>
   </div>
   <div class="t">I built a BUDGET-FRIENDLY motel in my custom sims 2 neighborhood!</div>
-  <div class="meta">699 views · 6 months ago</div>
+  <div class="meta">699 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Yk2GNWwX6F8" target="_blank" rel="noopener" data-pub="1775152823000" data-views="194" data-out="0.31" data-r50="" data-analysed="0">
@@ -1988,7 +1999,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:11</span>
   </div>
   <div class="t">I found the BEST cozy city builder of 2026! (town to city)</div>
-  <div class="meta">194 views · 6 months ago</div>
+  <div class="meta">194 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RlgT5jAaXno" target="_blank" rel="noopener" data-pub="1774807231000" data-views="557" data-out="0.88" data-r50="" data-analysed="0">
@@ -1998,7 +2009,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:59</span>
   </div>
   <div class="t">I built the same house in The Sims 2! | Week 2</div>
-  <div class="meta">557 views · 7 months ago</div>
+  <div class="meta">557 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tB0LMRZLo9Q" target="_blank" rel="noopener" data-pub="1774375249000" data-views="594" data-out="0.86" data-r50="" data-analysed="0">
@@ -2008,7 +2019,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:46</span>
   </div>
   <div class="t">one BATTLE after another but in the sims 2 // The Sims 2: Rags To Riches #2</div>
-  <div class="meta">594 views · 7 months ago</div>
+  <div class="meta">594 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rGqjCtflV3o" target="_blank" rel="noopener" data-pub="1774116056000" data-views="1109" data-out="1.93" data-r50="" data-analysed="0">
@@ -2018,7 +2029,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:34</span>
   </div>
   <div class="t">can I build the same house in every Sims game? | Week 1</div>
-  <div class="meta">1K views · 7 months ago</div>
+  <div class="meta">1K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OxfYRaTbS70" target="_blank" rel="noopener" data-pub="1773943234000" data-views="675" data-out="1.17" data-r50="" data-analysed="0">
@@ -2028,7 +2039,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:39</span>
   </div>
   <div class="t">I opened a gas station in middle of nowhere - the last gas station (demo)</div>
-  <div class="meta">675 views · 7 months ago</div>
+  <div class="meta">675 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fIRHLElVA0Y" target="_blank" rel="noopener" data-pub="1773770429000" data-views="1657" data-out="2.83" data-r50="" data-analysed="0">
@@ -2038,7 +2049,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:59</span>
   </div>
   <div class="t">being broke in the sims 2 is SO HARD! // The Sims 2: Rags To Riches #1</div>
-  <div class="meta">2K views · 7 months ago</div>
+  <div class="meta">2K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ymvb_DS9lR8" target="_blank" rel="noopener" data-pub="1773464428000" data-views="335" data-out="0.54" data-r50="" data-analysed="0">
@@ -2048,7 +2059,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:54</span>
   </div>
   <div class="t">HOZY is the most SATISFYING cleaning &amp; decorating game!</div>
-  <div class="meta">335 views · 7 months ago</div>
+  <div class="meta">335 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4TEnzwKiSsE" target="_blank" rel="noopener" data-pub="1773424807000" data-views="3875" data-out="8.37" data-r50="" data-analysed="0">
@@ -2058,7 +2069,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:39</span>
   </div>
   <div class="t">I found THE BEST sims 2 custom neighborhood full of SCANDALS!</div>
-  <div class="meta">4K views · 7 months ago</div>
+  <div class="meta">4K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dyia7RoH95w" target="_blank" rel="noopener" data-pub="1773165646000" data-views="188" data-out="0.41" data-r50="" data-analysed="0">
@@ -2068,7 +2079,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:27</span>
   </div>
   <div class="t">this is the COZIEST city building I&#39;ve ever played - Town To City #1</div>
-  <div class="meta">188 views · 7 months ago</div>
+  <div class="meta">188 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pGapIg9F4u8" target="_blank" rel="noopener" data-pub="1772992848000" data-views="351" data-out="0.77" data-r50="" data-analysed="0">
@@ -2078,7 +2089,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:31</span>
   </div>
   <div class="t">I built a FANCY mansion inspired by Bridgerton in The Sims 4!</div>
-  <div class="meta">351 views · 7 months ago</div>
+  <div class="meta">351 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aPZfaZ7YvxU" target="_blank" rel="noopener" data-pub="1772748001000" data-views="575" data-out="1.88" data-r50="" data-analysed="0">
@@ -2088,7 +2099,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:32:42</span>
   </div>
   <div class="t">lost and found co has me OBESESSED! (first look)</div>
-  <div class="meta">575 views · 7 months ago</div>
+  <div class="meta">575 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oOt2U4zo1Kw" target="_blank" rel="noopener" data-pub="1772564447000" data-views="190" data-out="0.55" data-r50="" data-analysed="0">
@@ -2098,7 +2109,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">39:03</span>
   </div>
   <div class="t">This Level of UNPACKING is so CUTE! -  [Indie Dev Day - 10]</div>
-  <div class="meta">190 views · 7 months ago</div>
+  <div class="meta">190 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=d_fVbH4GGkw" target="_blank" rel="noopener" data-pub="1772391638000" data-views="273" data-out="0.8" data-r50="" data-analysed="0">
@@ -2108,7 +2119,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:37</span>
   </div>
   <div class="t">The Siblings Who&#39;s Parent&#39;s Left After A Scandal (Sims 4 Create A Sims)</div>
-  <div class="meta">273 views · 8 months ago</div>
+  <div class="meta">273 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ITvBKSdDXk8" target="_blank" rel="noopener" data-pub="1771700414000" data-views="277" data-out="0.89" data-r50="" data-analysed="0">
@@ -2118,7 +2129,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">48:43</span>
   </div>
   <div class="t">I&#39;m obsessed with this Cozy THRIFT STORE game (Thrifty Business)  [Indie Dev Day - 9]</div>
-  <div class="meta">277 views · 8 months ago</div>
+  <div class="meta">277 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Fq0FrzFZSnY" target="_blank" rel="noopener" data-pub="1771527619000" data-views="405" data-out="1.29" data-r50="" data-analysed="0">
@@ -2128,7 +2139,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:57:05</span>
   </div>
   <div class="t">Trixie Mattel&#39;s Race To The Crown on Twitch Rivals with @DrGluon in The Sims!</div>
-  <div class="meta">405 views · 8 months ago</div>
+  <div class="meta">405 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UMng26b-uNI" target="_blank" rel="noopener" data-pub="1771272123000" data-views="202" data-out="0.44" data-r50="" data-analysed="0">
@@ -2138,7 +2149,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:10:15</span>
   </div>
   <div class="t">I&#39;ll be a GOOD CHEF | Plate Up! w/Friends! (Streamed January 26, 2026)</div>
-  <div class="meta">202 views · 8 months ago</div>
+  <div class="meta">202 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mDPNKVw_e9I" target="_blank" rel="noopener" data-pub="1770600208000" data-views="1625" data-out="4.77" data-r50="" data-analysed="0">
@@ -2148,7 +2159,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:04:18</span>
   </div>
   <div class="t">Checking Out Create A Sim In The Sims 4 Royalty and Legacy Expansion Pack!</div>
-  <div class="meta">2K views · 8 months ago</div>
+  <div class="meta">2K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZUxHj1fHzS8" target="_blank" rel="noopener" data-pub="1770075902000" data-views="716" data-out="1.56" data-r50="" data-analysed="0">
@@ -2158,7 +2169,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">55:44</span>
   </div>
   <div class="t">I Spent Hours Fixing My Cottage Core Island - Animal Crossing #2</div>
-  <div class="meta">716 views · 8 months ago</div>
+  <div class="meta">716 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qeLIYp-lIts" target="_blank" rel="noopener" data-pub="1769972449000" data-views="513" data-out="0.92" data-r50="" data-analysed="0">
@@ -2168,7 +2179,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:28</span>
   </div>
   <div class="t">I built a diner/arcade in the woods in The Sims 2!</div>
-  <div class="meta">513 views · 8 months ago</div>
+  <div class="meta">513 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yJ5foRO689o" target="_blank" rel="noopener" data-pub="1768511655000" data-views="8555" data-out="21.41" data-r50="" data-analysed="0">
@@ -2178,7 +2189,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:02</span>
   </div>
   <div class="t">I WORKED ON THIS PACK! | The Sims 4 Royalty &amp; Legacy Trailer (Reaction)</div>
-  <div class="meta">9K views · 9 months ago</div>
+  <div class="meta">9K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SYeFXmIKgh0" target="_blank" rel="noopener" data-pub="1768330835000" data-views="742" data-out="1.86" data-r50="" data-analysed="0">
@@ -2188,7 +2199,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:41</span>
   </div>
   <div class="t">SMALL SPACES | This Interior Design Game is SO COZY!  [Indie Dev Day - 8]</div>
-  <div class="meta">742 views · 9 months ago</div>
+  <div class="meta">742 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2eMR4kUTowI" target="_blank" rel="noopener" data-pub="1768071603000" data-views="225" data-out="0.54" data-r50="" data-analysed="0">
@@ -2198,7 +2209,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:02</span>
   </div>
   <div class="t">Decorating a Relaxing Reading Room | Animal Crossing #1</div>
-  <div class="meta">225 views · 9 months ago</div>
+  <div class="meta">225 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wbTEg19TEO8" target="_blank" rel="noopener" data-pub="1767991492000" data-views="366" data-out="0.88" data-r50="" data-analysed="0">
@@ -2208,7 +2219,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:01</span>
   </div>
   <div class="t">I built a READY TO MOVE IN house in The Sims 2!</div>
-  <div class="meta">366 views · 9 months ago</div>
+  <div class="meta">366 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EtC6kN8FrR0" target="_blank" rel="noopener" data-pub="1767812414000" data-views="769" data-out="1.92" data-r50="" data-analysed="0">
@@ -2218,7 +2229,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:30</span>
   </div>
   <div class="t">I built bob pancakes a new house before his lawsuit in the sims!</div>
-  <div class="meta">769 views · 9 months ago</div>
+  <div class="meta">769 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UR2ivO012hY" target="_blank" rel="noopener" data-pub="1767553228000" data-views="404" data-out="1.06" data-r50="" data-analysed="0">
@@ -2228,7 +2239,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">41:14</span>
   </div>
   <div class="t">Pleasantview Is Starting To Be Wholesome Again (Sims 2 Pleasantview #16)</div>
-  <div class="meta">404 views · 9 months ago</div>
+  <div class="meta">404 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2QaevM104jE" target="_blank" rel="noopener" data-pub="1767283204000" data-views="395" data-out="1.03" data-r50="" data-analysed="0">
@@ -2248,7 +2259,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:21:24</span>
   </div>
   <div class="t">I can&#39;t stop playing this relaxing game Unpacking!  [Indie Dev Day - 7]</div>
-  <div class="meta">189 views · 10 months ago</div>
+  <div class="meta">189 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gZIzVYfsgRY" target="_blank" rel="noopener" data-pub="1766862048000" data-views="431" data-out="1.08" data-r50="" data-analysed="0">
@@ -2258,7 +2269,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:47</span>
   </div>
   <div class="t">Rags To Resilience: Pay It Forward Challenge | The Sims 4 Challenge (Part 2)</div>
-  <div class="meta">431 views · 10 months ago</div>
+  <div class="meta">431 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pghFf3h2Ksk" target="_blank" rel="noopener" data-pub="1766689248000" data-views="182" data-out="0.44" data-r50="" data-analysed="0">
@@ -2268,7 +2279,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:00:17</span>
   </div>
   <div class="t">playing Stardew Valley Expanded in winter for 2025  [Indie Dev Day - 6]</div>
-  <div class="meta">182 views · 10 months ago</div>
+  <div class="meta">182 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nN-z3EgqBgs" target="_blank" rel="noopener" data-pub="1765998060000" data-views="596" data-out="1.49" data-r50="" data-analysed="0">
@@ -2278,7 +2289,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:31</span>
   </div>
   <div class="t">Rags To Resilience: Pay It Forward Challenge | The Sims 4 Challenge (Part 1)</div>
-  <div class="meta">596 views · 10 months ago</div>
+  <div class="meta">596 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=I8mkIaZxWu4" target="_blank" rel="noopener" data-pub="1765911630000" data-views="451" data-out="1.13" data-r50="" data-analysed="0">
@@ -2288,7 +2299,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:33</span>
   </div>
   <div class="t">starting rags to riches with a positive twist in the sims!</div>
-  <div class="meta">451 views · 10 months ago</div>
+  <div class="meta">451 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Domeze_5qqY" target="_blank" rel="noopener" data-pub="1765220414000" data-views="608" data-out="1.76" data-r50="" data-analysed="0">
@@ -2298,7 +2309,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">43:28</span>
   </div>
   <div class="t">I built an abandoned house for CAT LADY in The Sims 2!</div>
-  <div class="meta">608 views · 10 months ago</div>
+  <div class="meta">608 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0pK5e8zbvfw" target="_blank" rel="noopener" data-pub="1764270001000" data-views="296" data-out="0.57" data-r50="" data-analysed="0">
@@ -2308,7 +2319,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:48</span>
   </div>
   <div class="t">this UNPACKING cozy level made me lose my mind [Indie Dev Day - 5]</div>
-  <div class="meta">296 views · 11 months ago</div>
+  <div class="meta">296 views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=E66G5AvBhWI" target="_blank" rel="noopener" data-pub="1763764203000" data-views="268" data-out="0.51" data-r50="" data-analysed="0">
@@ -2318,7 +2329,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">53:30</span>
   </div>
   <div class="t">I Built a Wicked For Good Themed House in The Sims 4!</div>
-  <div class="meta">268 views · 11 months ago</div>
+  <div class="meta">268 views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ctUr7H57n94" target="_blank" rel="noopener" data-pub="1762974040000" data-views="668" data-out="1.97" data-r50="" data-analysed="0">
@@ -2328,7 +2339,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">55:11</span>
   </div>
   <div class="t">building a house for SINGLE MOM in the sims 4 with drama!</div>
-  <div class="meta">668 views · 11 months ago</div>
+  <div class="meta">668 views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uck_6RPwYOg" target="_blank" rel="noopener" data-pub="1762714860000" data-views="351" data-out="0.71" data-r50="" data-analysed="0">
@@ -2338,7 +2349,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">52:25</span>
   </div>
   <div class="t">How Unpacking is the PERFECT Puzzle Game! [Indie Dev Day - 4]</div>
-  <div class="meta">351 views · 11 months ago</div>
+  <div class="meta">351 views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_C6oCsLrHjc" target="_blank" rel="noopener" data-pub="1762196430000" data-views="327" data-out="0.62" data-r50="" data-analysed="0">
@@ -2348,7 +2359,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:46</span>
   </div>
   <div class="t">I built a SHADY &quot;HOTEL&quot; in The Sims 4!</div>
-  <div class="meta">327 views · 11 months ago</div>
+  <div class="meta">327 views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=d7p9t7YUl_Y" target="_blank" rel="noopener" data-pub="1761938060000" data-views="1220" data-out="3.32" data-r50="" data-analysed="0">
@@ -2358,7 +2369,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:19</span>
   </div>
   <div class="t">Moonlight Peaks Is The Perfect Indie Game for Halloween! [Indie Dev Day - 3]</div>
-  <div class="meta">1K views · 0 years ago</div>
+  <div class="meta">1K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=b_nlIRgZJPY" target="_blank" rel="noopener" data-pub="1761847243000" data-views="1049" data-out="2.85" data-r50="" data-analysed="0">
@@ -2368,7 +2379,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:21</span>
   </div>
   <div class="t">I tried The Sims Medieval For The First Time In THREE YEARS!</div>
-  <div class="meta">1K views · 0 years ago</div>
+  <div class="meta">1K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bk5dO3q1WG8" target="_blank" rel="noopener" data-pub="1761501638000" data-views="313" data-out="0.48" data-r50="" data-analysed="0">
@@ -2968,7 +2979,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:18</span>
   </div>
   <div class="t">I Built A Childhood Home Stuck In Time In The Sims 4!</div>
-  <div class="meta">585 views · 1 year ago</div>
+  <div class="meta">585 views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zIbbSejJB8U" target="_blank" rel="noopener" data-pub="1730925015000" data-views="2218" data-out="2.66" data-r50="" data-analysed="0">
@@ -2978,7 +2989,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:35</span>
   </div>
   <div class="t">this is my favorite elder current household in The Sims 4!</div>
-  <div class="meta">2K views · 1 year ago</div>
+  <div class="meta">2K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DvrdTy_xnYQ" target="_blank" rel="noopener" data-pub="1730660410000" data-views="417" data-out="0.47" data-r50="" data-analysed="0">
@@ -2988,7 +2999,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:39</span>
   </div>
   <div class="t">A Ghost &amp; His Human Best Friend | Sims 4 Life And Death CAS</div>
-  <div class="meta">417 views · 1 year ago</div>
+  <div class="meta">417 views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wM3IN3LdJfM" target="_blank" rel="noopener" data-pub="1729879239000" data-views="808" data-out="0.97" data-r50="" data-analysed="0">
@@ -3618,7 +3629,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:32</span>
   </div>
   <div class="t">I Built A Elder Retirement Home In The Sims 4!</div>
-  <div class="meta">2K views · 2 years ago</div>
+  <div class="meta">2K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vHzFG2O8Ggo" target="_blank" rel="noopener" data-pub="1700766023000" data-views="454" data-out="0.34" data-r50="" data-analysed="0">
@@ -3628,7 +3639,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:26</span>
   </div>
   <div class="t">The O&#39;Connor Siblings Makeover | sims 4 create a sim</div>
-  <div class="meta">454 views · 2 years ago</div>
+  <div class="meta">454 views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Eejzlvwx_bA" target="_blank" rel="noopener" data-pub="1700174189000" data-views="1925" data-out="1.82" data-r50="" data-analysed="0">
@@ -3638,7 +3649,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:53</span>
   </div>
   <div class="t">MORE GAMEPLAY DETAILS  (The Sims 4 For Rent Gameplay Trailer Reaction)</div>
-  <div class="meta">2K views · 2 years ago</div>
+  <div class="meta">2K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=B7GPIDSC0Kk" target="_blank" rel="noopener" data-pub="1700082006000" data-views="858" data-out="0.56" data-r50="" data-analysed="0">
@@ -3648,7 +3659,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:10</span>
   </div>
   <div class="t">The O&#39;Connor Diaries Season 1 | (The Sims 4 Machinima)</div>
-  <div class="meta">858 views · 2 years ago</div>
+  <div class="meta">858 views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U5LJ_3BqaHc" target="_blank" rel="noopener" data-pub="1699380025000" data-views="804" data-out="0.43" data-r50="" data-analysed="0">
@@ -3658,7 +3669,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:45</span>
   </div>
   <div class="t">Creating A Klepto Creative Chef In The Sims 4 (cas collab) @thatsojordy  + @oshinsims</div>
-  <div class="meta">804 views · 2 years ago</div>
+  <div class="meta">804 views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a6ErNdcUJIE" target="_blank" rel="noopener" data-pub="1698963359000" data-views="2892" data-out="2.73" data-r50="" data-analysed="0">
@@ -3668,7 +3679,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:57</span>
   </div>
   <div class="t">WE CAN FINALLY BUILD TOWNHOUSES!!! (The Sims 4 For Rent Trailer Reaction)</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=osQ3dK71AnI" target="_blank" rel="noopener" data-pub="1697997618000" data-views="1262" data-out="0.63" data-r50="" data-analysed="0">
@@ -4188,7 +4199,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:22</span>
   </div>
   <div class="t">I tried to build my sims a house in The Sims 3...but  in 10 minutes!</div>
-  <div class="meta">696 views · 3 years ago</div>
+  <div class="meta">696 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=r7tM6t3MXyk" target="_blank" rel="noopener" data-pub="1669057231000" data-views="6920" data-out="5.95" data-r50="" data-analysed="0">
@@ -4198,7 +4209,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:15</span>
   </div>
   <div class="t">I Built An Apartment Building For My Sims In The Sims 2!</div>
-  <div class="meta">7K views · 3 years ago</div>
+  <div class="meta">7K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_k3-GTFkt8A" target="_blank" rel="noopener" data-pub="1668798018000" data-views="582" data-out="0.5" data-r50="" data-analysed="0">
@@ -4208,7 +4219,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:44</span>
   </div>
   <div class="t">I Built My Sims A New House The For Not So Berry Challenge!</div>
-  <div class="meta">582 views · 3 years ago</div>
+  <div class="meta">582 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TKuv2ZyXC48" target="_blank" rel="noopener" data-pub="1668538815000" data-views="2200" data-out="2.52" data-r50="" data-analysed="0">
@@ -4218,7 +4229,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:20</span>
   </div>
   <div class="t">I tried to build my sims a house in The Sims 2..but in 10 minutes!</div>
-  <div class="meta">2K views · 3 years ago</div>
+  <div class="meta">2K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DmHq1p-Fcjc" target="_blank" rel="noopener" data-pub="1668121208000" data-views="1829" data-out="2.1" data-r50="" data-analysed="0">
@@ -4228,7 +4239,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:29</span>
   </div>
   <div class="t">I Built A Small House Using The Pastel Pop Kit In the Sims 4!</div>
-  <div class="meta">2K views · 3 years ago</div>
+  <div class="meta">2K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cjl7XKU0VE4" target="_blank" rel="noopener" data-pub="1667671217000" data-views="1049" data-out="1.07" data-r50="" data-analysed="0">
@@ -4238,7 +4249,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:29</span>
   </div>
   <div class="t">Beau Broke Is Struggling More Than His Mom In The Sims 2!</div>
-  <div class="meta">1K views · 3 years ago</div>
+  <div class="meta">1K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AZdNEOoln80" target="_blank" rel="noopener" data-pub="1667500211000" data-views="1278" data-out="1.48" data-r50="" data-analysed="0">
@@ -4248,7 +4259,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:35</span>
   </div>
   <div class="t">I Built A Bar/Internet Cafe For YOUR sims using base game!</div>
-  <div class="meta">1K views · 3 years ago</div>
+  <div class="meta">1K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dgizwdtt-xg" target="_blank" rel="noopener" data-pub="1667241038000" data-views="446" data-out="0.39" data-r50="" data-analysed="0">
@@ -4258,7 +4269,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:08</span>
   </div>
   <div class="t">My SIMS relationship might last a little longer! (scenario)</div>
-  <div class="meta">446 views · 3 years ago</div>
+  <div class="meta">446 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zRh6ctg8l8w" target="_blank" rel="noopener" data-pub="1666634422000" data-views="523" data-out="0.87" data-r50="" data-analysed="0">
@@ -5058,7 +5069,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:36:10</span>
   </div>
   <div class="t">Lo-fi Sim - beats to relax/study/chill to in The Sims 2!🎵</div>
-  <div class="meta">11K views · 4 years ago</div>
+  <div class="meta">11K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Us-Vw-OJ0-M" target="_blank" rel="noopener" data-pub="1637607609000" data-views="586" data-out="0.54" data-r50="" data-analysed="0">
@@ -5068,7 +5079,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:03</span>
   </div>
   <div class="t">Chill and Build With Me But In Animal Crossing! #2</div>
-  <div class="meta">586 views · 4 years ago</div>
+  <div class="meta">586 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=W6U0JBElOvg" target="_blank" rel="noopener" data-pub="1637006484000" data-views="768" data-out="0.74" data-r50="" data-analysed="0">
@@ -5078,7 +5089,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:47</span>
   </div>
   <div class="t">Plant Lover&#39;s Dream Home // The Sims 4: House Build</div>
-  <div class="meta">768 views · 4 years ago</div>
+  <div class="meta">768 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rVIy2-kjfcM" target="_blank" rel="noopener" data-pub="1636485896000" data-views="1416" data-out="2.1" data-r50="" data-analysed="0">
@@ -5088,7 +5099,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:27</span>
   </div>
   <div class="t">I Tried To Build The Monster House In The Sims 4!</div>
-  <div class="meta">1K views · 4 years ago</div>
+  <div class="meta">1K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3zEKC_lWOvQ" target="_blank" rel="noopener" data-pub="1636311602000" data-views="888" data-out="1.31" data-r50="" data-analysed="0">
@@ -5098,7 +5109,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:01</span>
   </div>
   <div class="t">MOVING FORWARD IN LIFE // The Sims 2: Pleasantview #12</div>
-  <div class="meta">888 views · 4 years ago</div>
+  <div class="meta">888 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_9S3D2TYSw8" target="_blank" rel="noopener" data-pub="1636135225000" data-views="540" data-out="0.72" data-r50="" data-analysed="0">
@@ -5108,7 +5119,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:23</span>
   </div>
   <div class="t">Thomas Watson is happy again...maybe? (rags to reconnection #4 // the sims 4: cottage living</div>
-  <div class="meta">540 views · 4 years ago</div>
+  <div class="meta">540 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WVZiJwzxnSk" target="_blank" rel="noopener" data-pub="1635962409000" data-views="1186" data-out="1.76" data-r50="" data-analysed="0">
@@ -5118,7 +5129,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:16</span>
   </div>
   <div class="t">I TRUSTED a random build generator decide my build in The Sims 4!</div>
-  <div class="meta">1K views · 4 years ago</div>
+  <div class="meta">1K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GZ2gGdPHE7o" target="_blank" rel="noopener" data-pub="1635616807000" data-views="732" data-out="0.97" data-r50="" data-analysed="0">
@@ -5128,7 +5139,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:00</span>
   </div>
   <div class="t">Thomas Watson&#39;s Life Is Finally Coming Together In The Sims 4...maybe!</div>
-  <div class="meta">732 views · 4 years ago</div>
+  <div class="meta">732 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HOprn9rpX44" target="_blank" rel="noopener" data-pub="1635530406000" data-views="482" data-out="0.6" data-r50="" data-analysed="0">
@@ -6188,7 +6199,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:27</span>
   </div>
   <div class="t">DREAM ZEN SANCTUARY // The Sims 4: Speed Build</div>
-  <div class="meta">481 views · 5 years ago</div>
+  <div class="meta">481 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Jtj7vxr7UXk" target="_blank" rel="noopener" data-pub="1605997801000" data-views="726" data-out="0.74" data-r50="" data-analysed="0">
@@ -6198,7 +6209,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:51</span>
   </div>
   <div class="t">SINGLE SIM JAPANESE HOME // The Sims 4: House Build</div>
-  <div class="meta">726 views · 5 years ago</div>
+  <div class="meta">726 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bdsi3yKUSM8" target="_blank" rel="noopener" data-pub="1605822581000" data-views="433" data-out="0.44" data-r50="" data-analysed="0">
@@ -6208,7 +6219,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:09</span>
   </div>
   <div class="t">Vincent Pierson // The Sims 4: Create A Sim</div>
-  <div class="meta">433 views · 5 years ago</div>
+  <div class="meta">433 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qB_C_WUg3bk" target="_blank" rel="noopener" data-pub="1605568073000" data-views="1832" data-out="2.33" data-r50="" data-analysed="0">
@@ -6218,7 +6229,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:37</span>
   </div>
   <div class="t">I tried to build a functional Tiny Home in The Sims 2</div>
-  <div class="meta">2K views · 5 years ago</div>
+  <div class="meta">2K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=b52nT_IbCMI" target="_blank" rel="noopener" data-pub="1605474005000" data-views="846" data-out="0.87" data-r50="" data-analysed="0">
@@ -6228,7 +6239,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:06</span>
   </div>
   <div class="t">I tried to build a kids bedroom with functioning bunkbeds in The Sims 4</div>
-  <div class="meta">846 views · 5 years ago</div>
+  <div class="meta">846 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GBYVQ9u9h-4" target="_blank" rel="noopener" data-pub="1605387602000" data-views="1510" data-out="1.78" data-r50="" data-analysed="0">
@@ -6238,7 +6249,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:59</span>
   </div>
   <div class="t">AVA&#39;S TRADITIONAL JAPANESE HOME // The Sims 4: House Build</div>
-  <div class="meta">2K views · 5 years ago</div>
+  <div class="meta">2K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NYzVfS_i658" target="_blank" rel="noopener" data-pub="1605217194000" data-views="700" data-out="0.72" data-r50="" data-analysed="0">
@@ -6248,7 +6259,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:57</span>
   </div>
   <div class="t">AVA KNOX // The Sims 4: Create A Sim</div>
-  <div class="meta">700 views · 5 years ago</div>
+  <div class="meta">700 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CruJhXkmHqI" target="_blank" rel="noopener" data-pub="1604869515000" data-views="1107" data-out="1.12" data-r50="" data-analysed="0">
@@ -6258,7 +6269,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:54</span>
   </div>
   <div class="t">INDEPENDENT TEEN APARTMENT // The Sims 4: Apartment Build</div>
-  <div class="meta">1K views · 5 years ago</div>
+  <div class="meta">1K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jxLAzfkyl3E" target="_blank" rel="noopener" data-pub="1604701345000" data-views="2253" data-out="2.02" data-r50="" data-analysed="0">
@@ -6268,7 +6279,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:45</span>
   </div>
   <div class="t">IKEA CAT MOM HOME // The Sims 2: House Build</div>
-  <div class="meta">2K views · 5 years ago</div>
+  <div class="meta">2K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=62ZT2oi6KTU" target="_blank" rel="noopener" data-pub="1604523601000" data-views="846" data-out="0.64" data-r50="" data-analysed="0">
@@ -6278,7 +6289,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:32</span>
   </div>
   <div class="t">I Built A Winter Cabin In The Sims 4</div>
-  <div class="meta">846 views · 5 years ago</div>
+  <div class="meta">846 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IeW991G24cE" target="_blank" rel="noopener" data-pub="1604176070000" data-views="1123" data-out="0.86" data-r50="" data-analysed="0">
@@ -6288,7 +6299,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:19</span>
   </div>
   <div class="t">THESE OUTFITS ARE A MUST // The Sims 4: Snowy Escape (CAS OVERVIEW)</div>
-  <div class="meta">1K views · 5 years ago</div>
+  <div class="meta">1K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EyGt1l7yybE" target="_blank" rel="noopener" data-pub="1603663190000" data-views="3841" data-out="3.08" data-r50="" data-analysed="0">
@@ -6948,7 +6959,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:54</span>
   </div>
   <div class="t">THE DREAM LIFE // The Sims Pet Stories (S2) #9</div>
-  <div class="meta">943 views · 6 years ago</div>
+  <div class="meta">943 views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3qfukp668Gw" target="_blank" rel="noopener" data-pub="1574370000000" data-views="562" data-out="0.58" data-r50="" data-analysed="0">
@@ -6958,7 +6969,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:24</span>
   </div>
   <div class="t">FRESHMAN CLUTTERED DORM ROOM // The Sims 4: Discover University (Room Build)</div>
-  <div class="meta">562 views · 6 years ago</div>
+  <div class="meta">562 views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CGmJYNta36k" target="_blank" rel="noopener" data-pub="1574283604000" data-views="705" data-out="0.73" data-r50="" data-analysed="0">
@@ -6968,7 +6979,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:54</span>
   </div>
   <div class="t">BOB PANCAKES GOES TO UNIVERISTY // The Sims 4: Discover University (Current Household)</div>
-  <div class="meta">705 views · 6 years ago</div>
+  <div class="meta">705 views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XKQk4MLh-lU" target="_blank" rel="noopener" data-pub="1574197204000" data-views="1389" data-out="1.69" data-r50="" data-analysed="0">
@@ -6978,7 +6989,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:56</span>
   </div>
   <div class="t">DISTINGUISHED UNIVERSITY HOUSING // The Sims 4: Discover University (Speed Build)</div>
-  <div class="meta">1K views · 6 years ago</div>
+  <div class="meta">1K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QbycT3_kt44" target="_blank" rel="noopener" data-pub="1572724804000" data-views="997" data-out="0.88" data-r50="" data-analysed="0">
@@ -6988,7 +6999,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:41</span>
   </div>
   <div class="t">THE FINAL SWAN  // The Sims Pet Stories (S2) # 8</div>
-  <div class="meta">997 views · 6 years ago</div>
+  <div class="meta">997 views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lxKn94pYp1c" target="_blank" rel="noopener" data-pub="1572368407000" data-views="1476" data-out="1.73" data-r50="" data-analysed="0">
@@ -8108,7 +8119,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:02</span>
   </div>
   <div class="t">THORNE BAILEY // The Sims 4: Townie Makeover</div>
-  <div class="meta">633 views · 7 years ago</div>
+  <div class="meta">633 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vetaEIQi5dg" target="_blank" rel="noopener" data-pub="1543376745000" data-views="6546" data-out="11.49" data-r50="" data-analysed="0">
@@ -8118,7 +8129,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:48</span>
   </div>
   <div class="t">I CAN&#39;T BELIEVE THIS // The Sims 2: Pleasantview #1</div>
-  <div class="meta">7K views · 7 years ago</div>
+  <div class="meta">7K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rSsenTE8ClY" target="_blank" rel="noopener" data-pub="1542920408000" data-views="857" data-out="1.38" data-r50="" data-analysed="0">
@@ -8128,7 +8139,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:26</span>
   </div>
   <div class="t">HAPPILY EVER AFTER // The Sims Life Stories: Vincent&#39;s Story ~ 6</div>
-  <div class="meta">857 views · 7 years ago</div>
+  <div class="meta">857 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JlH35s9wuL4" target="_blank" rel="noopener" data-pub="1542837602000" data-views="606" data-out="0.81" data-r50="" data-analysed="0">
@@ -8138,7 +8149,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">39:53</span>
   </div>
   <div class="t">I&#39;M GONNA MAKE IT // The Sims 4: Get Famous ~ 1</div>
-  <div class="meta">606 views · 7 years ago</div>
+  <div class="meta">606 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hjZSJGLzF7E" target="_blank" rel="noopener" data-pub="1542315602000" data-views="4344" data-out="4.97" data-r50="" data-analysed="0">
@@ -8148,7 +8159,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:00</span>
   </div>
   <div class="t">FAMOUS STARTER HOME // The Sims 4: House Build</div>
-  <div class="meta">4K views · 7 years ago</div>
+  <div class="meta">4K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Gi4aIRerYNM" target="_blank" rel="noopener" data-pub="1541970000000" data-views="567" data-out="0.63" data-r50="" data-analysed="0">
@@ -8158,7 +8169,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:32</span>
   </div>
   <div class="t">JO SORENSON // The Sims 3: Create A Sim</div>
-  <div class="meta">567 views · 7 years ago</div>
+  <div class="meta">567 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KE5FsVvAgro" target="_blank" rel="noopener" data-pub="1541807837000" data-views="3235" data-out="3.63" data-r50="" data-analysed="0">
@@ -8168,7 +8179,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:33</span>
   </div>
   <div class="t">SINGLE SIM HOUSE // The Sims 2: Speed Build</div>
-  <div class="meta">3K views · 7 years ago</div>
+  <div class="meta">3K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bOyMEOByKQk" target="_blank" rel="noopener" data-pub="1541710801000" data-views="890" data-out="0.99" data-r50="" data-analysed="0">
@@ -8178,7 +8189,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:54</span>
   </div>
   <div class="t">PERFECT DATE  + FIRE // The Sims Life Stories: Vincent Stories ~ 5</div>
-  <div class="meta">890 views · 7 years ago</div>
+  <div class="meta">890 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dTh3z9kq9C8" target="_blank" rel="noopener" data-pub="1541199016000" data-views="894" data-out="0.89" data-r50="" data-analysed="0">
@@ -8188,7 +8199,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:22</span>
   </div>
   <div class="t">DEL SOL VALLEY GIRLS // The Sims 4: Create A Sim</div>
-  <div class="meta">894 views · 7 years ago</div>
+  <div class="meta">894 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=45eo5xFaRPc" target="_blank" rel="noopener" data-pub="1540685946000" data-views="909" data-out="1.09" data-r50="" data-analysed="0">
@@ -10448,7 +10459,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:50</span>
   </div>
   <div class="t">The Sims 4: House Renovation // Brindleton Boathouse</div>
-  <div class="meta">1K views · 8 years ago</div>
+  <div class="meta">1K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ar9vox0rDnk" target="_blank" rel="noopener" data-pub="1511727169000" data-views="2051" data-out="4.14" data-r50="" data-analysed="0">
@@ -10458,7 +10469,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:35</span>
   </div>
   <div class="t">Brant &amp; Brent Hecking // The Sims 4: Townie Makeover</div>
-  <div class="meta">2K views · 8 years ago</div>
+  <div class="meta">2K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=otdOWC1qisY" target="_blank" rel="noopener" data-pub="1511629205000" data-views="593" data-out="1.17" data-r50="" data-analysed="0">
@@ -10468,7 +10479,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:58</span>
   </div>
   <div class="t">Simmas Showcase 2017 // 25 Days of Simmas ANNOUNCEMENT</div>
-  <div class="meta">593 views · 8 years ago</div>
+  <div class="meta">593 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fhOQSiC46e8" target="_blank" rel="noopener" data-pub="1511454600000" data-views="492" data-out="0.72" data-r50="" data-analysed="0">
@@ -10478,7 +10489,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:21</span>
   </div>
   <div class="t">WHAT JUST HAPPENED //The Sims 4: Not So Berry ~ Rose #13</div>
-  <div class="meta">492 views · 8 years ago</div>
+  <div class="meta">492 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=J4MVBjiDJSY" target="_blank" rel="noopener" data-pub="1511303265000" data-views="518" data-out="0.76" data-r50="" data-analysed="0">
@@ -10488,7 +10499,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:46</span>
   </div>
   <div class="t">RANDOM GENETICS CHALLENGE // The Sims 4 Cats and Dogs ( Cat Edition)</div>
-  <div class="meta">518 views · 8 years ago</div>
+  <div class="meta">518 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=he3Rc0QII_A" target="_blank" rel="noopener" data-pub="1511127432000" data-views="582" data-out="1.05" data-r50="" data-analysed="0">
@@ -10498,7 +10509,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:32</span>
   </div>
   <div class="t">Reyna &amp; Bailey // The Sims 4: Cats And Dogs -- Create A Pet</div>
-  <div class="meta">582 views · 8 years ago</div>
+  <div class="meta">582 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ly3FPnYA0UE" target="_blank" rel="noopener" data-pub="1511041138000" data-views="1247" data-out="2.27" data-r50="" data-analysed="0">
@@ -10508,7 +10519,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:52</span>
   </div>
   <div class="t">PLAYABLE PET MOD REVIEW! // The Sims 4: Cats and Dogs (Mod Review)</div>
-  <div class="meta">1K views · 8 years ago</div>
+  <div class="meta">1K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KitAtW4GJrs" target="_blank" rel="noopener" data-pub="1510966700000" data-views="773" data-out="1.18" data-r50="" data-analysed="0">
@@ -10518,7 +10529,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:17</span>
   </div>
   <div class="t">THE PAST // The Sims 4: Cats And Dogs // Part 2</div>
-  <div class="meta">773 views · 8 years ago</div>
+  <div class="meta">773 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=La-n0nIrlY4" target="_blank" rel="noopener" data-pub="1510866000000" data-views="798" data-out="1.06" data-r50="" data-analysed="0">
@@ -10528,7 +10539,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:24</span>
   </div>
   <div class="t">The Sims 4: Speed Build // Savannah&#39;s Clinic (Cats And Dogs)</div>
-  <div class="meta">798 views · 8 years ago</div>
+  <div class="meta">798 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3uUqF1WA9UE" target="_blank" rel="noopener" data-pub="1510779601000" data-views="474" data-out="0.6" data-r50="" data-analysed="0">
@@ -10538,7 +10549,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:04</span>
   </div>
   <div class="t">GOODBYE ELIZA // The Sims 4: Not So Berry ~ Rose #12</div>
-  <div class="meta">474 views · 8 years ago</div>
+  <div class="meta">474 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=P2Mjlmrqm6U" target="_blank" rel="noopener" data-pub="1510678802000" data-views="463" data-out="0.45" data-r50="" data-analysed="0">
@@ -10548,7 +10559,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:22</span>
   </div>
   <div class="t">Sonny&#39;s Bedroom Upgrade // The Sims 4: Not So Berry (Room Build)</div>
-  <div class="meta">463 views · 8 years ago</div>
+  <div class="meta">463 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uMzXzPGDS8s" target="_blank" rel="noopener" data-pub="1510598167000" data-views="726" data-out="0.57" data-r50="" data-analysed="0">
@@ -10558,7 +10569,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:40</span>
   </div>
   <div class="t">CREATING MY DREAM DOG // The Sims 4: Cats And Dogs</div>
-  <div class="meta">726 views · 8 years ago</div>
+  <div class="meta">726 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tlfVBsrRw2I" target="_blank" rel="noopener" data-pub="1510532507000" data-views="1748" data-out="1.22" data-r50="" data-analysed="0">
@@ -10568,7 +10579,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:14</span>
   </div>
   <div class="t">SO MUCH CUTENESS // The Sims 4: Cats And Dogs // CC Shopping</div>
-  <div class="meta">2K views · 8 years ago</div>
+  <div class="meta">2K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IUQIdbi_SVE" target="_blank" rel="noopener" data-pub="1510443471000" data-views="16198" data-out="8.7" data-r50="" data-analysed="0">
@@ -10578,7 +10589,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:13</span>
   </div>
   <div class="t">RANDOM GENETICS CHALLENGE // The Sims 4 Cats and Dogs ( Dog Edition)</div>
-  <div class="meta">16K views · 8 years ago</div>
+  <div class="meta">16K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tDadO_QDhEA" target="_blank" rel="noopener" data-pub="1510364190000" data-views="5988" data-out="3.22" data-r50="" data-analysed="0">
@@ -10588,7 +10599,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:45</span>
   </div>
   <div class="t">I built The Up House From Disney Pixar In The Sims 4!</div>
-  <div class="meta">6K views · 8 years ago</div>
+  <div class="meta">6K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QbUpLCLVbis" target="_blank" rel="noopener" data-pub="1510261101000" data-views="3087" data-out="1.53" data-r50="" data-analysed="0">
@@ -10598,7 +10609,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:46</span>
   </div>
   <div class="t">A FRESH START // The Sims 4: Cats And Dogs // Part 1</div>
-  <div class="meta">3K views · 8 years ago</div>
+  <div class="meta">3K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tBRnCTAUwyE" target="_blank" rel="noopener" data-pub="1510153203000" data-views="2072" data-out="0.82" data-r50="" data-analysed="0">
@@ -10608,7 +10619,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:50</span>
   </div>
   <div class="t">Brindleton Cottage // The Sims 4 // Cats and Dogs Build</div>
-  <div class="meta">2K views · 8 years ago</div>
+  <div class="meta">2K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4Eb3QmqajG8" target="_blank" rel="noopener" data-pub="1510087885000" data-views="1976" data-out="0.77" data-r50="" data-analysed="0">
@@ -10618,7 +10629,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:47</span>
   </div>
   <div class="t">The Sims 4 Patch Update // NEW ROOFS, SCALE DOWN OBJECTS + MORE</div>
-  <div class="meta">2K views · 8 years ago</div>
+  <div class="meta">2K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vPJYhPlKTmc" target="_blank" rel="noopener" data-pub="1509989401000" data-views="228" data-out="0.09" data-r50="" data-analysed="0">
@@ -10628,7 +10639,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:56</span>
   </div>
   <div class="t">CHANNEL UPDATE || PSA About Livestreaming</div>
-  <div class="meta">228 views · 8 years ago</div>
+  <div class="meta">228 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UELqp5xWeL4" target="_blank" rel="noopener" data-pub="1509987607000" data-views="13447" data-out="6.64" data-r50="" data-analysed="0">
@@ -10638,7 +10649,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:04</span>
   </div>
   <div class="t">How I Create My Screenshots // The Sims 4: Tutorial</div>
-  <div class="meta">13K views · 8 years ago</div>
+  <div class="meta">13K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mAyOR69Jl54" target="_blank" rel="noopener" data-pub="1509744806000" data-views="544" data-out="0.27" data-r50="" data-analysed="0">
@@ -10648,7 +10659,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:33</span>
   </div>
   <div class="t">CONFIDENT YELLOW QUEEN || The Sims 4: Not So Berry ~ Rose #11</div>
-  <div class="meta">544 views · 8 years ago</div>
+  <div class="meta">544 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X8K9CIljzQE" target="_blank" rel="noopener" data-pub="1509638405000" data-views="250" data-out="0.15" data-r50="" data-analysed="0">
@@ -10658,7 +10669,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:04</span>
   </div>
   <div class="t">The Sims 4: Speed Edit // Autumn Feels</div>
-  <div class="meta">250 views · 8 years ago</div>
+  <div class="meta">250 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=td9qhPvIAfw" target="_blank" rel="noopener" data-pub="1509552710000" data-views="12892" data-out="17.39" data-r50="" data-analysed="0">
@@ -10668,7 +10679,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:23</span>
   </div>
   <div class="t">The Sims 4: Cats And Dogs // Starter Home ( House Build)</div>
-  <div class="meta">13K views · 8 years ago</div>
+  <div class="meta">13K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=74VDgLckiZk" target="_blank" rel="noopener" data-pub="1509493307000" data-views="825" data-out="0.83" data-r50="" data-analysed="0">
@@ -10678,7 +10689,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:28</span>
   </div>
   <div class="t">HORRIFYING HOTEL // The Sims 4: Speed Build ~ Halloween Build</div>
-  <div class="meta">825 views · 8 years ago</div>
+  <div class="meta">825 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dTrneU6wSGs" target="_blank" rel="noopener" data-pub="1509372044000" data-views="2155" data-out="2.91" data-r50="" data-analysed="0">
@@ -11708,7 +11719,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:39</span>
   </div>
   <div class="t">I found THE BEST sims 2 custom neighborhood full of SCANDALS!</div>
-  <div class="meta">4K views · 7 months ago</div>
+  <div class="meta">4K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mY6l8bhDytw" target="_blank" rel="noopener" data-pub="1760378449000" data-views="3358" data-out="9.53" data-r50="" data-analysed="0">
@@ -11910,7 +11921,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:14</span>
   </div>
   <div class="t">SO MUCH CUTENESS // The Sims 4: Cats And Dogs // CC Shopping</div>
-  <div class="meta">2K views · 8 years ago</div>
+  <div class="meta">2K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pZfqR7YTSgk" target="_blank" rel="noopener" data-pub="1505404805000" data-views="2741" data-out="6.7" data-r50="" data-analysed="0">
@@ -11952,7 +11963,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:02</span>
   </div>
   <div class="t">I WORKED ON THIS PACK! | The Sims 4 Royalty &amp; Legacy Trailer (Reaction)</div>
-  <div class="meta">9K views · 9 months ago</div>
+  <div class="meta">9K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w5ZtZFIbjvs" target="_blank" rel="noopener" data-pub="1751056402000" data-views="1076" data-out="1.92" data-r50="" data-analysed="0">
@@ -12062,7 +12073,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:53</span>
   </div>
   <div class="t">MORE GAMEPLAY DETAILS  (The Sims 4 For Rent Gameplay Trailer Reaction)</div>
-  <div class="meta">2K views · 2 years ago</div>
+  <div class="meta">2K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a6ErNdcUJIE" target="_blank" rel="noopener" data-pub="1698963359000" data-views="2892" data-out="2.73" data-r50="" data-analysed="0">
@@ -12072,7 +12083,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:57</span>
   </div>
   <div class="t">WE CAN FINALLY BUILD TOWNHOUSES!!! (The Sims 4 For Rent Trailer Reaction)</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ic7p38DVkg8" target="_blank" rel="noopener" data-pub="1677180601000" data-views="3114" data-out="2.19" data-r50="" data-analysed="0">
@@ -12262,7 +12273,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">51:03</span>
   </div>
   <div class="t">PARALIVES has a new gameplay trailer! (trailer reaction)</div>
-  <div class="meta">2K views · 5 months ago</div>
+  <div class="meta">2K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Gt38Q4MPdMw" target="_blank" rel="noopener" data-pub="1625248804000" data-views="865" data-out="0.75" data-r50="" data-analysed="0">
@@ -12334,7 +12345,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:20</span>
   </div>
   <div class="t">I tried to build my sims a house in The Sims 2..but in 10 minutes!</div>
-  <div class="meta">2K views · 3 years ago</div>
+  <div class="meta">2K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=i_MbCchekUw" target="_blank" rel="noopener" data-pub="1649787547000" data-views="2190" data-out="1.58" data-r50="" data-analysed="0">
@@ -12426,7 +12437,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:32</span>
   </div>
   <div class="t">a new generation is arriving soon! // The Sims 2: Durbin Legacy Challenge EP 3</div>
-  <div class="meta">317 views · 3 months ago</div>
+  <div class="meta">317 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bv3OpRPm_Ro" target="_blank" rel="noopener" data-pub="1783533615000" data-views="336" data-out="1.72" data-r50="" data-analysed="0">
@@ -12436,7 +12447,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:53</span>
   </div>
   <div class="t">My Sim Found His True &quot;LOVE&quot; // The Sims 2: Durbin Legacy Challenge Ep 2</div>
-  <div class="meta">336 views · 3 months ago</div>
+  <div class="meta">336 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bQ04gbkHSa4" target="_blank" rel="noopener" data-pub="1783108834000" data-views="499" data-out="2.55" data-r50="" data-analysed="0">
@@ -12446,7 +12457,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:38</span>
   </div>
   <div class="t">Family Is The Best Medicine // The Sims 2: Durbin Legacy Challenge Ep 1</div>
-  <div class="meta">499 views · 3 months ago</div>
+  <div class="meta">499 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lejB8YbWDXA" target="_blank" rel="noopener" data-pub="1777831247000" data-views="454" data-out="2.35" data-r50="" data-analysed="0">
@@ -12456,7 +12467,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:47</span>
   </div>
   <div class="t">no more rags only RICHES in the sims 2! - The Sims 2: Rags To Riches #4</div>
-  <div class="meta">454 views · 5 months ago</div>
+  <div class="meta">454 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BRm9_rfJHQc" target="_blank" rel="noopener" data-pub="1776542407000" data-views="386" data-out="1.12" data-r50="" data-analysed="0">
@@ -12466,7 +12477,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">42:03</span>
   </div>
   <div class="t">my sim finally came to RICHES in the sims 2! - The Sims 2: Rags To Riches #3</div>
-  <div class="meta">386 views · 6 months ago</div>
+  <div class="meta">386 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tB0LMRZLo9Q" target="_blank" rel="noopener" data-pub="1774375249000" data-views="594" data-out="0.86" data-r50="" data-analysed="0">
@@ -12476,7 +12487,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:46</span>
   </div>
   <div class="t">one BATTLE after another but in the sims 2 // The Sims 2: Rags To Riches #2</div>
-  <div class="meta">594 views · 7 months ago</div>
+  <div class="meta">594 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fIRHLElVA0Y" target="_blank" rel="noopener" data-pub="1773770429000" data-views="1657" data-out="2.83" data-r50="" data-analysed="0">
@@ -12486,7 +12497,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:59</span>
   </div>
   <div class="t">being broke in the sims 2 is SO HARD! // The Sims 2: Rags To Riches #1</div>
-  <div class="meta">2K views · 7 months ago</div>
+  <div class="meta">2K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UR2ivO012hY" target="_blank" rel="noopener" data-pub="1767553228000" data-views="404" data-out="1.06" data-r50="" data-analysed="0">
@@ -12496,7 +12507,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">41:14</span>
   </div>
   <div class="t">Pleasantview Is Starting To Be Wholesome Again (Sims 2 Pleasantview #16)</div>
-  <div class="meta">404 views · 9 months ago</div>
+  <div class="meta">404 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9qynwiWwZys" target="_blank" rel="noopener" data-pub="1711232415000" data-views="973" data-out="27.8" data-r50="" data-analysed="0">
@@ -12596,7 +12607,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:01</span>
   </div>
   <div class="t">MOVING FORWARD IN LIFE // The Sims 2: Pleasantview #12</div>
-  <div class="meta">888 views · 4 years ago</div>
+  <div class="meta">888 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4DeQ0hyqnc4" target="_blank" rel="noopener" data-pub="1559172572000" data-views="2672" data-out="2.7" data-r50="" data-analysed="0">
@@ -12626,7 +12637,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:48</span>
   </div>
   <div class="t">I CAN&#39;T BELIEVE THIS // The Sims 2: Pleasantview #1</div>
-  <div class="meta">7K views · 7 years ago</div>
+  <div class="meta">7K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4sHSzie-HiM" target="_blank" rel="noopener" data-pub="1656525602000" data-views="941" data-out="1.08" data-r50="" data-analysed="0">
@@ -12646,7 +12657,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:29</span>
   </div>
   <div class="t">Beau Broke Is Struggling More Than His Mom In The Sims 2!</div>
-  <div class="meta">1K views · 3 years ago</div>
+  <div class="meta">1K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-KsOA351t0s" target="_blank" rel="noopener" data-pub="1621706401000" data-views="2600" data-out="2.31" data-r50="" data-analysed="0">
@@ -12686,7 +12697,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:33</span>
   </div>
   <div class="t">starting rags to riches with a positive twist in the sims!</div>
-  <div class="meta">451 views · 10 months ago</div>
+  <div class="meta">451 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gZIzVYfsgRY" target="_blank" rel="noopener" data-pub="1766862048000" data-views="431" data-out="1.08" data-r50="" data-analysed="0">
@@ -12696,7 +12707,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:47</span>
   </div>
   <div class="t">Rags To Resilience: Pay It Forward Challenge | The Sims 4 Challenge (Part 2)</div>
-  <div class="meta">431 views · 10 months ago</div>
+  <div class="meta">431 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nN-z3EgqBgs" target="_blank" rel="noopener" data-pub="1765998060000" data-views="596" data-out="1.49" data-r50="" data-analysed="0">
@@ -12706,7 +12717,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:31</span>
   </div>
   <div class="t">Rags To Resilience: Pay It Forward Challenge | The Sims 4 Challenge (Part 1)</div>
-  <div class="meta">596 views · 10 months ago</div>
+  <div class="meta">596 views · 11 months ago</div>
   
 </a></div>
 </details>
@@ -12798,7 +12809,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:02</span>
   </div>
   <div class="t">THORNE BAILEY // The Sims 4: Townie Makeover</div>
-  <div class="meta">633 views · 7 years ago</div>
+  <div class="meta">633 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GlPx4cumUDs" target="_blank" rel="noopener" data-pub="1555794000000" data-views="519" data-out="1.09" data-r50="" data-analysed="0">
@@ -12878,7 +12889,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:35</span>
   </div>
   <div class="t">Brant &amp; Brent Hecking // The Sims 4: Townie Makeover</div>
-  <div class="meta">2K views · 8 years ago</div>
+  <div class="meta">2K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VNiPSvhFmHw" target="_blank" rel="noopener" data-pub="1508256004000" data-views="866" data-out="1.25" data-r50="" data-analysed="0">
@@ -12970,7 +12981,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:42</span>
   </div>
   <div class="t">I Built A Cottage Home For A WARLOCK In The Sims 2!</div>
-  <div class="meta">512 views · 2 months ago</div>
+  <div class="meta">512 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=--c6rHgDP38" target="_blank" rel="noopener" data-pub="1783706424000" data-views="377" data-out="1.44" data-r50="" data-analysed="0">
@@ -12980,7 +12991,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:44</span>
   </div>
   <div class="t">I built an ABANDONED library in The Sims 2!</div>
-  <div class="meta">377 views · 3 months ago</div>
+  <div class="meta">377 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-cn18txHAow" target="_blank" rel="noopener" data-pub="1781200834000" data-views="324" data-out="1.32" data-r50="" data-analysed="0">
@@ -12990,7 +13001,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:21</span>
   </div>
   <div class="t">I built the perfect family home for FOUR kids in The Sims 4!</div>
-  <div class="meta">324 views · 4 months ago</div>
+  <div class="meta">324 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pGapIg9F4u8" target="_blank" rel="noopener" data-pub="1772992848000" data-views="351" data-out="0.77" data-r50="" data-analysed="0">
@@ -13000,7 +13011,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:31</span>
   </div>
   <div class="t">I built a FANCY mansion inspired by Bridgerton in The Sims 4!</div>
-  <div class="meta">351 views · 7 months ago</div>
+  <div class="meta">351 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cwuJ5b8JZ3Q" target="_blank" rel="noopener" data-pub="1775498427000" data-views="699" data-out="1.76" data-r50="" data-analysed="0">
@@ -13010,7 +13021,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:37</span>
   </div>
   <div class="t">I built a BUDGET-FRIENDLY motel in my custom sims 2 neighborhood!</div>
-  <div class="meta">699 views · 6 months ago</div>
+  <div class="meta">699 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qeLIYp-lIts" target="_blank" rel="noopener" data-pub="1769972449000" data-views="513" data-out="0.92" data-r50="" data-analysed="0">
@@ -13020,7 +13031,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:28</span>
   </div>
   <div class="t">I built a diner/arcade in the woods in The Sims 2!</div>
-  <div class="meta">513 views · 8 months ago</div>
+  <div class="meta">513 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wbTEg19TEO8" target="_blank" rel="noopener" data-pub="1767991492000" data-views="366" data-out="0.88" data-r50="" data-analysed="0">
@@ -13030,7 +13041,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:01</span>
   </div>
   <div class="t">I built a READY TO MOVE IN house in The Sims 2!</div>
-  <div class="meta">366 views · 9 months ago</div>
+  <div class="meta">366 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EtC6kN8FrR0" target="_blank" rel="noopener" data-pub="1767812414000" data-views="769" data-out="1.92" data-r50="" data-analysed="0">
@@ -13040,7 +13051,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:30</span>
   </div>
   <div class="t">I built bob pancakes a new house before his lawsuit in the sims!</div>
-  <div class="meta">769 views · 9 months ago</div>
+  <div class="meta">769 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Domeze_5qqY" target="_blank" rel="noopener" data-pub="1765220414000" data-views="608" data-out="1.76" data-r50="" data-analysed="0">
@@ -13050,7 +13061,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">43:28</span>
   </div>
   <div class="t">I built an abandoned house for CAT LADY in The Sims 2!</div>
-  <div class="meta">608 views · 10 months ago</div>
+  <div class="meta">608 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=E66G5AvBhWI" target="_blank" rel="noopener" data-pub="1763764203000" data-views="268" data-out="0.51" data-r50="" data-analysed="0">
@@ -13060,7 +13071,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">53:30</span>
   </div>
   <div class="t">I Built a Wicked For Good Themed House in The Sims 4!</div>
-  <div class="meta">268 views · 11 months ago</div>
+  <div class="meta">268 views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_C6oCsLrHjc" target="_blank" rel="noopener" data-pub="1762196430000" data-views="327" data-out="0.62" data-r50="" data-analysed="0">
@@ -13070,7 +13081,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:46</span>
   </div>
   <div class="t">I built a SHADY &quot;HOTEL&quot; in The Sims 4!</div>
-  <div class="meta">327 views · 11 months ago</div>
+  <div class="meta">327 views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3ZA4tg6bvgU" target="_blank" rel="noopener" data-pub="1760896804000" data-views="918" data-out="2.05" data-r50="" data-analysed="0">
@@ -13360,7 +13371,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:18</span>
   </div>
   <div class="t">I Built A Childhood Home Stuck In Time In The Sims 4!</div>
-  <div class="meta">585 views · 1 year ago</div>
+  <div class="meta">585 views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wM3IN3LdJfM" target="_blank" rel="noopener" data-pub="1729879239000" data-views="808" data-out="0.97" data-r50="" data-analysed="0">
@@ -13530,7 +13541,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:32</span>
   </div>
   <div class="t">I Built A Elder Retirement Home In The Sims 4!</div>
-  <div class="meta">2K views · 2 years ago</div>
+  <div class="meta">2K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=z6OLzotvETw" target="_blank" rel="noopener" data-pub="1697738423000" data-views="13329" data-out="13.62" data-r50="" data-analysed="0">
@@ -13810,7 +13821,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:15</span>
   </div>
   <div class="t">I Built An Apartment Building For My Sims In The Sims 2!</div>
-  <div class="meta">7K views · 3 years ago</div>
+  <div class="meta">7K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_k3-GTFkt8A" target="_blank" rel="noopener" data-pub="1668798018000" data-views="582" data-out="0.5" data-r50="" data-analysed="0">
@@ -13820,7 +13831,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:44</span>
   </div>
   <div class="t">I Built My Sims A New House The For Not So Berry Challenge!</div>
-  <div class="meta">582 views · 3 years ago</div>
+  <div class="meta">582 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DmHq1p-Fcjc" target="_blank" rel="noopener" data-pub="1668121208000" data-views="1829" data-out="2.1" data-r50="" data-analysed="0">
@@ -13830,7 +13841,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:29</span>
   </div>
   <div class="t">I Built A Small House Using The Pastel Pop Kit In the Sims 4!</div>
-  <div class="meta">2K views · 3 years ago</div>
+  <div class="meta">2K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AZdNEOoln80" target="_blank" rel="noopener" data-pub="1667500211000" data-views="1278" data-out="1.48" data-r50="" data-analysed="0">
@@ -13840,7 +13851,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:35</span>
   </div>
   <div class="t">I Built A Bar/Internet Cafe For YOUR sims using base game!</div>
-  <div class="meta">1K views · 3 years ago</div>
+  <div class="meta">1K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WMol_GxzPiM" target="_blank" rel="noopener" data-pub="1665597610000" data-views="503" data-out="0.83" data-r50="" data-analysed="0">
@@ -14300,7 +14311,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:27</span>
   </div>
   <div class="t">DREAM ZEN SANCTUARY // The Sims 4: Speed Build</div>
-  <div class="meta">481 views · 5 years ago</div>
+  <div class="meta">481 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Jtj7vxr7UXk" target="_blank" rel="noopener" data-pub="1605997801000" data-views="726" data-out="0.74" data-r50="" data-analysed="0">
@@ -14310,7 +14321,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:51</span>
   </div>
   <div class="t">SINGLE SIM JAPANESE HOME // The Sims 4: House Build</div>
-  <div class="meta">726 views · 5 years ago</div>
+  <div class="meta">726 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iQACPFGrvLc" target="_blank" rel="noopener" data-pub="1568509375000" data-views="956" data-out="1.31" data-r50="" data-analysed="0">
@@ -14780,7 +14791,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:00</span>
   </div>
   <div class="t">FAMOUS STARTER HOME // The Sims 4: House Build</div>
-  <div class="meta">4K views · 7 years ago</div>
+  <div class="meta">4K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=n64qUbbeuWg" target="_blank" rel="noopener" data-pub="1540221301000" data-views="9805" data-out="11.78" data-r50="" data-analysed="0">
@@ -15000,7 +15011,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:28</span>
   </div>
   <div class="t">HORRIFYING HOTEL // The Sims 4: Speed Build ~ Halloween Build</div>
-  <div class="meta">825 views · 8 years ago</div>
+  <div class="meta">825 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JtvufaF5YyI" target="_blank" rel="noopener" data-pub="1579035602000" data-views="467" data-out="0.8" data-r50="" data-analysed="0">
@@ -15020,7 +15031,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:24</span>
   </div>
   <div class="t">The Sims 4: Speed Build // Savannah&#39;s Clinic (Cats And Dogs)</div>
-  <div class="meta">798 views · 8 years ago</div>
+  <div class="meta">798 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=td9qhPvIAfw" target="_blank" rel="noopener" data-pub="1509552710000" data-views="12892" data-out="17.39" data-r50="" data-analysed="0">
@@ -15030,7 +15041,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:23</span>
   </div>
   <div class="t">The Sims 4: Cats And Dogs // Starter Home ( House Build)</div>
-  <div class="meta">13K views · 8 years ago</div>
+  <div class="meta">13K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tBRnCTAUwyE" target="_blank" rel="noopener" data-pub="1510153203000" data-views="2072" data-out="0.82" data-r50="" data-analysed="0">
@@ -15040,7 +15051,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:50</span>
   </div>
   <div class="t">Brindleton Cottage // The Sims 4 // Cats and Dogs Build</div>
-  <div class="meta">2K views · 8 years ago</div>
+  <div class="meta">2K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nZfVAGaBZiE" target="_blank" rel="noopener" data-pub="1508943608000" data-views="1890" data-out="2.4" data-r50="" data-analysed="0">
@@ -15290,7 +15301,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:56</span>
   </div>
   <div class="t">DISTINGUISHED UNIVERSITY HOUSING // The Sims 4: Discover University (Speed Build)</div>
-  <div class="meta">1K views · 6 years ago</div>
+  <div class="meta">1K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Zh-LdeAm3uI" target="_blank" rel="noopener" data-pub="1576011607000" data-views="171" data-out="0.22" data-r50="" data-analysed="0">
@@ -15310,7 +15321,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:24</span>
   </div>
   <div class="t">FRESHMAN CLUTTERED DORM ROOM // The Sims 4: Discover University (Room Build)</div>
-  <div class="meta">562 views · 6 years ago</div>
+  <div class="meta">562 views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=O9NcSnkKSTY" target="_blank" rel="noopener" data-pub="1547413202000" data-views="7852" data-out="12.99" data-r50="" data-analysed="0">
@@ -15550,7 +15561,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:08</span>
   </div>
   <div class="t">My SIMS relationship might last a little longer! (scenario)</div>
-  <div class="meta">446 views · 3 years ago</div>
+  <div class="meta">446 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QBbF4jCxCAQ" target="_blank" rel="noopener" data-pub="1674759610000" data-views="623" data-out="0.28" data-r50="" data-analysed="0">
@@ -15620,7 +15631,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:32</span>
   </div>
   <div class="t">I Built A Winter Cabin In The Sims 4</div>
-  <div class="meta">846 views · 5 years ago</div>
+  <div class="meta">846 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=q0IVn_GKzXA" target="_blank" rel="noopener" data-pub="1530561605000" data-views="756" data-out="0.86" data-r50="" data-analysed="0">
@@ -15760,7 +15771,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:37</span>
   </div>
   <div class="t">I tried to build a functional Tiny Home in The Sims 2</div>
-  <div class="meta">2K views · 5 years ago</div>
+  <div class="meta">2K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cntuwFYyYmg" target="_blank" rel="noopener" data-pub="1603137604000" data-views="2128" data-out="1.7" data-r50="" data-analysed="0">
@@ -15810,7 +15821,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:24</span>
   </div>
   <div class="t">The Sims 4: Speed Build // Savannah&#39;s Clinic (Cats And Dogs)</div>
-  <div class="meta">798 views · 8 years ago</div>
+  <div class="meta">798 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U3f8Y6epPlg" target="_blank" rel="noopener" data-pub="1528142402000" data-views="1036" data-out="1.84" data-r50="" data-analysed="0">
@@ -15900,7 +15911,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:00</span>
   </div>
   <div class="t">FAMOUS STARTER HOME // The Sims 4: House Build</div>
-  <div class="meta">4K views · 7 years ago</div>
+  <div class="meta">4K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jniv3B_3vMo" target="_blank" rel="noopener" data-pub="1540065600000" data-views="585" data-out="0.7" data-r50="" data-analysed="0">
@@ -15970,7 +15981,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:45</span>
   </div>
   <div class="t">I built The Up House From Disney Pixar In The Sims 4!</div>
-  <div class="meta">6K views · 8 years ago</div>
+  <div class="meta">6K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SyZEP1DeD0E" target="_blank" rel="noopener" data-pub="1501531141000" data-views="7618" data-out="10.2" data-r50="" data-analysed="0">
@@ -15990,7 +16001,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:27</span>
   </div>
   <div class="t">I Tried To Build The Monster House In The Sims 4!</div>
-  <div class="meta">1K views · 4 years ago</div>
+  <div class="meta">1K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yOJcyCyEOk0" target="_blank" rel="noopener" data-pub="1634580030000" data-views="438" data-out="0.45" data-r50="" data-analysed="0">
@@ -16020,7 +16031,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:27</span>
   </div>
   <div class="t">I Tried To Build The Monster House In The Sims 4!</div>
-  <div class="meta">1K views · 4 years ago</div>
+  <div class="meta">1K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aCOPOJQ1Rtw" target="_blank" rel="noopener" data-pub="1760119201000" data-views="312" data-out="0.69" data-r50="" data-analysed="0">
@@ -16080,7 +16091,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:36:10</span>
   </div>
   <div class="t">Lo-fi Sim - beats to relax/study/chill to in The Sims 2!🎵</div>
-  <div class="meta">11K views · 4 years ago</div>
+  <div class="meta">11K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JR1JFT8ngpw" target="_blank" rel="noopener" data-pub="1710864611000" data-views="19" data-out="1.06" data-r50="" data-analysed="0">
@@ -16100,7 +16111,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:47</span>
   </div>
   <div class="t">Plant Lover&#39;s Dream Home // The Sims 4: House Build</div>
-  <div class="meta">768 views · 4 years ago</div>
+  <div class="meta">768 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EyGt1l7yybE" target="_blank" rel="noopener" data-pub="1603663190000" data-views="3841" data-out="3.08" data-r50="" data-analysed="0">
@@ -16120,7 +16131,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:59</span>
   </div>
   <div class="t">AVA&#39;S TRADITIONAL JAPANESE HOME // The Sims 4: House Build</div>
-  <div class="meta">2K views · 5 years ago</div>
+  <div class="meta">2K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PjUZPEzi93I" target="_blank" rel="noopener" data-pub="1638126014000" data-views="1851" data-out="2.83" data-r50="" data-analysed="0">
@@ -16706,7 +16717,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:21</span>
   </div>
   <div class="t">WHAT JUST HAPPENED //The Sims 4: Not So Berry ~ Rose #13</div>
-  <div class="meta">492 views · 8 years ago</div>
+  <div class="meta">492 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3uUqF1WA9UE" target="_blank" rel="noopener" data-pub="1510779601000" data-views="474" data-out="0.6" data-r50="" data-analysed="0">
@@ -16716,7 +16727,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:04</span>
   </div>
   <div class="t">GOODBYE ELIZA // The Sims 4: Not So Berry ~ Rose #12</div>
-  <div class="meta">474 views · 8 years ago</div>
+  <div class="meta">474 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mAyOR69Jl54" target="_blank" rel="noopener" data-pub="1509744806000" data-views="544" data-out="0.27" data-r50="" data-analysed="0">
@@ -16726,7 +16737,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:33</span>
   </div>
   <div class="t">CONFIDENT YELLOW QUEEN || The Sims 4: Not So Berry ~ Rose #11</div>
-  <div class="meta">544 views · 8 years ago</div>
+  <div class="meta">544 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U9LHwkl_dBI" target="_blank" rel="noopener" data-pub="1509152877000" data-views="658" data-out="0.61" data-r50="" data-analysed="0">
@@ -17006,7 +17017,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:22</span>
   </div>
   <div class="t">Sonny&#39;s Bedroom Upgrade // The Sims 4: Not So Berry (Room Build)</div>
-  <div class="meta">463 views · 8 years ago</div>
+  <div class="meta">463 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OoEhzjoXEPY" target="_blank" rel="noopener" data-pub="1513888901000" data-views="361" data-out="3.28" data-r50="" data-analysed="0">
@@ -17048,7 +17059,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:54</span>
   </div>
   <div class="t">THE DREAM LIFE // The Sims Pet Stories (S2) #9</div>
-  <div class="meta">943 views · 6 years ago</div>
+  <div class="meta">943 views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QbycT3_kt44" target="_blank" rel="noopener" data-pub="1572724804000" data-views="997" data-out="0.88" data-r50="" data-analysed="0">
@@ -17058,7 +17069,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:41</span>
   </div>
   <div class="t">THE FINAL SWAN  // The Sims Pet Stories (S2) # 8</div>
-  <div class="meta">997 views · 6 years ago</div>
+  <div class="meta">997 views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4_EjStXHHWw" target="_blank" rel="noopener" data-pub="1569960002000" data-views="923" data-out="1.18" data-r50="" data-analysed="0">
@@ -17210,7 +17221,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">44:28</span>
   </div>
   <div class="t">giving winston&#39;s friend group new looks for fall semester (o&#39;connor diaries)</div>
-  <div class="meta">441 views · 3 months ago</div>
+  <div class="meta">441 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GfOwoRb-jnA" target="_blank" rel="noopener" data-pub="1782756001000" data-views="185" data-out="0.56" data-r50="" data-analysed="0">
@@ -17220,7 +17231,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:10</span>
   </div>
   <div class="t">My Sims family is making some MAJOR life changes In The Sims 4! // The O&#39;Connor Diaries Ep 7</div>
-  <div class="meta">185 views · 4 months ago</div>
+  <div class="meta">185 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nT79_Ik2shU" target="_blank" rel="noopener" data-pub="1749578446000" data-views="532" data-out="0.83" data-r50="" data-analysed="0">
@@ -17290,7 +17301,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:10</span>
   </div>
   <div class="t">The O&#39;Connor Diaries Season 1 | (The Sims 4 Machinima)</div>
-  <div class="meta">858 views · 2 years ago</div>
+  <div class="meta">858 views · 3 years ago</div>
   
 </a></div>
 </details>
@@ -17464,7 +17475,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:37</span>
   </div>
   <div class="t">The Siblings Who&#39;s Parent&#39;s Left After A Scandal (Sims 4 Create A Sims)</div>
-  <div class="meta">273 views · 8 months ago</div>
+  <div class="meta">273 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mDPNKVw_e9I" target="_blank" rel="noopener" data-pub="1770600208000" data-views="1625" data-out="4.77" data-r50="" data-analysed="0">
@@ -17474,7 +17485,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:04:18</span>
   </div>
   <div class="t">Checking Out Create A Sim In The Sims 4 Royalty and Legacy Expansion Pack!</div>
-  <div class="meta">2K views · 8 months ago</div>
+  <div class="meta">2K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hnoL2FMs1qk" target="_blank" rel="noopener" data-pub="1751652055000" data-views="639" data-out="1.14" data-r50="" data-analysed="0">
@@ -17514,7 +17525,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:45</span>
   </div>
   <div class="t">Creating A Klepto Creative Chef In The Sims 4 (cas collab) @thatsojordy  + @oshinsims</div>
-  <div class="meta">804 views · 2 years ago</div>
+  <div class="meta">804 views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=osQ3dK71AnI" target="_blank" rel="noopener" data-pub="1697997618000" data-views="1262" data-out="0.63" data-r50="" data-analysed="0">
@@ -17534,7 +17545,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:26</span>
   </div>
   <div class="t">The O&#39;Connor Siblings Makeover | sims 4 create a sim</div>
-  <div class="meta">454 views · 2 years ago</div>
+  <div class="meta">454 views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pqlWkbl8RI4" target="_blank" rel="noopener" data-pub="1702672204000" data-views="533" data-out="0.28" data-r50="" data-analysed="0">
@@ -17874,7 +17885,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:22</span>
   </div>
   <div class="t">DEL SOL VALLEY GIRLS // The Sims 4: Create A Sim</div>
-  <div class="meta">894 views · 7 years ago</div>
+  <div class="meta">894 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=P_Qx_i1ZOrk" target="_blank" rel="noopener" data-pub="1565035202000" data-views="514" data-out="0.66" data-r50="" data-analysed="0">
@@ -17914,7 +17925,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:22</span>
   </div>
   <div class="t">I tried to build my sims a house in The Sims 3...but  in 10 minutes!</div>
-  <div class="meta">696 views · 3 years ago</div>
+  <div class="meta">696 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GAYK316opSw" target="_blank" rel="noopener" data-pub="1501864200000" data-views="461" data-out="0.64" data-r50="" data-analysed="0">
@@ -18024,7 +18035,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:09</span>
   </div>
   <div class="t">Vincent Pierson // The Sims 4: Create A Sim</div>
-  <div class="meta">433 views · 5 years ago</div>
+  <div class="meta">433 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NYzVfS_i658" target="_blank" rel="noopener" data-pub="1605217194000" data-views="700" data-out="0.72" data-r50="" data-analysed="0">
@@ -18034,7 +18045,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:57</span>
   </div>
   <div class="t">AVA KNOX // The Sims 4: Create A Sim</div>
-  <div class="meta">700 views · 5 years ago</div>
+  <div class="meta">700 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BI3oiwC146s" target="_blank" rel="noopener" data-pub="1658167205000" data-views="601" data-out="0.67" data-r50="" data-analysed="0">
@@ -18366,7 +18377,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:58</span>
   </div>
   <div class="t">Simmas Showcase 2017 // 25 Days of Simmas ANNOUNCEMENT</div>
-  <div class="meta">593 views · 8 years ago</div>
+  <div class="meta">593 views · 9 years ago</div>
   
 </a></div>
 </details>
@@ -18388,7 +18399,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">39:03</span>
   </div>
   <div class="t">This Level of UNPACKING is so CUTE! -  [Indie Dev Day - 10]</div>
-  <div class="meta">190 views · 7 months ago</div>
+  <div class="meta">190 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ITvBKSdDXk8" target="_blank" rel="noopener" data-pub="1771700414000" data-views="277" data-out="0.89" data-r50="" data-analysed="0">
@@ -18398,7 +18409,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">48:43</span>
   </div>
   <div class="t">I&#39;m obsessed with this Cozy THRIFT STORE game (Thrifty Business)  [Indie Dev Day - 9]</div>
-  <div class="meta">277 views · 8 months ago</div>
+  <div class="meta">277 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SYeFXmIKgh0" target="_blank" rel="noopener" data-pub="1768330835000" data-views="742" data-out="1.86" data-r50="" data-analysed="0">
@@ -18408,7 +18419,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:41</span>
   </div>
   <div class="t">SMALL SPACES | This Interior Design Game is SO COZY!  [Indie Dev Day - 8]</div>
-  <div class="meta">742 views · 9 months ago</div>
+  <div class="meta">742 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=95YrcJgrWrw" target="_blank" rel="noopener" data-pub="1767121208000" data-views="189" data-out="0.47" data-r50="" data-analysed="0">
@@ -18418,7 +18429,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:21:24</span>
   </div>
   <div class="t">I can&#39;t stop playing this relaxing game Unpacking!  [Indie Dev Day - 7]</div>
-  <div class="meta">189 views · 10 months ago</div>
+  <div class="meta">189 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pghFf3h2Ksk" target="_blank" rel="noopener" data-pub="1766689248000" data-views="182" data-out="0.44" data-r50="" data-analysed="0">
@@ -18428,7 +18439,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:00:17</span>
   </div>
   <div class="t">playing Stardew Valley Expanded in winter for 2025  [Indie Dev Day - 6]</div>
-  <div class="meta">182 views · 10 months ago</div>
+  <div class="meta">182 views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0pK5e8zbvfw" target="_blank" rel="noopener" data-pub="1764270001000" data-views="296" data-out="0.57" data-r50="" data-analysed="0">
@@ -18438,7 +18449,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">38:48</span>
   </div>
   <div class="t">this UNPACKING cozy level made me lose my mind [Indie Dev Day - 5]</div>
-  <div class="meta">296 views · 11 months ago</div>
+  <div class="meta">296 views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uck_6RPwYOg" target="_blank" rel="noopener" data-pub="1762714860000" data-views="351" data-out="0.71" data-r50="" data-analysed="0">
@@ -18448,7 +18459,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">52:25</span>
   </div>
   <div class="t">How Unpacking is the PERFECT Puzzle Game! [Indie Dev Day - 4]</div>
-  <div class="meta">351 views · 11 months ago</div>
+  <div class="meta">351 views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=d7p9t7YUl_Y" target="_blank" rel="noopener" data-pub="1761938060000" data-views="1220" data-out="3.32" data-r50="" data-analysed="0">
@@ -18458,7 +18469,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:19</span>
   </div>
   <div class="t">Moonlight Peaks Is The Perfect Indie Game for Halloween! [Indie Dev Day - 3]</div>
-  <div class="meta">1K views · 0 years ago</div>
+  <div class="meta">1K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bk5dO3q1WG8" target="_blank" rel="noopener" data-pub="1761501638000" data-views="313" data-out="0.48" data-r50="" data-analysed="0">
@@ -18650,7 +18661,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:17</span>
   </div>
   <div class="t">THE PAST // The Sims 4: Cats And Dogs // Part 2</div>
-  <div class="meta">773 views · 8 years ago</div>
+  <div class="meta">773 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QbUpLCLVbis" target="_blank" rel="noopener" data-pub="1510261101000" data-views="3087" data-out="1.53" data-r50="" data-analysed="0">
@@ -18660,7 +18671,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:46</span>
   </div>
   <div class="t">A FRESH START // The Sims 4: Cats And Dogs // Part 1</div>
-  <div class="meta">3K views · 8 years ago</div>
+  <div class="meta">3K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=H-Fwa3ivJnA" target="_blank" rel="noopener" data-pub="1520647947000" data-views="399" data-out="0.84" data-r50="" data-analysed="0">
@@ -18700,7 +18711,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:19</span>
   </div>
   <div class="t">This 90&#39;s Japan Store Is SO COZY |  inKONBINI: Episode 2</div>
-  <div class="meta">213 views · 2 months ago</div>
+  <div class="meta">213 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qjeVQGR1874" target="_blank" rel="noopener" data-pub="1787256018000" data-views="687" data-out="1.81" data-r50="" data-analysed="0">
@@ -18710,7 +18721,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:32</span>
   </div>
   <div class="t">I haven&#39;t played Paralives in 70 days... so I built this!</div>
-  <div class="meta">687 views · 2 months ago</div>
+  <div class="meta">687 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0_x8Vsb7kTA" target="_blank" rel="noopener" data-pub="1786903214000" data-views="147" data-out="0.36" data-r50="" data-analysed="0">
@@ -18720,7 +18731,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:54:38</span>
   </div>
   <div class="t">Relaxing Minecraft Hobbit Home Build | Medieval Starter House/Server Tour</div>
-  <div class="meta">147 views · 2 months ago</div>
+  <div class="meta">147 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LWZkYZLjDwc" target="_blank" rel="noopener" data-pub="1783879215000" data-views="206" data-out="0.63" data-r50="" data-analysed="0">
@@ -18730,7 +18741,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:44</span>
   </div>
   <div class="t">I love being Airport Security ✈️ | Nothing To Declare demo</div>
-  <div class="meta">206 views · 3 months ago</div>
+  <div class="meta">206 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PyoI9-JQteU" target="_blank" rel="noopener" data-pub="1782928815000" data-views="142" data-out="0.53" data-r50="" data-analysed="0">
@@ -18740,7 +18751,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">49:31</span>
   </div>
   <div class="t">I opened a Y2K repair shop in Japan | Restory: Chill Electronic Repairs</div>
-  <div class="meta">142 views · 3 months ago</div>
+  <div class="meta">142 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uOrfZBNpgCY" target="_blank" rel="noopener" data-pub="1782151222000" data-views="142" data-out="0.82" data-r50="" data-analysed="0">
@@ -18750,7 +18761,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:29</span>
   </div>
   <div class="t">the most heartwarming narrative game I&#39;ve found - Deer &amp; Boy Demo Playthrough</div>
-  <div class="meta">142 views · 4 months ago</div>
+  <div class="meta">142 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F3240SyKqVg" target="_blank" rel="noopener" data-pub="1781931622000" data-views="79" data-out="0.46" data-r50="" data-analysed="0">
@@ -18760,7 +18771,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:03:25</span>
   </div>
   <div class="t">the end is near? | south of midnight Part 4 | First Playthrough</div>
-  <div class="meta">79 views · 4 months ago</div>
+  <div class="meta">79 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CMs6VJ9Wifw" target="_blank" rel="noopener" data-pub="1781892028000" data-views="330" data-out="2.18" data-r50="" data-analysed="0">
@@ -18770,7 +18781,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:43</span>
   </div>
   <div class="t">I could spend HOURS creating characters in Paralives! | NEW Let&#39;s Play</div>
-  <div class="meta">330 views · 4 months ago</div>
+  <div class="meta">330 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XVQ8Gy_rnrk" target="_blank" rel="noopener" data-pub="1781807406000" data-views="428" data-out="2.83" data-r50="" data-analysed="0">
@@ -18780,7 +18791,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:42</span>
   </div>
   <div class="t">Among Us Story: On Guard is SO GOOD! - Demo Playthrough</div>
-  <div class="meta">428 views · 4 months ago</div>
+  <div class="meta">428 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VLcqv0DTMkI" target="_blank" rel="noopener" data-pub="1781373623000" data-views="51" data-out="0.2" data-r50="" data-analysed="0">
@@ -18790,7 +18801,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:41:11</span>
   </div>
   <div class="t">I made a HUGE mistake with this creature! | South of Midnight Part 3 | First Playthrough</div>
-  <div class="meta">51 views · 4 months ago</div>
+  <div class="meta">51 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6X_EgMXZLiQ" target="_blank" rel="noopener" data-pub="1781287210000" data-views="161" data-out="0.49" data-r50="" data-analysed="0">
@@ -18800,7 +18811,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:08:55</span>
   </div>
   <div class="t">delivering milk has never been this cozy! | Milki Delivery Demo Gameplay</div>
-  <div class="meta">161 views · 4 months ago</div>
+  <div class="meta">161 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mN55sEtQzBM" target="_blank" rel="noopener" data-pub="1780600921000" data-views="827" data-out="2.53" data-r50="" data-analysed="0">
@@ -18810,7 +18821,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:48:42</span>
   </div>
   <div class="t">When Simmers Try to Play Among Us...You Can&#39;t Trust Them!</div>
-  <div class="meta">827 views · 4 months ago</div>
+  <div class="meta">827 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X_3tJMA-Jrg" target="_blank" rel="noopener" data-pub="1779840024000" data-views="700" data-out="2.89" data-r50="" data-analysed="0">
@@ -18820,7 +18831,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:03:01</span>
   </div>
   <div class="t">I&#39;ve become OBSESSED with Paralives! (NEW LIFE SIMUALTION)</div>
-  <div class="meta">700 views · 5 months ago</div>
+  <div class="meta">700 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oDn9VV8PQ-c" target="_blank" rel="noopener" data-pub="1778965241000" data-views="81" data-out="0.15" data-r50="" data-analysed="0">
@@ -18830,7 +18841,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:47:42</span>
   </div>
   <div class="t">This Story Just Got So Much Deeper! | South of Midnight: Part 2 | First Playthrough</div>
-  <div class="meta">81 views · 5 months ago</div>
+  <div class="meta">81 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8lBelGR71Aw" target="_blank" rel="noopener" data-pub="1778349612000" data-views="635" data-out="1.84" data-r50="" data-analysed="0">
@@ -18840,7 +18851,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:33:36</span>
   </div>
   <div class="t">DEEP SOUTH LORE - South of Midnight: Part 1 | First Playthrough</div>
-  <div class="meta">635 views · 5 months ago</div>
+  <div class="meta">635 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JnI4WbiHCKY" target="_blank" rel="noopener" data-pub="1778176818000" data-views="139" data-out="0.4" data-r50="" data-analysed="0">
@@ -18850,7 +18861,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:02</span>
   </div>
   <div class="t">Spending my days decorating my cottagecore island - Animal Crossing #3</div>
-  <div class="meta">139 views · 5 months ago</div>
+  <div class="meta">139 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZTK47gkdL64" target="_blank" rel="noopener" data-pub="1778004028000" data-views="122" data-out="0.35" data-r50="" data-analysed="0">
@@ -18860,7 +18871,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:40:04</span>
   </div>
   <div class="t">New Houses, New Miis, New Drama - Tomodachi Life: Living The Dream | Episode 4</div>
-  <div class="meta">122 views · 5 months ago</div>
+  <div class="meta">122 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8djjMW-n_3Q" target="_blank" rel="noopener" data-pub="1776967213000" data-views="235" data-out="0.7" data-r50="" data-analysed="0">
@@ -18870,7 +18881,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:52:11</span>
   </div>
   <div class="t">tomodachi life: living the dream but it&#39;s a nightmare for Shrek! - Ep 3</div>
-  <div class="meta">235 views · 6 months ago</div>
+  <div class="meta">235 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=N-oi5HgaYvs" target="_blank" rel="noopener" data-pub="1776880831000" data-views="763" data-out="2.96" data-r50="" data-analysed="0">
@@ -18880,7 +18891,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">47:17</span>
   </div>
   <div class="t">I ran a convenience store in 90&#39;s japan | inKONBINI prologue demo gameplay</div>
-  <div class="meta">763 views · 6 months ago</div>
+  <div class="meta">763 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wt8aPNADGNc" target="_blank" rel="noopener" data-pub="1776708051000" data-views="152" data-out="0.38" data-r50="" data-analysed="0">
@@ -18890,7 +18901,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">42:53</span>
   </div>
   <div class="t">tomodachi life: living the dream is EVERYTHING! - Ep 2</div>
-  <div class="meta">152 views · 6 months ago</div>
+  <div class="meta">152 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MBw6gLEbz5E" target="_blank" rel="noopener" data-pub="1776621632000" data-views="281" data-out="0.71" data-r50="" data-analysed="0">
@@ -18900,7 +18911,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:58:49</span>
   </div>
   <div class="t">tomodachi life living the dream but I started a love triangle with Shrek! - Ep 1</div>
-  <div class="meta">281 views · 6 months ago</div>
+  <div class="meta">281 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bjefdsUhPrE" target="_blank" rel="noopener" data-pub="1776189642000" data-views="409" data-out="1.23" data-r50="" data-analysed="0">
@@ -18910,7 +18921,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:07:18</span>
   </div>
   <div class="t">Can I Build The Same House In the Sims 3? | Week 3</div>
-  <div class="meta">409 views · 6 months ago</div>
+  <div class="meta">409 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Yk2GNWwX6F8" target="_blank" rel="noopener" data-pub="1775152823000" data-views="194" data-out="0.31" data-r50="" data-analysed="0">
@@ -18920,7 +18931,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">38:11</span>
   </div>
   <div class="t">I found the BEST cozy city builder of 2026! (town to city)</div>
-  <div class="meta">194 views · 6 months ago</div>
+  <div class="meta">194 views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RlgT5jAaXno" target="_blank" rel="noopener" data-pub="1774807231000" data-views="557" data-out="0.88" data-r50="" data-analysed="0">
@@ -18930,7 +18941,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:59</span>
   </div>
   <div class="t">I built the same house in The Sims 2! | Week 2</div>
-  <div class="meta">557 views · 7 months ago</div>
+  <div class="meta">557 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rGqjCtflV3o" target="_blank" rel="noopener" data-pub="1774116056000" data-views="1109" data-out="1.93" data-r50="" data-analysed="0">
@@ -18940,7 +18951,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:34</span>
   </div>
   <div class="t">can I build the same house in every Sims game? | Week 1</div>
-  <div class="meta">1K views · 7 months ago</div>
+  <div class="meta">1K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OxfYRaTbS70" target="_blank" rel="noopener" data-pub="1773943234000" data-views="675" data-out="1.17" data-r50="" data-analysed="0">
@@ -18950,7 +18961,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:39</span>
   </div>
   <div class="t">I opened a gas station in middle of nowhere - the last gas station (demo)</div>
-  <div class="meta">675 views · 7 months ago</div>
+  <div class="meta">675 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ymvb_DS9lR8" target="_blank" rel="noopener" data-pub="1773464428000" data-views="335" data-out="0.54" data-r50="" data-analysed="0">
@@ -18960,7 +18971,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:54</span>
   </div>
   <div class="t">HOZY is the most SATISFYING cleaning &amp; decorating game!</div>
-  <div class="meta">335 views · 7 months ago</div>
+  <div class="meta">335 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dyia7RoH95w" target="_blank" rel="noopener" data-pub="1773165646000" data-views="188" data-out="0.41" data-r50="" data-analysed="0">
@@ -18970,7 +18981,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:27</span>
   </div>
   <div class="t">this is the COZIEST city building I&#39;ve ever played - Town To City #1</div>
-  <div class="meta">188 views · 7 months ago</div>
+  <div class="meta">188 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aPZfaZ7YvxU" target="_blank" rel="noopener" data-pub="1772748001000" data-views="575" data-out="1.88" data-r50="" data-analysed="0">
@@ -18980,7 +18991,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:32:42</span>
   </div>
   <div class="t">lost and found co has me OBESESSED! (first look)</div>
-  <div class="meta">575 views · 7 months ago</div>
+  <div class="meta">575 views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Fq0FrzFZSnY" target="_blank" rel="noopener" data-pub="1771527619000" data-views="405" data-out="1.29" data-r50="" data-analysed="0">
@@ -18990,7 +19001,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:57:05</span>
   </div>
   <div class="t">Trixie Mattel&#39;s Race To The Crown on Twitch Rivals with @DrGluon in The Sims!</div>
-  <div class="meta">405 views · 8 months ago</div>
+  <div class="meta">405 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UMng26b-uNI" target="_blank" rel="noopener" data-pub="1771272123000" data-views="202" data-out="0.44" data-r50="" data-analysed="0">
@@ -19000,7 +19011,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:10:15</span>
   </div>
   <div class="t">I&#39;ll be a GOOD CHEF | Plate Up! w/Friends! (Streamed January 26, 2026)</div>
-  <div class="meta">202 views · 8 months ago</div>
+  <div class="meta">202 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZUxHj1fHzS8" target="_blank" rel="noopener" data-pub="1770075902000" data-views="716" data-out="1.56" data-r50="" data-analysed="0">
@@ -19010,7 +19021,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">55:44</span>
   </div>
   <div class="t">I Spent Hours Fixing My Cottage Core Island - Animal Crossing #2</div>
-  <div class="meta">716 views · 8 months ago</div>
+  <div class="meta">716 views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2eMR4kUTowI" target="_blank" rel="noopener" data-pub="1768071603000" data-views="225" data-out="0.54" data-r50="" data-analysed="0">
@@ -19020,7 +19031,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:02</span>
   </div>
   <div class="t">Decorating a Relaxing Reading Room | Animal Crossing #1</div>
-  <div class="meta">225 views · 9 months ago</div>
+  <div class="meta">225 views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2QaevM104jE" target="_blank" rel="noopener" data-pub="1767283204000" data-views="395" data-out="1.03" data-r50="" data-analysed="0">
@@ -19040,7 +19051,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">55:11</span>
   </div>
   <div class="t">building a house for SINGLE MOM in the sims 4 with drama!</div>
-  <div class="meta">668 views · 11 months ago</div>
+  <div class="meta">668 views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=b_nlIRgZJPY" target="_blank" rel="noopener" data-pub="1761847243000" data-views="1049" data-out="2.85" data-r50="" data-analysed="0">
@@ -19050,7 +19061,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:21</span>
   </div>
   <div class="t">I tried The Sims Medieval For The First Time In THREE YEARS!</div>
-  <div class="meta">1K views · 0 years ago</div>
+  <div class="meta">1K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_7jalOsHUbc" target="_blank" rel="noopener" data-pub="1759082436000" data-views="770" data-out="1.55" data-r50="" data-analysed="0">
@@ -19160,7 +19171,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:35</span>
   </div>
   <div class="t">this is my favorite elder current household in The Sims 4!</div>
-  <div class="meta">2K views · 1 year ago</div>
+  <div class="meta">2K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DvrdTy_xnYQ" target="_blank" rel="noopener" data-pub="1730660410000" data-views="417" data-out="0.47" data-r50="" data-analysed="0">
@@ -19170,7 +19181,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:39</span>
   </div>
   <div class="t">A Ghost &amp; His Human Best Friend | Sims 4 Life And Death CAS</div>
-  <div class="meta">417 views · 1 year ago</div>
+  <div class="meta">417 views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_nFtUBZ6FPc" target="_blank" rel="noopener" data-pub="1729015215000" data-views="766" data-out="0.92" data-r50="" data-analysed="0">
@@ -19720,7 +19731,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:03</span>
   </div>
   <div class="t">Chill and Build With Me But In Animal Crossing! #2</div>
-  <div class="meta">586 views · 4 years ago</div>
+  <div class="meta">586 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_9S3D2TYSw8" target="_blank" rel="noopener" data-pub="1636135225000" data-views="540" data-out="0.72" data-r50="" data-analysed="0">
@@ -19730,7 +19741,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:23</span>
   </div>
   <div class="t">Thomas Watson is happy again...maybe? (rags to reconnection #4 // the sims 4: cottage living</div>
-  <div class="meta">540 views · 4 years ago</div>
+  <div class="meta">540 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WVZiJwzxnSk" target="_blank" rel="noopener" data-pub="1635962409000" data-views="1186" data-out="1.76" data-r50="" data-analysed="0">
@@ -19740,7 +19751,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:16</span>
   </div>
   <div class="t">I TRUSTED a random build generator decide my build in The Sims 4!</div>
-  <div class="meta">1K views · 4 years ago</div>
+  <div class="meta">1K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GZ2gGdPHE7o" target="_blank" rel="noopener" data-pub="1635616807000" data-views="732" data-out="0.97" data-r50="" data-analysed="0">
@@ -19750,7 +19761,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:00</span>
   </div>
   <div class="t">Thomas Watson&#39;s Life Is Finally Coming Together In The Sims 4...maybe!</div>
-  <div class="meta">732 views · 4 years ago</div>
+  <div class="meta">732 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mSLX2WRp-f4" target="_blank" rel="noopener" data-pub="1635098412000" data-views="619" data-out="0.76" data-r50="" data-analysed="0">
@@ -20250,7 +20261,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:06</span>
   </div>
   <div class="t">I tried to build a kids bedroom with functioning bunkbeds in The Sims 4</div>
-  <div class="meta">846 views · 5 years ago</div>
+  <div class="meta">846 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CruJhXkmHqI" target="_blank" rel="noopener" data-pub="1604869515000" data-views="1107" data-out="1.12" data-r50="" data-analysed="0">
@@ -20260,7 +20271,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:54</span>
   </div>
   <div class="t">INDEPENDENT TEEN APARTMENT // The Sims 4: Apartment Build</div>
-  <div class="meta">1K views · 5 years ago</div>
+  <div class="meta">1K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jxLAzfkyl3E" target="_blank" rel="noopener" data-pub="1604701345000" data-views="2253" data-out="2.02" data-r50="" data-analysed="0">
@@ -20270,7 +20281,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:45</span>
   </div>
   <div class="t">IKEA CAT MOM HOME // The Sims 2: House Build</div>
-  <div class="meta">2K views · 5 years ago</div>
+  <div class="meta">2K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IeW991G24cE" target="_blank" rel="noopener" data-pub="1604176070000" data-views="1123" data-out="0.86" data-r50="" data-analysed="0">
@@ -20280,7 +20291,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:19</span>
   </div>
   <div class="t">THESE OUTFITS ARE A MUST // The Sims 4: Snowy Escape (CAS OVERVIEW)</div>
-  <div class="meta">1K views · 5 years ago</div>
+  <div class="meta">1K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0U_LHIuF-kI" target="_blank" rel="noopener" data-pub="1602533594000" data-views="1371" data-out="0.75" data-r50="" data-analysed="0">
@@ -20470,7 +20481,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:54</span>
   </div>
   <div class="t">BOB PANCAKES GOES TO UNIVERISTY // The Sims 4: Discover University (Current Household)</div>
-  <div class="meta">705 views · 6 years ago</div>
+  <div class="meta">705 views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lxKn94pYp1c" target="_blank" rel="noopener" data-pub="1572368407000" data-views="1476" data-out="1.73" data-r50="" data-analysed="0">
@@ -20820,7 +20831,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:26</span>
   </div>
   <div class="t">HAPPILY EVER AFTER // The Sims Life Stories: Vincent&#39;s Story ~ 6</div>
-  <div class="meta">857 views · 7 years ago</div>
+  <div class="meta">857 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JlH35s9wuL4" target="_blank" rel="noopener" data-pub="1542837602000" data-views="606" data-out="0.81" data-r50="" data-analysed="0">
@@ -20830,7 +20841,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">39:53</span>
   </div>
   <div class="t">I&#39;M GONNA MAKE IT // The Sims 4: Get Famous ~ 1</div>
-  <div class="meta">606 views · 7 years ago</div>
+  <div class="meta">606 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Gi4aIRerYNM" target="_blank" rel="noopener" data-pub="1541970000000" data-views="567" data-out="0.63" data-r50="" data-analysed="0">
@@ -20840,7 +20851,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:32</span>
   </div>
   <div class="t">JO SORENSON // The Sims 3: Create A Sim</div>
-  <div class="meta">567 views · 7 years ago</div>
+  <div class="meta">567 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KE5FsVvAgro" target="_blank" rel="noopener" data-pub="1541807837000" data-views="3235" data-out="3.63" data-r50="" data-analysed="0">
@@ -20850,7 +20861,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:33</span>
   </div>
   <div class="t">SINGLE SIM HOUSE // The Sims 2: Speed Build</div>
-  <div class="meta">3K views · 7 years ago</div>
+  <div class="meta">3K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bOyMEOByKQk" target="_blank" rel="noopener" data-pub="1541710801000" data-views="890" data-out="0.99" data-r50="" data-analysed="0">
@@ -20860,7 +20871,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:54</span>
   </div>
   <div class="t">PERFECT DATE  + FIRE // The Sims Life Stories: Vincent Stories ~ 5</div>
-  <div class="meta">890 views · 7 years ago</div>
+  <div class="meta">890 views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y2JrO9eE9gA" target="_blank" rel="noopener" data-pub="1539892805000" data-views="852" data-out="1.16" data-r50="" data-analysed="0">
@@ -21590,7 +21601,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:50</span>
   </div>
   <div class="t">The Sims 4: House Renovation // Brindleton Boathouse</div>
-  <div class="meta">1K views · 8 years ago</div>
+  <div class="meta">1K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=J4MVBjiDJSY" target="_blank" rel="noopener" data-pub="1511303265000" data-views="518" data-out="0.76" data-r50="" data-analysed="0">
@@ -21600,7 +21611,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:46</span>
   </div>
   <div class="t">RANDOM GENETICS CHALLENGE // The Sims 4 Cats and Dogs ( Cat Edition)</div>
-  <div class="meta">518 views · 8 years ago</div>
+  <div class="meta">518 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=he3Rc0QII_A" target="_blank" rel="noopener" data-pub="1511127432000" data-views="582" data-out="1.05" data-r50="" data-analysed="0">
@@ -21610,7 +21621,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:32</span>
   </div>
   <div class="t">Reyna &amp; Bailey // The Sims 4: Cats And Dogs -- Create A Pet</div>
-  <div class="meta">582 views · 8 years ago</div>
+  <div class="meta">582 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ly3FPnYA0UE" target="_blank" rel="noopener" data-pub="1511041138000" data-views="1247" data-out="2.27" data-r50="" data-analysed="0">
@@ -21620,7 +21631,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:52</span>
   </div>
   <div class="t">PLAYABLE PET MOD REVIEW! // The Sims 4: Cats and Dogs (Mod Review)</div>
-  <div class="meta">1K views · 8 years ago</div>
+  <div class="meta">1K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uMzXzPGDS8s" target="_blank" rel="noopener" data-pub="1510598167000" data-views="726" data-out="0.57" data-r50="" data-analysed="0">
@@ -21630,7 +21641,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:40</span>
   </div>
   <div class="t">CREATING MY DREAM DOG // The Sims 4: Cats And Dogs</div>
-  <div class="meta">726 views · 8 years ago</div>
+  <div class="meta">726 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IUQIdbi_SVE" target="_blank" rel="noopener" data-pub="1510443471000" data-views="16198" data-out="8.7" data-r50="" data-analysed="0">
@@ -21640,7 +21651,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:13</span>
   </div>
   <div class="t">RANDOM GENETICS CHALLENGE // The Sims 4 Cats and Dogs ( Dog Edition)</div>
-  <div class="meta">16K views · 8 years ago</div>
+  <div class="meta">16K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4Eb3QmqajG8" target="_blank" rel="noopener" data-pub="1510087885000" data-views="1976" data-out="0.77" data-r50="" data-analysed="0">
@@ -21650,7 +21661,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:47</span>
   </div>
   <div class="t">The Sims 4 Patch Update // NEW ROOFS, SCALE DOWN OBJECTS + MORE</div>
-  <div class="meta">2K views · 8 years ago</div>
+  <div class="meta">2K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vPJYhPlKTmc" target="_blank" rel="noopener" data-pub="1509989401000" data-views="228" data-out="0.09" data-r50="" data-analysed="0">
@@ -21660,7 +21671,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:56</span>
   </div>
   <div class="t">CHANNEL UPDATE || PSA About Livestreaming</div>
-  <div class="meta">228 views · 8 years ago</div>
+  <div class="meta">228 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UELqp5xWeL4" target="_blank" rel="noopener" data-pub="1509987607000" data-views="13447" data-out="6.64" data-r50="" data-analysed="0">
@@ -21670,7 +21681,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:04</span>
   </div>
   <div class="t">How I Create My Screenshots // The Sims 4: Tutorial</div>
-  <div class="meta">13K views · 8 years ago</div>
+  <div class="meta">13K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X8K9CIljzQE" target="_blank" rel="noopener" data-pub="1509638405000" data-views="250" data-out="0.15" data-r50="" data-analysed="0">
@@ -21680,7 +21691,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:04</span>
   </div>
   <div class="t">The Sims 4: Speed Edit // Autumn Feels</div>
-  <div class="meta">250 views · 8 years ago</div>
+  <div class="meta">250 views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dTrneU6wSGs" target="_blank" rel="noopener" data-pub="1509372044000" data-views="2155" data-out="2.91" data-r50="" data-analysed="0">
@@ -22085,7 +22096,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

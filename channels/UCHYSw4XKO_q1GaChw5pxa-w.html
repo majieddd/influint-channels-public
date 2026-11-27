@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1553,7 +1564,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:41</span>
   </div>
   <div class="t">Why Don&#39;t More People Use Smart Home Upgrades?</div>
-  <div class="meta">243K views · 11 days ago</div>
+  <div class="meta">243K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fYfVwPNjTNY" target="_blank" rel="noopener" data-pub="1789905688000" data-views="326089" data-out="0.51" data-r50="" data-analysed="0">
@@ -1563,7 +1574,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:20</span>
   </div>
   <div class="t">Still Not a Pergola, Now WAY Better!</div>
-  <div class="meta">326K views (28d) · 1 month ago</div>
+  <div class="meta">326K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DzmPxDDiyFI" target="_blank" rel="noopener" data-pub="1786276897000" data-views="706730" data-out="1.16" data-r50="" data-analysed="0">
@@ -1573,7 +1584,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:25</span>
   </div>
   <div class="t">Mtn Dew + Concrete, Not What I Expected</div>
-  <div class="meta">707K views · 2 months ago</div>
+  <div class="meta">707K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ActRTlyS82g" target="_blank" rel="noopener" data-pub="1785067265000" data-views="93805" data-out="0.14" data-r50="" data-analysed="0">
@@ -1583,7 +1594,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:31</span>
   </div>
   <div class="t">Why Don’t People Do This Before Calling an HVAC Tech?</div>
-  <div class="meta">94K views · 3 months ago</div>
+  <div class="meta">94K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GVXAeNlBdEE" target="_blank" rel="noopener" data-pub="1783857696000" data-views="585704" data-out="0.87" data-r50="" data-analysed="0">
@@ -1593,7 +1604,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">55:12</span>
   </div>
   <div class="t">This Isn&#39;t a Pergola, It&#39;s Better</div>
-  <div class="meta">586K views · 3 months ago</div>
+  <div class="meta">586K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5MnE2r5oRWQ" target="_blank" rel="noopener" data-pub="1780228893000" data-views="793118" data-out="1.3" data-r50="" data-analysed="0">
@@ -1613,7 +1624,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:14</span>
   </div>
   <div class="t">Why Don&#39;t More People Do This To Their Patio?</div>
-  <div class="meta">636K views · 6 months ago</div>
+  <div class="meta">636K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AAVvRTKy44Q" target="_blank" rel="noopener" data-pub="1774180898000" data-views="751610" data-out="1.22" data-r50="" data-analysed="0">
@@ -1623,7 +1634,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:34</span>
   </div>
   <div class="t">Why Don&#39;t More People Replace This?</div>
-  <div class="meta">752K views · 7 months ago</div>
+  <div class="meta">752K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1jJILdeZ1jg" target="_blank" rel="noopener" data-pub="1769346106000" data-views="880777" data-out="1.27" data-r50="" data-analysed="0">
@@ -1633,7 +1644,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:58</span>
   </div>
   <div class="t">Why Don&#39;t More People Insulate Windows Like This?</div>
-  <div class="meta">881K views · 9 months ago</div>
+  <div class="meta">881K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RFZog9yLf4s" target="_blank" rel="noopener" data-pub="1763902923000" data-views="2831234" data-out="3.82" data-r50="" data-analysed="0">
@@ -1643,7 +1654,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:46</span>
   </div>
   <div class="t">5 Cheap Garage Door Upgrades</div>
-  <div class="meta">2.8M views · 11 months ago</div>
+  <div class="meta">2.8M views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FvnY1X_YjZU" target="_blank" rel="noopener" data-pub="1762693313000" data-views="600345" data-out="0.61" data-r50="" data-analysed="0">
@@ -1653,7 +1664,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:40</span>
   </div>
   <div class="t">Why don&#39;t more people build decks this way?</div>
-  <div class="meta">600K views · 11 months ago</div>
+  <div class="meta">600K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e0PQO9E_UMU" target="_blank" rel="noopener" data-pub="1762103025000" data-views="142722" data-out="0.14" data-r50="" data-analysed="0">
@@ -1663,7 +1674,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:15</span>
   </div>
   <div class="t">I&#39;m Done with All of This.</div>
-  <div class="meta">143K views · 0 years ago</div>
+  <div class="meta">143K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Nmv8UNuwd6E" target="_blank" rel="noopener" data-pub="1760270504000" data-views="1612571" data-out="2.27" data-r50="" data-analysed="0">
@@ -1853,7 +1864,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:14</span>
   </div>
   <div class="t">I Bought 5 Star Tools Under $20</div>
-  <div class="meta">160K views · 1 year ago</div>
+  <div class="meta">160K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j_A3XyEew0k" target="_blank" rel="noopener" data-pub="1731247261000" data-views="317223" data-out="0.45" data-r50="" data-analysed="0">
@@ -1863,7 +1874,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:29</span>
   </div>
   <div class="t">Replace your Garbage Disposal in 20 Minutes</div>
-  <div class="meta">317K views · 1 year ago</div>
+  <div class="meta">317K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oaqRsT84eAE" target="_blank" rel="noopener" data-pub="1730638861000" data-views="3218037" data-out="6.73" data-r50="" data-analysed="0">
@@ -1873,7 +1884,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:10</span>
   </div>
   <div class="t">Plumbers Hate This!</div>
-  <div class="meta">3.2M views · 1 year ago</div>
+  <div class="meta">3.2M views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FNzlA4bYUqs" target="_blank" rel="noopener" data-pub="1729425671000" data-views="2588930" data-out="3.69" data-r50="" data-analysed="0">
@@ -2023,7 +2034,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:21</span>
   </div>
   <div class="t">Don&#39;t use concrete, do THIS instead!</div>
-  <div class="meta">3.0M views · 2 years ago</div>
+  <div class="meta">3.0M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Q4nBVndJscU" target="_blank" rel="noopener" data-pub="1696773711000" data-views="1348419" data-out="4.45" data-r50="" data-analysed="0">
@@ -2203,7 +2214,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:54</span>
   </div>
   <div class="t">Testing MDF vs Plywood - What to Buy?</div>
-  <div class="meta">918K views · 3 years ago</div>
+  <div class="meta">918K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0o3PfaQkm4M" target="_blank" rel="noopener" data-pub="1667747460000" data-views="2756730" data-out="2.56" data-r50="" data-analysed="0">
@@ -2213,7 +2224,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:15</span>
   </div>
   <div class="t">3 Simple Kitchen Storage Projects</div>
-  <div class="meta">2.8M views · 3 years ago</div>
+  <div class="meta">2.8M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=H-nUQLp5oi0" target="_blank" rel="noopener" data-pub="1665928809000" data-views="2082354" data-out="1.82" data-r50="" data-analysed="0">
@@ -2393,7 +2404,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:46</span>
   </div>
   <div class="t">A Better Tool Storage Cabinet | Shop Organization</div>
-  <div class="meta">442K views · 4 years ago</div>
+  <div class="meta">442K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wQ_CKmejH_s" target="_blank" rel="noopener" data-pub="1636297235000" data-views="2850807" data-out="4.51" data-r50="" data-analysed="0">
@@ -2403,7 +2414,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:19</span>
   </div>
   <div class="t">DIY Floating Shelves with a Secret</div>
-  <div class="meta">2.9M views · 4 years ago</div>
+  <div class="meta">2.9M views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eBbUByyLGVc" target="_blank" rel="noopener" data-pub="1634485691000" data-views="2102775" data-out="3.33" data-r50="" data-analysed="0">
@@ -2603,7 +2614,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:05</span>
   </div>
   <div class="t">DIY Bathroom Vanity with Custom Drawers | Woodworking</div>
-  <div class="meta">234K views · 5 years ago</div>
+  <div class="meta">234K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tfwMFNyHzn8" target="_blank" rel="noopener" data-pub="1604851203000" data-views="297734" data-out="0.53" data-r50="" data-analysed="0">
@@ -2613,7 +2624,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:02</span>
   </div>
   <div class="t">13&#39; of Modular Cabinets for a Miter Saw Station</div>
-  <div class="meta">298K views · 5 years ago</div>
+  <div class="meta">298K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LrdWvtgOEFg" target="_blank" rel="noopener" data-pub="1602774005000" data-views="2178725" data-out="3.9" data-r50="" data-analysed="0">
@@ -2823,7 +2834,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:57</span>
   </div>
   <div class="t">ULTIMATE DIY Miter Saw Stand | How to Build</div>
-  <div class="meta">713K views · 6 years ago</div>
+  <div class="meta">713K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fBAqYxtAsuA" target="_blank" rel="noopener" data-pub="1573149211000" data-views="607283" data-out="0.87" data-r50="" data-analysed="0">
@@ -2833,7 +2844,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:23</span>
   </div>
   <div class="t">Build a Giant Outdoor Dining Table w/ Drink Cooler</div>
-  <div class="meta">607K views · 6 years ago</div>
+  <div class="meta">607K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6tRvs-3eOfI" target="_blank" rel="noopener" data-pub="1572370885000" data-views="409792" data-out="0.59" data-r50="" data-analysed="0">
@@ -3043,7 +3054,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:19</span>
   </div>
   <div class="t">Top 5 Uses for a Band Saw | How to Use a Bandsaw</div>
-  <div class="meta">1.3M views · 7 years ago</div>
+  <div class="meta">1.3M views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lih8UdNzWF8" target="_blank" rel="noopener" data-pub="1542046088000" data-views="849362" data-out="0.68" data-r50="" data-analysed="0">
@@ -3053,7 +3064,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:50</span>
   </div>
   <div class="t">DIY Desk with Drawers | How to Make</div>
-  <div class="meta">849K views · 7 years ago</div>
+  <div class="meta">849K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=knBsMeDM5Ac" target="_blank" rel="noopener" data-pub="1541171593000" data-views="2573724" data-out="2.28" data-r50="" data-analysed="0">
@@ -3063,7 +3074,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:57</span>
   </div>
   <div class="t">DIY Small Bathroom Remodel | Bath Renovation Project</div>
-  <div class="meta">2.6M views · 7 years ago</div>
+  <div class="meta">2.6M views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JtqwYrJNCbI" target="_blank" rel="noopener" data-pub="1540569629000" data-views="4609738" data-out="4.08" data-r50="" data-analysed="0">
@@ -3343,7 +3354,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:35</span>
   </div>
   <div class="t">Process of a Master Woodworker: In the Shop with Alf Sharp Part 2</div>
-  <div class="meta">122K views · 8 years ago</div>
+  <div class="meta">122K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FRKNBBi6J-o" target="_blank" rel="noopener" data-pub="1511201380000" data-views="201962" data-out="1.72" data-r50="" data-analysed="0">
@@ -3353,7 +3364,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:58</span>
   </div>
   <div class="t">DIY Daybed with Storage Drawers | How to Woodworking Projects</div>
-  <div class="meta">202K views · 8 years ago</div>
+  <div class="meta">202K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xHOWUR8vTvo" target="_blank" rel="noopener" data-pub="1509195606000" data-views="3691710" data-out="16.86" data-r50="" data-analysed="0">
@@ -3543,7 +3554,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:12</span>
   </div>
   <div class="t">DIY Concrete Top Outdoor Coffee Table | How to Build</div>
-  <div class="meta">371K views · 9 years ago</div>
+  <div class="meta">371K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IdxatOzZbxE" target="_blank" rel="noopener" data-pub="1477546476000" data-views="1532956" data-out="9.13" data-r50="" data-analysed="0">
@@ -3835,7 +3846,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:10</span>
   </div>
   <div class="t">Plumbers Hate This!</div>
-  <div class="meta">3.2M views · 1 year ago</div>
+  <div class="meta">3.2M views · 2 years ago</div>
   
 </a></div>
 </details>
@@ -3927,7 +3938,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:19</span>
   </div>
   <div class="t">Top 5 Uses for a Band Saw | How to Use a Bandsaw</div>
-  <div class="meta">1.3M views · 7 years ago</div>
+  <div class="meta">1.3M views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OCcRRvPsk-Q" target="_blank" rel="noopener" data-pub="1517679307000" data-views="293641" data-out="2.94" data-r50="" data-analysed="0">
@@ -3989,7 +4000,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:46</span>
   </div>
   <div class="t">5 Cheap Garage Door Upgrades</div>
-  <div class="meta">2.8M views · 11 months ago</div>
+  <div class="meta">2.8M views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tYdGwQvxvLk" target="_blank" rel="noopener" data-pub="1754222497000" data-views="1281778" data-out="1.79" data-r50="" data-analysed="0">
@@ -4059,7 +4070,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:15</span>
   </div>
   <div class="t">3 Simple Kitchen Storage Projects</div>
-  <div class="meta">2.8M views · 3 years ago</div>
+  <div class="meta">2.8M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DAb2vevBUdM" target="_blank" rel="noopener" data-pub="1549308054000" data-views="2157532" data-out="3.83" data-r50="" data-analysed="0">
@@ -4161,7 +4172,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:05</span>
   </div>
   <div class="t">DIY Bathroom Vanity with Custom Drawers | Woodworking</div>
-  <div class="meta">234K views · 5 years ago</div>
+  <div class="meta">234K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Zrjp_F5FSjo" target="_blank" rel="noopener" data-pub="1595775621000" data-views="4376968" data-out="8.38" data-r50="" data-analysed="0">
@@ -4231,7 +4242,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:50</span>
   </div>
   <div class="t">DIY Desk with Drawers | How to Make</div>
-  <div class="meta">849K views · 7 years ago</div>
+  <div class="meta">849K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hNgtcgiWJ0c" target="_blank" rel="noopener" data-pub="1533649092000" data-views="6100854" data-out="10.39" data-r50="" data-analysed="0">
@@ -4281,7 +4292,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:58</span>
   </div>
   <div class="t">DIY Daybed with Storage Drawers | How to Woodworking Projects</div>
-  <div class="meta">202K views · 8 years ago</div>
+  <div class="meta">202K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EPw16PU1qrM" target="_blank" rel="noopener" data-pub="1507655859000" data-views="236056" data-out="1.46" data-r50="" data-analysed="0">
@@ -4353,7 +4364,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:31</span>
   </div>
   <div class="t">Why Don’t People Do This Before Calling an HVAC Tech?</div>
-  <div class="meta">94K views · 3 months ago</div>
+  <div class="meta">94K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9JdK2EClw9U" target="_blank" rel="noopener" data-pub="1775995303000" data-views="636305" data-out="0.87" data-r50="" data-analysed="0">
@@ -4363,7 +4374,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:14</span>
   </div>
   <div class="t">Why Don&#39;t More People Do This To Their Patio?</div>
-  <div class="meta">636K views · 6 months ago</div>
+  <div class="meta">636K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AAVvRTKy44Q" target="_blank" rel="noopener" data-pub="1774180898000" data-views="751610" data-out="1.22" data-r50="" data-analysed="0">
@@ -4373,7 +4384,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:34</span>
   </div>
   <div class="t">Why Don&#39;t More People Replace This?</div>
-  <div class="meta">752K views · 7 months ago</div>
+  <div class="meta">752K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1jJILdeZ1jg" target="_blank" rel="noopener" data-pub="1769346106000" data-views="880777" data-out="1.27" data-r50="" data-analysed="0">
@@ -4383,7 +4394,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:58</span>
   </div>
   <div class="t">Why Don&#39;t More People Insulate Windows Like This?</div>
-  <div class="meta">881K views · 9 months ago</div>
+  <div class="meta">881K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FvnY1X_YjZU" target="_blank" rel="noopener" data-pub="1762693313000" data-views="600345" data-out="0.61" data-r50="" data-analysed="0">
@@ -4393,7 +4404,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:40</span>
   </div>
   <div class="t">Why don&#39;t more people build decks this way?</div>
-  <div class="meta">600K views · 11 months ago</div>
+  <div class="meta">600K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5MnE2r5oRWQ" target="_blank" rel="noopener" data-pub="1780228893000" data-views="793118" data-out="1.3" data-r50="" data-analysed="0">
@@ -4487,7 +4498,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">55:12</span>
   </div>
   <div class="t">This Isn&#39;t a Pergola, It&#39;s Better</div>
-  <div class="meta">586K views · 3 months ago</div>
+  <div class="meta">586K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4gvb5naNnEE" target="_blank" rel="noopener" data-pub="1747569702000" data-views="414972" data-out="0.39" data-r50="" data-analysed="0">
@@ -4517,7 +4528,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:23</span>
   </div>
   <div class="t">Build a Giant Outdoor Dining Table w/ Drink Cooler</div>
-  <div class="meta">607K views · 6 years ago</div>
+  <div class="meta">607K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mvLv0cj0Ku8" target="_blank" rel="noopener" data-pub="1558632889000" data-views="554059" data-out="0.87" data-r50="" data-analysed="0">
@@ -4557,7 +4568,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:12</span>
   </div>
   <div class="t">DIY Concrete Top Outdoor Coffee Table | How to Build</div>
-  <div class="meta">371K views · 9 years ago</div>
+  <div class="meta">371K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gOz4eFJdWkI" target="_blank" rel="noopener" data-pub="1495378136000" data-views="104713" data-out="0.23" data-r50="" data-analysed="0">
@@ -4619,7 +4630,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:46</span>
   </div>
   <div class="t">A Better Tool Storage Cabinet | Shop Organization</div>
-  <div class="meta">442K views · 4 years ago</div>
+  <div class="meta">442K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X--EqK8-A0U" target="_blank" rel="noopener" data-pub="1630850410000" data-views="392361" data-out="0.4" data-r50="" data-analysed="0">
@@ -4921,7 +4932,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:19</span>
   </div>
   <div class="t">DIY Floating Shelves with a Secret</div>
-  <div class="meta">2.9M views · 4 years ago</div>
+  <div class="meta">2.9M views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jKxEuH794lE" target="_blank" rel="noopener" data-pub="1682863380000" data-views="602038" data-out="0.46" data-r50="" data-analysed="0">
@@ -5075,7 +5086,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:02</span>
   </div>
   <div class="t">13&#39; of Modular Cabinets for a Miter Saw Station</div>
-  <div class="meta">298K views · 5 years ago</div>
+  <div class="meta">298K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=okLXyGfwwxc" target="_blank" rel="noopener" data-pub="1601219245000" data-views="284629" data-out="0.35" data-r50="" data-analysed="0">
@@ -5105,7 +5116,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:57</span>
   </div>
   <div class="t">ULTIMATE DIY Miter Saw Stand | How to Build</div>
-  <div class="meta">713K views · 6 years ago</div>
+  <div class="meta">713K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jAEykXezb6I" target="_blank" rel="noopener" data-pub="1560104798000" data-views="516881" data-out="0.7" data-r50="" data-analysed="0">
@@ -5287,7 +5298,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:14</span>
   </div>
   <div class="t">I Bought 5 Star Tools Under $20</div>
-  <div class="meta">160K views · 1 year ago</div>
+  <div class="meta">160K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vPtS3KadfHg" target="_blank" rel="noopener" data-pub="1670159100000" data-views="1046493" data-out="0.89" data-r50="" data-analysed="0">
@@ -5399,7 +5410,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">38:25</span>
   </div>
   <div class="t">Mtn Dew + Concrete, Not What I Expected</div>
-  <div class="meta">707K views · 2 months ago</div>
+  <div class="meta">707K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e0PQO9E_UMU" target="_blank" rel="noopener" data-pub="1762103025000" data-views="142722" data-out="0.14" data-r50="" data-analysed="0">
@@ -5409,7 +5420,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:15</span>
   </div>
   <div class="t">I&#39;m Done with All of This.</div>
-  <div class="meta">143K views · 0 years ago</div>
+  <div class="meta">143K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Nmv8UNuwd6E" target="_blank" rel="noopener" data-pub="1760270504000" data-views="1612571" data-out="2.27" data-r50="" data-analysed="0">
@@ -5469,7 +5480,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:29</span>
   </div>
   <div class="t">Replace your Garbage Disposal in 20 Minutes</div>
-  <div class="meta">317K views · 1 year ago</div>
+  <div class="meta">317K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FNzlA4bYUqs" target="_blank" rel="noopener" data-pub="1729425671000" data-views="2588930" data-out="3.69" data-r50="" data-analysed="0">
@@ -5569,7 +5580,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:21</span>
   </div>
   <div class="t">Don&#39;t use concrete, do THIS instead!</div>
-  <div class="meta">3.0M views · 2 years ago</div>
+  <div class="meta">3.0M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Q4nBVndJscU" target="_blank" rel="noopener" data-pub="1696773711000" data-views="1348419" data-out="4.45" data-r50="" data-analysed="0">
@@ -5639,7 +5650,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:54</span>
   </div>
   <div class="t">Testing MDF vs Plywood - What to Buy?</div>
-  <div class="meta">918K views · 3 years ago</div>
+  <div class="meta">918K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ICxeQxq57d8" target="_blank" rel="noopener" data-pub="1661092361000" data-views="477751" data-out="0.29" data-r50="" data-analysed="0">
@@ -5849,7 +5860,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:57</span>
   </div>
   <div class="t">DIY Small Bathroom Remodel | Bath Renovation Project</div>
-  <div class="meta">2.6M views · 7 years ago</div>
+  <div class="meta">2.6M views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JtqwYrJNCbI" target="_blank" rel="noopener" data-pub="1540569629000" data-views="4609738" data-out="4.08" data-r50="" data-analysed="0">
@@ -5899,7 +5910,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:35</span>
   </div>
   <div class="t">Process of a Master Woodworker: In the Shop with Alf Sharp Part 2</div>
-  <div class="meta">122K views · 8 years ago</div>
+  <div class="meta">122K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MzvaenZ608Q" target="_blank" rel="noopener" data-pub="1508522383000" data-views="729201" data-out="3.33" data-r50="" data-analysed="0">
@@ -5974,7 +5985,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

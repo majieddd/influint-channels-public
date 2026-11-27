@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1574,7 +1585,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:24</span>
   </div>
   <div class="t">Most Firewood Sheds Attract Snakes... So I Built Mine Differently</div>
-  <div class="meta">776K views · 2 months ago</div>
+  <div class="meta">776K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xpcqZxeLCrI" target="_blank" rel="noopener" data-pub="1747309193000" data-views="11813" data-out="0.24" data-r50="" data-analysed="0">
@@ -1804,7 +1815,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:10</span>
   </div>
   <div class="t">New Bandsaw Unboxing and Setup | Harvey Alpha Series HW615</div>
-  <div class="meta">13K views · 3 years ago</div>
+  <div class="meta">13K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4Q4eR0c64bs" target="_blank" rel="noopener" data-pub="1668186900000" data-views="40781" data-out="2.63" data-r50="" data-analysed="0">
@@ -1814,7 +1825,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:16</span>
   </div>
   <div class="t">Easy to Build Desk for Home Office or Homeschool | Free Woodworking Plans</div>
-  <div class="meta">41K views · 3 years ago</div>
+  <div class="meta">41K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uc59MyDoQBY" target="_blank" rel="noopener" data-pub="1666313325000" data-views="10122" data-out="0.4" data-r50="" data-analysed="0">
@@ -1954,7 +1965,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:28</span>
   </div>
   <div class="t">How to Make a Christmas Ornament | Woodturning</div>
-  <div class="meta">37K views · 4 years ago</div>
+  <div class="meta">37K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hEtSz6PUAp0" target="_blank" rel="noopener" data-pub="1633689271000" data-views="16394" data-out="0.5" data-r50="" data-analysed="0">
@@ -2314,7 +2325,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:29</span>
   </div>
   <div class="t">3 BIG FEATURES that Make the New Delta Cruzer an Excellent Miter Saw</div>
-  <div class="meta">42K views · 6 years ago</div>
+  <div class="meta">42K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LNo_5_zzWao" target="_blank" rel="noopener" data-pub="1574164407000" data-views="8254" data-out="0.34" data-r50="" data-analysed="0">
@@ -2324,7 +2335,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:51</span>
   </div>
   <div class="t">Apollo Power 4 VS Unboxing | Turbine HVLP Finish Sprayer</div>
-  <div class="meta">8K views · 6 years ago</div>
+  <div class="meta">8K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3P1eeG2oUyY" target="_blank" rel="noopener" data-pub="1573560668000" data-views="3311" data-out="0.13" data-r50="" data-analysed="0">
@@ -2334,7 +2345,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:12</span>
   </div>
   <div class="t">Learn how to make this RUSTIC PLATFORM BED</div>
-  <div class="meta">3K views · 6 years ago</div>
+  <div class="meta">3K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9BWXFTsatPE" target="_blank" rel="noopener" data-pub="1572286194000" data-views="6723" data-out="0.27" data-r50="" data-analysed="0">
@@ -2444,7 +2455,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:28</span>
   </div>
   <div class="t">How to Make a DIY Screen Door</div>
-  <div class="meta">413K views · 7 years ago</div>
+  <div class="meta">413K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cY5TbZNF-Cc" target="_blank" rel="noopener" data-pub="1542199950000" data-views="241116" data-out="12.62" data-r50="" data-analysed="0">
@@ -2454,7 +2465,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:53</span>
   </div>
   <div class="t">How to Restore, Update, and Screen in a Porch</div>
-  <div class="meta">241K views · 7 years ago</div>
+  <div class="meta">241K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BEHAiLT7VDk" target="_blank" rel="noopener" data-pub="1535907617000" data-views="15616" data-out="0.51" data-r50="" data-analysed="0">
@@ -2554,7 +2565,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:46</span>
   </div>
   <div class="t">Removing Stair Case</div>
-  <div class="meta">13K views · 9 years ago</div>
+  <div class="meta">13K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kax83TF5e4c" target="_blank" rel="noopener" data-pub="1476112746000" data-views="432" data-out="0.18" data-r50="" data-analysed="0">
@@ -2946,7 +2957,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:53</span>
   </div>
   <div class="t">How to Restore, Update, and Screen in a Porch</div>
-  <div class="meta">241K views · 7 years ago</div>
+  <div class="meta">241K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BEHAiLT7VDk" target="_blank" rel="noopener" data-pub="1535907617000" data-views="15616" data-out="0.51" data-r50="" data-analysed="0">
@@ -3058,7 +3069,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:29</span>
   </div>
   <div class="t">3 BIG FEATURES that Make the New Delta Cruzer an Excellent Miter Saw</div>
-  <div class="meta">42K views · 6 years ago</div>
+  <div class="meta">42K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=am7GueDpI5I" target="_blank" rel="noopener" data-pub="1551452907000" data-views="38203" data-out="2.69" data-r50="" data-analysed="0">
@@ -3160,7 +3171,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:28</span>
   </div>
   <div class="t">How to Make a Christmas Ornament | Woodturning</div>
-  <div class="meta">37K views · 4 years ago</div>
+  <div class="meta">37K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=glyvzKCrQn4" target="_blank" rel="noopener" data-pub="1617845754000" data-views="58567" data-out="5.07" data-r50="" data-analysed="0">
@@ -3270,7 +3281,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:28</span>
   </div>
   <div class="t">How to Make a DIY Screen Door</div>
-  <div class="meta">413K views · 7 years ago</div>
+  <div class="meta">413K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iABgRYQO2wU" target="_blank" rel="noopener" data-pub="1651634409000" data-views="5360" data-out="0.3" data-r50="" data-analysed="0">
@@ -3374,7 +3385,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:10</span>
   </div>
   <div class="t">New Bandsaw Unboxing and Setup | Harvey Alpha Series HW615</div>
-  <div class="meta">13K views · 3 years ago</div>
+  <div class="meta">13K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NJJjDaFvZyU" target="_blank" rel="noopener" data-pub="1644627701000" data-views="12269" data-out="0.46" data-r50="" data-analysed="0">
@@ -3404,7 +3415,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:51</span>
   </div>
   <div class="t">Apollo Power 4 VS Unboxing | Turbine HVLP Finish Sprayer</div>
-  <div class="meta">8K views · 6 years ago</div>
+  <div class="meta">8K views · 7 years ago</div>
   
 </a></div>
 </details>
@@ -3508,7 +3519,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:24</span>
   </div>
   <div class="t">Most Firewood Sheds Attract Snakes... So I Built Mine Differently</div>
-  <div class="meta">776K views · 2 months ago</div>
+  <div class="meta">776K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xpcqZxeLCrI" target="_blank" rel="noopener" data-pub="1747309193000" data-views="11813" data-out="0.24" data-r50="" data-analysed="0">
@@ -3628,7 +3639,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:16</span>
   </div>
   <div class="t">Easy to Build Desk for Home Office or Homeschool | Free Woodworking Plans</div>
-  <div class="meta">41K views · 3 years ago</div>
+  <div class="meta">41K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1dUuGne0bS8" target="_blank" rel="noopener" data-pub="1664882255000" data-views="32576" data-out="2.1" data-r50="" data-analysed="0">
@@ -3798,7 +3809,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:12</span>
   </div>
   <div class="t">Learn how to make this RUSTIC PLATFORM BED</div>
-  <div class="meta">3K views · 6 years ago</div>
+  <div class="meta">3K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dL4YAa2iSIQ" target="_blank" rel="noopener" data-pub="1566235090000" data-views="9588" data-out="1.23" data-r50="" data-analysed="0">
@@ -3868,7 +3879,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:46</span>
   </div>
   <div class="t">Removing Stair Case</div>
-  <div class="meta">13K views · 9 years ago</div>
+  <div class="meta">13K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kax83TF5e4c" target="_blank" rel="noopener" data-pub="1476112746000" data-views="432" data-out="0.18" data-r50="" data-analysed="0">
@@ -3923,7 +3934,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

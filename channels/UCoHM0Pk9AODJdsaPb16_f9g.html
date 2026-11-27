@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1525,7 +1536,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">49:59</span>
   </div>
   <div class="t">Building My Dream Kitchen in the Wilderness | Wood Floor &amp; Door for the Pizza Oven</div>
-  <div class="meta">16K views · 5 days ago</div>
+  <div class="meta">16K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_0rW6-qYdq8" target="_blank" rel="noopener" data-pub="1792765834000" data-views="6431" data-out="0.17" data-r50="" data-analysed="0">
@@ -1535,7 +1546,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:57</span>
   </div>
   <div class="t">Finally my Book is Ready to Print</div>
-  <div class="meta">6K views · 6 days ago</div>
+  <div class="meta">6K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=x_6-xJ4rRc0" target="_blank" rel="noopener" data-pub="1792533622000" data-views="42392" data-out="1.28" data-r50="" data-analysed="0">
@@ -1545,7 +1556,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">45:47</span>
   </div>
   <div class="t">Building a Cabin Kitchen: Finishing the Cob Pizza Oven and Making  a Sheet Metal Sink</div>
-  <div class="meta">42K views · 8 days ago</div>
+  <div class="meta">42K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_W1RsRQZja8" target="_blank" rel="noopener" data-pub="1792188040000" data-views="25571" data-out="0.67" data-r50="" data-analysed="0">
@@ -1555,7 +1566,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">43:00</span>
   </div>
   <div class="t">Finishing the Cabin Interior: Off-Grid Living in the Snow</div>
-  <div class="meta">26K views · 12 days ago</div>
+  <div class="meta">26K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G2vXSXAH4wo" target="_blank" rel="noopener" data-pub="1791842406000" data-views="50989" data-out="1.54" data-r50="" data-analysed="0">
@@ -1565,7 +1576,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:41</span>
   </div>
   <div class="t">What I&#39;ve Discovered About Aging and Working in the Wilderness</div>
-  <div class="meta">51K views · 16 days ago</div>
+  <div class="meta">51K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2_HLdKlk5s4" target="_blank" rel="noopener" data-pub="1791756030000" data-views="30087" data-out="0.79" data-r50="" data-analysed="0">
@@ -1575,7 +1586,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:33</span>
   </div>
   <div class="t">The Reality of Building an Interior Alone | Off-Grid Homestead</div>
-  <div class="meta">30K views · 17 days ago</div>
+  <div class="meta">30K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZzhxcrzkxzI" target="_blank" rel="noopener" data-pub="1791583233000" data-views="51695" data-out="1.57" data-r50="" data-analysed="0">
@@ -1585,7 +1596,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">45:38</span>
   </div>
   <div class="t">Building an Off Grid Outdoor Kitchen | Wilderness Homestead Episode 10</div>
-  <div class="meta">52K views · 19 days ago</div>
+  <div class="meta">52K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=p44rWOPCj78" target="_blank" rel="noopener" data-pub="1790978416000" data-views="35928" data-out="0.91" data-r50="" data-analysed="0">
@@ -1595,7 +1606,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:15</span>
   </div>
   <div class="t">Hand-Crafting the Cabin Interior | Log Cabin Build on Off-Grid Homestead</div>
-  <div class="meta">36K views (28d) · 26 days ago</div>
+  <div class="meta">36K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xSaSbbMdg5g" target="_blank" rel="noopener" data-pub="1790373623000" data-views="39990" data-out="0.96" data-r50="" data-analysed="0">
@@ -1605,7 +1616,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">54:25</span>
   </div>
   <div class="t">Traditional Woodworking and Copper Details in My Off-Grid Cabin</div>
-  <div class="meta">40K views (28d) · 1 month ago</div>
+  <div class="meta">40K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ksnKquMl360" target="_blank" rel="noopener" data-pub="1789768817000" data-views="37373" data-out="0.96" data-r50="" data-analysed="0">
@@ -1615,7 +1626,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:57</span>
   </div>
   <div class="t">Off-Grid Projects: Cooking, Building, and Living in the Forest</div>
-  <div class="meta">37K views (28d) · 1 month ago</div>
+  <div class="meta">37K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bu_9ICqJ7ZE" target="_blank" rel="noopener" data-pub="1789164011000" data-views="43280" data-out="1.25" data-r50="" data-analysed="0">
@@ -1625,7 +1636,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">44:37</span>
   </div>
   <div class="t">Building a Wilderness Homestead: DIY Stone BBQ in the Outdoor Kitchen Episode 9</div>
-  <div class="meta">43K views (28d) · 1 month ago</div>
+  <div class="meta">43K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=frCphOioy6s" target="_blank" rel="noopener" data-pub="1788990491000" data-views="88801" data-out="2.57" data-r50="" data-analysed="0">
@@ -1635,7 +1646,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:49</span>
   </div>
   <div class="t">I Have Big Plans for this Area on the Homestead</div>
-  <div class="meta">89K views (28d) · 1 month ago</div>
+  <div class="meta">89K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mgEr2q-AsWI" target="_blank" rel="noopener" data-pub="1788724804000" data-views="14497" data-out="0.37" data-r50="" data-analysed="0">
@@ -1645,7 +1656,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:49</span>
   </div>
   <div class="t">Why I Built My Own Longbow from an Ash Tree Behind my Log Cabin</div>
-  <div class="meta">14K views (28d) · 1 month ago</div>
+  <div class="meta">14K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=slGLMGTCyPY" target="_blank" rel="noopener" data-pub="1788559234000" data-views="40428" data-out="1.17" data-r50="" data-analysed="0">
@@ -1655,7 +1666,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:48</span>
   </div>
   <div class="t">Building the Ultimate Forest Kitchen From Scratch</div>
-  <div class="meta">40K views (28d) · 1 month ago</div>
+  <div class="meta">40K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jIhH73vIv2k" target="_blank" rel="noopener" data-pub="1787954404000" data-views="31098" data-out="1.06" data-r50="" data-analysed="0">
@@ -1665,7 +1676,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:07</span>
   </div>
   <div class="t">Log Cabin Build Alone in the Wilderness - Building the Forest Kitchen | Episode 07</div>
-  <div class="meta">31K views (28d) · 2 months ago</div>
+  <div class="meta">31K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RMOobHxuHZk" target="_blank" rel="noopener" data-pub="1787608820000" data-views="17497" data-out="0.58" data-r50="" data-analysed="0">
@@ -1675,7 +1686,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">44:59</span>
   </div>
   <div class="t">Log Cabin Build Alone in the Wilderness - Building the Forest Kitchen | Episode 06</div>
-  <div class="meta">17K views · 2 months ago</div>
+  <div class="meta">17K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=f3naUCS9dys" target="_blank" rel="noopener" data-pub="1787349607000" data-views="27890" data-out="0.95" data-r50="" data-analysed="0">
@@ -1685,7 +1696,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">58:54</span>
   </div>
   <div class="t">Log Cabin Build Alone in the Wilderness - Installing a Wood Floor and Making a Door | Episode 05</div>
-  <div class="meta">28K views · 2 months ago</div>
+  <div class="meta">28K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3e6mifK2KJ4" target="_blank" rel="noopener" data-pub="1787176810000" data-views="60271" data-out="2.22" data-r50="" data-analysed="0">
@@ -1695,7 +1706,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:02</span>
   </div>
   <div class="t">How to Make Your Cabin Feel Like Home</div>
-  <div class="meta">60K views · 2 months ago</div>
+  <div class="meta">60K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a_4jPId07qQ" target="_blank" rel="noopener" data-pub="1787004037000" data-views="12188" data-out="0.41" data-r50="" data-analysed="0">
@@ -1705,7 +1716,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:21</span>
   </div>
   <div class="t">Health as the Ultimate Independence Skill &amp; Financial Self-Reliance in Retirement Years</div>
-  <div class="meta">12K views · 2 months ago</div>
+  <div class="meta">12K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WJ80QWeGbU0" target="_blank" rel="noopener" data-pub="1786744836000" data-views="32860" data-out="1.47" data-r50="" data-analysed="0">
@@ -1715,7 +1726,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">43:50</span>
   </div>
   <div class="t">How I Keep My Off-Grid Cabin Warm in the Snow</div>
-  <div class="meta">33K views · 2 months ago</div>
+  <div class="meta">33K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Iia0oPL-D3E" target="_blank" rel="noopener" data-pub="1786575609000" data-views="26470" data-out="0.87" data-r50="" data-analysed="0">
@@ -1725,7 +1736,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:44</span>
   </div>
   <div class="t">Physical Self-Reliance While Aging | Working Alone at 56</div>
-  <div class="meta">26K views · 2 months ago</div>
+  <div class="meta">26K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wO9u7KsZMSg" target="_blank" rel="noopener" data-pub="1786397607000" data-views="18167" data-out="0.61" data-r50="" data-analysed="0">
@@ -1735,7 +1746,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:19</span>
   </div>
   <div class="t">I Found a Great Double-Bitted Axe at an Antique Store</div>
-  <div class="meta">18K views · 2 months ago</div>
+  <div class="meta">18K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rOY9fRSNLic" target="_blank" rel="noopener" data-pub="1786140004000" data-views="35668" data-out="1.74" data-r50="" data-analysed="0">
@@ -1745,7 +1756,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">44:20</span>
   </div>
   <div class="t">How I Built a Shou Sugi Ban Roof for My Log Cabin</div>
-  <div class="meta">36K views (28d) · 2 months ago</div>
+  <div class="meta">36K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Pa9Y7CkIOws" target="_blank" rel="noopener" data-pub="1785960030000" data-views="11452" data-out="0.5" data-r50="" data-analysed="0">
@@ -1755,7 +1766,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:20</span>
   </div>
   <div class="t">The Cabin I Never Built - What a Cabin Taught me About Self Reliance</div>
-  <div class="meta">11K views (28d) · 2 months ago</div>
+  <div class="meta">11K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vkv3mAkU9mU" target="_blank" rel="noopener" data-pub="1785787210000" data-views="30992" data-out="1.63" data-r50="" data-analysed="0">
@@ -1765,7 +1776,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:56</span>
   </div>
   <div class="t">The Real Reason I Get So Much Done Working Alone</div>
-  <div class="meta">31K views (28d) · 2 months ago</div>
+  <div class="meta">31K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=S2fopfFAgjc" target="_blank" rel="noopener" data-pub="1785686756000" data-views="5767" data-out="0.22" data-r50="" data-analysed="0">
@@ -1775,7 +1786,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:03</span>
   </div>
   <div class="t">Building a 12&#39; Cedar Log Tripod for Lifting Cabin Logs | Bushcraft Lashing</div>
-  <div class="meta">6K views (28d) · 2 months ago</div>
+  <div class="meta">6K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NQvs4x5LhXc" target="_blank" rel="noopener" data-pub="1785535239000" data-views="33612" data-out="1.99" data-r50="" data-analysed="0">
@@ -1785,7 +1796,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">43:53</span>
   </div>
   <div class="t">Building a Cabin Alone in the Woods - The Reality of Manual Labor</div>
-  <div class="meta">34K views (28d) · 2 months ago</div>
+  <div class="meta">34K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zzB_mbzrjBY" target="_blank" rel="noopener" data-pub="1785366019000" data-views="5967" data-out="0.21" data-r50="" data-analysed="0">
@@ -1795,7 +1806,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:02</span>
   </div>
   <div class="t">52 Weeks to Self-Reliance | Weeks 2 &amp; 3: Your Budget + Risk Assessment</div>
-  <div class="meta">6K views · 3 months ago</div>
+  <div class="meta">6K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jXHPcwMQyLc" target="_blank" rel="noopener" data-pub="1785193216000" data-views="22711" data-out="0.99" data-r50="" data-analysed="0">
@@ -1805,7 +1816,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:15</span>
   </div>
   <div class="t">Freshly Cut Logs vs Aged Logs | Which Bark Strips Easier?</div>
-  <div class="meta">23K views · 3 months ago</div>
+  <div class="meta">23K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qjH9EUCKCXE" target="_blank" rel="noopener" data-pub="1784926806000" data-views="53238" data-out="3.23" data-r50="" data-analysed="0">
@@ -1815,7 +1826,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:54</span>
   </div>
   <div class="t">Building a Log Cabin From Scratch in the Forest | Episode 01</div>
-  <div class="meta">53K views · 3 months ago</div>
+  <div class="meta">53K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6VW02ng--rI" target="_blank" rel="noopener" data-pub="1784841647000" data-views="10753" data-out="0.5" data-r50="" data-analysed="0">
@@ -1825,7 +1836,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:18</span>
   </div>
   <div class="t">52 Weeks to Build Your Self Reliance: Week One - Life Inventory</div>
-  <div class="meta">11K views · 3 months ago</div>
+  <div class="meta">11K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=b6zMws9gv04" target="_blank" rel="noopener" data-pub="1783949906000" data-views="20561" data-out="0.86" data-r50="" data-analysed="0">
@@ -1835,7 +1846,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:40</span>
   </div>
   <div class="t">Off-Grid Living Reality: What September Brought to the Homestead: From the Shawn James Archive</div>
-  <div class="meta">21K views · 3 months ago</div>
+  <div class="meta">21K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8pJX0A_BlG4" target="_blank" rel="noopener" data-pub="1783701419000" data-views="64037" data-out="2.69" data-r50="" data-analysed="0">
@@ -1845,7 +1856,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:20</span>
   </div>
   <div class="t">If I Had to Start Over from Scratch, Here&#39;s Exactly What I&#39;d Do</div>
-  <div class="meta">64K views · 3 months ago</div>
+  <div class="meta">64K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9X3NJx_gszo" target="_blank" rel="noopener" data-pub="1783430449000" data-views="18314" data-out="0.69" data-r50="" data-analysed="0">
@@ -1855,7 +1866,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:40</span>
   </div>
   <div class="t">Garden Weeds Out of Control? Here&#39;s What&#39;s Missing</div>
-  <div class="meta">18K views · 3 months ago</div>
+  <div class="meta">18K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lEZ5EzsKZzM" target="_blank" rel="noopener" data-pub="1783106648000" data-views="28018" data-out="1.23" data-r50="" data-analysed="0">
@@ -1865,7 +1876,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:33</span>
   </div>
   <div class="t">Building Off-Grid Without These Tools is a Mistake</div>
-  <div class="meta">28K views · 3 months ago</div>
+  <div class="meta">28K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ny4Z7i8TyaY" target="_blank" rel="noopener" data-pub="1782492179000" data-views="24918" data-out="1.08" data-r50="" data-analysed="0">
@@ -1875,7 +1886,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:03</span>
   </div>
   <div class="t">How I&#39;m Preparing for What&#39;s Coming | Off-Grid Living</div>
-  <div class="meta">25K views · 4 months ago</div>
+  <div class="meta">25K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jKcdiviMpMw" target="_blank" rel="noopener" data-pub="1782311419000" data-views="47156" data-out="2.02" data-r50="" data-analysed="0">
@@ -1885,7 +1896,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:12</span>
   </div>
   <div class="t">Building a Log Cabin: Limbing Trees Properly with my Apprentice</div>
-  <div class="meta">47K views · 4 months ago</div>
+  <div class="meta">47K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RP6_7-pspJQ" target="_blank" rel="noopener" data-pub="1782043205000" data-views="12934" data-out="0.55" data-r50="" data-analysed="0">
@@ -1895,7 +1906,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:05</span>
   </div>
   <div class="t">Building a Traditional Longhouse with Friends in the Wilderness | Shawn James Lost Archive</div>
-  <div class="meta">13K views · 4 months ago</div>
+  <div class="meta">13K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Vx9cgAJmt5w" target="_blank" rel="noopener" data-pub="1781877607000" data-views="39995" data-out="2.3" data-r50="" data-analysed="0">
@@ -1905,7 +1916,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:30</span>
   </div>
   <div class="t">Off Grid Living: How to Convince Your Partner to Leave the City for a Cabin in the Wilderness</div>
-  <div class="meta">40K views · 4 months ago</div>
+  <div class="meta">40K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ynYwCPK4fJg" target="_blank" rel="noopener" data-pub="1781704834000" data-views="12534" data-out="0.41" data-r50="" data-analysed="0">
@@ -1915,7 +1926,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:11</span>
   </div>
   <div class="t">Transforming Wood into Charcoal and Biochar for the Homestead</div>
-  <div class="meta">13K views · 4 months ago</div>
+  <div class="meta">13K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GDmoTpeIyVs" target="_blank" rel="noopener" data-pub="1781532009000" data-views="83109" data-out="4.79" data-r50="" data-analysed="0">
@@ -1925,7 +1936,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:55</span>
   </div>
   <div class="t">Rainy Day and Hail on the Homestead: Weeds and Our Pigs</div>
-  <div class="meta">83K views · 4 months ago</div>
+  <div class="meta">83K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=i3WO4bpZeH0" target="_blank" rel="noopener" data-pub="1781474431000" data-views="10097" data-out="0.53" data-r50="" data-analysed="0">
@@ -1935,7 +1946,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:06</span>
   </div>
   <div class="t">Natural Roofing: Installing Moss on the Sauna | Log Cabin Build: From the Shawn James Archive</div>
-  <div class="meta">10K views · 4 months ago</div>
+  <div class="meta">10K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FXRJMnn41sA" target="_blank" rel="noopener" data-pub="1781274678000" data-views="21771" data-out="1.48" data-r50="" data-analysed="0">
@@ -1945,7 +1956,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:51</span>
   </div>
   <div class="t">Stone BBQ Build: Concrete Failure and Fixes | Off-Grid Log Cabin</div>
-  <div class="meta">22K views · 4 months ago</div>
+  <div class="meta">22K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rRYBY_TwdW0" target="_blank" rel="noopener" data-pub="1781101812000" data-views="10345" data-out="0.49" data-r50="" data-analysed="0">
@@ -1955,7 +1966,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:09</span>
   </div>
   <div class="t">Stone BBQ Build | Improving My Forest Kitchen</div>
-  <div class="meta">10K views · 4 months ago</div>
+  <div class="meta">10K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JYRwYxl_3LM" target="_blank" rel="noopener" data-pub="1780996469000" data-views="50098" data-out="2.71" data-r50="" data-analysed="0">
@@ -1965,7 +1976,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:16</span>
   </div>
   <div class="t">How Much Money Do You Actually Need to Start an Off-Grid Life?</div>
-  <div class="meta">50K views · 4 months ago</div>
+  <div class="meta">50K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=i0flLLYXCiQ" target="_blank" rel="noopener" data-pub="1780680781000" data-views="16449" data-out="0.51" data-r50="" data-analysed="0">
@@ -1975,7 +1986,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:03</span>
   </div>
   <div class="t">Making Comfrey Salve and Spruce Tip Salve and Herbal Tea with Bear Grease and Beeswax</div>
-  <div class="meta">16K views · 4 months ago</div>
+  <div class="meta">16K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hqKFxtLHPn8" target="_blank" rel="noopener" data-pub="1780410614000" data-views="20544" data-out="0.63" data-r50="" data-analysed="0">
@@ -1985,7 +1996,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:53</span>
   </div>
   <div class="t">A Nation of Gentlemen Farmers | Building A Meaningful Live</div>
-  <div class="meta">21K views · 4 months ago</div>
+  <div class="meta">21K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-dul7ADOVrk" target="_blank" rel="noopener" data-pub="1780065002000" data-views="69033" data-out="1.66" data-r50="" data-analysed="0">
@@ -1995,7 +2006,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:53</span>
   </div>
   <div class="t">A New Plan: Renting Land for the Wilderness Homestead</div>
-  <div class="meta">69K views · 5 months ago</div>
+  <div class="meta">69K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YsDdPxzaavg" target="_blank" rel="noopener" data-pub="1779878335000" data-views="43235" data-out="1.01" data-r50="" data-analysed="0">
@@ -2005,7 +2016,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:19</span>
   </div>
   <div class="t">Why This Is The First Thing To Do On New Land</div>
-  <div class="meta">43K views · 5 months ago</div>
+  <div class="meta">43K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dqPVxntGsRo" target="_blank" rel="noopener" data-pub="1779454127000" data-views="262056" data-out="7.44" data-r50="" data-analysed="0">
@@ -2015,7 +2026,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:35</span>
   </div>
   <div class="t">I Was $750K in Debt. Here’s How I Ended Up in a Wilderness Cabin</div>
-  <div class="meta">262K views · 5 months ago</div>
+  <div class="meta">262K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xkv0v7y4w3U" target="_blank" rel="noopener" data-pub="1779318054000" data-views="39901" data-out="1.08" data-r50="" data-analysed="0">
@@ -2025,7 +2036,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:35</span>
   </div>
   <div class="t">Why We’re Ditching AI for Real Life &amp; Analog Content After Weeks of Testing It</div>
-  <div class="meta">40K views · 5 months ago</div>
+  <div class="meta">40K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=txzsWJoOo5Y" target="_blank" rel="noopener" data-pub="1779194000000" data-views="45606" data-out="1.29" data-r50="" data-analysed="0">
@@ -2035,7 +2046,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:32</span>
   </div>
   <div class="t">You Should Care More About This if You Want Freedom</div>
-  <div class="meta">46K views · 5 months ago</div>
+  <div class="meta">46K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hXziVa6PkSc" target="_blank" rel="noopener" data-pub="1778869846000" data-views="30342" data-out="0.86" data-r50="" data-analysed="0">
@@ -2045,7 +2056,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:05</span>
   </div>
   <div class="t">Making a Safe Tick Repellent Alternative to Harsh Chemicals #logcabin #homestead #pestcontrol</div>
-  <div class="meta">30K views · 5 months ago</div>
+  <div class="meta">30K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=c4Y04pxqg7g" target="_blank" rel="noopener" data-pub="1778685366000" data-views="30582" data-out="1.17" data-r50="" data-analysed="0">
@@ -2055,7 +2066,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:00</span>
   </div>
   <div class="t">Shou Sugi Ban on the Log Cabin - Japanese Wood Charring Technique</div>
-  <div class="meta">31K views · 5 months ago</div>
+  <div class="meta">31K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HS6XaL7QIwo" target="_blank" rel="noopener" data-pub="1778524220000" data-views="11669" data-out="0.38" data-r50="" data-analysed="0">
@@ -2065,7 +2076,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:36</span>
   </div>
   <div class="t">Self-Reliance Skills: Restoring an Axe in the Wilderness</div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4Q7coRS4QXA" target="_blank" rel="noopener" data-pub="1778251486000" data-views="20729" data-out="0.79" data-r50="" data-analysed="0">
@@ -2075,7 +2086,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:02</span>
   </div>
   <div class="t">How Long it Takes to Cut Down, Delimb and Debark One Log for a Small Log Cabin</div>
-  <div class="meta">21K views · 5 months ago</div>
+  <div class="meta">21K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vRZ47hVp97s" target="_blank" rel="noopener" data-pub="1777802484000" data-views="21952" data-out="1" data-r50="" data-analysed="0">
@@ -2085,7 +2096,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:55</span>
   </div>
   <div class="t">I Dumped 2,000 lbs of Carrots in the Canadian Wilderness and This Happened | Bear, Moose, Deer Fight</div>
-  <div class="meta">22K views · 5 months ago</div>
+  <div class="meta">22K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nfpNlwqMFUc" target="_blank" rel="noopener" data-pub="1777555445000" data-views="12553" data-out="0.59" data-r50="" data-analysed="0">
@@ -2095,7 +2106,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:29</span>
   </div>
   <div class="t">This is a Great Time to Harvest Logs for your Log Cabin</div>
-  <div class="meta">13K views · 6 months ago</div>
+  <div class="meta">13K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ey9b4Gnmp8E" target="_blank" rel="noopener" data-pub="1777471270000" data-views="16865" data-out="0.79" data-r50="" data-analysed="0">
@@ -2105,7 +2116,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:27</span>
   </div>
   <div class="t">Grow Food that Actually Feeds Your Family on a Budget</div>
-  <div class="meta">17K views · 6 months ago</div>
+  <div class="meta">17K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oAUqUYMjO7M" target="_blank" rel="noopener" data-pub="1777113614000" data-views="23020" data-out="1.19" data-r50="" data-analysed="0">
@@ -2115,7 +2126,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:56</span>
   </div>
   <div class="t">My Mistakes and my Best Hand Tools | Axes and Handsaws</div>
-  <div class="meta">23K views · 6 months ago</div>
+  <div class="meta">23K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3vz1Mfg_xeU" target="_blank" rel="noopener" data-pub="1776947684000" data-views="32411" data-out="1.82" data-r50="" data-analysed="0">
@@ -2125,7 +2136,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:48</span>
   </div>
   <div class="t">Growing Food for Free in the Forest at my Off Grid Log Cabin</div>
-  <div class="meta">32K views · 6 months ago</div>
+  <div class="meta">32K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=P8qMxnbLw3Y" target="_blank" rel="noopener" data-pub="1776693827000" data-views="26525" data-out="0.96" data-r50="" data-analysed="0">
@@ -2135,7 +2146,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:24</span>
   </div>
   <div class="t">Spring Homestead Preparations | Coop Maintenance &amp; Self-Reliance</div>
-  <div class="meta">27K views · 6 months ago</div>
+  <div class="meta">27K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wiNlDv_WnnI" target="_blank" rel="noopener" data-pub="1776608258000" data-views="16059" data-out="0.54" data-r50="" data-analysed="0">
@@ -2145,7 +2156,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:53</span>
   </div>
   <div class="t">Repairing my Shavehorse, Stone Arrowheads, Chainsawing</div>
-  <div class="meta">16K views · 6 months ago</div>
+  <div class="meta">16K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0GfPwtS7_fw" target="_blank" rel="noopener" data-pub="1776520807000" data-views="14481" data-out="0.49" data-r50="" data-analysed="0">
@@ -2155,7 +2166,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:23</span>
   </div>
   <div class="t">Building an Outhouse with Free Wood, Start to Finish Timelapse</div>
-  <div class="meta">14K views · 6 months ago</div>
+  <div class="meta">14K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jJPj5O9pbx0" target="_blank" rel="noopener" data-pub="1776434918000" data-views="54915" data-out="2.22" data-r50="" data-analysed="0">
@@ -2165,7 +2176,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:27</span>
   </div>
   <div class="t">My 1st Project of the Year - Welcome back to my off grid workshop</div>
-  <div class="meta">55K views · 6 months ago</div>
+  <div class="meta">55K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AjlO35JlMHs" target="_blank" rel="noopener" data-pub="1776348014000" data-views="18804" data-out="0.64" data-r50="" data-analysed="0">
@@ -2175,7 +2186,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:31</span>
   </div>
   <div class="t">Log Cabin Build by One Man Alone Timelapse Start to Finish: Part 1 The Main Cabin</div>
-  <div class="meta">19K views · 6 months ago</div>
+  <div class="meta">19K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jEKECZCqmiE" target="_blank" rel="noopener" data-pub="1776261683000" data-views="35927" data-out="1.45" data-r50="" data-analysed="0">
@@ -2185,7 +2196,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:01</span>
   </div>
   <div class="t">My Off Grid Solar Power System Stopped Working - Here&#39;s Why and How I&#39;m Fixing it</div>
-  <div class="meta">36K views · 6 months ago</div>
+  <div class="meta">36K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NHd6JYZeqzQ" target="_blank" rel="noopener" data-pub="1776176117000" data-views="65105" data-out="2.63" data-r50="" data-analysed="0">
@@ -2195,7 +2206,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:24</span>
   </div>
   <div class="t">I Came Home to This after three and a half months away from the Homestead</div>
-  <div class="meta">65K views · 6 months ago</div>
+  <div class="meta">65K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7ak8xbHTm-0" target="_blank" rel="noopener" data-pub="1774792863000" data-views="30574" data-out="0.98" data-r50="" data-analysed="0">
@@ -2205,7 +2216,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:46</span>
   </div>
   <div class="t">Why Not Florida for my Self Reliance?</div>
-  <div class="meta">31K views · 7 months ago</div>
+  <div class="meta">31K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tNO8Bykv_6Y" target="_blank" rel="noopener" data-pub="1773068847000" data-views="119774" data-out="3.1" data-r50="" data-analysed="0">
@@ -2215,7 +2226,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:01</span>
   </div>
   <div class="t">This is the last time for this Old Girl</div>
-  <div class="meta">120K views · 7 months ago</div>
+  <div class="meta">120K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=if-kKraVIG4" target="_blank" rel="noopener" data-pub="1772555193000" data-views="41403" data-out="0.91" data-r50="" data-analysed="0">
@@ -2245,7 +2256,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:54</span>
   </div>
   <div class="t">How I Stay Healthy and Fit as a 55 Year Old Man</div>
-  <div class="meta">9K views · 8 months ago</div>
+  <div class="meta">9K views · 9 months ago</div>
   
 </a></div>
 <script>
@@ -2315,7 +2326,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:40</span>
   </div>
   <div class="t">Off-Grid Living Reality: What September Brought to the Homestead: From the Shawn James Archive</div>
-  <div class="meta">21K views · 3 months ago</div>
+  <div class="meta">21K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GDmoTpeIyVs" target="_blank" rel="noopener" data-pub="1781532009000" data-views="83109" data-out="4.79" data-r50="" data-analysed="0">
@@ -2325,7 +2336,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:55</span>
   </div>
   <div class="t">Rainy Day and Hail on the Homestead: Weeds and Our Pigs</div>
-  <div class="meta">83K views · 4 months ago</div>
+  <div class="meta">83K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=P8qMxnbLw3Y" target="_blank" rel="noopener" data-pub="1776693827000" data-views="26525" data-out="0.96" data-r50="" data-analysed="0">
@@ -2335,7 +2346,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:24</span>
   </div>
   <div class="t">Spring Homestead Preparations | Coop Maintenance &amp; Self-Reliance</div>
-  <div class="meta">27K views · 6 months ago</div>
+  <div class="meta">27K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NHd6JYZeqzQ" target="_blank" rel="noopener" data-pub="1776176117000" data-views="65105" data-out="2.63" data-r50="" data-analysed="0">
@@ -2345,7 +2356,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:24</span>
   </div>
   <div class="t">I Came Home to This after three and a half months away from the Homestead</div>
-  <div class="meta">65K views · 6 months ago</div>
+  <div class="meta">65K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jEKECZCqmiE" target="_blank" rel="noopener" data-pub="1776261683000" data-views="35927" data-out="1.45" data-r50="" data-analysed="0">
@@ -2355,7 +2366,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:01</span>
   </div>
   <div class="t">My Off Grid Solar Power System Stopped Working - Here&#39;s Why and How I&#39;m Fixing it</div>
-  <div class="meta">36K views · 6 months ago</div>
+  <div class="meta">36K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jJPj5O9pbx0" target="_blank" rel="noopener" data-pub="1776434918000" data-views="54915" data-out="2.22" data-r50="" data-analysed="0">
@@ -2365,7 +2376,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:27</span>
   </div>
   <div class="t">My 1st Project of the Year - Welcome back to my off grid workshop</div>
-  <div class="meta">55K views · 6 months ago</div>
+  <div class="meta">55K views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -2387,7 +2398,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:20</span>
   </div>
   <div class="t">The Cabin I Never Built - What a Cabin Taught me About Self Reliance</div>
-  <div class="meta">11K views (28d) · 2 months ago</div>
+  <div class="meta">11K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vkv3mAkU9mU" target="_blank" rel="noopener" data-pub="1785787210000" data-views="30992" data-out="1.63" data-r50="" data-analysed="0">
@@ -2397,7 +2408,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:56</span>
   </div>
   <div class="t">The Real Reason I Get So Much Done Working Alone</div>
-  <div class="meta">31K views (28d) · 2 months ago</div>
+  <div class="meta">31K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8pJX0A_BlG4" target="_blank" rel="noopener" data-pub="1783701419000" data-views="64037" data-out="2.69" data-r50="" data-analysed="0">
@@ -2407,7 +2418,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:20</span>
   </div>
   <div class="t">If I Had to Start Over from Scratch, Here&#39;s Exactly What I&#39;d Do</div>
-  <div class="meta">64K views · 3 months ago</div>
+  <div class="meta">64K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dqPVxntGsRo" target="_blank" rel="noopener" data-pub="1779454127000" data-views="262056" data-out="7.44" data-r50="" data-analysed="0">
@@ -2417,7 +2428,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:35</span>
   </div>
   <div class="t">I Was $750K in Debt. Here’s How I Ended Up in a Wilderness Cabin</div>
-  <div class="meta">262K views · 5 months ago</div>
+  <div class="meta">262K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-dul7ADOVrk" target="_blank" rel="noopener" data-pub="1780065002000" data-views="69033" data-out="1.66" data-r50="" data-analysed="0">
@@ -2427,7 +2438,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:53</span>
   </div>
   <div class="t">A New Plan: Renting Land for the Wilderness Homestead</div>
-  <div class="meta">69K views · 5 months ago</div>
+  <div class="meta">69K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JYRwYxl_3LM" target="_blank" rel="noopener" data-pub="1780996469000" data-views="50098" data-out="2.71" data-r50="" data-analysed="0">
@@ -2437,7 +2448,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:16</span>
   </div>
   <div class="t">How Much Money Do You Actually Need to Start an Off-Grid Life?</div>
-  <div class="meta">50K views · 4 months ago</div>
+  <div class="meta">50K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hqKFxtLHPn8" target="_blank" rel="noopener" data-pub="1780410614000" data-views="20544" data-out="0.63" data-r50="" data-analysed="0">
@@ -2447,7 +2458,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:53</span>
   </div>
   <div class="t">A Nation of Gentlemen Farmers | Building A Meaningful Live</div>
-  <div class="meta">21K views · 4 months ago</div>
+  <div class="meta">21K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=txzsWJoOo5Y" target="_blank" rel="noopener" data-pub="1779194000000" data-views="45606" data-out="1.29" data-r50="" data-analysed="0">
@@ -2457,7 +2468,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:32</span>
   </div>
   <div class="t">You Should Care More About This if You Want Freedom</div>
-  <div class="meta">46K views · 5 months ago</div>
+  <div class="meta">46K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xkv0v7y4w3U" target="_blank" rel="noopener" data-pub="1779318054000" data-views="39901" data-out="1.08" data-r50="" data-analysed="0">
@@ -2467,7 +2478,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:35</span>
   </div>
   <div class="t">Why We’re Ditching AI for Real Life &amp; Analog Content After Weeks of Testing It</div>
-  <div class="meta">40K views · 5 months ago</div>
+  <div class="meta">40K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7ak8xbHTm-0" target="_blank" rel="noopener" data-pub="1774792863000" data-views="30574" data-out="0.98" data-r50="" data-analysed="0">
@@ -2477,7 +2488,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:46</span>
   </div>
   <div class="t">Why Not Florida for my Self Reliance?</div>
-  <div class="meta">31K views · 7 months ago</div>
+  <div class="meta">31K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Vx9cgAJmt5w" target="_blank" rel="noopener" data-pub="1781877607000" data-views="39995" data-out="2.3" data-r50="" data-analysed="0">
@@ -2487,7 +2498,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:30</span>
   </div>
   <div class="t">Off Grid Living: How to Convince Your Partner to Leave the City for a Cabin in the Wilderness</div>
-  <div class="meta">40K views · 4 months ago</div>
+  <div class="meta">40K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YsDdPxzaavg" target="_blank" rel="noopener" data-pub="1779878335000" data-views="43235" data-out="1.01" data-r50="" data-analysed="0">
@@ -2497,7 +2508,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:19</span>
   </div>
   <div class="t">Why This Is The First Thing To Do On New Land</div>
-  <div class="meta">43K views · 5 months ago</div>
+  <div class="meta">43K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2519,7 +2530,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">43:50</span>
   </div>
   <div class="t">How I Keep My Off-Grid Cabin Warm in the Snow</div>
-  <div class="meta">33K views · 2 months ago</div>
+  <div class="meta">33K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3e6mifK2KJ4" target="_blank" rel="noopener" data-pub="1787176810000" data-views="60271" data-out="2.22" data-r50="" data-analysed="0">
@@ -2529,7 +2540,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:02</span>
   </div>
   <div class="t">How to Make Your Cabin Feel Like Home</div>
-  <div class="meta">60K views · 2 months ago</div>
+  <div class="meta">60K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ny4Z7i8TyaY" target="_blank" rel="noopener" data-pub="1782492179000" data-views="24918" data-out="1.08" data-r50="" data-analysed="0">
@@ -2539,7 +2550,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:03</span>
   </div>
   <div class="t">How I&#39;m Preparing for What&#39;s Coming | Off-Grid Living</div>
-  <div class="meta">25K views · 4 months ago</div>
+  <div class="meta">25K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eRQXLMKIKxA" target="_blank" rel="noopener" data-pub="1772053216000" data-views="9169" data-out="0.19" data-r50="" data-analysed="0">
@@ -2549,7 +2560,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:54</span>
   </div>
   <div class="t">How I Stay Healthy and Fit as a 55 Year Old Man</div>
-  <div class="meta">9K views · 8 months ago</div>
+  <div class="meta">9K views · 9 months ago</div>
   
 </a></div>
 </details>
@@ -2571,7 +2582,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">47:07</span>
   </div>
   <div class="t">Log Cabin Build Alone in the Wilderness - Building the Forest Kitchen | Episode 07</div>
-  <div class="meta">31K views (28d) · 2 months ago</div>
+  <div class="meta">31K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RMOobHxuHZk" target="_blank" rel="noopener" data-pub="1787608820000" data-views="17497" data-out="0.58" data-r50="" data-analysed="0">
@@ -2581,7 +2592,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">44:59</span>
   </div>
   <div class="t">Log Cabin Build Alone in the Wilderness - Building the Forest Kitchen | Episode 06</div>
-  <div class="meta">17K views · 2 months ago</div>
+  <div class="meta">17K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=f3naUCS9dys" target="_blank" rel="noopener" data-pub="1787349607000" data-views="27890" data-out="0.95" data-r50="" data-analysed="0">
@@ -2591,7 +2602,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">58:54</span>
   </div>
   <div class="t">Log Cabin Build Alone in the Wilderness - Installing a Wood Floor and Making a Door | Episode 05</div>
-  <div class="meta">28K views · 2 months ago</div>
+  <div class="meta">28K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qjH9EUCKCXE" target="_blank" rel="noopener" data-pub="1784926806000" data-views="53238" data-out="3.23" data-r50="" data-analysed="0">
@@ -2601,7 +2612,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">42:54</span>
   </div>
   <div class="t">Building a Log Cabin From Scratch in the Forest | Episode 01</div>
-  <div class="meta">53K views · 3 months ago</div>
+  <div class="meta">53K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AjlO35JlMHs" target="_blank" rel="noopener" data-pub="1776348014000" data-views="18804" data-out="0.64" data-r50="" data-analysed="0">
@@ -2611,7 +2622,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:31</span>
   </div>
   <div class="t">Log Cabin Build by One Man Alone Timelapse Start to Finish: Part 1 The Main Cabin</div>
-  <div class="meta">19K views · 6 months ago</div>
+  <div class="meta">19K views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -2633,7 +2644,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:15</span>
   </div>
   <div class="t">Freshly Cut Logs vs Aged Logs | Which Bark Strips Easier?</div>
-  <div class="meta">23K views · 3 months ago</div>
+  <div class="meta">23K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jKcdiviMpMw" target="_blank" rel="noopener" data-pub="1782311419000" data-views="47156" data-out="2.02" data-r50="" data-analysed="0">
@@ -2643,7 +2654,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:12</span>
   </div>
   <div class="t">Building a Log Cabin: Limbing Trees Properly with my Apprentice</div>
-  <div class="meta">47K views · 4 months ago</div>
+  <div class="meta">47K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4Q7coRS4QXA" target="_blank" rel="noopener" data-pub="1778251486000" data-views="20729" data-out="0.79" data-r50="" data-analysed="0">
@@ -2653,7 +2664,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:02</span>
   </div>
   <div class="t">How Long it Takes to Cut Down, Delimb and Debark One Log for a Small Log Cabin</div>
-  <div class="meta">21K views · 5 months ago</div>
+  <div class="meta">21K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nfpNlwqMFUc" target="_blank" rel="noopener" data-pub="1777555445000" data-views="12553" data-out="0.59" data-r50="" data-analysed="0">
@@ -2663,7 +2674,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:29</span>
   </div>
   <div class="t">This is a Great Time to Harvest Logs for your Log Cabin</div>
-  <div class="meta">13K views · 6 months ago</div>
+  <div class="meta">13K views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -2685,7 +2696,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:11</span>
   </div>
   <div class="t">Transforming Wood into Charcoal and Biochar for the Homestead</div>
-  <div class="meta">13K views · 4 months ago</div>
+  <div class="meta">13K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=i0flLLYXCiQ" target="_blank" rel="noopener" data-pub="1780680781000" data-views="16449" data-out="0.51" data-r50="" data-analysed="0">
@@ -2695,7 +2706,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:03</span>
   </div>
   <div class="t">Making Comfrey Salve and Spruce Tip Salve and Herbal Tea with Bear Grease and Beeswax</div>
-  <div class="meta">16K views · 4 months ago</div>
+  <div class="meta">16K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9X3NJx_gszo" target="_blank" rel="noopener" data-pub="1783430449000" data-views="18314" data-out="0.69" data-r50="" data-analysed="0">
@@ -2705,7 +2716,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:40</span>
   </div>
   <div class="t">Garden Weeds Out of Control? Here&#39;s What&#39;s Missing</div>
-  <div class="meta">18K views · 3 months ago</div>
+  <div class="meta">18K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ey9b4Gnmp8E" target="_blank" rel="noopener" data-pub="1777471270000" data-views="16865" data-out="0.79" data-r50="" data-analysed="0">
@@ -2715,7 +2726,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:27</span>
   </div>
   <div class="t">Grow Food that Actually Feeds Your Family on a Budget</div>
-  <div class="meta">17K views · 6 months ago</div>
+  <div class="meta">17K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3vz1Mfg_xeU" target="_blank" rel="noopener" data-pub="1776947684000" data-views="32411" data-out="1.82" data-r50="" data-analysed="0">
@@ -2725,7 +2736,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:48</span>
   </div>
   <div class="t">Growing Food for Free in the Forest at my Off Grid Log Cabin</div>
-  <div class="meta">32K views · 6 months ago</div>
+  <div class="meta">32K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hXziVa6PkSc" target="_blank" rel="noopener" data-pub="1778869846000" data-views="30342" data-out="0.86" data-r50="" data-analysed="0">
@@ -2735,7 +2746,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:05</span>
   </div>
   <div class="t">Making a Safe Tick Repellent Alternative to Harsh Chemicals #logcabin #homestead #pestcontrol</div>
-  <div class="meta">30K views · 5 months ago</div>
+  <div class="meta">30K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2757,7 +2768,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:19</span>
   </div>
   <div class="t">I Found a Great Double-Bitted Axe at an Antique Store</div>
-  <div class="meta">18K views · 2 months ago</div>
+  <div class="meta">18K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oAUqUYMjO7M" target="_blank" rel="noopener" data-pub="1777113614000" data-views="23020" data-out="1.19" data-r50="" data-analysed="0">
@@ -2767,7 +2778,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:56</span>
   </div>
   <div class="t">My Mistakes and my Best Hand Tools | Axes and Handsaws</div>
-  <div class="meta">23K views · 6 months ago</div>
+  <div class="meta">23K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HS6XaL7QIwo" target="_blank" rel="noopener" data-pub="1778524220000" data-views="11669" data-out="0.38" data-r50="" data-analysed="0">
@@ -2777,7 +2788,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:36</span>
   </div>
   <div class="t">Self-Reliance Skills: Restoring an Axe in the Wilderness</div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wiNlDv_WnnI" target="_blank" rel="noopener" data-pub="1776608258000" data-views="16059" data-out="0.54" data-r50="" data-analysed="0">
@@ -2787,7 +2798,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:53</span>
   </div>
   <div class="t">Repairing my Shavehorse, Stone Arrowheads, Chainsawing</div>
-  <div class="meta">16K views · 6 months ago</div>
+  <div class="meta">16K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lEZ5EzsKZzM" target="_blank" rel="noopener" data-pub="1783106648000" data-views="28018" data-out="1.23" data-r50="" data-analysed="0">
@@ -2797,7 +2808,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:33</span>
   </div>
   <div class="t">Building Off-Grid Without These Tools is a Mistake</div>
-  <div class="meta">28K views · 3 months ago</div>
+  <div class="meta">28K views · 4 months ago</div>
   
 </a></div>
 </details>
@@ -2819,7 +2830,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:03</span>
   </div>
   <div class="t">Building a 12&#39; Cedar Log Tripod for Lifting Cabin Logs | Bushcraft Lashing</div>
-  <div class="meta">6K views (28d) · 2 months ago</div>
+  <div class="meta">6K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rOY9fRSNLic" target="_blank" rel="noopener" data-pub="1786140004000" data-views="35668" data-out="1.74" data-r50="" data-analysed="0">
@@ -2829,7 +2840,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">44:20</span>
   </div>
   <div class="t">How I Built a Shou Sugi Ban Roof for My Log Cabin</div>
-  <div class="meta">36K views (28d) · 2 months ago</div>
+  <div class="meta">36K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FXRJMnn41sA" target="_blank" rel="noopener" data-pub="1781274678000" data-views="21771" data-out="1.48" data-r50="" data-analysed="0">
@@ -2839,7 +2850,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:51</span>
   </div>
   <div class="t">Stone BBQ Build: Concrete Failure and Fixes | Off-Grid Log Cabin</div>
-  <div class="meta">22K views · 4 months ago</div>
+  <div class="meta">22K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rRYBY_TwdW0" target="_blank" rel="noopener" data-pub="1781101812000" data-views="10345" data-out="0.49" data-r50="" data-analysed="0">
@@ -2849,7 +2860,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:09</span>
   </div>
   <div class="t">Stone BBQ Build | Improving My Forest Kitchen</div>
-  <div class="meta">10K views · 4 months ago</div>
+  <div class="meta">10K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0GfPwtS7_fw" target="_blank" rel="noopener" data-pub="1776520807000" data-views="14481" data-out="0.49" data-r50="" data-analysed="0">
@@ -2859,7 +2870,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:23</span>
   </div>
   <div class="t">Building an Outhouse with Free Wood, Start to Finish Timelapse</div>
-  <div class="meta">14K views · 6 months ago</div>
+  <div class="meta">14K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=c4Y04pxqg7g" target="_blank" rel="noopener" data-pub="1778685366000" data-views="30582" data-out="1.17" data-r50="" data-analysed="0">
@@ -2869,7 +2880,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:00</span>
   </div>
   <div class="t">Shou Sugi Ban on the Log Cabin - Japanese Wood Charring Technique</div>
-  <div class="meta">31K views · 5 months ago</div>
+  <div class="meta">31K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=i3WO4bpZeH0" target="_blank" rel="noopener" data-pub="1781474431000" data-views="10097" data-out="0.53" data-r50="" data-analysed="0">
@@ -2879,7 +2890,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:06</span>
   </div>
   <div class="t">Natural Roofing: Installing Moss on the Sauna | Log Cabin Build: From the Shawn James Archive</div>
-  <div class="meta">10K views · 4 months ago</div>
+  <div class="meta">10K views · 5 months ago</div>
   
 </a></div>
 </details>
@@ -2901,7 +2912,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:02</span>
   </div>
   <div class="t">52 Weeks to Self-Reliance | Weeks 2 &amp; 3: Your Budget + Risk Assessment</div>
-  <div class="meta">6K views · 3 months ago</div>
+  <div class="meta">6K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6VW02ng--rI" target="_blank" rel="noopener" data-pub="1784841647000" data-views="10753" data-out="0.5" data-r50="" data-analysed="0">
@@ -2911,7 +2922,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:18</span>
   </div>
   <div class="t">52 Weeks to Build Your Self Reliance: Week One - Life Inventory</div>
-  <div class="meta">11K views · 3 months ago</div>
+  <div class="meta">11K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a_4jPId07qQ" target="_blank" rel="noopener" data-pub="1787004037000" data-views="12188" data-out="0.41" data-r50="" data-analysed="0">
@@ -2921,7 +2932,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:21</span>
   </div>
   <div class="t">Health as the Ultimate Independence Skill &amp; Financial Self-Reliance in Retirement Years</div>
-  <div class="meta">12K views · 2 months ago</div>
+  <div class="meta">12K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Iia0oPL-D3E" target="_blank" rel="noopener" data-pub="1786575609000" data-views="26470" data-out="0.87" data-r50="" data-analysed="0">
@@ -2931,7 +2942,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:44</span>
   </div>
   <div class="t">Physical Self-Reliance While Aging | Working Alone at 56</div>
-  <div class="meta">26K views · 2 months ago</div>
+  <div class="meta">26K views · 3 months ago</div>
   
 </a></div>
 </details>
@@ -2951,7 +2962,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">43:53</span>
   </div>
   <div class="t">Building a Cabin Alone in the Woods - The Reality of Manual Labor</div>
-  <div class="meta">34K views (28d) · 2 months ago</div>
+  <div class="meta">34K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RP6_7-pspJQ" target="_blank" rel="noopener" data-pub="1782043205000" data-views="12934" data-out="0.55" data-r50="" data-analysed="0">
@@ -2961,7 +2972,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:05</span>
   </div>
   <div class="t">Building a Traditional Longhouse with Friends in the Wilderness | Shawn James Lost Archive</div>
-  <div class="meta">13K views · 4 months ago</div>
+  <div class="meta">13K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vRZ47hVp97s" target="_blank" rel="noopener" data-pub="1777802484000" data-views="21952" data-out="1" data-r50="" data-analysed="0">
@@ -2971,7 +2982,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:55</span>
   </div>
   <div class="t">I Dumped 2,000 lbs of Carrots in the Canadian Wilderness and This Happened | Bear, Moose, Deer Fight</div>
-  <div class="meta">22K views · 5 months ago</div>
+  <div class="meta">22K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tNO8Bykv_6Y" target="_blank" rel="noopener" data-pub="1773068847000" data-views="119774" data-out="3.1" data-r50="" data-analysed="0">
@@ -2981,7 +2992,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:01</span>
   </div>
   <div class="t">This is the last time for this Old Girl</div>
-  <div class="meta">120K views · 7 months ago</div>
+  <div class="meta">120K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=if-kKraVIG4" target="_blank" rel="noopener" data-pub="1772555193000" data-views="41403" data-out="0.91" data-r50="" data-analysed="0">
@@ -3026,7 +3037,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

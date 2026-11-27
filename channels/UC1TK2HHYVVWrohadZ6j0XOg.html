@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1550,7 +1561,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">50:37</span>
   </div>
   <div class="t">Our life of pursuing authentic freedom... How did we get here? E01</div>
-  <div class="meta">9K views · 11 months ago</div>
+  <div class="meta">9K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XwaJKk4m5zY" target="_blank" rel="noopener" data-pub="1759098009000" data-views="4327" data-out="0.64" data-r50="" data-analysed="0">
@@ -1800,7 +1811,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:16</span>
   </div>
   <div class="t">Putting a Wood Stove in a CAMPER ?</div>
-  <div class="meta">28K views · 1 year ago</div>
+  <div class="meta">28K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qaXPHZv_yPA" target="_blank" rel="noopener" data-pub="1731887010000" data-views="31873" data-out="1.77" data-r50="" data-analysed="0">
@@ -1810,7 +1821,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:22</span>
   </div>
   <div class="t">Preparing for Winter on our OFF-GRID Homestead</div>
-  <div class="meta">32K views · 1 year ago</div>
+  <div class="meta">32K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5G4_1djqdow" target="_blank" rel="noopener" data-pub="1730647645000" data-views="19543" data-out="0.82" data-r50="" data-analysed="0">
@@ -1820,7 +1831,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:48</span>
   </div>
   <div class="t">Life has been DIFFERENT on our homestead | off-grid TN homestead</div>
-  <div class="meta">20K views · 1 year ago</div>
+  <div class="meta">20K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6lIGgSnNi0Q" target="_blank" rel="noopener" data-pub="1730041469000" data-views="59713" data-out="2.49" data-r50="" data-analysed="0">
@@ -2200,7 +2211,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:15</span>
   </div>
   <div class="t">Securing my homestead | There&#39;s new neighbors and we need a gate</div>
-  <div class="meta">196K views · 2 years ago</div>
+  <div class="meta">196K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4E5Kk0-SOhU" target="_blank" rel="noopener" data-pub="1699803068000" data-views="29959" data-out="0.51" data-r50="" data-analysed="0">
@@ -2210,7 +2221,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:07</span>
   </div>
   <div class="t">NEVER Ending Projects | Working sun up to sun down on our off-grid homestead</div>
-  <div class="meta">30K views · 2 years ago</div>
+  <div class="meta">30K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w_rZ1q8RPKU" target="_blank" rel="noopener" data-pub="1699198485000" data-views="22049" data-out="0.38" data-r50="" data-analysed="0">
@@ -2220,7 +2231,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:28</span>
   </div>
   <div class="t">A fall day on our off-grid homestead 🍁</div>
-  <div class="meta">22K views · 2 years ago</div>
+  <div class="meta">22K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LBXGZ4tSh4M" target="_blank" rel="noopener" data-pub="1698590034000" data-views="58556" data-out="0.81" data-r50="" data-analysed="0">
@@ -2690,7 +2701,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:14</span>
   </div>
   <div class="t">How to afford life on the road || BUS LIFE</div>
-  <div class="meta">2K views · 4 years ago</div>
+  <div class="meta">2K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FkTCQ2Q2TVU" target="_blank" rel="noopener" data-pub="1636913621000" data-views="336" data-out="0.28" data-r50="" data-analysed="0">
@@ -2700,7 +2711,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:38</span>
   </div>
   <div class="t">Mini Vlog || Hiking in California Sierras | Bus Life</div>
-  <div class="meta">336 views · 4 years ago</div>
+  <div class="meta">336 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yWwRy5QUJYU" target="_blank" rel="noopener" data-pub="1636066870000" data-views="746" data-out="0.7" data-r50="" data-analysed="0">
@@ -2710,7 +2721,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:27</span>
   </div>
   <div class="t">BUS LIFE || How we travel from place to place!</div>
-  <div class="meta">746 views · 4 years ago</div>
+  <div class="meta">746 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dgBB_zTWg0U" target="_blank" rel="noopener" data-pub="1635711395000" data-views="471" data-out="0.44" data-r50="" data-analysed="0">
@@ -2720,7 +2731,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:33</span>
   </div>
   <div class="t">BUS LIFE || We made it to Montana! Backpacking trip &amp; more</div>
-  <div class="meta">471 views · 4 years ago</div>
+  <div class="meta">471 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OLttKyQGiUs" target="_blank" rel="noopener" data-pub="1632786978000" data-views="488" data-out="0.46" data-r50="" data-analysed="0">
@@ -2880,7 +2891,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:16</span>
   </div>
   <div class="t">Putting a Wood Stove in a CAMPER ?</div>
-  <div class="meta">28K views · 1 year ago</div>
+  <div class="meta">28K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gp-6fbQUWyo" target="_blank" rel="noopener" data-pub="1717948192000" data-views="23745" data-out="0.95" data-r50="" data-analysed="0">
@@ -2960,7 +2971,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:15</span>
   </div>
   <div class="t">Securing my homestead | There&#39;s new neighbors and we need a gate</div>
-  <div class="meta">196K views · 2 years ago</div>
+  <div class="meta">196K views · 3 years ago</div>
   
 </a></div>
 </details>
@@ -3114,7 +3125,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:14</span>
   </div>
   <div class="t">How to afford life on the road || BUS LIFE</div>
-  <div class="meta">2K views · 4 years ago</div>
+  <div class="meta">2K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FkTCQ2Q2TVU" target="_blank" rel="noopener" data-pub="1636913621000" data-views="336" data-out="0.28" data-r50="" data-analysed="0">
@@ -3124,7 +3135,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:38</span>
   </div>
   <div class="t">Mini Vlog || Hiking in California Sierras | Bus Life</div>
-  <div class="meta">336 views · 4 years ago</div>
+  <div class="meta">336 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yWwRy5QUJYU" target="_blank" rel="noopener" data-pub="1636066870000" data-views="746" data-out="0.7" data-r50="" data-analysed="0">
@@ -3134,7 +3145,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:27</span>
   </div>
   <div class="t">BUS LIFE || How we travel from place to place!</div>
-  <div class="meta">746 views · 4 years ago</div>
+  <div class="meta">746 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dgBB_zTWg0U" target="_blank" rel="noopener" data-pub="1635711395000" data-views="471" data-out="0.44" data-r50="" data-analysed="0">
@@ -3144,7 +3155,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:33</span>
   </div>
   <div class="t">BUS LIFE || We made it to Montana! Backpacking trip &amp; more</div>
-  <div class="meta">471 views · 4 years ago</div>
+  <div class="meta">471 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YGuoztfA51o" target="_blank" rel="noopener" data-pub="1623680343000" data-views="1414" data-out="1.33" data-r50="" data-analysed="0">
@@ -3428,7 +3439,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:22</span>
   </div>
   <div class="t">Preparing for Winter on our OFF-GRID Homestead</div>
-  <div class="meta">32K views · 1 year ago</div>
+  <div class="meta">32K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5G4_1djqdow" target="_blank" rel="noopener" data-pub="1730647645000" data-views="19543" data-out="0.82" data-r50="" data-analysed="0">
@@ -3438,7 +3449,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:48</span>
   </div>
   <div class="t">Life has been DIFFERENT on our homestead | off-grid TN homestead</div>
-  <div class="meta">20K views · 1 year ago</div>
+  <div class="meta">20K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_Jm8tQRrZhE" target="_blank" rel="noopener" data-pub="1729437724000" data-views="14991" data-out="0.5" data-r50="" data-analysed="0">
@@ -3518,7 +3529,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:07</span>
   </div>
   <div class="t">NEVER Ending Projects | Working sun up to sun down on our off-grid homestead</div>
-  <div class="meta">30K views · 2 years ago</div>
+  <div class="meta">30K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w_rZ1q8RPKU" target="_blank" rel="noopener" data-pub="1699198485000" data-views="22049" data-out="0.38" data-r50="" data-analysed="0">
@@ -3528,7 +3539,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:28</span>
   </div>
   <div class="t">A fall day on our off-grid homestead 🍁</div>
-  <div class="meta">22K views · 2 years ago</div>
+  <div class="meta">22K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jux0IAT_46o" target="_blank" rel="noopener" data-pub="1696172427000" data-views="32364" data-out="0.56" data-r50="" data-analysed="0">
@@ -3936,7 +3947,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">50:37</span>
   </div>
   <div class="t">Our life of pursuing authentic freedom... How did we get here? E01</div>
-  <div class="meta">9K views · 11 months ago</div>
+  <div class="meta">9K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XwaJKk4m5zY" target="_blank" rel="noopener" data-pub="1759098009000" data-views="4327" data-out="0.64" data-r50="" data-analysed="0">
@@ -4251,7 +4262,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

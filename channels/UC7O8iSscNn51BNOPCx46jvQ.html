@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1592,7 +1603,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:36</span>
   </div>
   <div class="t">MY CURRENT BEAUTY FAVORITES!!!</div>
-  <div class="meta">22K views · 2 years ago</div>
+  <div class="meta">22K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UHkchnZWWpw" target="_blank" rel="noopener" data-pub="1699221618000" data-views="36621" data-out="1.61" data-r50="" data-analysed="0">
@@ -1602,7 +1613,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:12</span>
   </div>
   <div class="t">Current Favorite Perfumes 2023 - Sexiest + Most Complimented + Addictive Fragrances!</div>
-  <div class="meta">37K views · 2 years ago</div>
+  <div class="meta">37K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Z-BNSQhn7I4" target="_blank" rel="noopener" data-pub="1698355727000" data-views="19467" data-out="0.67" data-r50="" data-analysed="0">
@@ -1682,7 +1693,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:11</span>
   </div>
   <div class="t">How I Use My New PLT Collection</div>
-  <div class="meta">14K views · 3 years ago</div>
+  <div class="meta">14K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sTSD0uk54YQ" target="_blank" rel="noopener" data-pub="1664114500000" data-views="17107" data-out="0.51" data-r50="" data-analysed="0">
@@ -1802,7 +1813,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:52</span>
   </div>
   <div class="t">Gold Bronzy Glam</div>
-  <div class="meta">101K views · 5 years ago</div>
+  <div class="meta">101K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xo7-NdvHWzw" target="_blank" rel="noopener" data-pub="1603477167000" data-views="136428" data-out="1.8" data-r50="" data-analysed="0">
@@ -2014,7 +2025,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:52</span>
   </div>
   <div class="t">Gold Bronzy Glam</div>
-  <div class="meta">101K views · 5 years ago</div>
+  <div class="meta">101K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xo7-NdvHWzw" target="_blank" rel="noopener" data-pub="1603477167000" data-views="136428" data-out="1.8" data-r50="" data-analysed="0">
@@ -2138,7 +2149,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:36</span>
   </div>
   <div class="t">MY CURRENT BEAUTY FAVORITES!!!</div>
-  <div class="meta">22K views · 2 years ago</div>
+  <div class="meta">22K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UHkchnZWWpw" target="_blank" rel="noopener" data-pub="1699221618000" data-views="36621" data-out="1.61" data-r50="" data-analysed="0">
@@ -2148,7 +2159,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:12</span>
   </div>
   <div class="t">Current Favorite Perfumes 2023 - Sexiest + Most Complimented + Addictive Fragrances!</div>
-  <div class="meta">37K views · 2 years ago</div>
+  <div class="meta">37K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=teiJZdR6z6E" target="_blank" rel="noopener" data-pub="1590256819000" data-views="139452" data-out="1.35" data-r50="" data-analysed="0">
@@ -2300,7 +2311,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:11</span>
   </div>
   <div class="t">How I Use My New PLT Collection</div>
-  <div class="meta">14K views · 3 years ago</div>
+  <div class="meta">14K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sTSD0uk54YQ" target="_blank" rel="noopener" data-pub="1664114500000" data-views="17107" data-out="0.51" data-r50="" data-analysed="0">
@@ -2395,7 +2406,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

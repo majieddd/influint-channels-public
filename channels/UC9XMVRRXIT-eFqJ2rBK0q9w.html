@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1472,7 +1483,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:33</span>
   </div>
   <div class="t">How Our Small Farm Makes Money</div>
-  <div class="meta">10K views · 1 day ago</div>
+  <div class="meta">10K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HSQl2DFZvbU" target="_blank" rel="noopener" data-pub="1792526424000" data-views="14922" data-out="0.82" data-r50="" data-analysed="0">
@@ -1482,7 +1493,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:29</span>
   </div>
   <div class="t">Gardening Advice I Completely Disagree with After 10+ Years of Growing Food</div>
-  <div class="meta">15K views · 8 days ago</div>
+  <div class="meta">15K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5CTg-P8EcLg" target="_blank" rel="noopener" data-pub="1792191606000" data-views="17321" data-out="0.95" data-r50="" data-analysed="0">
@@ -1492,7 +1503,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:55</span>
   </div>
   <div class="t">Can 276 Sq Ft of Flowers Make Hundreds of Dollars?</div>
-  <div class="meta">17K views · 12 days ago</div>
+  <div class="meta">17K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jRLPp8YQod8" target="_blank" rel="noopener" data-pub="1791316825000" data-views="18857" data-out="1.08" data-r50="" data-analysed="0">
@@ -1502,7 +1513,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:03</span>
   </div>
   <div class="t">You’d Never Know It’s October | Fall Garden Tour</div>
-  <div class="meta">19K views · 22 days ago</div>
+  <div class="meta">19K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3tJuSEGXdF4" target="_blank" rel="noopener" data-pub="1790712033000" data-views="30805" data-out="1.77" data-r50="" data-analysed="0">
@@ -1512,7 +1523,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:47</span>
   </div>
   <div class="t">How to Grow 2,000 LBS of Food in Just 1,000 Sq. Ft.</div>
-  <div class="meta">31K views (28d) · 29 days ago</div>
+  <div class="meta">31K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CojXPpU-zY8" target="_blank" rel="noopener" data-pub="1790107216000" data-views="17166" data-out="0.93" data-r50="" data-analysed="0">
@@ -1522,7 +1533,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:10</span>
   </div>
   <div class="t">How to Shop at a Farmers Market | What to Buy + Questions to Ask</div>
-  <div class="meta">17K views (28d) · 1 month ago</div>
+  <div class="meta">17K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DDYslVlI7Zk" target="_blank" rel="noopener" data-pub="1789502433000" data-views="35502" data-out="1.97" data-r50="" data-analysed="0">
@@ -1532,7 +1543,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:55</span>
   </div>
   <div class="t">How to Sell at a Farmers Market | Our Complete Setup + What You Need</div>
-  <div class="meta">36K views (28d) · 1 month ago</div>
+  <div class="meta">36K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DtovqN_4q6U" target="_blank" rel="noopener" data-pub="1788897601000" data-views="32864" data-out="1.82" data-r50="" data-analysed="0">
@@ -1542,7 +1553,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:42</span>
   </div>
   <div class="t">5 Ways We Make Our Small Farm Profitable Year-Round</div>
-  <div class="meta">33K views (28d) · 1 month ago</div>
+  <div class="meta">33K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3uoeRH89Yx0" target="_blank" rel="noopener" data-pub="1788292815000" data-views="16799" data-out="0.53" data-r50="" data-analysed="0">
@@ -1552,7 +1563,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:34</span>
   </div>
   <div class="t">I Ate My Way Through Portland in 48 Hours</div>
-  <div class="meta">17K views (28d) · 1 month ago</div>
+  <div class="meta">17K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qQl8bUjKKiQ" target="_blank" rel="noopener" data-pub="1787688002000" data-views="18678" data-out="0.65" data-r50="" data-analysed="0">
@@ -1562,7 +1573,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:20</span>
   </div>
   <div class="t">I’m Growing $10,000 Worth of Organic Food This Fall</div>
-  <div class="meta">19K views · 2 months ago</div>
+  <div class="meta">19K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tTcT8IlnxZg" target="_blank" rel="noopener" data-pub="1787083236000" data-views="44009" data-out="1.52" data-r50="" data-analysed="0">
@@ -1572,7 +1583,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">49:00</span>
   </div>
   <div class="t">Are We Moving? More Kids, Burnout &amp; the Future of Our Farm</div>
-  <div class="meta">44K views · 2 months ago</div>
+  <div class="meta">44K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v3fQyQhfy8s" target="_blank" rel="noopener" data-pub="1786478419000" data-views="18446" data-out="0.55" data-r50="" data-analysed="0">
@@ -1582,7 +1593,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:46</span>
   </div>
   <div class="t">I Flew to Canada to Eat at One of the World&#39;s Most Sustainable Restaurants @TheMarketGardeners</div>
-  <div class="meta">18K views · 2 months ago</div>
+  <div class="meta">18K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a9Yzww0Wpo8" target="_blank" rel="noopener" data-pub="1785873623000" data-views="41407" data-out="1.72" data-r50="" data-analysed="0">
@@ -1592,7 +1603,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:20</span>
   </div>
   <div class="t">After 10 Years of Gardening, These Are the ONLY 10 Crops I’m Planting This Fall</div>
-  <div class="meta">41K views (28d) · 2 months ago</div>
+  <div class="meta">41K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GlcDhW1xWNo" target="_blank" rel="noopener" data-pub="1785268815000" data-views="23753" data-out="0.71" data-r50="" data-analysed="0">
@@ -1602,7 +1613,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:32</span>
   </div>
   <div class="t">We Spent a Week Preparing for This One Night</div>
-  <div class="meta">24K views · 3 months ago</div>
+  <div class="meta">24K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8lnrbtWNqXs" target="_blank" rel="noopener" data-pub="1784664016000" data-views="34411" data-out="1.22" data-r50="" data-analysed="0">
@@ -1612,7 +1623,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:01</span>
   </div>
   <div class="t">We Finally Said Yes… Now We Have to Figure It Out</div>
-  <div class="meta">34K views · 3 months ago</div>
+  <div class="meta">34K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1qMedKNvFuQ" target="_blank" rel="noopener" data-pub="1784059209000" data-views="32483" data-out="1.12" data-r50="" data-analysed="0">
@@ -1622,7 +1633,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:39</span>
   </div>
   <div class="t">How to Make Water Kefir Complete Beginner&#39;s Guide</div>
-  <div class="meta">32K views · 3 months ago</div>
+  <div class="meta">32K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6t1Vaf01SQw" target="_blank" rel="noopener" data-pub="1783454438000" data-views="49598" data-out="1.48" data-r50="" data-analysed="0">
@@ -1632,7 +1643,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:12</span>
   </div>
   <div class="t">This Is a Nightmare | A Hard Week on the Farm</div>
-  <div class="meta">50K views · 3 months ago</div>
+  <div class="meta">50K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hR9khSMf408" target="_blank" rel="noopener" data-pub="1782849621000" data-views="16535" data-out="0.4" data-r50="" data-analysed="0">
@@ -1652,7 +1663,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:30</span>
   </div>
   <div class="t">How Much Food Can a Small Farm Produce in One Week?</div>
-  <div class="meta">18K views · 4 months ago</div>
+  <div class="meta">18K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=54Wszz1Snlw" target="_blank" rel="noopener" data-pub="1781640030000" data-views="49725" data-out="1.01" data-r50="" data-analysed="0">
@@ -1662,7 +1673,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:40</span>
   </div>
   <div class="t">The 10 Crops That Save Us The Most Money</div>
-  <div class="meta">50K views · 4 months ago</div>
+  <div class="meta">50K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SS7DaZrWi7k" target="_blank" rel="noopener" data-pub="1781035221000" data-views="48673" data-out="0.98" data-r50="" data-analysed="0">
@@ -1672,7 +1683,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:21</span>
   </div>
   <div class="t">We Never Planned For This... But Here We Are</div>
-  <div class="meta">49K views · 4 months ago</div>
+  <div class="meta">49K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aDd13n8AhCA" target="_blank" rel="noopener" data-pub="1780434019000" data-views="114614" data-out="2.33" data-r50="" data-analysed="0">
@@ -1682,7 +1693,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:08</span>
   </div>
   <div class="t">I Make $6,000 a Month Selling Bread—Here&#39;s Everything You Need to Know</div>
-  <div class="meta">115K views · 4 months ago</div>
+  <div class="meta">115K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=30VQH5LGoNg" target="_blank" rel="noopener" data-pub="1779829204000" data-views="270421" data-out="4.86" data-r50="" data-analysed="0">
@@ -1692,7 +1703,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:44</span>
   </div>
   <div class="t">How To Start A Home Bakery For Extra Income</div>
-  <div class="meta">270K views · 5 months ago</div>
+  <div class="meta">270K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RIhyxoo3Q2w" target="_blank" rel="noopener" data-pub="1779224419000" data-views="65908" data-out="1.18" data-r50="" data-analysed="0">
@@ -1702,7 +1713,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:32</span>
   </div>
   <div class="t">Ready to Quit Your Job? Start With a Backyard Garden</div>
-  <div class="meta">66K views · 5 months ago</div>
+  <div class="meta">66K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yXmAwpUnqKk" target="_blank" rel="noopener" data-pub="1778619663000" data-views="42292" data-out="0.66" data-r50="" data-analysed="0">
@@ -1712,7 +1723,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:21</span>
   </div>
   <div class="t">May Garden Tour 2026 | What We Grow for Profit &amp; For Our Family of 6</div>
-  <div class="meta">42K views · 5 months ago</div>
+  <div class="meta">42K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OMbhRAUqXII" target="_blank" rel="noopener" data-pub="1778187621000" data-views="61516" data-out="1.06" data-r50="" data-analysed="0">
@@ -1722,7 +1733,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:37</span>
   </div>
   <div class="t">How We Turned a Backyard Hobby Farm Into a Full Time Income</div>
-  <div class="meta">62K views · 5 months ago</div>
+  <div class="meta">62K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uMuYnWgsTo0" target="_blank" rel="noopener" data-pub="1777582859000" data-views="106129" data-out="1.91" data-r50="" data-analysed="0">
@@ -1732,7 +1743,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:23</span>
   </div>
   <div class="t">Top 4 Most Profitable Crops to Grow in Your Backyard</div>
-  <div class="meta">106K views · 6 months ago</div>
+  <div class="meta">106K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qcB8kRVPyBA" target="_blank" rel="noopener" data-pub="1773176463000" data-views="10815" data-out="1.24" data-r50="" data-analysed="0">
@@ -1742,7 +1753,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:37</span>
   </div>
   <div class="t">Best Crops to Grow in Early Spring | What I’m Planting Right Now</div>
-  <div class="meta">11K views · 7 months ago</div>
+  <div class="meta">11K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iZCFs4J9Q80" target="_blank" rel="noopener" data-pub="1770753638000" data-views="5256" data-out="0.53" data-r50="" data-analysed="0">
@@ -1752,7 +1763,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:01</span>
   </div>
   <div class="t">How and Why to Start From Seeds | A Beginners Guide to Seed Starting</div>
-  <div class="meta">5K views · 8 months ago</div>
+  <div class="meta">5K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=20TKoxS0_Yc" target="_blank" rel="noopener" data-pub="1770156003000" data-views="8991" data-out="0.93" data-r50="" data-analysed="0">
@@ -1762,7 +1773,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:08</span>
   </div>
   <div class="t">If You’re Starting Seeds This Year, This Setup Actually Works</div>
-  <div class="meta">9K views · 8 months ago</div>
+  <div class="meta">9K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pbwxT6pmUeQ" target="_blank" rel="noopener" data-pub="1769119252000" data-views="8440" data-out="0.98" data-r50="" data-analysed="0">
@@ -1772,7 +1783,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:43</span>
   </div>
   <div class="t">If You Grow Anything This Year...Grow These!</div>
-  <div class="meta">8K views · 9 months ago</div>
+  <div class="meta">8K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RIyYk0fOCGo" target="_blank" rel="noopener" data-pub="1768341636000" data-views="5351" data-out="0.61" data-r50="" data-analysed="0">
@@ -1782,7 +1793,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:21</span>
   </div>
   <div class="t">What I’m Growing for our Health (Could These Change Yours Too?)</div>
-  <div class="meta">5K views · 9 months ago</div>
+  <div class="meta">5K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ALnisghbtQs" target="_blank" rel="noopener" data-pub="1767736818000" data-views="6164" data-out="0.71" data-r50="" data-analysed="0">
@@ -1792,7 +1803,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:06</span>
   </div>
   <div class="t">Our Gentle January Detox | Natural Approaches for the Whole Family</div>
-  <div class="meta">6K views · 9 months ago</div>
+  <div class="meta">6K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DpkPigF8beQ" target="_blank" rel="noopener" data-pub="1765922410000" data-views="11414" data-out="1.37" data-r50="" data-analysed="0">
@@ -1802,7 +1813,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:34</span>
   </div>
   <div class="t">We Don’t Buy This — We Make It Instead</div>
-  <div class="meta">11K views · 10 months ago</div>
+  <div class="meta">11K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sYGPc0ghIHc" target="_blank" rel="noopener" data-pub="1765317671000" data-views="14697" data-out="1.76" data-r50="" data-analysed="0">
@@ -1812,7 +1823,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:44</span>
   </div>
   <div class="t">If You Grow Anything This Year… Grow These Medicinal Herbs</div>
-  <div class="meta">15K views · 10 months ago</div>
+  <div class="meta">15K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uxAga3uK4Gg" target="_blank" rel="noopener" data-pub="1762718444000" data-views="8256" data-out="0.74" data-r50="" data-analysed="0">
@@ -1822,7 +1833,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:47</span>
   </div>
   <div class="t">What Does a Self-Sufficient Pantry Look Like?</div>
-  <div class="meta">8K views · 11 months ago</div>
+  <div class="meta">8K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nb1SlulOLyk" target="_blank" rel="noopener" data-pub="1762113639000" data-views="8681" data-out="0.76" data-r50="" data-analysed="0">
@@ -1832,7 +1843,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:51</span>
   </div>
   <div class="t">Harvesting the Crops That Feed Our Family All Winter</div>
-  <div class="meta">9K views · 0 years ago</div>
+  <div class="meta">9K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U99hCQ0NqN4" target="_blank" rel="noopener" data-pub="1761685248000" data-views="5351" data-out="0.47" data-r50="" data-analysed="0">
@@ -2312,7 +2323,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:45</span>
   </div>
   <div class="t">Our Simple &amp; Sweet Christmas Traditions</div>
-  <div class="meta">6K views · 1 year ago</div>
+  <div class="meta">6K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UbHC0GRa3u8" target="_blank" rel="noopener" data-pub="1731704431000" data-views="16586" data-out="2.12" data-r50="" data-analysed="0">
@@ -2322,7 +2333,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:26</span>
   </div>
   <div class="t">How to Thrive on a Single Income in Today’s Economy</div>
-  <div class="meta">17K views · 1 year ago</div>
+  <div class="meta">17K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6ztPeKfzpMM" target="_blank" rel="noopener" data-pub="1731101401000" data-views="8680" data-out="0.89" data-r50="" data-analysed="0">
@@ -2332,7 +2343,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:51</span>
   </div>
   <div class="t">A Cozy Autumn Day Baking From Scratch</div>
-  <div class="meta">9K views · 1 year ago</div>
+  <div class="meta">9K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eT2HjKpFtTk" target="_blank" rel="noopener" data-pub="1730493005000" data-views="11586" data-out="1.39" data-r50="" data-analysed="0">
@@ -2342,7 +2353,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:56</span>
   </div>
   <div class="t">10 THINGS YOU WON&#39;T SEE OUR FAMILY DOING</div>
-  <div class="meta">12K views · 1 year ago</div>
+  <div class="meta">12K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aM-NN9Cb0H0" target="_blank" rel="noopener" data-pub="1729886400000" data-views="17611" data-out="1.74" data-r50="" data-analysed="0">
@@ -2822,7 +2833,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:51</span>
   </div>
   <div class="t">How To Season Your Cast Iron | The Easy Way</div>
-  <div class="meta">19K views · 2 years ago</div>
+  <div class="meta">19K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0d5Wvjcoy-g" target="_blank" rel="noopener" data-pub="1699894979000" data-views="10311" data-out="0.84" data-r50="" data-analysed="0">
@@ -2832,7 +2843,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:09</span>
   </div>
   <div class="t">The BEST Present EVER | Cowboy Fire Pit</div>
-  <div class="meta">10K views · 2 years ago</div>
+  <div class="meta">10K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GLOABtSM2_g" target="_blank" rel="noopener" data-pub="1699473221000" data-views="6134" data-out="0.5" data-r50="" data-analysed="0">
@@ -2842,7 +2853,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:04</span>
   </div>
   <div class="t">Open Fire Focaccia | We Missed YOU!</div>
-  <div class="meta">6K views · 2 years ago</div>
+  <div class="meta">6K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mhtkm9LIRH0" target="_blank" rel="noopener" data-pub="1698080434000" data-views="12109" data-out="1.33" data-r50="" data-analysed="0">
@@ -3832,7 +3843,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:37</span>
   </div>
   <div class="t">I can&#39;t believe THIS happened! A Rookie Mistake</div>
-  <div class="meta">14K views · 3 years ago</div>
+  <div class="meta">14K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jpRJjC5klOI" target="_blank" rel="noopener" data-pub="1669306257000" data-views="12573" data-out="0.93" data-r50="" data-analysed="0">
@@ -3842,7 +3853,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:49</span>
   </div>
   <div class="t">The Value of the Homemaker</div>
-  <div class="meta">13K views · 3 years ago</div>
+  <div class="meta">13K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=botaGZvTrXc" target="_blank" rel="noopener" data-pub="1669060811000" data-views="55991" data-out="4.71" data-r50="" data-analysed="0">
@@ -3852,7 +3863,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:00</span>
   </div>
   <div class="t">Can you MAKE MONEY ON YOUR HOMESTEAD?</div>
-  <div class="meta">56K views · 3 years ago</div>
+  <div class="meta">56K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fZ_vewm9xUg" target="_blank" rel="noopener" data-pub="1668801613000" data-views="10322" data-out="0.76" data-r50="" data-analysed="0">
@@ -3862,7 +3873,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:33</span>
   </div>
   <div class="t">Holiday Traditions on the Homestead / Cooking Farm to Table</div>
-  <div class="meta">10K views · 3 years ago</div>
+  <div class="meta">10K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=48AZzhgDXpY" target="_blank" rel="noopener" data-pub="1668628801000" data-views="21990" data-out="1.85" data-r50="" data-analysed="0">
@@ -3872,7 +3883,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:58</span>
   </div>
   <div class="t">Holiday Thrift Shop Haul + TIPS for shopping Secondhand</div>
-  <div class="meta">22K views · 3 years ago</div>
+  <div class="meta">22K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=f7sHkP9rqWc" target="_blank" rel="noopener" data-pub="1668456015000" data-views="11210" data-out="0.97" data-r50="" data-analysed="0">
@@ -3882,7 +3893,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:49</span>
   </div>
   <div class="t">How to Intentionally provide FOOD for your Family!</div>
-  <div class="meta">11K views · 3 years ago</div>
+  <div class="meta">11K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kLsj7lTikok" target="_blank" rel="noopener" data-pub="1668196816000" data-views="10529" data-out="0.98" data-r50="" data-analysed="0">
@@ -3892,7 +3903,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:05</span>
   </div>
   <div class="t">Storing Root Crops for up to a YEAR! VLOG |Whispering Willow Farm</div>
-  <div class="meta">11K views · 3 years ago</div>
+  <div class="meta">11K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=M1m-gRf0JjA" target="_blank" rel="noopener" data-pub="1668024376000" data-views="21574" data-out="2.11" data-r50="" data-analysed="0">
@@ -3902,7 +3913,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:14</span>
   </div>
   <div class="t">Easy Sourdough For Beginners! VLOG</div>
-  <div class="meta">22K views · 3 years ago</div>
+  <div class="meta">22K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0bA9LXSk8Xk" target="_blank" rel="noopener" data-pub="1667851200000" data-views="10162" data-out="0.98" data-r50="" data-analysed="0">
@@ -3912,7 +3923,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:24</span>
   </div>
   <div class="t">How we are Increasing Sustainability on our Farm! VLOG</div>
-  <div class="meta">10K views · 3 years ago</div>
+  <div class="meta">10K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ajqEG6zURk8" target="_blank" rel="noopener" data-pub="1667588401000" data-views="7131" data-out="0.69" data-r50="" data-analysed="0">
@@ -3922,7 +3933,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:41</span>
   </div>
   <div class="t">Harvesting Winter Squash + Dealing with DISEASED Plants</div>
-  <div class="meta">7K views · 3 years ago</div>
+  <div class="meta">7K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=N8VPqOmTiEM" target="_blank" rel="noopener" data-pub="1667415609000" data-views="5850" data-out="0.57" data-r50="" data-analysed="0">
@@ -3932,7 +3943,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:37</span>
   </div>
   <div class="t">How to Plant Garlic (a FAVORITE crop to Grow) VLOG</div>
-  <div class="meta">6K views · 3 years ago</div>
+  <div class="meta">6K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5eySi9kIi6w" target="_blank" rel="noopener" data-pub="1667244551000" data-views="10133" data-out="0.98" data-r50="" data-analysed="0">
@@ -3942,7 +3953,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:28</span>
   </div>
   <div class="t">Homemade Chicken Stock (Cooking on this Rainy Autumn Day) VLOG</div>
-  <div class="meta">10K views · 3 years ago</div>
+  <div class="meta">10K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_DHAFyziUWY" target="_blank" rel="noopener" data-pub="1666983631000" data-views="5860" data-out="0.54" data-r50="" data-analysed="0">
@@ -5542,7 +5553,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:39</span>
   </div>
   <div class="t">Morning after Thanksgiving (FARM VLOG)</div>
-  <div class="meta">10K views · 4 years ago</div>
+  <div class="meta">10K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pVN7QbX0QaY" target="_blank" rel="noopener" data-pub="1637775010000" data-views="8112" data-out="0.67" data-r50="" data-analysed="0">
@@ -5552,7 +5563,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:50</span>
   </div>
   <div class="t">Greentalk Review + TIPS &amp; ADVICE to success! VLOG</div>
-  <div class="meta">8K views · 4 years ago</div>
+  <div class="meta">8K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1xuWF2T0hns" target="_blank" rel="noopener" data-pub="1637343001000" data-views="12713" data-out="1.19" data-r50="" data-analysed="0">
@@ -5562,7 +5573,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:11</span>
   </div>
   <div class="t">Discussing herbs + some advice! VLOG</div>
-  <div class="meta">13K views · 4 years ago</div>
+  <div class="meta">13K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a5yLDiOeWbk" target="_blank" rel="noopener" data-pub="1637001774000" data-views="10808" data-out="0.98" data-r50="" data-analysed="0">
@@ -5572,7 +5583,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:02</span>
   </div>
   <div class="t">Set your REMINDERS! Our BIGGEST Launch Yet! VLOG</div>
-  <div class="meta">11K views · 4 years ago</div>
+  <div class="meta">11K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6jpoTe5jVQk" target="_blank" rel="noopener" data-pub="1636738201000" data-views="11665" data-out="1.1" data-r50="" data-analysed="0">
@@ -5582,7 +5593,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:50</span>
   </div>
   <div class="t">Fall Garden Tour ( WEEK TWO) Whispering Willow Farm</div>
-  <div class="meta">12K views · 4 years ago</div>
+  <div class="meta">12K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=z2-y3zAiSy8" target="_blank" rel="noopener" data-pub="1636565403000" data-views="9633" data-out="0.79" data-r50="" data-analysed="0">
@@ -5592,7 +5603,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:24</span>
   </div>
   <div class="t">What MY Crop Plan looks like! VLOG|Whispering Willow Farm</div>
-  <div class="meta">10K views · 4 years ago</div>
+  <div class="meta">10K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uZ1nJjtCXdA" target="_blank" rel="noopener" data-pub="1636392605000" data-views="10471" data-out="0.86" data-r50="" data-analysed="0">
@@ -5602,7 +5613,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:59</span>
   </div>
   <div class="t">Our FIRST Frost + Drying Flowers! VLOG</div>
-  <div class="meta">10K views · 4 years ago</div>
+  <div class="meta">10K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VJC-z0H3BfU" target="_blank" rel="noopener" data-pub="1636129802000" data-views="23690" data-out="1.99" data-r50="" data-analysed="0">
@@ -5612,7 +5623,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:42</span>
   </div>
   <div class="t">We harvested 92lbs of GINGER! (Now YOU can have a taste of it) VLOG</div>
-  <div class="meta">24K views · 4 years ago</div>
+  <div class="meta">24K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m6bUVOEsJVY" target="_blank" rel="noopener" data-pub="1635957006000" data-views="12869" data-out="1.08" data-r50="" data-analysed="0">
@@ -5622,7 +5633,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:58</span>
   </div>
   <div class="t">High Tunnel Tour/ VLOG/ Whispering Willow Farm</div>
-  <div class="meta">13K views · 4 years ago</div>
+  <div class="meta">13K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BTSJQLM4bx4" target="_blank" rel="noopener" data-pub="1635781500000" data-views="7323" data-out="0.56" data-r50="" data-analysed="0">
@@ -5632,7 +5643,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:14</span>
   </div>
   <div class="t">WE LAUNCHED A FLOWER Course |VLOG|Whispering Willow Farm</div>
-  <div class="meta">7K views · 4 years ago</div>
+  <div class="meta">7K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Oc1351kh7es" target="_blank" rel="noopener" data-pub="1635525001000" data-views="13588" data-out="1.04" data-r50="" data-analysed="0">
@@ -7163,7 +7174,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:48</span>
   </div>
   <div class="t">Nate says &quot;they are too plump to hump&quot; + Rabbit Expansion| VLOG</div>
-  <div class="meta">4K views · 5 years ago</div>
+  <div class="meta">4K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GUPmOG9s1uE" target="_blank" rel="noopener" data-pub="1605895206000" data-views="7839" data-out="1.18" data-r50="" data-analysed="0">
@@ -7173,7 +7184,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:06</span>
   </div>
   <div class="t">Quick &amp; EASY Fermented Radish Recipe + VLOG</div>
-  <div class="meta">8K views · 5 years ago</div>
+  <div class="meta">8K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RTH3Rcu8i8w" target="_blank" rel="noopener" data-pub="1605722405000" data-views="6072" data-out="0.93" data-r50="" data-analysed="0">
@@ -7183,7 +7194,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:22</span>
   </div>
   <div class="t">Full Fall Garden Tour + Planning Thanksgiving Meals VLOG</div>
-  <div class="meta">6K views · 5 years ago</div>
+  <div class="meta">6K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eSu2g7Xo3U0" target="_blank" rel="noopener" data-pub="1605549605000" data-views="4648" data-out="0.76" data-r50="" data-analysed="0">
@@ -7193,7 +7204,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:12</span>
   </div>
   <div class="t">SWAP REGISTRATION CLOSED  (Whispering Willow Farm Seed Swap) VLOG</div>
-  <div class="meta">5K views · 5 years ago</div>
+  <div class="meta">5K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KRqfuyiKlVQ" target="_blank" rel="noopener" data-pub="1605290403000" data-views="29212" data-out="5.21" data-r50="" data-analysed="0">
@@ -7203,7 +7214,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:08</span>
   </div>
   <div class="t">Making Rabbit Compost Tea (+ benefits of this GOLD manure) VLOG</div>
-  <div class="meta">29K views · 5 years ago</div>
+  <div class="meta">29K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QGAdKjTDurU" target="_blank" rel="noopener" data-pub="1605117604000" data-views="5038" data-out="0.82" data-r50="" data-analysed="0">
@@ -7213,7 +7224,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:35</span>
   </div>
   <div class="t">Home Sweet Home (Rabbit Update + Kohlrabi Harvest/VLOG</div>
-  <div class="meta">5K views · 5 years ago</div>
+  <div class="meta">5K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8IPRu4ANwZQ" target="_blank" rel="noopener" data-pub="1604942042000" data-views="9106" data-out="1.62" data-r50="" data-analysed="0">
@@ -7223,7 +7234,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:23</span>
   </div>
   <div class="t">Nurturing Friendships &amp; Planting a Garden in the Suburbs (Quick trip to California) VLOG</div>
-  <div class="meta">9K views · 5 years ago</div>
+  <div class="meta">9K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZJC24yo2kdc" target="_blank" rel="noopener" data-pub="1604685606000" data-views="5152" data-out="0.91" data-r50="" data-analysed="0">
@@ -7233,7 +7244,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:17</span>
   </div>
   <div class="t">Quick garden tour (getting ready to go out of town) VLOG</div>
-  <div class="meta">5K views · 5 years ago</div>
+  <div class="meta">5K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=56clWEZzOGc" target="_blank" rel="noopener" data-pub="1604502000000" data-views="6240" data-out="0.96" data-r50="" data-analysed="0">
@@ -7243,7 +7254,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:20</span>
   </div>
   <div class="t">Helpful Tips for Ordering Seeds + being Budget Friendly |VLOG</div>
-  <div class="meta">6K views · 5 years ago</div>
+  <div class="meta">6K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-eU1Dq8u7FU" target="_blank" rel="noopener" data-pub="1604333272000" data-views="4341" data-out="0.61" data-r50="" data-analysed="0">
@@ -7253,7 +7264,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:17</span>
   </div>
   <div class="t">Making Memories + the STEAL of the Century |VLOG</div>
-  <div class="meta">4K views · 5 years ago</div>
+  <div class="meta">4K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VMXGd4c_YSc" target="_blank" rel="noopener" data-pub="1604075843000" data-views="27495" data-out="3.89" data-r50="" data-analysed="0">
@@ -7773,7 +7784,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:08</span>
   </div>
   <div class="t">I Make $6,000 a Month Selling Bread—Here&#39;s Everything You Need to Know</div>
-  <div class="meta">115K views · 4 months ago</div>
+  <div class="meta">115K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=30VQH5LGoNg" target="_blank" rel="noopener" data-pub="1779829204000" data-views="270421" data-out="4.86" data-r50="" data-analysed="0">
@@ -7783,7 +7794,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:44</span>
   </div>
   <div class="t">How To Start A Home Bakery For Extra Income</div>
-  <div class="meta">270K views · 5 months ago</div>
+  <div class="meta">270K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OMbhRAUqXII" target="_blank" rel="noopener" data-pub="1778187621000" data-views="61516" data-out="1.06" data-r50="" data-analysed="0">
@@ -7793,7 +7804,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:37</span>
   </div>
   <div class="t">How We Turned a Backyard Hobby Farm Into a Full Time Income</div>
-  <div class="meta">62K views · 5 months ago</div>
+  <div class="meta">62K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uMuYnWgsTo0" target="_blank" rel="noopener" data-pub="1777582859000" data-views="106129" data-out="1.91" data-r50="" data-analysed="0">
@@ -7803,7 +7814,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:23</span>
   </div>
   <div class="t">Top 4 Most Profitable Crops to Grow in Your Backyard</div>
-  <div class="meta">106K views · 6 months ago</div>
+  <div class="meta">106K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1hWRLMW-Gs4" target="_blank" rel="noopener" data-pub="1680177601000" data-views="34089" data-out="2.86" data-r50="" data-analysed="0">
@@ -7853,7 +7864,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:00</span>
   </div>
   <div class="t">Can you MAKE MONEY ON YOUR HOMESTEAD?</div>
-  <div class="meta">56K views · 3 years ago</div>
+  <div class="meta">56K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XTQp5HwoZCE" target="_blank" rel="noopener" data-pub="1659976205000" data-views="15136" data-out="1.02" data-r50="" data-analysed="0">
@@ -7936,7 +7947,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:39</span>
   </div>
   <div class="t">How to Make Water Kefir Complete Beginner&#39;s Guide</div>
-  <div class="meta">32K views · 3 months ago</div>
+  <div class="meta">32K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MkLpOzuL0MA" target="_blank" rel="noopener" data-pub="1689181219000" data-views="140188" data-out="12.51" data-r50="" data-analysed="0">
@@ -8118,7 +8129,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:50</span>
   </div>
   <div class="t">Fall Garden Tour ( WEEK TWO) Whispering Willow Farm</div>
-  <div class="meta">12K views · 4 years ago</div>
+  <div class="meta">12K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=E40-NhIYRfQ" target="_blank" rel="noopener" data-pub="1623861001000" data-views="28795" data-out="1.71" data-r50="" data-analysed="0">
@@ -8298,7 +8309,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">38:21</span>
   </div>
   <div class="t">May Garden Tour 2026 | What We Grow for Profit &amp; For Our Family of 6</div>
-  <div class="meta">42K views · 5 months ago</div>
+  <div class="meta">42K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bzB_c9ppuYQ" target="_blank" rel="noopener" data-pub="1757271623000" data-views="6665" data-out="0.43" data-r50="" data-analysed="0">
@@ -8328,7 +8339,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:22</span>
   </div>
   <div class="t">Full Fall Garden Tour + Planning Thanksgiving Meals VLOG</div>
-  <div class="meta">6K views · 5 years ago</div>
+  <div class="meta">6K views · 6 years ago</div>
   
 </a></div>
 </details>
@@ -8350,7 +8361,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:44</span>
   </div>
   <div class="t">If You Grow Anything This Year… Grow These Medicinal Herbs</div>
-  <div class="meta">15K views · 10 months ago</div>
+  <div class="meta">15K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_zLyRrcfrf0" target="_blank" rel="noopener" data-pub="1760900429000" data-views="9648" data-out="0.94" data-r50="" data-analysed="0">
@@ -8572,7 +8583,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:58</span>
   </div>
   <div class="t">High Tunnel Tour/ VLOG/ Whispering Willow Farm</div>
-  <div class="meta">13K views · 4 years ago</div>
+  <div class="meta">13K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DV5hcD9Vd2Y" target="_blank" rel="noopener" data-pub="1670616004000" data-views="10880" data-out="0.91" data-r50="" data-analysed="0">
@@ -8714,7 +8725,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:06</span>
   </div>
   <div class="t">Quick &amp; EASY Fermented Radish Recipe + VLOG</div>
-  <div class="meta">8K views · 5 years ago</div>
+  <div class="meta">8K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0NBcq74D6kQ" target="_blank" rel="noopener" data-pub="1602090091000" data-views="12692" data-out="0.78" data-r50="" data-analysed="0">
@@ -8746,7 +8757,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:01</span>
   </div>
   <div class="t">How and Why to Start From Seeds | A Beginners Guide to Seed Starting</div>
-  <div class="meta">5K views · 8 months ago</div>
+  <div class="meta">5K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=20TKoxS0_Yc" target="_blank" rel="noopener" data-pub="1770156003000" data-views="8991" data-out="0.93" data-r50="" data-analysed="0">
@@ -8756,7 +8767,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:08</span>
   </div>
   <div class="t">If You’re Starting Seeds This Year, This Setup Actually Works</div>
-  <div class="meta">9K views · 8 months ago</div>
+  <div class="meta">9K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zU_1fVWtokc" target="_blank" rel="noopener" data-pub="1741546844000" data-views="9444" data-out="0.57" data-r50="" data-analysed="0">
@@ -8988,7 +8999,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:05</span>
   </div>
   <div class="t">Storing Root Crops for up to a YEAR! VLOG |Whispering Willow Farm</div>
-  <div class="meta">11K views · 3 years ago</div>
+  <div class="meta">11K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5CjX_8KHZBM" target="_blank" rel="noopener" data-pub="1661792200000" data-views="14148" data-out="1.05" data-r50="" data-analysed="0">
@@ -9370,7 +9381,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:37</span>
   </div>
   <div class="t">How to Plant Garlic (a FAVORITE crop to Grow) VLOG</div>
-  <div class="meta">6K views · 3 years ago</div>
+  <div class="meta">6K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iS4MXQU82As" target="_blank" rel="noopener" data-pub="1634747405000" data-views="16017" data-out="1.12" data-r50="" data-analysed="0">
@@ -9420,7 +9431,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:34</span>
   </div>
   <div class="t">I Ate My Way Through Portland in 48 Hours</div>
-  <div class="meta">17K views (28d) · 1 month ago</div>
+  <div class="meta">17K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qQl8bUjKKiQ" target="_blank" rel="noopener" data-pub="1787688002000" data-views="18678" data-out="0.65" data-r50="" data-analysed="0">
@@ -9430,7 +9441,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:20</span>
   </div>
   <div class="t">I’m Growing $10,000 Worth of Organic Food This Fall</div>
-  <div class="meta">19K views · 2 months ago</div>
+  <div class="meta">19K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tTcT8IlnxZg" target="_blank" rel="noopener" data-pub="1787083236000" data-views="44009" data-out="1.52" data-r50="" data-analysed="0">
@@ -9440,7 +9451,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">49:00</span>
   </div>
   <div class="t">Are We Moving? More Kids, Burnout &amp; the Future of Our Farm</div>
-  <div class="meta">44K views · 2 months ago</div>
+  <div class="meta">44K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v3fQyQhfy8s" target="_blank" rel="noopener" data-pub="1786478419000" data-views="18446" data-out="0.55" data-r50="" data-analysed="0">
@@ -9450,7 +9461,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:46</span>
   </div>
   <div class="t">I Flew to Canada to Eat at One of the World&#39;s Most Sustainable Restaurants @TheMarketGardeners</div>
-  <div class="meta">18K views · 2 months ago</div>
+  <div class="meta">18K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a9Yzww0Wpo8" target="_blank" rel="noopener" data-pub="1785873623000" data-views="41407" data-out="1.72" data-r50="" data-analysed="0">
@@ -9460,7 +9471,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:20</span>
   </div>
   <div class="t">After 10 Years of Gardening, These Are the ONLY 10 Crops I’m Planting This Fall</div>
-  <div class="meta">41K views (28d) · 2 months ago</div>
+  <div class="meta">41K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GlcDhW1xWNo" target="_blank" rel="noopener" data-pub="1785268815000" data-views="23753" data-out="0.71" data-r50="" data-analysed="0">
@@ -9470,7 +9481,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:32</span>
   </div>
   <div class="t">We Spent a Week Preparing for This One Night</div>
-  <div class="meta">24K views · 3 months ago</div>
+  <div class="meta">24K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8lnrbtWNqXs" target="_blank" rel="noopener" data-pub="1784664016000" data-views="34411" data-out="1.22" data-r50="" data-analysed="0">
@@ -9480,7 +9491,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:01</span>
   </div>
   <div class="t">We Finally Said Yes… Now We Have to Figure It Out</div>
-  <div class="meta">34K views · 3 months ago</div>
+  <div class="meta">34K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6t1Vaf01SQw" target="_blank" rel="noopener" data-pub="1783454438000" data-views="49598" data-out="1.48" data-r50="" data-analysed="0">
@@ -9490,7 +9501,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:12</span>
   </div>
   <div class="t">This Is a Nightmare | A Hard Week on the Farm</div>
-  <div class="meta">50K views · 3 months ago</div>
+  <div class="meta">50K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NAvkgZ8Rt_A" target="_blank" rel="noopener" data-pub="1782244822000" data-views="17714" data-out="0.36" data-r50="" data-analysed="0">
@@ -9500,7 +9511,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:30</span>
   </div>
   <div class="t">How Much Food Can a Small Farm Produce in One Week?</div>
-  <div class="meta">18K views · 4 months ago</div>
+  <div class="meta">18K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=54Wszz1Snlw" target="_blank" rel="noopener" data-pub="1781640030000" data-views="49725" data-out="1.01" data-r50="" data-analysed="0">
@@ -9510,7 +9521,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:40</span>
   </div>
   <div class="t">The 10 Crops That Save Us The Most Money</div>
-  <div class="meta">50K views · 4 months ago</div>
+  <div class="meta">50K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SS7DaZrWi7k" target="_blank" rel="noopener" data-pub="1781035221000" data-views="48673" data-out="0.98" data-r50="" data-analysed="0">
@@ -9520,7 +9531,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:21</span>
   </div>
   <div class="t">We Never Planned For This... But Here We Are</div>
-  <div class="meta">49K views · 4 months ago</div>
+  <div class="meta">49K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RIhyxoo3Q2w" target="_blank" rel="noopener" data-pub="1779224419000" data-views="65908" data-out="1.18" data-r50="" data-analysed="0">
@@ -9530,7 +9541,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:32</span>
   </div>
   <div class="t">Ready to Quit Your Job? Start With a Backyard Garden</div>
-  <div class="meta">66K views · 5 months ago</div>
+  <div class="meta">66K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qcB8kRVPyBA" target="_blank" rel="noopener" data-pub="1773176463000" data-views="10815" data-out="1.24" data-r50="" data-analysed="0">
@@ -9540,7 +9551,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:37</span>
   </div>
   <div class="t">Best Crops to Grow in Early Spring | What I’m Planting Right Now</div>
-  <div class="meta">11K views · 7 months ago</div>
+  <div class="meta">11K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pbwxT6pmUeQ" target="_blank" rel="noopener" data-pub="1769119252000" data-views="8440" data-out="0.98" data-r50="" data-analysed="0">
@@ -9550,7 +9561,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:43</span>
   </div>
   <div class="t">If You Grow Anything This Year...Grow These!</div>
-  <div class="meta">8K views · 9 months ago</div>
+  <div class="meta">8K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RIyYk0fOCGo" target="_blank" rel="noopener" data-pub="1768341636000" data-views="5351" data-out="0.61" data-r50="" data-analysed="0">
@@ -9560,7 +9571,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:21</span>
   </div>
   <div class="t">What I’m Growing for our Health (Could These Change Yours Too?)</div>
-  <div class="meta">5K views · 9 months ago</div>
+  <div class="meta">5K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ALnisghbtQs" target="_blank" rel="noopener" data-pub="1767736818000" data-views="6164" data-out="0.71" data-r50="" data-analysed="0">
@@ -9570,7 +9581,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:06</span>
   </div>
   <div class="t">Our Gentle January Detox | Natural Approaches for the Whole Family</div>
-  <div class="meta">6K views · 9 months ago</div>
+  <div class="meta">6K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DpkPigF8beQ" target="_blank" rel="noopener" data-pub="1765922410000" data-views="11414" data-out="1.37" data-r50="" data-analysed="0">
@@ -9580,7 +9591,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:34</span>
   </div>
   <div class="t">We Don’t Buy This — We Make It Instead</div>
-  <div class="meta">11K views · 10 months ago</div>
+  <div class="meta">11K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uxAga3uK4Gg" target="_blank" rel="noopener" data-pub="1762718444000" data-views="8256" data-out="0.74" data-r50="" data-analysed="0">
@@ -9590,7 +9601,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:47</span>
   </div>
   <div class="t">What Does a Self-Sufficient Pantry Look Like?</div>
-  <div class="meta">8K views · 11 months ago</div>
+  <div class="meta">8K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nb1SlulOLyk" target="_blank" rel="noopener" data-pub="1762113639000" data-views="8681" data-out="0.76" data-r50="" data-analysed="0">
@@ -9600,7 +9611,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:51</span>
   </div>
   <div class="t">Harvesting the Crops That Feed Our Family All Winter</div>
-  <div class="meta">9K views · 0 years ago</div>
+  <div class="meta">9K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U99hCQ0NqN4" target="_blank" rel="noopener" data-pub="1761685248000" data-views="5351" data-out="0.47" data-r50="" data-analysed="0">
@@ -9950,7 +9961,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:45</span>
   </div>
   <div class="t">Our Simple &amp; Sweet Christmas Traditions</div>
-  <div class="meta">6K views · 1 year ago</div>
+  <div class="meta">6K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UbHC0GRa3u8" target="_blank" rel="noopener" data-pub="1731704431000" data-views="16586" data-out="2.12" data-r50="" data-analysed="0">
@@ -9960,7 +9971,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:26</span>
   </div>
   <div class="t">How to Thrive on a Single Income in Today’s Economy</div>
-  <div class="meta">17K views · 1 year ago</div>
+  <div class="meta">17K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6ztPeKfzpMM" target="_blank" rel="noopener" data-pub="1731101401000" data-views="8680" data-out="0.89" data-r50="" data-analysed="0">
@@ -9970,7 +9981,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:51</span>
   </div>
   <div class="t">A Cozy Autumn Day Baking From Scratch</div>
-  <div class="meta">9K views · 1 year ago</div>
+  <div class="meta">9K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eT2HjKpFtTk" target="_blank" rel="noopener" data-pub="1730493005000" data-views="11586" data-out="1.39" data-r50="" data-analysed="0">
@@ -9980,7 +9991,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:56</span>
   </div>
   <div class="t">10 THINGS YOU WON&#39;T SEE OUR FAMILY DOING</div>
-  <div class="meta">12K views · 1 year ago</div>
+  <div class="meta">12K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aM-NN9Cb0H0" target="_blank" rel="noopener" data-pub="1729886400000" data-views="17611" data-out="1.74" data-r50="" data-analysed="0">
@@ -10360,7 +10371,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:51</span>
   </div>
   <div class="t">How To Season Your Cast Iron | The Easy Way</div>
-  <div class="meta">19K views · 2 years ago</div>
+  <div class="meta">19K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0d5Wvjcoy-g" target="_blank" rel="noopener" data-pub="1699894979000" data-views="10311" data-out="0.84" data-r50="" data-analysed="0">
@@ -10370,7 +10381,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:09</span>
   </div>
   <div class="t">The BEST Present EVER | Cowboy Fire Pit</div>
-  <div class="meta">10K views · 2 years ago</div>
+  <div class="meta">10K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GLOABtSM2_g" target="_blank" rel="noopener" data-pub="1699473221000" data-views="6134" data-out="0.5" data-r50="" data-analysed="0">
@@ -10380,7 +10391,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:04</span>
   </div>
   <div class="t">Open Fire Focaccia | We Missed YOU!</div>
-  <div class="meta">6K views · 2 years ago</div>
+  <div class="meta">6K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mhtkm9LIRH0" target="_blank" rel="noopener" data-pub="1698080434000" data-views="12109" data-out="1.33" data-r50="" data-analysed="0">
@@ -10990,7 +11001,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:37</span>
   </div>
   <div class="t">I can&#39;t believe THIS happened! A Rookie Mistake</div>
-  <div class="meta">14K views · 3 years ago</div>
+  <div class="meta">14K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jpRJjC5klOI" target="_blank" rel="noopener" data-pub="1669306257000" data-views="12573" data-out="0.93" data-r50="" data-analysed="0">
@@ -11000,7 +11011,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:49</span>
   </div>
   <div class="t">The Value of the Homemaker</div>
-  <div class="meta">13K views · 3 years ago</div>
+  <div class="meta">13K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fZ_vewm9xUg" target="_blank" rel="noopener" data-pub="1668801613000" data-views="10322" data-out="0.76" data-r50="" data-analysed="0">
@@ -11010,7 +11021,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:33</span>
   </div>
   <div class="t">Holiday Traditions on the Homestead / Cooking Farm to Table</div>
-  <div class="meta">10K views · 3 years ago</div>
+  <div class="meta">10K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=48AZzhgDXpY" target="_blank" rel="noopener" data-pub="1668628801000" data-views="21990" data-out="1.85" data-r50="" data-analysed="0">
@@ -11020,7 +11031,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:58</span>
   </div>
   <div class="t">Holiday Thrift Shop Haul + TIPS for shopping Secondhand</div>
-  <div class="meta">22K views · 3 years ago</div>
+  <div class="meta">22K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=f7sHkP9rqWc" target="_blank" rel="noopener" data-pub="1668456015000" data-views="11210" data-out="0.97" data-r50="" data-analysed="0">
@@ -11030,7 +11041,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:49</span>
   </div>
   <div class="t">How to Intentionally provide FOOD for your Family!</div>
-  <div class="meta">11K views · 3 years ago</div>
+  <div class="meta">11K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=M1m-gRf0JjA" target="_blank" rel="noopener" data-pub="1668024376000" data-views="21574" data-out="2.11" data-r50="" data-analysed="0">
@@ -11040,7 +11051,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:14</span>
   </div>
   <div class="t">Easy Sourdough For Beginners! VLOG</div>
-  <div class="meta">22K views · 3 years ago</div>
+  <div class="meta">22K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0bA9LXSk8Xk" target="_blank" rel="noopener" data-pub="1667851200000" data-views="10162" data-out="0.98" data-r50="" data-analysed="0">
@@ -11050,7 +11061,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:24</span>
   </div>
   <div class="t">How we are Increasing Sustainability on our Farm! VLOG</div>
-  <div class="meta">10K views · 3 years ago</div>
+  <div class="meta">10K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ajqEG6zURk8" target="_blank" rel="noopener" data-pub="1667588401000" data-views="7131" data-out="0.69" data-r50="" data-analysed="0">
@@ -11060,7 +11071,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:41</span>
   </div>
   <div class="t">Harvesting Winter Squash + Dealing with DISEASED Plants</div>
-  <div class="meta">7K views · 3 years ago</div>
+  <div class="meta">7K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5eySi9kIi6w" target="_blank" rel="noopener" data-pub="1667244551000" data-views="10133" data-out="0.98" data-r50="" data-analysed="0">
@@ -11070,7 +11081,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:28</span>
   </div>
   <div class="t">Homemade Chicken Stock (Cooking on this Rainy Autumn Day) VLOG</div>
-  <div class="meta">10K views · 3 years ago</div>
+  <div class="meta">10K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_DHAFyziUWY" target="_blank" rel="noopener" data-pub="1666983631000" data-views="5860" data-out="0.54" data-r50="" data-analysed="0">
@@ -12330,7 +12341,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:39</span>
   </div>
   <div class="t">Morning after Thanksgiving (FARM VLOG)</div>
-  <div class="meta">10K views · 4 years ago</div>
+  <div class="meta">10K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pVN7QbX0QaY" target="_blank" rel="noopener" data-pub="1637775010000" data-views="8112" data-out="0.67" data-r50="" data-analysed="0">
@@ -12340,7 +12351,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:50</span>
   </div>
   <div class="t">Greentalk Review + TIPS &amp; ADVICE to success! VLOG</div>
-  <div class="meta">8K views · 4 years ago</div>
+  <div class="meta">8K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1xuWF2T0hns" target="_blank" rel="noopener" data-pub="1637343001000" data-views="12713" data-out="1.19" data-r50="" data-analysed="0">
@@ -12350,7 +12361,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:11</span>
   </div>
   <div class="t">Discussing herbs + some advice! VLOG</div>
-  <div class="meta">13K views · 4 years ago</div>
+  <div class="meta">13K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a5yLDiOeWbk" target="_blank" rel="noopener" data-pub="1637001774000" data-views="10808" data-out="0.98" data-r50="" data-analysed="0">
@@ -12360,7 +12371,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:02</span>
   </div>
   <div class="t">Set your REMINDERS! Our BIGGEST Launch Yet! VLOG</div>
-  <div class="meta">11K views · 4 years ago</div>
+  <div class="meta">11K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=z2-y3zAiSy8" target="_blank" rel="noopener" data-pub="1636565403000" data-views="9633" data-out="0.79" data-r50="" data-analysed="0">
@@ -12370,7 +12381,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:24</span>
   </div>
   <div class="t">What MY Crop Plan looks like! VLOG|Whispering Willow Farm</div>
-  <div class="meta">10K views · 4 years ago</div>
+  <div class="meta">10K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uZ1nJjtCXdA" target="_blank" rel="noopener" data-pub="1636392605000" data-views="10471" data-out="0.86" data-r50="" data-analysed="0">
@@ -12380,7 +12391,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:59</span>
   </div>
   <div class="t">Our FIRST Frost + Drying Flowers! VLOG</div>
-  <div class="meta">10K views · 4 years ago</div>
+  <div class="meta">10K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VJC-z0H3BfU" target="_blank" rel="noopener" data-pub="1636129802000" data-views="23690" data-out="1.99" data-r50="" data-analysed="0">
@@ -12390,7 +12401,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:42</span>
   </div>
   <div class="t">We harvested 92lbs of GINGER! (Now YOU can have a taste of it) VLOG</div>
-  <div class="meta">24K views · 4 years ago</div>
+  <div class="meta">24K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BTSJQLM4bx4" target="_blank" rel="noopener" data-pub="1635781500000" data-views="7323" data-out="0.56" data-r50="" data-analysed="0">
@@ -12400,7 +12411,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:14</span>
   </div>
   <div class="t">WE LAUNCHED A FLOWER Course |VLOG|Whispering Willow Farm</div>
-  <div class="meta">7K views · 4 years ago</div>
+  <div class="meta">7K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Oc1351kh7es" target="_blank" rel="noopener" data-pub="1635525001000" data-views="13588" data-out="1.04" data-r50="" data-analysed="0">
@@ -13660,7 +13671,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:48</span>
   </div>
   <div class="t">Nate says &quot;they are too plump to hump&quot; + Rabbit Expansion| VLOG</div>
-  <div class="meta">4K views · 5 years ago</div>
+  <div class="meta">4K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eSu2g7Xo3U0" target="_blank" rel="noopener" data-pub="1605549605000" data-views="4648" data-out="0.76" data-r50="" data-analysed="0">
@@ -13670,7 +13681,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:12</span>
   </div>
   <div class="t">SWAP REGISTRATION CLOSED  (Whispering Willow Farm Seed Swap) VLOG</div>
-  <div class="meta">5K views · 5 years ago</div>
+  <div class="meta">5K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KRqfuyiKlVQ" target="_blank" rel="noopener" data-pub="1605290403000" data-views="29212" data-out="5.21" data-r50="" data-analysed="0">
@@ -13680,7 +13691,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:08</span>
   </div>
   <div class="t">Making Rabbit Compost Tea (+ benefits of this GOLD manure) VLOG</div>
-  <div class="meta">29K views · 5 years ago</div>
+  <div class="meta">29K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QGAdKjTDurU" target="_blank" rel="noopener" data-pub="1605117604000" data-views="5038" data-out="0.82" data-r50="" data-analysed="0">
@@ -13690,7 +13701,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:35</span>
   </div>
   <div class="t">Home Sweet Home (Rabbit Update + Kohlrabi Harvest/VLOG</div>
-  <div class="meta">5K views · 5 years ago</div>
+  <div class="meta">5K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8IPRu4ANwZQ" target="_blank" rel="noopener" data-pub="1604942042000" data-views="9106" data-out="1.62" data-r50="" data-analysed="0">
@@ -13700,7 +13711,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:23</span>
   </div>
   <div class="t">Nurturing Friendships &amp; Planting a Garden in the Suburbs (Quick trip to California) VLOG</div>
-  <div class="meta">9K views · 5 years ago</div>
+  <div class="meta">9K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZJC24yo2kdc" target="_blank" rel="noopener" data-pub="1604685606000" data-views="5152" data-out="0.91" data-r50="" data-analysed="0">
@@ -13710,7 +13721,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:17</span>
   </div>
   <div class="t">Quick garden tour (getting ready to go out of town) VLOG</div>
-  <div class="meta">5K views · 5 years ago</div>
+  <div class="meta">5K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=56clWEZzOGc" target="_blank" rel="noopener" data-pub="1604502000000" data-views="6240" data-out="0.96" data-r50="" data-analysed="0">
@@ -13720,7 +13731,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:20</span>
   </div>
   <div class="t">Helpful Tips for Ordering Seeds + being Budget Friendly |VLOG</div>
-  <div class="meta">6K views · 5 years ago</div>
+  <div class="meta">6K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-eU1Dq8u7FU" target="_blank" rel="noopener" data-pub="1604333272000" data-views="4341" data-out="0.61" data-r50="" data-analysed="0">
@@ -13730,7 +13741,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:17</span>
   </div>
   <div class="t">Making Memories + the STEAL of the Century |VLOG</div>
-  <div class="meta">4K views · 5 years ago</div>
+  <div class="meta">4K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VMXGd4c_YSc" target="_blank" rel="noopener" data-pub="1604075843000" data-views="27495" data-out="3.89" data-r50="" data-analysed="0">
@@ -14036,7 +14047,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

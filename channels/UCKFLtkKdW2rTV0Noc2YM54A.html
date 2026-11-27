@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1392,7 +1403,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">19:55</span>
   </div>
   <div class="t">#7 The mom’s attic project [and the last holes 🕺]</div>
-  <div class="meta">186K views · 3 years ago</div>
+  <div class="meta">186K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9CcLu7QAGcs" target="_blank" rel="noopener" data-pub="1668712271000" data-views="203757" data-out="0.76" data-r50="" data-analysed="0">
@@ -1402,7 +1413,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">13:28</span>
   </div>
   <div class="t">#6 The point of no return [three big windows]</div>
-  <div class="meta">204K views · 3 years ago</div>
+  <div class="meta">204K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dRzrTTUlbk0" target="_blank" rel="noopener" data-pub="1667848528000" data-views="264700" data-out="1.05" data-r50="" data-analysed="0">
@@ -1412,7 +1423,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">14:02</span>
   </div>
   <div class="t">#5 Getting ready for winter &amp; facing our fears</div>
-  <div class="meta">265K views · 3 years ago</div>
+  <div class="meta">265K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OixL_dflk1k" target="_blank" rel="noopener" data-pub="1666635061000" data-views="229345" data-out="0.85" data-r50="" data-analysed="0">
@@ -1752,7 +1763,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">15:52</span>
   </div>
   <div class="t">A wild week in Utah (not so solo)</div>
-  <div class="meta">94K views · 4 years ago</div>
+  <div class="meta">94K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ot2MHV0QbhE" target="_blank" rel="noopener" data-pub="1637088000000" data-views="130767" data-out="1.27" data-r50="" data-analysed="0">
@@ -1762,7 +1773,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">16:55</span>
   </div>
   <div class="t">What am I getting myself into 🌝 (van life with a ~goal)</div>
-  <div class="meta">131K views · 4 years ago</div>
+  <div class="meta">131K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uTBU5Mjimms" target="_blank" rel="noopener" data-pub="1635089405000" data-views="1422880" data-out="13.84" data-r50="" data-analysed="0">
@@ -1842,7 +1853,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:55</span>
   </div>
   <div class="t">#7 The mom’s attic project [and the last holes 🕺]</div>
-  <div class="meta">186K views · 3 years ago</div>
+  <div class="meta">186K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9CcLu7QAGcs" target="_blank" rel="noopener" data-pub="1668712271000" data-views="203757" data-out="0.76" data-r50="" data-analysed="0">
@@ -1852,7 +1863,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:28</span>
   </div>
   <div class="t">#6 The point of no return [three big windows]</div>
-  <div class="meta">204K views · 3 years ago</div>
+  <div class="meta">204K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OixL_dflk1k" target="_blank" rel="noopener" data-pub="1666635061000" data-views="229345" data-out="0.85" data-r50="" data-analysed="0">
@@ -2090,7 +2101,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:55</span>
   </div>
   <div class="t">What am I getting myself into 🌝 (van life with a ~goal)</div>
-  <div class="meta">131K views · 4 years ago</div>
+  <div class="meta">131K views · 5 years ago</div>
   
 </a></div>
 </details>
@@ -2120,7 +2131,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:02</span>
   </div>
   <div class="t">#5 Getting ready for winter &amp; facing our fears</div>
-  <div class="meta">265K views · 3 years ago</div>
+  <div class="meta">265K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vn9UV9aKpbY" target="_blank" rel="noopener" data-pub="1663003280000" data-views="274344" data-out="1.15" data-r50="" data-analysed="0">
@@ -2280,7 +2291,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:52</span>
   </div>
   <div class="t">A wild week in Utah (not so solo)</div>
-  <div class="meta">94K views · 4 years ago</div>
+  <div class="meta">94K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uTBU5Mjimms" target="_blank" rel="noopener" data-pub="1635089405000" data-views="1422880" data-out="13.84" data-r50="" data-analysed="0">
@@ -2315,7 +2326,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

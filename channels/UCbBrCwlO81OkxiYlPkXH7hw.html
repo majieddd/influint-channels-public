@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1525,7 +1536,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:05</span>
   </div>
   <div class="t">House Hunting in New England</div>
-  <div class="meta">18K views · 5 days ago</div>
+  <div class="meta">18K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=byDJqb9PyWc" target="_blank" rel="noopener" data-pub="1792193428000" data-views="11125" data-out="0.48" data-r50="" data-analysed="0">
@@ -1535,7 +1546,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:19</span>
   </div>
   <div class="t">Spend Cozy Fall Days with me in New England 🥣📚🍂</div>
-  <div class="meta">11K views · 12 days ago</div>
+  <div class="meta">11K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_xIsCsgPNgQ" target="_blank" rel="noopener" data-pub="1791588602000" data-views="9877" data-out="0.43" data-r50="" data-analysed="0">
@@ -1545,7 +1556,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:59</span>
   </div>
   <div class="t">I Found the Most Autumnal Place in the World 🍁🍂</div>
-  <div class="meta">10K views · 19 days ago</div>
+  <div class="meta">10K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AYnrh6wB9uU" target="_blank" rel="noopener" data-pub="1790983802000" data-views="14833" data-out="0.65" data-r50="" data-analysed="0">
@@ -1555,7 +1566,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:35</span>
   </div>
   <div class="t">Driving to the Most Autumnal Place in the World 🍁🍂</div>
-  <div class="meta">15K views (28d) · 26 days ago</div>
+  <div class="meta">15K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yCwY1Exa-ps" target="_blank" rel="noopener" data-pub="1789774229000" data-views="48549" data-out="3.27" data-r50="" data-analysed="0">
@@ -1565,7 +1576,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:01</span>
   </div>
   <div class="t">Cozy Fall Baking in a Cabin 🥣🍁</div>
-  <div class="meta">49K views (28d) · 1 month ago</div>
+  <div class="meta">49K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NoWNfnEVESw" target="_blank" rel="noopener" data-pub="1789169439000" data-views="85186" data-out="4.75" data-r50="" data-analysed="0">
@@ -1575,7 +1586,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:52</span>
   </div>
   <div class="t">Life in a Remote Cabin in the Woods</div>
-  <div class="meta">85K views (28d) · 1 month ago</div>
+  <div class="meta">85K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7b4SayqMWRo" target="_blank" rel="noopener" data-pub="1788564639000" data-views="29913" data-out="1.73" data-r50="" data-analysed="0">
@@ -1585,7 +1596,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:27</span>
   </div>
   <div class="t">Creating an Autumnal Wonderland in my Tiny Home 🏡🍂</div>
-  <div class="meta">30K views (28d) · 1 month ago</div>
+  <div class="meta">30K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Nn-ZT1LtZ8M" target="_blank" rel="noopener" data-pub="1787959829000" data-views="26756" data-out="1.53" data-r50="" data-analysed="0">
@@ -1595,7 +1606,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">55:34</span>
   </div>
   <div class="t">Preparing for Fall 📚🍁 Autumn Starter Pack, Cozy YouTubers to Watch, and Nostalgia 📀🍿</div>
-  <div class="meta">27K views (28d) · 2 months ago</div>
+  <div class="meta">27K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xa_KZf8Z26A" target="_blank" rel="noopener" data-pub="1787355023000" data-views="14819" data-out="0.5" data-r50="" data-analysed="0">
@@ -1605,7 +1616,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:15</span>
   </div>
   <div class="t">Early Autumn Day in the Life Living in a Van 🍂</div>
-  <div class="meta">15K views · 2 months ago</div>
+  <div class="meta">15K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=s_1liFQ5i4c" target="_blank" rel="noopener" data-pub="1786750213000" data-views="21643" data-out="1.01" data-r50="" data-analysed="0">
@@ -1615,7 +1626,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:33</span>
   </div>
   <div class="t">Van Life Sucks When You’re Broke</div>
-  <div class="meta">22K views · 2 months ago</div>
+  <div class="meta">22K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CbPdAtVJKW0" target="_blank" rel="noopener" data-pub="1786145408000" data-views="12184" data-out="0.73" data-r50="" data-analysed="0">
@@ -1625,7 +1636,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:22</span>
   </div>
   <div class="t">I Could Live Here</div>
-  <div class="meta">12K views (28d) · 2 months ago</div>
+  <div class="meta">12K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OwWU6Ay3-0I" target="_blank" rel="noopener" data-pub="1785548549000" data-views="10715" data-out="0.66" data-r50="" data-analysed="0">
@@ -1635,7 +1646,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:16</span>
   </div>
   <div class="t">The Most Beautiful Hot Springs in Alaska</div>
-  <div class="meta">11K views (28d) · 2 months ago</div>
+  <div class="meta">11K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m00KmHmmJXY" target="_blank" rel="noopener" data-pub="1784935823000" data-views="123395" data-out="9.71" data-r50="" data-analysed="0">
@@ -1645,7 +1656,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:45</span>
   </div>
   <div class="t">Slow Living in a Tiny Home in Alaska</div>
-  <div class="meta">123K views · 3 months ago</div>
+  <div class="meta">123K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jqXirMtqc3Y" target="_blank" rel="noopener" data-pub="1783726222000" data-views="14664" data-out="1.15" data-r50="" data-analysed="0">
@@ -1655,7 +1666,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:07</span>
   </div>
   <div class="t">The Reality of Being a Female Van Lifer</div>
-  <div class="meta">15K views · 3 months ago</div>
+  <div class="meta">15K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_i1UN7iIGeA" target="_blank" rel="noopener" data-pub="1783121431000" data-views="10216" data-out="0.73" data-r50="" data-analysed="0">
@@ -1665,7 +1676,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:43</span>
   </div>
   <div class="t">Driving to the Biggest State in America</div>
-  <div class="meta">10K views · 3 months ago</div>
+  <div class="meta">10K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EcZcfoP1ol4" target="_blank" rel="noopener" data-pub="1782516637000" data-views="11572" data-out="0.66" data-r50="" data-analysed="0">
@@ -1675,7 +1686,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:57</span>
   </div>
   <div class="t">Wild Van Life in the Mid-Western Mountains</div>
-  <div class="meta">12K views · 4 months ago</div>
+  <div class="meta">12K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=h97WxpTHafM" target="_blank" rel="noopener" data-pub="1781911830000" data-views="10196" data-out="0.58" data-r50="" data-analysed="0">
@@ -1685,7 +1696,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:28</span>
   </div>
   <div class="t">Cozy Van Life by the Canadian Sea</div>
-  <div class="meta">10K views · 4 months ago</div>
+  <div class="meta">10K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zSj65qUHnSU" target="_blank" rel="noopener" data-pub="1781307009000" data-views="81923" data-out="5.75" data-r50="" data-analysed="0">
@@ -1695,7 +1706,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:47</span>
   </div>
   <div class="t">Looking for a Cheap Cottage in the Canadian Woods</div>
-  <div class="meta">82K views · 4 months ago</div>
+  <div class="meta">82K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fXTODbkV_Sw" target="_blank" rel="noopener" data-pub="1780702203000" data-views="20500" data-out="1.42" data-r50="" data-analysed="0">
@@ -1705,7 +1716,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:17</span>
   </div>
   <div class="t">Peaceful Days Living in a Van in Canada</div>
-  <div class="meta">21K views · 4 months ago</div>
+  <div class="meta">21K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Mn4KPThB3Vc" target="_blank" rel="noopener" data-pub="1780097423000" data-views="13841" data-out="0.75" data-r50="" data-analysed="0">
@@ -1715,7 +1726,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:33</span>
   </div>
   <div class="t">An Anne of Green Gables Inspired Summer in Canada</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UPjlxWw4CZs" target="_blank" rel="noopener" data-pub="1779492625000" data-views="25192" data-out="1.37" data-r50="" data-analysed="0">
@@ -1725,7 +1736,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:19</span>
   </div>
   <div class="t">Running Away to Canada</div>
-  <div class="meta">25K views · 5 months ago</div>
+  <div class="meta">25K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=p7c2HcgDE7k" target="_blank" rel="noopener" data-pub="1778887829000" data-views="98407" data-out="5.36" data-r50="" data-analysed="0">
@@ -1735,7 +1746,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:02</span>
   </div>
   <div class="t">Saying Goodbye to the Tiny House</div>
-  <div class="meta">98K views · 5 months ago</div>
+  <div class="meta">98K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AeemSsk33rY" target="_blank" rel="noopener" data-pub="1778283005000" data-views="15102" data-out="0.66" data-r50="" data-analysed="0">
@@ -1745,7 +1756,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:29</span>
   </div>
   <div class="t">Buying Land for the Tiny House, Starting a Family, and Future Planning</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DXWR6MxHtvE" target="_blank" rel="noopener" data-pub="1777678203000" data-views="16233" data-out="0.71" data-r50="" data-analysed="0">
@@ -1765,7 +1776,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:26</span>
   </div>
   <div class="t">It&#39;s Finally Happening...</div>
-  <div class="meta">31K views · 6 months ago</div>
+  <div class="meta">31K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y9AEt_2Rkzc" target="_blank" rel="noopener" data-pub="1775863827000" data-views="19101" data-out="0.77" data-r50="" data-analysed="0">
@@ -1775,7 +1786,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:10</span>
   </div>
   <div class="t">How We Make Money Living in a Tiny House</div>
-  <div class="meta">19K views · 6 months ago</div>
+  <div class="meta">19K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wt9MRAxJBlY" target="_blank" rel="noopener" data-pub="1775259011000" data-views="30080" data-out="1.55" data-r50="" data-analysed="0">
@@ -1785,7 +1796,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:33</span>
   </div>
   <div class="t">Life in the Smallest Tiny House</div>
-  <div class="meta">30K views · 6 months ago</div>
+  <div class="meta">30K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZR0AoK3FnHs" target="_blank" rel="noopener" data-pub="1774654200000" data-views="11478" data-out="0.46" data-r50="" data-analysed="0">
@@ -1795,7 +1806,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:23</span>
   </div>
   <div class="t">Building our Dream Fairytale Van</div>
-  <div class="meta">11K views · 7 months ago</div>
+  <div class="meta">11K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XCh588TQEOw" target="_blank" rel="noopener" data-pub="1774049410000" data-views="35953" data-out="2.28" data-r50="" data-analysed="0">
@@ -1805,7 +1816,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:55</span>
   </div>
   <div class="t">How We Keep Up with Two Homes</div>
-  <div class="meta">36K views · 7 months ago</div>
+  <div class="meta">36K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JNdE91_XmB4" target="_blank" rel="noopener" data-pub="1773444615000" data-views="470848" data-out="29.89" data-r50="" data-analysed="0">
@@ -1815,7 +1826,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:10</span>
   </div>
   <div class="t">They Lost their Home so they Built a New One</div>
-  <div class="meta">471K views · 7 months ago</div>
+  <div class="meta">471K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e5A_nZNBV7Y" target="_blank" rel="noopener" data-pub="1772843429000" data-views="19722" data-out="1.62" data-r50="" data-analysed="0">
@@ -1825,7 +1836,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:35</span>
   </div>
   <div class="t">Returning to the Tiny House</div>
-  <div class="meta">20K views · 7 months ago</div>
+  <div class="meta">20K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j55siHckKQo" target="_blank" rel="noopener" data-pub="1772238644000" data-views="7179" data-out="0.45" data-r50="" data-analysed="0">
@@ -1835,7 +1846,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:04</span>
   </div>
   <div class="t">The End of Winter Van Life</div>
-  <div class="meta">7K views · 8 months ago</div>
+  <div class="meta">7K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JE0KOaHx54c" target="_blank" rel="noopener" data-pub="1771633830000" data-views="11973" data-out="0.49" data-r50="" data-analysed="0">
@@ -1845,7 +1856,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:41</span>
   </div>
   <div class="t">The Van Got Stuck in the Mountains</div>
-  <div class="meta">12K views · 8 months ago</div>
+  <div class="meta">12K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HMJ-7MH0N9M" target="_blank" rel="noopener" data-pub="1771029017000" data-views="12402" data-out="0.5" data-r50="" data-analysed="0">
@@ -1855,7 +1866,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:53</span>
   </div>
   <div class="t">Van Camping in the Appalachian Mountains</div>
-  <div class="meta">12K views · 8 months ago</div>
+  <div class="meta">12K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=W0Wnr2227Pg" target="_blank" rel="noopener" data-pub="1770424234000" data-views="11905" data-out="0.69" data-r50="" data-analysed="0">
@@ -1865,7 +1876,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:07</span>
   </div>
   <div class="t">Escaping the Cold in our Cabin on Wheels</div>
-  <div class="meta">12K views · 8 months ago</div>
+  <div class="meta">12K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lGHrZsJ9Kyo" target="_blank" rel="noopener" data-pub="1769819450000" data-views="29417" data-out="2.17" data-r50="" data-analysed="0">
@@ -1875,7 +1886,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:02</span>
   </div>
   <div class="t">Leaving the Tiny House after a Major Snow and Ice Storm </div>
-  <div class="meta">29K views · 9 months ago</div>
+  <div class="meta">29K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ynzGnyXRKQc" target="_blank" rel="noopener" data-pub="1769214653000" data-views="208223" data-out="15.36" data-r50="" data-analysed="0">
@@ -1885,7 +1896,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:24</span>
   </div>
   <div class="t">Preparing for a Snow Storm at the Tiny House</div>
-  <div class="meta">208K views · 9 months ago</div>
+  <div class="meta">208K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aYpxIdqg31A" target="_blank" rel="noopener" data-pub="1768609801000" data-views="41488" data-out="1.88" data-r50="" data-analysed="0">
@@ -1895,7 +1906,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:02</span>
   </div>
   <div class="t">VAN TOUR: Fairytale Cottage on Wheels</div>
-  <div class="meta">41K views · 9 months ago</div>
+  <div class="meta">41K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l9wOC0zJ0WY" target="_blank" rel="noopener" data-pub="1768005059000" data-views="14716" data-out="0.42" data-r50="" data-analysed="0">
@@ -1905,7 +1916,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:16</span>
   </div>
   <div class="t">Winter Van Life in the Cold New England Mountains</div>
-  <div class="meta">15K views · 9 months ago</div>
+  <div class="meta">15K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Kq5FHj9vRdA" target="_blank" rel="noopener" data-pub="1766795432000" data-views="44294" data-out="1.86" data-r50="" data-analysed="0">
@@ -1915,7 +1926,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:16:44</span>
   </div>
   <div class="t">Whimsical Cozy Van Build | Start to Finish Timelapse 🚐</div>
-  <div class="meta">44K views · 10 months ago</div>
+  <div class="meta">44K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ecAZaoo5Nh8" target="_blank" rel="noopener" data-pub="1766190651000" data-views="49562" data-out="2.88" data-r50="" data-analysed="0">
@@ -1925,7 +1936,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:36</span>
   </div>
   <div class="t">Moving into the Van During a Snow Storm</div>
-  <div class="meta">50K views · 10 months ago</div>
+  <div class="meta">50K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Vusj6iThHXE" target="_blank" rel="noopener" data-pub="1765585825000" data-views="12315" data-out="0.71" data-r50="" data-analysed="0">
@@ -1935,7 +1946,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:56</span>
   </div>
   <div class="t">Decorating the Tiny House for Christmas 🎄🌟</div>
-  <div class="meta">12K views · 10 months ago</div>
+  <div class="meta">12K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Nri-yCKW3XQ" target="_blank" rel="noopener" data-pub="1764981034000" data-views="6865" data-out="0.44" data-r50="" data-analysed="0">
@@ -1945,7 +1956,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:11</span>
   </div>
   <div class="t">Hello December 🎄✨Christmas Decorating, Winter Recipes, and Cozy Movies</div>
-  <div class="meta">7K views · 10 months ago</div>
+  <div class="meta">7K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KWC6f7Re1S0" target="_blank" rel="noopener" data-pub="1763771430000" data-views="18318" data-out="1.23" data-r50="" data-analysed="0">
@@ -1955,7 +1966,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:39</span>
   </div>
   <div class="t">How Much is it to Live in Our Tiny House? | Build and Monthly Expenses</div>
-  <div class="meta">18K views · 11 months ago</div>
+  <div class="meta">18K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pHfX5hxfNRQ" target="_blank" rel="noopener" data-pub="1763166643000" data-views="16147" data-out="1.25" data-r50="" data-analysed="0">
@@ -1965,7 +1976,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:57</span>
   </div>
   <div class="t">Winter is Coming Early at the Tiny House</div>
-  <div class="meta">16K views · 11 months ago</div>
+  <div class="meta">16K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=An9GqXxwg-8" target="_blank" rel="noopener" data-pub="1762561816000" data-views="13605" data-out="0.96" data-r50="" data-analysed="0">
@@ -1975,7 +1986,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:29</span>
   </div>
   <div class="t">Cozy Fall Cooking in a Tiny House 🍂 ASMR Homemade Fall Recipes with a Non-Traditional Oven </div>
-  <div class="meta">14K views · 11 months ago</div>
+  <div class="meta">14K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HiPiii1JI2w" target="_blank" rel="noopener" data-pub="1761953404000" data-views="8488" data-out="0.57" data-r50="" data-analysed="0">
@@ -1985,7 +1996,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:27</span>
   </div>
   <div class="t">Creating a GREAT Nostalgic Charlie Brown Inspired Halloween 🎃</div>
-  <div class="meta">8K views · 0 years ago</div>
+  <div class="meta">8K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=B7VGHxhMG68" target="_blank" rel="noopener" data-pub="1761348603000" data-views="36448" data-out="2.45" data-r50="" data-analysed="0">
@@ -2405,7 +2416,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:04</span>
   </div>
   <div class="t">Cozy Cottagecore Baking in My Van | 30+ Minute ASMR Compilation</div>
-  <div class="meta">16K views · 1 year ago</div>
+  <div class="meta">16K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tzrEs5CgnNI" target="_blank" rel="noopener" data-pub="1731717030000" data-views="22518" data-out="4.26" data-r50="" data-analysed="0">
@@ -2415,7 +2426,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:08</span>
   </div>
   <div class="t">Facing Depression Living in a Van</div>
-  <div class="meta">23K views · 1 year ago</div>
+  <div class="meta">23K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9YpPkkCdVro" target="_blank" rel="noopener" data-pub="1731112207000" data-views="5835" data-out="1.27" data-r50="" data-analysed="0">
@@ -2425,7 +2436,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:15</span>
   </div>
   <div class="t">Van Life Evening Routine 🌙</div>
-  <div class="meta">6K views · 1 year ago</div>
+  <div class="meta">6K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FbCZHpdUXzU" target="_blank" rel="noopener" data-pub="1730408410000" data-views="837" data-out="0.16" data-r50="" data-analysed="0">
@@ -2435,7 +2446,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:38</span>
   </div>
   <div class="t">Making &quot;The Raven&quot; Costume for HALLOWEEN</div>
-  <div class="meta">837 views · 1 year ago</div>
+  <div class="meta">837 views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YSeZp0VKkZA" target="_blank" rel="noopener" data-pub="1729899010000" data-views="4378" data-out="0.41" data-r50="" data-analysed="0">
@@ -2595,7 +2606,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:43</span>
   </div>
   <div class="t">We Spent Thanksgiving at a National Park in our Van</div>
-  <div class="meta">2K views · 2 years ago</div>
+  <div class="meta">2K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mSoA6pR-3xo" target="_blank" rel="noopener" data-pub="1700429517000" data-views="1732" data-out="0.49" data-r50="" data-analysed="0">
@@ -2605,7 +2616,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:31</span>
   </div>
   <div class="t">A Wes Anderson Inspired Short Film</div>
-  <div class="meta">2K views · 2 years ago</div>
+  <div class="meta">2K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nV7hEeySJl4" target="_blank" rel="noopener" data-pub="1687359637000" data-views="7320" data-out="3.52" data-r50="" data-analysed="0">
@@ -2727,7 +2738,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:02</span>
   </div>
   <div class="t">VAN TOUR: Fairytale Cottage on Wheels</div>
-  <div class="meta">41K views · 9 months ago</div>
+  <div class="meta">41K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Kq5FHj9vRdA" target="_blank" rel="noopener" data-pub="1766795432000" data-views="44294" data-out="1.86" data-r50="" data-analysed="0">
@@ -2737,7 +2748,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:16:44</span>
   </div>
   <div class="t">Whimsical Cozy Van Build | Start to Finish Timelapse 🚐</div>
-  <div class="meta">44K views · 10 months ago</div>
+  <div class="meta">44K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Jg4c6MfAjwc" target="_blank" rel="noopener" data-pub="1726875012000" data-views="29071" data-out="8.83" data-r50="" data-analysed="0">
@@ -2789,7 +2800,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:10</span>
   </div>
   <div class="t">How We Make Money Living in a Tiny House</div>
-  <div class="meta">19K views · 6 months ago</div>
+  <div class="meta">19K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wt9MRAxJBlY" target="_blank" rel="noopener" data-pub="1775259011000" data-views="30080" data-out="1.55" data-r50="" data-analysed="0">
@@ -2799,7 +2810,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:33</span>
   </div>
   <div class="t">Life in the Smallest Tiny House</div>
-  <div class="meta">30K views · 6 months ago</div>
+  <div class="meta">30K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XCh588TQEOw" target="_blank" rel="noopener" data-pub="1774049410000" data-views="35953" data-out="2.28" data-r50="" data-analysed="0">
@@ -2809,7 +2820,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:55</span>
   </div>
   <div class="t">How We Keep Up with Two Homes</div>
-  <div class="meta">36K views · 7 months ago</div>
+  <div class="meta">36K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KWC6f7Re1S0" target="_blank" rel="noopener" data-pub="1763771430000" data-views="18318" data-out="1.23" data-r50="" data-analysed="0">
@@ -2819,7 +2830,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:39</span>
   </div>
   <div class="t">How Much is it to Live in Our Tiny House? | Build and Monthly Expenses</div>
-  <div class="meta">18K views · 11 months ago</div>
+  <div class="meta">18K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=B7VGHxhMG68" target="_blank" rel="noopener" data-pub="1761348603000" data-views="36448" data-out="2.45" data-r50="" data-analysed="0">
@@ -2851,7 +2862,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:33</span>
   </div>
   <div class="t">Van Life Sucks When You’re Broke</div>
-  <div class="meta">22K views · 2 months ago</div>
+  <div class="meta">22K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jqXirMtqc3Y" target="_blank" rel="noopener" data-pub="1783726222000" data-views="14664" data-out="1.15" data-r50="" data-analysed="0">
@@ -2861,7 +2872,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:07</span>
   </div>
   <div class="t">The Reality of Being a Female Van Lifer</div>
-  <div class="meta">15K views · 3 months ago</div>
+  <div class="meta">15K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CG1Q04XLDNE" target="_blank" rel="noopener" data-pub="1740184215000" data-views="22684" data-out="1.17" data-r50="" data-analysed="0">
@@ -2881,7 +2892,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:08</span>
   </div>
   <div class="t">Facing Depression Living in a Van</div>
-  <div class="meta">23K views · 1 year ago</div>
+  <div class="meta">23K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=73Llcf0Hicg" target="_blank" rel="noopener" data-pub="1713708006000" data-views="2425" data-out="0.54" data-r50="" data-analysed="0">
@@ -2923,7 +2934,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:56</span>
   </div>
   <div class="t">Decorating the Tiny House for Christmas 🎄🌟</div>
-  <div class="meta">12K views · 10 months ago</div>
+  <div class="meta">12K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Nri-yCKW3XQ" target="_blank" rel="noopener" data-pub="1764981034000" data-views="6865" data-out="0.44" data-r50="" data-analysed="0">
@@ -2933,7 +2944,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:11</span>
   </div>
   <div class="t">Hello December 🎄✨Christmas Decorating, Winter Recipes, and Cozy Movies</div>
-  <div class="meta">7K views · 10 months ago</div>
+  <div class="meta">7K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=14t1WCs9-aw" target="_blank" rel="noopener" data-pub="1759534201000" data-views="32386" data-out="1.93" data-r50="" data-analysed="0">
@@ -2963,7 +2974,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:24</span>
   </div>
   <div class="t">Preparing for a Snow Storm at the Tiny House</div>
-  <div class="meta">208K views · 9 months ago</div>
+  <div class="meta">208K views · 10 months ago</div>
   
 </a></div>
 </details>
@@ -3137,7 +3148,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">55:34</span>
   </div>
   <div class="t">Preparing for Fall 📚🍁 Autumn Starter Pack, Cozy YouTubers to Watch, and Nostalgia 📀🍿</div>
-  <div class="meta">27K views (28d) · 2 months ago</div>
+  <div class="meta">27K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8MOONZFohAE" target="_blank" rel="noopener" data-pub="1760743805000" data-views="10488" data-out="0.71" data-r50="" data-analysed="0">
@@ -3261,7 +3272,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:15</span>
   </div>
   <div class="t">Early Autumn Day in the Life Living in a Van 🍂</div>
-  <div class="meta">15K views · 2 months ago</div>
+  <div class="meta">15K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EcZcfoP1ol4" target="_blank" rel="noopener" data-pub="1782516637000" data-views="11572" data-out="0.66" data-r50="" data-analysed="0">
@@ -3271,7 +3282,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:57</span>
   </div>
   <div class="t">Wild Van Life in the Mid-Western Mountains</div>
-  <div class="meta">12K views · 4 months ago</div>
+  <div class="meta">12K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=h97WxpTHafM" target="_blank" rel="noopener" data-pub="1781911830000" data-views="10196" data-out="0.58" data-r50="" data-analysed="0">
@@ -3281,7 +3292,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:28</span>
   </div>
   <div class="t">Cozy Van Life by the Canadian Sea</div>
-  <div class="meta">10K views · 4 months ago</div>
+  <div class="meta">10K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fXTODbkV_Sw" target="_blank" rel="noopener" data-pub="1780702203000" data-views="20500" data-out="1.42" data-r50="" data-analysed="0">
@@ -3291,7 +3302,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:17</span>
   </div>
   <div class="t">Peaceful Days Living in a Van in Canada</div>
-  <div class="meta">21K views · 4 months ago</div>
+  <div class="meta">21K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j55siHckKQo" target="_blank" rel="noopener" data-pub="1772238644000" data-views="7179" data-out="0.45" data-r50="" data-analysed="0">
@@ -3301,7 +3312,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:04</span>
   </div>
   <div class="t">The End of Winter Van Life</div>
-  <div class="meta">7K views · 8 months ago</div>
+  <div class="meta">7K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l9wOC0zJ0WY" target="_blank" rel="noopener" data-pub="1768005059000" data-views="14716" data-out="0.42" data-r50="" data-analysed="0">
@@ -3311,7 +3322,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:16</span>
   </div>
   <div class="t">Winter Van Life in the Cold New England Mountains</div>
-  <div class="meta">15K views · 9 months ago</div>
+  <div class="meta">15K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y6nTFctqpQc" target="_blank" rel="noopener" data-pub="1738974639000" data-views="9019" data-out="0.36" data-r50="" data-analysed="0">
@@ -3411,7 +3422,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:43</span>
   </div>
   <div class="t">We Spent Thanksgiving at a National Park in our Van</div>
-  <div class="meta">2K views · 2 years ago</div>
+  <div class="meta">2K views · 3 years ago</div>
   
 </a></div>
 </details>
@@ -3431,7 +3442,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:22</span>
   </div>
   <div class="t">I Could Live Here</div>
-  <div class="meta">12K views (28d) · 2 months ago</div>
+  <div class="meta">12K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OwWU6Ay3-0I" target="_blank" rel="noopener" data-pub="1785548549000" data-views="10715" data-out="0.66" data-r50="" data-analysed="0">
@@ -3441,7 +3452,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:16</span>
   </div>
   <div class="t">The Most Beautiful Hot Springs in Alaska</div>
-  <div class="meta">11K views (28d) · 2 months ago</div>
+  <div class="meta">11K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m00KmHmmJXY" target="_blank" rel="noopener" data-pub="1784935823000" data-views="123395" data-out="9.71" data-r50="" data-analysed="0">
@@ -3451,7 +3462,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:45</span>
   </div>
   <div class="t">Slow Living in a Tiny Home in Alaska</div>
-  <div class="meta">123K views · 3 months ago</div>
+  <div class="meta">123K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_i1UN7iIGeA" target="_blank" rel="noopener" data-pub="1783121431000" data-views="10216" data-out="0.73" data-r50="" data-analysed="0">
@@ -3461,7 +3472,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:43</span>
   </div>
   <div class="t">Driving to the Biggest State in America</div>
-  <div class="meta">10K views · 3 months ago</div>
+  <div class="meta">10K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zSj65qUHnSU" target="_blank" rel="noopener" data-pub="1781307009000" data-views="81923" data-out="5.75" data-r50="" data-analysed="0">
@@ -3471,7 +3482,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:47</span>
   </div>
   <div class="t">Looking for a Cheap Cottage in the Canadian Woods</div>
-  <div class="meta">82K views · 4 months ago</div>
+  <div class="meta">82K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Mn4KPThB3Vc" target="_blank" rel="noopener" data-pub="1780097423000" data-views="13841" data-out="0.75" data-r50="" data-analysed="0">
@@ -3481,7 +3492,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:33</span>
   </div>
   <div class="t">An Anne of Green Gables Inspired Summer in Canada</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UPjlxWw4CZs" target="_blank" rel="noopener" data-pub="1779492625000" data-views="25192" data-out="1.37" data-r50="" data-analysed="0">
@@ -3491,7 +3502,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:19</span>
   </div>
   <div class="t">Running Away to Canada</div>
-  <div class="meta">25K views · 5 months ago</div>
+  <div class="meta">25K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=p7c2HcgDE7k" target="_blank" rel="noopener" data-pub="1778887829000" data-views="98407" data-out="5.36" data-r50="" data-analysed="0">
@@ -3501,7 +3512,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:02</span>
   </div>
   <div class="t">Saying Goodbye to the Tiny House</div>
-  <div class="meta">98K views · 5 months ago</div>
+  <div class="meta">98K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AeemSsk33rY" target="_blank" rel="noopener" data-pub="1778283005000" data-views="15102" data-out="0.66" data-r50="" data-analysed="0">
@@ -3511,7 +3522,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:29</span>
   </div>
   <div class="t">Buying Land for the Tiny House, Starting a Family, and Future Planning</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DXWR6MxHtvE" target="_blank" rel="noopener" data-pub="1777678203000" data-views="16233" data-out="0.71" data-r50="" data-analysed="0">
@@ -3531,7 +3542,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:26</span>
   </div>
   <div class="t">It&#39;s Finally Happening...</div>
-  <div class="meta">31K views · 6 months ago</div>
+  <div class="meta">31K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZR0AoK3FnHs" target="_blank" rel="noopener" data-pub="1774654200000" data-views="11478" data-out="0.46" data-r50="" data-analysed="0">
@@ -3541,7 +3552,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:23</span>
   </div>
   <div class="t">Building our Dream Fairytale Van</div>
-  <div class="meta">11K views · 7 months ago</div>
+  <div class="meta">11K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JNdE91_XmB4" target="_blank" rel="noopener" data-pub="1773444615000" data-views="470848" data-out="29.89" data-r50="" data-analysed="0">
@@ -3551,7 +3562,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:10</span>
   </div>
   <div class="t">They Lost their Home so they Built a New One</div>
-  <div class="meta">471K views · 7 months ago</div>
+  <div class="meta">471K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e5A_nZNBV7Y" target="_blank" rel="noopener" data-pub="1772843429000" data-views="19722" data-out="1.62" data-r50="" data-analysed="0">
@@ -3561,7 +3572,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:35</span>
   </div>
   <div class="t">Returning to the Tiny House</div>
-  <div class="meta">20K views · 7 months ago</div>
+  <div class="meta">20K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JE0KOaHx54c" target="_blank" rel="noopener" data-pub="1771633830000" data-views="11973" data-out="0.49" data-r50="" data-analysed="0">
@@ -3571,7 +3582,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:41</span>
   </div>
   <div class="t">The Van Got Stuck in the Mountains</div>
-  <div class="meta">12K views · 8 months ago</div>
+  <div class="meta">12K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HMJ-7MH0N9M" target="_blank" rel="noopener" data-pub="1771029017000" data-views="12402" data-out="0.5" data-r50="" data-analysed="0">
@@ -3581,7 +3592,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:53</span>
   </div>
   <div class="t">Van Camping in the Appalachian Mountains</div>
-  <div class="meta">12K views · 8 months ago</div>
+  <div class="meta">12K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=W0Wnr2227Pg" target="_blank" rel="noopener" data-pub="1770424234000" data-views="11905" data-out="0.69" data-r50="" data-analysed="0">
@@ -3591,7 +3602,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:07</span>
   </div>
   <div class="t">Escaping the Cold in our Cabin on Wheels</div>
-  <div class="meta">12K views · 8 months ago</div>
+  <div class="meta">12K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lGHrZsJ9Kyo" target="_blank" rel="noopener" data-pub="1769819450000" data-views="29417" data-out="2.17" data-r50="" data-analysed="0">
@@ -3601,7 +3612,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:02</span>
   </div>
   <div class="t">Leaving the Tiny House after a Major Snow and Ice Storm </div>
-  <div class="meta">29K views · 9 months ago</div>
+  <div class="meta">29K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ecAZaoo5Nh8" target="_blank" rel="noopener" data-pub="1766190651000" data-views="49562" data-out="2.88" data-r50="" data-analysed="0">
@@ -3611,7 +3622,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:36</span>
   </div>
   <div class="t">Moving into the Van During a Snow Storm</div>
-  <div class="meta">50K views · 10 months ago</div>
+  <div class="meta">50K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pHfX5hxfNRQ" target="_blank" rel="noopener" data-pub="1763166643000" data-views="16147" data-out="1.25" data-r50="" data-analysed="0">
@@ -3621,7 +3632,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:57</span>
   </div>
   <div class="t">Winter is Coming Early at the Tiny House</div>
-  <div class="meta">16K views · 11 months ago</div>
+  <div class="meta">16K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=An9GqXxwg-8" target="_blank" rel="noopener" data-pub="1762561816000" data-views="13605" data-out="0.96" data-r50="" data-analysed="0">
@@ -3631,7 +3642,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:29</span>
   </div>
   <div class="t">Cozy Fall Cooking in a Tiny House 🍂 ASMR Homemade Fall Recipes with a Non-Traditional Oven </div>
-  <div class="meta">14K views · 11 months ago</div>
+  <div class="meta">14K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HiPiii1JI2w" target="_blank" rel="noopener" data-pub="1761953404000" data-views="8488" data-out="0.57" data-r50="" data-analysed="0">
@@ -3641,7 +3652,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:27</span>
   </div>
   <div class="t">Creating a GREAT Nostalgic Charlie Brown Inspired Halloween 🎃</div>
-  <div class="meta">8K views · 0 years ago</div>
+  <div class="meta">8K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aekI_YEAC68" target="_blank" rel="noopener" data-pub="1758929400000" data-views="11798" data-out="0.49" data-r50="" data-analysed="0">
@@ -3761,7 +3772,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:04</span>
   </div>
   <div class="t">Cozy Cottagecore Baking in My Van | 30+ Minute ASMR Compilation</div>
-  <div class="meta">16K views · 1 year ago</div>
+  <div class="meta">16K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9YpPkkCdVro" target="_blank" rel="noopener" data-pub="1731112207000" data-views="5835" data-out="1.27" data-r50="" data-analysed="0">
@@ -3771,7 +3782,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:15</span>
   </div>
   <div class="t">Van Life Evening Routine 🌙</div>
-  <div class="meta">6K views · 1 year ago</div>
+  <div class="meta">6K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FbCZHpdUXzU" target="_blank" rel="noopener" data-pub="1730408410000" data-views="837" data-out="0.16" data-r50="" data-analysed="0">
@@ -3781,7 +3792,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:38</span>
   </div>
   <div class="t">Making &quot;The Raven&quot; Costume for HALLOWEEN</div>
-  <div class="meta">837 views · 1 year ago</div>
+  <div class="meta">837 views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zCq2nLNU_g0" target="_blank" rel="noopener" data-pub="1722641425000" data-views="4246" data-out="1.29" data-r50="" data-analysed="0">
@@ -3811,7 +3822,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:31</span>
   </div>
   <div class="t">A Wes Anderson Inspired Short Film</div>
-  <div class="meta">2K views · 2 years ago</div>
+  <div class="meta">2K views · 3 years ago</div>
   
 </a></div>
 </details>
@@ -3836,7 +3847,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

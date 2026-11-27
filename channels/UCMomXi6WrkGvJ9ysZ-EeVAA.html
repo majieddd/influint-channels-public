@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1535,7 +1546,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">52:57</span>
   </div>
   <div class="t">What Nobody Tells You About Dream Backyards</div>
-  <div class="meta">254K views (28d) · 1 month ago</div>
+  <div class="meta">254K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8VpXc_QK4xI" target="_blank" rel="noopener" data-pub="1782835831000" data-views="667753" data-out="2.46" data-r50="" data-analysed="0">
@@ -1555,7 +1566,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:23</span>
   </div>
   <div class="t">The 3D Printer I&#39;d Buy if I Started Today (2026)</div>
-  <div class="meta">962K views · 6 months ago</div>
+  <div class="meta">962K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WQj6EIOmszU" target="_blank" rel="noopener" data-pub="1775655041000" data-views="182191" data-out="0.45" data-r50="" data-analysed="0">
@@ -1565,7 +1576,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:17</span>
   </div>
   <div class="t">I made a smart shop (for idiots)</div>
-  <div class="meta">182K views · 6 months ago</div>
+  <div class="meta">182K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qg37xgxd1Jk" target="_blank" rel="noopener" data-pub="1774533898000" data-views="167700" data-out="0.42" data-r50="" data-analysed="0">
@@ -1575,7 +1586,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:09</span>
   </div>
   <div class="t">How Dust Collection Actually Works (ZERO math)</div>
-  <div class="meta">168K views · 7 months ago</div>
+  <div class="meta">168K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A8FauAaBsAQ" target="_blank" rel="noopener" data-pub="1769873562000" data-views="303848" data-out="0.63" data-r50="" data-analysed="0">
@@ -1595,7 +1606,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:22</span>
   </div>
   <div class="t">Shop Cabinet Doors Suck.  Do this Instead</div>
-  <div class="meta">502K views · 10 months ago</div>
+  <div class="meta">502K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LwtXYRBwpO0" target="_blank" rel="noopener" data-pub="1765379774000" data-views="219451" data-out="0.58" data-r50="" data-analysed="0">
@@ -1605,7 +1616,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:27</span>
   </div>
   <div class="t">The Biggest Gamble I&#39;ve Ever Taken (almost broke me)</div>
-  <div class="meta">219K views · 10 months ago</div>
+  <div class="meta">219K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ahkHXgHrcXs" target="_blank" rel="noopener" data-pub="1762374488000" data-views="618553" data-out="3.08" data-r50="" data-analysed="0">
@@ -1615,7 +1626,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:28</span>
   </div>
   <div class="t">What Everyone Gets Wrong with Outdoor Kitchens</div>
-  <div class="meta">619K views · 11 months ago</div>
+  <div class="meta">619K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VZShDD0bPko" target="_blank" rel="noopener" data-pub="1757255970000" data-views="455464" data-out="2.29" data-r50="" data-analysed="0">
@@ -1695,7 +1706,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:25</span>
   </div>
   <div class="t">What do you wish your shop had? // Shop Build 5</div>
-  <div class="meta">246K views · 1 year ago</div>
+  <div class="meta">246K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VXFcf_qULXk" target="_blank" rel="noopener" data-pub="1730036484000" data-views="158618" data-out="0.72" data-r50="" data-analysed="0">
@@ -1825,7 +1836,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:44</span>
   </div>
   <div class="t">Building this Tiny House (shed) ALONE took 7 months! (Full Build Timelapse)</div>
-  <div class="meta">3.8M views · 2 years ago</div>
+  <div class="meta">3.8M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=x_Esrxt7GII" target="_blank" rel="noopener" data-pub="1700325972000" data-views="618451" data-out="2.24" data-r50="" data-analysed="0">
@@ -1835,7 +1846,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:15</span>
   </div>
   <div class="t">3D Printer Reliability: Prusa vs. Bambulab</div>
-  <div class="meta">618K views · 2 years ago</div>
+  <div class="meta">618K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dy_PXu08kL8" target="_blank" rel="noopener" data-pub="1697979152000" data-views="298789" data-out="1.02" data-r50="" data-analysed="0">
@@ -2035,7 +2046,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:25</span>
   </div>
   <div class="t">5 Tips to Take your Garage to the Next Level</div>
-  <div class="meta">890K views · 3 years ago</div>
+  <div class="meta">890K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jHk7MrPlhNc" target="_blank" rel="noopener" data-pub="1668443471000" data-views="110923" data-out="0.32" data-r50="" data-analysed="0">
@@ -2045,7 +2056,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:38</span>
   </div>
   <div class="t">The windows and doors don&#39;t fit! // Shed Part 5</div>
-  <div class="meta">111K views · 3 years ago</div>
+  <div class="meta">111K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3Hly9aV4PGQ" target="_blank" rel="noopener" data-pub="1667868461000" data-views="169400" data-out="0.49" data-r50="" data-analysed="0">
@@ -2055,7 +2066,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:36</span>
   </div>
   <div class="t">I tried installing a metal roof for the first time… // Shed Part 4</div>
-  <div class="meta">169K views · 3 years ago</div>
+  <div class="meta">169K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qpBCCQlrk6E" target="_blank" rel="noopener" data-pub="1667221203000" data-views="263632" data-out="0.9" data-r50="" data-analysed="0">
@@ -2065,7 +2076,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:29</span>
   </div>
   <div class="t">Rain on the Forecast - Out of Time! // Shed Part 3</div>
-  <div class="meta">264K views · 3 years ago</div>
+  <div class="meta">264K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hrsKADFktAg" target="_blank" rel="noopener" data-pub="1666359455000" data-views="333700" data-out="1.3" data-r50="" data-analysed="0">
@@ -2235,7 +2246,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:39</span>
   </div>
   <div class="t">Really wish this ONE thing was better...</div>
-  <div class="meta">180K views · 4 years ago</div>
+  <div class="meta">180K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aXTj14rHJkM" target="_blank" rel="noopener" data-pub="1635516002000" data-views="125663" data-out="1.64" data-r50="" data-analysed="0">
@@ -2485,7 +2496,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:19</span>
   </div>
   <div class="t">How I Make Woodworking Plans // Woodworking Business</div>
-  <div class="meta">315K views · 5 years ago</div>
+  <div class="meta">315K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UhZV7McD-DU" target="_blank" rel="noopener" data-pub="1604329205000" data-views="97414" data-out="1.08" data-r50="" data-analysed="0">
@@ -2495,7 +2506,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:28</span>
   </div>
   <div class="t">Why don’t more houses come with this? // Pantry Part 2</div>
-  <div class="meta">97K views · 5 years ago</div>
+  <div class="meta">97K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YE7N89yLc7Q" target="_blank" rel="noopener" data-pub="1603116010000" data-views="188574" data-out="5.02" data-r50="" data-analysed="0">
@@ -2705,7 +2716,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:18</span>
   </div>
   <div class="t">Kid-sized Workbench! // Bonus Features</div>
-  <div class="meta">22K views · 6 years ago</div>
+  <div class="meta">22K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GojGtRKwQ0w" target="_blank" rel="noopener" data-pub="1572971400000" data-views="81244" data-out="1.32" data-r50="" data-analysed="0">
@@ -2715,7 +2726,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:10</span>
   </div>
   <div class="t">Swinging Tool Wall // Clever Plywood Storage Solution</div>
-  <div class="meta">81K views · 6 years ago</div>
+  <div class="meta">81K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=68DG5YvnCSA" target="_blank" rel="noopener" data-pub="1571155200000" data-views="44223" data-out="0.78" data-r50="" data-analysed="0">
@@ -2895,7 +2906,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:38</span>
   </div>
   <div class="t">5 Great Shop Essentials UNDER $50!</div>
-  <div class="meta">56K views · 7 years ago</div>
+  <div class="meta">56K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V58_ARd63Ho" target="_blank" rel="noopener" data-pub="1542472266000" data-views="146548" data-out="0.7" data-r50="" data-analysed="0">
@@ -2905,7 +2916,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:53</span>
   </div>
   <div class="t">Ultimate Shop Cabinet Build (Dust Collection) // Part 5</div>
-  <div class="meta">147K views · 7 years ago</div>
+  <div class="meta">147K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uddpyf1A_k0" target="_blank" rel="noopener" data-pub="1541118479000" data-views="324205" data-out="1.76" data-r50="" data-analysed="0">
@@ -2915,7 +2926,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:14</span>
   </div>
   <div class="t">Ultimate Shop Cabinet Build (Lowers) // Part 4</div>
-  <div class="meta">324K views · 7 years ago</div>
+  <div class="meta">324K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cgJHvAuhO_8" target="_blank" rel="noopener" data-pub="1537416827000" data-views="191513" data-out="0.93" data-r50="" data-analysed="0">
@@ -3075,7 +3086,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:08</span>
   </div>
   <div class="t">The Garage Shop Build // Shop Tour (Before)</div>
-  <div class="meta">28K views · 8 years ago</div>
+  <div class="meta">28K views · 9 years ago</div>
   
 </a></div>
 <script>
@@ -3247,7 +3258,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:53</span>
   </div>
   <div class="t">Ultimate Shop Cabinet Build (Dust Collection) // Part 5</div>
-  <div class="meta">147K views · 7 years ago</div>
+  <div class="meta">147K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uddpyf1A_k0" target="_blank" rel="noopener" data-pub="1541118479000" data-views="324205" data-out="1.76" data-r50="" data-analysed="0">
@@ -3257,7 +3268,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:14</span>
   </div>
   <div class="t">Ultimate Shop Cabinet Build (Lowers) // Part 4</div>
-  <div class="meta">324K views · 7 years ago</div>
+  <div class="meta">324K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cgJHvAuhO_8" target="_blank" rel="noopener" data-pub="1537416827000" data-views="191513" data-out="0.93" data-r50="" data-analysed="0">
@@ -3625,7 +3636,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:25</span>
   </div>
   <div class="t">What do you wish your shop had? // Shop Build 5</div>
-  <div class="meta">246K views · 1 year ago</div>
+  <div class="meta">246K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VXFcf_qULXk" target="_blank" rel="noopener" data-pub="1730036484000" data-views="158618" data-out="0.72" data-r50="" data-analysed="0">
@@ -3717,7 +3728,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:38</span>
   </div>
   <div class="t">The windows and doors don&#39;t fit! // Shed Part 5</div>
-  <div class="meta">111K views · 3 years ago</div>
+  <div class="meta">111K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3Hly9aV4PGQ" target="_blank" rel="noopener" data-pub="1667868461000" data-views="169400" data-out="0.49" data-r50="" data-analysed="0">
@@ -3727,7 +3738,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:36</span>
   </div>
   <div class="t">I tried installing a metal roof for the first time… // Shed Part 4</div>
-  <div class="meta">169K views · 3 years ago</div>
+  <div class="meta">169K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qpBCCQlrk6E" target="_blank" rel="noopener" data-pub="1667221203000" data-views="263632" data-out="0.9" data-r50="" data-analysed="0">
@@ -3737,7 +3748,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:29</span>
   </div>
   <div class="t">Rain on the Forecast - Out of Time! // Shed Part 3</div>
-  <div class="meta">264K views · 3 years ago</div>
+  <div class="meta">264K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hrsKADFktAg" target="_blank" rel="noopener" data-pub="1666359455000" data-views="333700" data-out="1.3" data-r50="" data-analysed="0">
@@ -3799,7 +3810,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:25</span>
   </div>
   <div class="t">5 Tips to Take your Garage to the Next Level</div>
-  <div class="meta">890K views · 3 years ago</div>
+  <div class="meta">890K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eV80r7txeAA" target="_blank" rel="noopener" data-pub="1663251112000" data-views="68242" data-out="0.23" data-r50="" data-analysed="0">
@@ -3829,7 +3840,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:38</span>
   </div>
   <div class="t">5 Great Shop Essentials UNDER $50!</div>
-  <div class="meta">56K views · 7 years ago</div>
+  <div class="meta">56K views · 8 years ago</div>
   
 </a></div>
 </details>
@@ -3921,7 +3932,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">52:57</span>
   </div>
   <div class="t">What Nobody Tells You About Dream Backyards</div>
-  <div class="meta">254K views (28d) · 1 month ago</div>
+  <div class="meta">254K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8VpXc_QK4xI" target="_blank" rel="noopener" data-pub="1782835831000" data-views="667753" data-out="2.46" data-r50="" data-analysed="0">
@@ -3941,7 +3952,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:23</span>
   </div>
   <div class="t">The 3D Printer I&#39;d Buy if I Started Today (2026)</div>
-  <div class="meta">962K views · 6 months ago</div>
+  <div class="meta">962K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WQj6EIOmszU" target="_blank" rel="noopener" data-pub="1775655041000" data-views="182191" data-out="0.45" data-r50="" data-analysed="0">
@@ -3951,7 +3962,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:17</span>
   </div>
   <div class="t">I made a smart shop (for idiots)</div>
-  <div class="meta">182K views · 6 months ago</div>
+  <div class="meta">182K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qg37xgxd1Jk" target="_blank" rel="noopener" data-pub="1774533898000" data-views="167700" data-out="0.42" data-r50="" data-analysed="0">
@@ -3961,7 +3972,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:09</span>
   </div>
   <div class="t">How Dust Collection Actually Works (ZERO math)</div>
-  <div class="meta">168K views · 7 months ago</div>
+  <div class="meta">168K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lzTsUjwPICM" target="_blank" rel="noopener" data-pub="1766338086000" data-views="502415" data-out="1.92" data-r50="" data-analysed="0">
@@ -3971,7 +3982,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:22</span>
   </div>
   <div class="t">Shop Cabinet Doors Suck.  Do this Instead</div>
-  <div class="meta">502K views · 10 months ago</div>
+  <div class="meta">502K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LwtXYRBwpO0" target="_blank" rel="noopener" data-pub="1765379774000" data-views="219451" data-out="0.58" data-r50="" data-analysed="0">
@@ -3981,7 +3992,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:27</span>
   </div>
   <div class="t">The Biggest Gamble I&#39;ve Ever Taken (almost broke me)</div>
-  <div class="meta">219K views · 10 months ago</div>
+  <div class="meta">219K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ahkHXgHrcXs" target="_blank" rel="noopener" data-pub="1762374488000" data-views="618553" data-out="3.08" data-r50="" data-analysed="0">
@@ -3991,7 +4002,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:28</span>
   </div>
   <div class="t">What Everyone Gets Wrong with Outdoor Kitchens</div>
-  <div class="meta">619K views · 11 months ago</div>
+  <div class="meta">619K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VZShDD0bPko" target="_blank" rel="noopener" data-pub="1757255970000" data-views="455464" data-out="2.29" data-r50="" data-analysed="0">
@@ -4071,7 +4082,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">47:44</span>
   </div>
   <div class="t">Building this Tiny House (shed) ALONE took 7 months! (Full Build Timelapse)</div>
-  <div class="meta">3.8M views · 2 years ago</div>
+  <div class="meta">3.8M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=x_Esrxt7GII" target="_blank" rel="noopener" data-pub="1700325972000" data-views="618451" data-out="2.24" data-r50="" data-analysed="0">
@@ -4081,7 +4092,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:15</span>
   </div>
   <div class="t">3D Printer Reliability: Prusa vs. Bambulab</div>
-  <div class="meta">618K views · 2 years ago</div>
+  <div class="meta">618K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dy_PXu08kL8" target="_blank" rel="noopener" data-pub="1697979152000" data-views="298789" data-out="1.02" data-r50="" data-analysed="0">
@@ -4291,7 +4302,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:39</span>
   </div>
   <div class="t">Really wish this ONE thing was better...</div>
-  <div class="meta">180K views · 4 years ago</div>
+  <div class="meta">180K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fQwmshfg2d4" target="_blank" rel="noopener" data-pub="1634823007000" data-views="57437" data-out="0.52" data-r50="" data-analysed="0">
@@ -4441,7 +4452,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:19</span>
   </div>
   <div class="t">How I Make Woodworking Plans // Woodworking Business</div>
-  <div class="meta">315K views · 5 years ago</div>
+  <div class="meta">315K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UhZV7McD-DU" target="_blank" rel="noopener" data-pub="1604329205000" data-views="97414" data-out="1.08" data-r50="" data-analysed="0">
@@ -4451,7 +4462,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:28</span>
   </div>
   <div class="t">Why don’t more houses come with this? // Pantry Part 2</div>
-  <div class="meta">97K views · 5 years ago</div>
+  <div class="meta">97K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YE7N89yLc7Q" target="_blank" rel="noopener" data-pub="1603116010000" data-views="188574" data-out="5.02" data-r50="" data-analysed="0">
@@ -4611,7 +4622,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:18</span>
   </div>
   <div class="t">Kid-sized Workbench! // Bonus Features</div>
-  <div class="meta">22K views · 6 years ago</div>
+  <div class="meta">22K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GojGtRKwQ0w" target="_blank" rel="noopener" data-pub="1572971400000" data-views="81244" data-out="1.32" data-r50="" data-analysed="0">
@@ -4621,7 +4632,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:10</span>
   </div>
   <div class="t">Swinging Tool Wall // Clever Plywood Storage Solution</div>
-  <div class="meta">81K views · 6 years ago</div>
+  <div class="meta">81K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=68DG5YvnCSA" target="_blank" rel="noopener" data-pub="1571155200000" data-views="44223" data-out="0.78" data-r50="" data-analysed="0">
@@ -4791,7 +4802,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:08</span>
   </div>
   <div class="t">The Garage Shop Build // Shop Tour (Before)</div>
-  <div class="meta">28K views · 8 years ago</div>
+  <div class="meta">28K views · 9 years ago</div>
   
 </a></div>
 </details>
@@ -4816,7 +4827,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

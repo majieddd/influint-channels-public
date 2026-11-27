@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1560,7 +1571,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:07</span>
   </div>
   <div class="t">2 Year Undercut Hair Growth + Tips</div>
-  <div class="meta">37K views · 3 years ago</div>
+  <div class="meta">37K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IM-uBQV_SXs" target="_blank" rel="noopener" data-pub="1650496148000" data-views="58760" data-out="3.18" data-r50="" data-analysed="0">
@@ -1600,7 +1611,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:50</span>
   </div>
   <div class="t">Scalp Care, Hair Growth Tips, &amp; Length Check</div>
-  <div class="meta">24K views · 4 years ago</div>
+  <div class="meta">24K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=u9UdCeNdGAk" target="_blank" rel="noopener" data-pub="1636229314000" data-views="6359" data-out="0.21" data-r50="" data-analysed="0">
@@ -1610,7 +1621,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:49</span>
   </div>
   <div class="t">FALL WINTER CLOTHING HAUL | trendy, casual +affordable</div>
-  <div class="meta">6K views · 4 years ago</div>
+  <div class="meta">6K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yu71-j1xu3c" target="_blank" rel="noopener" data-pub="1623797527000" data-views="20067" data-out="0.53" data-r50="" data-analysed="0">
@@ -1630,7 +1641,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:37</span>
   </div>
   <div class="t">REACTING TO MOLDED LOCS</div>
-  <div class="meta">365K views · 5 years ago</div>
+  <div class="meta">365K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9g8qN6ERpKI" target="_blank" rel="noopener" data-pub="1597705966000" data-views="51024" data-out="3.07" data-r50="" data-analysed="0">
@@ -1960,7 +1971,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:37</span>
   </div>
   <div class="t">REACTING TO MOLDED LOCS</div>
-  <div class="meta">365K views · 5 years ago</div>
+  <div class="meta">365K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xaS8t2bDwfc" target="_blank" rel="noopener" data-pub="1595282460000" data-views="2420173" data-out="145.5" data-r50="" data-analysed="0">
@@ -2064,7 +2075,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:07</span>
   </div>
   <div class="t">2 Year Undercut Hair Growth + Tips</div>
-  <div class="meta">37K views · 3 years ago</div>
+  <div class="meta">37K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=86i2unmPWWk" target="_blank" rel="noopener" data-pub="1637715241000" data-views="24158" data-out="0.85" data-r50="" data-analysed="0">
@@ -2074,7 +2085,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:50</span>
   </div>
   <div class="t">Scalp Care, Hair Growth Tips, &amp; Length Check</div>
-  <div class="meta">24K views · 4 years ago</div>
+  <div class="meta">24K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TDpTiE1MBB8" target="_blank" rel="noopener" data-pub="1587338807000" data-views="75736" data-out="2.11" data-r50="" data-analysed="0">
@@ -2272,7 +2283,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:49</span>
   </div>
   <div class="t">FALL WINTER CLOTHING HAUL | trendy, casual +affordable</div>
-  <div class="meta">6K views · 4 years ago</div>
+  <div class="meta">6K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=624qWJGydIM" target="_blank" rel="noopener" data-pub="1589407225000" data-views="13305" data-out="0.66" data-r50="" data-analysed="0">
@@ -2407,7 +2418,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

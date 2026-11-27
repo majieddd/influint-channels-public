@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1472,7 +1483,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:36</span>
   </div>
   <div class="t">NO ONE can HIDE From AARON!</div>
-  <div class="meta">522K views · 1 day ago</div>
+  <div class="meta">522K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wKeRv0N2N2M" target="_blank" rel="noopener" data-pub="1793045353000" data-views="486116" data-out="0.8" data-r50="" data-analysed="0">
@@ -1482,7 +1493,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:43</span>
   </div>
   <div class="t">How to be a VOICE ACTOR in Minecraft!</div>
-  <div class="meta">486K views · 2 days ago</div>
+  <div class="meta">486K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y8TA7CIqVuw" target="_blank" rel="noopener" data-pub="1792878130000" data-views="791097" data-out="1.38" data-r50="" data-analysed="0">
@@ -1492,7 +1503,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:01</span>
   </div>
   <div class="t">Playing as an ALTERNATE Family!</div>
-  <div class="meta">791K views · 4 days ago</div>
+  <div class="meta">791K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ybTyYDh6RUM" target="_blank" rel="noopener" data-pub="1792785619000" data-views="547171" data-out="0.9" data-r50="" data-analysed="0">
@@ -1502,7 +1513,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:53</span>
   </div>
   <div class="t">NEVER Look Into MY ULTIMA EYES!</div>
-  <div class="meta">547K views · 5 days ago</div>
+  <div class="meta">547K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8QMcqXGm9XQ" target="_blank" rel="noopener" data-pub="1792696515000" data-views="560897" data-out="0.92" data-r50="" data-analysed="0">
@@ -1512,7 +1523,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:49</span>
   </div>
   <div class="t">I&#39;m GOING TO DIE!</div>
-  <div class="meta">561K views · 6 days ago</div>
+  <div class="meta">561K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lwd31QUy91E" target="_blank" rel="noopener" data-pub="1792614685000" data-views="629395" data-out="1.01" data-r50="" data-analysed="0">
@@ -1522,7 +1533,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:58</span>
   </div>
   <div class="t">TRAPPING Friends on an ILLUSION Block!</div>
-  <div class="meta">629K views · 7 days ago</div>
+  <div class="meta">629K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hyo0naDHjmU" target="_blank" rel="noopener" data-pub="1792532370000" data-views="897996" data-out="1.4" data-r50="" data-analysed="0">
@@ -1532,7 +1543,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:12</span>
   </div>
   <div class="t">APHMAU&#39;S CRUSH took a FOREVER POTION!</div>
-  <div class="meta">898K views · 8 days ago</div>
+  <div class="meta">898K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-B2IBgnNbG4" target="_blank" rel="noopener" data-pub="1792350926000" data-views="589392" data-out="0.78" data-r50="" data-analysed="0">
@@ -1542,7 +1553,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:23</span>
   </div>
   <div class="t">Aphmau&#39;s FACE is CRACKED!</div>
-  <div class="meta">589K views · 10 days ago</div>
+  <div class="meta">589K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2dQr2H9IFZ8" target="_blank" rel="noopener" data-pub="1792264512000" data-views="1639794" data-out="2.16" data-r50="" data-analysed="0">
@@ -1552,7 +1563,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:55</span>
   </div>
   <div class="t">Everyone is BREAKING UP!</div>
-  <div class="meta">1.6M views · 11 days ago</div>
+  <div class="meta">1.6M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V4akygQXLzs" target="_blank" rel="noopener" data-pub="1792181468000" data-views="657533" data-out="0.78" data-r50="" data-analysed="0">
@@ -1562,7 +1573,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:12</span>
   </div>
   <div class="t">Playing as a DEMON Family!</div>
-  <div class="meta">658K views · 12 days ago</div>
+  <div class="meta">658K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=c-4JKTuXD9E" target="_blank" rel="noopener" data-pub="1792095708000" data-views="780875" data-out="0.84" data-r50="" data-analysed="0">
@@ -1572,7 +1583,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:34</span>
   </div>
   <div class="t">My Friends Were NEVER MY FRIENDS!</div>
-  <div class="meta">781K views · 13 days ago</div>
+  <div class="meta">781K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aXnG4wtIP4w" target="_blank" rel="noopener" data-pub="1792010198000" data-views="970900" data-out="1.06" data-r50="" data-analysed="0">
@@ -1582,7 +1593,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:37</span>
   </div>
   <div class="t">7 FRIENDS on a SQUISHY Block! (ASMR)</div>
-  <div class="meta">971K views · 14 days ago</div>
+  <div class="meta">971K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3MDsREd8ob4" target="_blank" rel="noopener" data-pub="1791921809000" data-views="739778" data-out="0.73" data-r50="" data-analysed="0">
@@ -1592,7 +1603,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:08</span>
   </div>
   <div class="t">Aphmau was Turned Into a MONSTER!</div>
-  <div class="meta">740K views · 15 days ago</div>
+  <div class="meta">740K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VERFiccwio8" target="_blank" rel="noopener" data-pub="1791832532000" data-views="1045305" data-out="1.19" data-r50="" data-analysed="0">
@@ -1602,7 +1613,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">45:18</span>
   </div>
   <div class="t">The VAMPIRE QUEEN&#39;s Awakening: The MOVIE!</div>
-  <div class="meta">1.0M views · 16 days ago</div>
+  <div class="meta">1.0M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a6rIkJ0ceH0" target="_blank" rel="noopener" data-pub="1791659735000" data-views="1252768" data-out="1.24" data-r50="" data-analysed="0">
@@ -1612,7 +1623,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:34</span>
   </div>
   <div class="t">KIDNAPPED By The SHADOWWOLF!</div>
-  <div class="meta">1.3M views · 18 days ago</div>
+  <div class="meta">1.3M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kocbdKuKtiU" target="_blank" rel="noopener" data-pub="1791583510000" data-views="1273002" data-out="1.11" data-r50="" data-analysed="0">
@@ -1622,7 +1633,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:25</span>
   </div>
   <div class="t">Playing as a GODDESS Family!</div>
-  <div class="meta">1.3M views · 19 days ago</div>
+  <div class="meta">1.3M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5yxMqeWwsjw" target="_blank" rel="noopener" data-pub="1791486928000" data-views="625451" data-out="0.5" data-r50="" data-analysed="0">
@@ -1632,7 +1643,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:50</span>
   </div>
   <div class="t">Aphmau&#39;s ENDERGIRL Transformation!</div>
-  <div class="meta">625K views · 20 days ago</div>
+  <div class="meta">625K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-6gToNPbYfg" target="_blank" rel="noopener" data-pub="1791400511000" data-views="1538195" data-out="1.34" data-r50="" data-analysed="0">
@@ -1642,7 +1653,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:01</span>
   </div>
   <div class="t">Becoming VOICE ACTORS in Minecraft!</div>
-  <div class="meta">1.5M views · 21 days ago</div>
+  <div class="meta">1.5M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tLxWVtOEYGQ" target="_blank" rel="noopener" data-pub="1791315450000" data-views="1382914" data-out="1.25" data-r50="" data-analysed="0">
@@ -1652,7 +1663,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:02</span>
   </div>
   <div class="t">I’m the LAST DEMON!</div>
-  <div class="meta">1.4M views · 22 days ago</div>
+  <div class="meta">1.4M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vp1XMcfUHeQ" target="_blank" rel="noopener" data-pub="1791150950000" data-views="1269842" data-out="1.33" data-r50="" data-analysed="0">
@@ -1662,7 +1673,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:44</span>
   </div>
   <div class="t">NO ONE can STOP AARON!</div>
-  <div class="meta">1.3M views · 24 days ago</div>
+  <div class="meta">1.3M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=K4gHG9l71YA" target="_blank" rel="noopener" data-pub="1791061424000" data-views="760751" data-out="0.8" data-r50="" data-analysed="0">
@@ -1672,7 +1683,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:29</span>
   </div>
   <div class="t">Aphmau goes to THE SIFT!</div>
-  <div class="meta">761K views · 25 days ago</div>
+  <div class="meta">761K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5AgKMPI5dmI" target="_blank" rel="noopener" data-pub="1790970609000" data-views="959033" data-out="0.89" data-r50="" data-analysed="0">
@@ -1682,7 +1693,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:36</span>
   </div>
   <div class="t">Adopted by CHAMELEONS in Minecraft!</div>
-  <div class="meta">959K views (28d) · 26 days ago</div>
+  <div class="meta">959K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=T_ND15uQM40" target="_blank" rel="noopener" data-pub="1790884173000" data-views="848915" data-out="0.86" data-r50="" data-analysed="0">
@@ -1692,7 +1703,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:11</span>
   </div>
   <div class="t">My FIRE ELEMENTAL Crush!</div>
-  <div class="meta">849K views (28d) · 27 days ago</div>
+  <div class="meta">849K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qlk8frPSoiQ" target="_blank" rel="noopener" data-pub="1790795725000" data-views="953993" data-out="1.06" data-r50="" data-analysed="0">
@@ -1702,7 +1713,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:39</span>
   </div>
   <div class="t">Aphmau is TOO ANGRY TO DIE!</div>
-  <div class="meta">954K views (28d) · 28 days ago</div>
+  <div class="meta">954K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=b6-4yeP-Of8" target="_blank" rel="noopener" data-pub="1790711281000" data-views="753531" data-out="0.84" data-r50="" data-analysed="0">
@@ -1712,7 +1723,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:46</span>
   </div>
   <div class="t">NEVER Play Past Midnight ALONE!</div>
-  <div class="meta">754K views (28d) · 29 days ago</div>
+  <div class="meta">754K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=19zbegcBn_Q" target="_blank" rel="noopener" data-pub="1790545553000" data-views="1196621" data-out="1.33" data-r50="" data-analysed="0">
@@ -1722,7 +1733,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:49</span>
   </div>
   <div class="t">We&#39;re the MERMAID FAMILY!</div>
-  <div class="meta">1.2M views (28d) · 1 month ago</div>
+  <div class="meta">1.2M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FeEkLZcdJEQ" target="_blank" rel="noopener" data-pub="1790457616000" data-views="1015143" data-out="1.13" data-r50="" data-analysed="0">
@@ -1732,7 +1743,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">48:12</span>
   </div>
   <div class="t">NO ONE at my HIGH SCHOOL IS HUMAN : THE MOVIE!</div>
-  <div class="meta">1.0M views (28d) · 1 month ago</div>
+  <div class="meta">1.0M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZRwlr45REVo" target="_blank" rel="noopener" data-pub="1790375203000" data-views="804365" data-out="0.82" data-r50="" data-analysed="0">
@@ -1742,7 +1753,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:49</span>
   </div>
   <div class="t">My Friends ATTACKED and BROKE ME!</div>
-  <div class="meta">804K views (28d) · 1 month ago</div>
+  <div class="meta">804K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1w9gugcX5Ts" target="_blank" rel="noopener" data-pub="1790283975000" data-views="658452" data-out="0.7" data-r50="" data-analysed="0">
@@ -1752,7 +1763,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:44</span>
   </div>
   <div class="t">I’m a DUMPLING SQUISHY!</div>
-  <div class="meta">658K views (28d) · 1 month ago</div>
+  <div class="meta">658K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FIzF5ypA3YQ" target="_blank" rel="noopener" data-pub="1790202854000" data-views="2087717" data-out="2.86" data-r50="" data-analysed="0">
@@ -1762,7 +1773,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:00</span>
   </div>
   <div class="t">Adopted by ALTERNATES in Minecraft!</div>
-  <div class="meta">2.1M views (28d) · 1 month ago</div>
+  <div class="meta">2.1M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1khWJPWn1bc" target="_blank" rel="noopener" data-pub="1790112256000" data-views="1103105" data-out="1.4" data-r50="" data-analysed="0">
@@ -1772,7 +1783,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:30</span>
   </div>
   <div class="t">Aphmau is INVINCIBLE!</div>
-  <div class="meta">1.1M views (28d) · 1 month ago</div>
+  <div class="meta">1.1M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8Gh_oB4ynNQ" target="_blank" rel="noopener" data-pub="1789932064000" data-views="502258" data-out="0.55" data-r50="" data-analysed="0">
@@ -1782,7 +1793,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:44</span>
   </div>
   <div class="t">Everyone HATES ME!</div>
-  <div class="meta">502K views (28d) · 1 month ago</div>
+  <div class="meta">502K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LbQFmnlsRrg" target="_blank" rel="noopener" data-pub="1789845311000" data-views="818232" data-out="1.01" data-r50="" data-analysed="0">
@@ -1792,7 +1803,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:35</span>
   </div>
   <div class="t">The DEMON is OBSESSED with Me!</div>
-  <div class="meta">818K views (28d) · 1 month ago</div>
+  <div class="meta">818K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7nmV_Mw2Vzg" target="_blank" rel="noopener" data-pub="1789765278000" data-views="639601" data-out="0.63" data-r50="" data-analysed="0">
@@ -1802,7 +1813,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:01</span>
   </div>
   <div class="t">Everyone SUCKS at UNO!</div>
-  <div class="meta">640K views (28d) · 1 month ago</div>
+  <div class="meta">640K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wPBSiNMImgc" target="_blank" rel="noopener" data-pub="1789675473000" data-views="1190828" data-out="1.38" data-r50="" data-analysed="0">
@@ -1812,7 +1823,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:22</span>
   </div>
   <div class="t">Playing as an ULTIMA WOLF Family!</div>
-  <div class="meta">1.2M views (28d) · 1 month ago</div>
+  <div class="meta">1.2M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HJLN3iQC1Q4" target="_blank" rel="noopener" data-pub="1789586123000" data-views="642352" data-out="0.68" data-r50="" data-analysed="0">
@@ -1822,7 +1833,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:10</span>
   </div>
   <div class="t">SNAPPING on ONE BLOCK!</div>
-  <div class="meta">642K views (28d) · 1 month ago</div>
+  <div class="meta">642K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2n0vqqaPKsY" target="_blank" rel="noopener" data-pub="1789499717000" data-views="875904" data-out="1.07" data-r50="" data-analysed="0">
@@ -1832,7 +1843,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:38</span>
   </div>
   <div class="t">DATE MARRY OBSESSED!</div>
-  <div class="meta">876K views (28d) · 1 month ago</div>
+  <div class="meta">876K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sMAiQKsjNHs" target="_blank" rel="noopener" data-pub="1789327775000" data-views="1497585" data-out="1.71" data-r50="" data-analysed="0">
@@ -1842,7 +1853,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">45:06</span>
   </div>
   <div class="t">Making the BAD BOY Mine: THE MOVIE!</div>
-  <div class="meta">1.5M views (28d) · 1 month ago</div>
+  <div class="meta">1.5M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tcZk2JNKfSM" target="_blank" rel="noopener" data-pub="1789243268000" data-views="877072" data-out="0.85" data-r50="" data-analysed="0">
@@ -1852,7 +1863,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:31</span>
   </div>
   <div class="t">Having a BUTTER SQUISHY FAMILY in Minecraft!</div>
-  <div class="meta">877K views (28d) · 1 month ago</div>
+  <div class="meta">877K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=s8GKstjXG7I" target="_blank" rel="noopener" data-pub="1789154136000" data-views="2815374" data-out="3.41" data-r50="" data-analysed="0">
@@ -1862,7 +1873,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:30</span>
   </div>
   <div class="t">Our REVENGE PLAN!</div>
-  <div class="meta">2.8M views (28d) · 1 month ago</div>
+  <div class="meta">2.8M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3w-pJ3rcbJs" target="_blank" rel="noopener" data-pub="1789073249000" data-views="873372" data-out="0.69" data-r50="" data-analysed="0">
@@ -1872,7 +1883,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:23</span>
   </div>
   <div class="t">ELEMENTAL GIRL Crashes an ALL BOYS Block!</div>
-  <div class="meta">873K views (28d) · 1 month ago</div>
+  <div class="meta">873K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v9wa3abO-Hk" target="_blank" rel="noopener" data-pub="1788984343000" data-views="1486537" data-out="1.63" data-r50="" data-analysed="0">
@@ -1882,7 +1893,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:01</span>
   </div>
   <div class="t">Why does EVERYONE Want to KISS ME!?</div>
-  <div class="meta">1.5M views (28d) · 1 month ago</div>
+  <div class="meta">1.5M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qna1khNoE2M" target="_blank" rel="noopener" data-pub="1788808537000" data-views="945306" data-out="0.66" data-r50="" data-analysed="0">
@@ -1892,7 +1903,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:21</span>
   </div>
   <div class="t">Adopted by BUTTER in Minecraft!</div>
-  <div class="meta">945K views (28d) · 1 month ago</div>
+  <div class="meta">945K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JRGKmD1a7e0" target="_blank" rel="noopener" data-pub="1788722100000" data-views="755419" data-out="0.62" data-r50="" data-analysed="0">
@@ -1902,7 +1913,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:06</span>
   </div>
   <div class="t">GAME OF LIFE: From Birth to Death Edition!</div>
-  <div class="meta">755K views (28d) · 1 month ago</div>
+  <div class="meta">755K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l7lfCpDjZ4I" target="_blank" rel="noopener" data-pub="1788635731000" data-views="1756528" data-out="1.91" data-r50="" data-analysed="0">
@@ -1912,7 +1923,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">44:39</span>
   </div>
   <div class="t">FREEING the WOLF KING: THE MOVIE!</div>
-  <div class="meta">1.8M views (28d) · 1 month ago</div>
+  <div class="meta">1.8M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=evSWhyC-wE8" target="_blank" rel="noopener" data-pub="1788552209000" data-views="1115082" data-out="1.03" data-r50="" data-analysed="0">
@@ -1922,7 +1933,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:34</span>
   </div>
   <div class="t">Aphmau&#39;s SAD DAY!</div>
-  <div class="meta">1.1M views (28d) · 1 month ago</div>
+  <div class="meta">1.1M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WsGdnciaa-o" target="_blank" rel="noopener" data-pub="1788466458000" data-views="906549" data-out="0.78" data-r50="" data-analysed="0">
@@ -1932,7 +1943,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:39</span>
   </div>
   <div class="t">ENDER GIRL at an ALL BOYS Sleepover!</div>
-  <div class="meta">907K views (28d) · 1 month ago</div>
+  <div class="meta">907K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zMb2zClSxAk" target="_blank" rel="noopener" data-pub="1788383424000" data-views="2133554" data-out="2.2" data-r50="" data-analysed="0">
@@ -1942,7 +1953,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:15</span>
   </div>
   <div class="t">My ULTIMA Forbidden Love!</div>
-  <div class="meta">2.1M views (28d) · 1 month ago</div>
+  <div class="meta">2.1M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G5Cco066ZLY" target="_blank" rel="noopener" data-pub="1788290115000" data-views="1228014" data-out="1.1" data-r50="" data-analysed="0">
@@ -1952,7 +1963,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:51</span>
   </div>
   <div class="t">I&#39;m an ANOMALY in Minecraft!</div>
-  <div class="meta">1.2M views (28d) · 1 month ago</div>
+  <div class="meta">1.2M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TvpYb-0sNek" target="_blank" rel="noopener" data-pub="1788117300000" data-views="989225" data-out="0.89" data-r50="" data-analysed="0">
@@ -1962,7 +1973,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:36</span>
   </div>
   <div class="t">I’m a SQUISHY KITTEN in Minecraft!</div>
-  <div class="meta">989K views (28d) · 1 month ago</div>
+  <div class="meta">989K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9qzSwrKyWIk" target="_blank" rel="noopener" data-pub="1788031078000" data-views="1136010" data-out="1" data-r50="" data-analysed="0">
@@ -1982,7 +1993,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:49</span>
   </div>
   <div class="t">EVERYONE is CRASHING OUT!</div>
-  <div class="meta">861K views (28d) · 2 months ago</div>
+  <div class="meta">861K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y6xC1VOoKjk" target="_blank" rel="noopener" data-pub="1787859822000" data-views="1173507" data-out="0.95" data-r50="" data-analysed="0">
@@ -1992,7 +2003,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:45</span>
   </div>
   <div class="t">My FRIENDS are BUTTER!</div>
-  <div class="meta">1.2M views (28d) · 2 months ago</div>
+  <div class="meta">1.2M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jAJA2bKdkvk" target="_blank" rel="noopener" data-pub="1787771709000" data-views="2817767" data-out="2.32" data-r50="" data-analysed="0">
@@ -2002,7 +2013,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:45</span>
   </div>
   <div class="t">The BULLY Chose ME?!</div>
-  <div class="meta">2.8M views · 2 months ago</div>
+  <div class="meta">2.8M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L0-UqmnR6C4" target="_blank" rel="noopener" data-pub="1787691522000" data-views="1217350" data-out="1" data-r50="" data-analysed="0">
@@ -2012,7 +2023,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:19</span>
   </div>
   <div class="t">My SHIFT at MIDNIGHT!</div>
-  <div class="meta">1.2M views · 2 months ago</div>
+  <div class="meta">1.2M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-JXPDdZAv9A" target="_blank" rel="noopener" data-pub="1787512526000" data-views="1498141" data-out="1.23" data-r50="" data-analysed="0">
@@ -2022,7 +2033,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:28</span>
   </div>
   <div class="t">I&#39;m NOT JEALOUS in Minecraft!</div>
-  <div class="meta">1.5M views · 2 months ago</div>
+  <div class="meta">1.5M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fvEgxNclEdU" target="_blank" rel="noopener" data-pub="1787426100000" data-views="2060366" data-out="1.69" data-r50="" data-analysed="0">
@@ -2032,7 +2043,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:29</span>
   </div>
   <div class="t">Having a VERITY FAMILY!</div>
-  <div class="meta">2.1M views · 2 months ago</div>
+  <div class="meta">2.1M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5iOrE7bg5h4" target="_blank" rel="noopener" data-pub="1787339725000" data-views="641920" data-out="0.51" data-r50="" data-analysed="0">
@@ -2042,7 +2053,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:26</span>
   </div>
   <div class="t">HACKING AARON Using My Phone!</div>
-  <div class="meta">642K views · 2 months ago</div>
+  <div class="meta">642K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QhO64pacMWo" target="_blank" rel="noopener" data-pub="1787253771000" data-views="960883" data-out="0.76" data-r50="" data-analysed="0">
@@ -2052,7 +2063,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:04</span>
   </div>
   <div class="t">Saved by SPIDER-MAN in Minecraft!</div>
-  <div class="meta">961K views · 2 months ago</div>
+  <div class="meta">961K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0nEPVhR8phg" target="_blank" rel="noopener" data-pub="1787166936000" data-views="1305719" data-out="1.09" data-r50="" data-analysed="0">
@@ -2062,7 +2073,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:41</span>
   </div>
   <div class="t">HIDING as FAST FOOD in Meccha Chameleon!</div>
-  <div class="meta">1.3M views · 2 months ago</div>
+  <div class="meta">1.3M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sXFM76otEI4" target="_blank" rel="noopener" data-pub="1787080709000" data-views="520848" data-out="0.45" data-r50="" data-analysed="0">
@@ -2072,7 +2083,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:04</span>
   </div>
   <div class="t">Aphmau SAVES the BOYS!</div>
-  <div class="meta">521K views · 2 months ago</div>
+  <div class="meta">521K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-vpucWUDQv8" target="_blank" rel="noopener" data-pub="1786910184000" data-views="1009173" data-out="0.88" data-r50="" data-analysed="0">
@@ -2082,7 +2093,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:54</span>
   </div>
   <div class="t">My ENDERMAN Forbidden Marriage!</div>
-  <div class="meta">1.0M views · 2 months ago</div>
+  <div class="meta">1.0M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EUJQG_HZwJs" target="_blank" rel="noopener" data-pub="1786821333000" data-views="1383377" data-out="1.38" data-r50="" data-analysed="0">
@@ -2092,7 +2103,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:39</span>
   </div>
   <div class="t">Getting REVENGE on My FRIENDS!</div>
-  <div class="meta">1.4M views · 2 months ago</div>
+  <div class="meta">1.4M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0RMY7VmqsqA" target="_blank" rel="noopener" data-pub="1786738540000" data-views="2848285" data-out="2.46" data-r50="" data-analysed="0">
@@ -2102,7 +2113,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:39</span>
   </div>
   <div class="t">Everyone BROKE My HEART!</div>
-  <div class="meta">2.8M views · 2 months ago</div>
+  <div class="meta">2.8M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R-m6PtWhQJY" target="_blank" rel="noopener" data-pub="1786654215000" data-views="992734" data-out="0.81" data-r50="" data-analysed="0">
@@ -2112,7 +2123,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:20</span>
   </div>
   <div class="t">Having a VERITY Sleepover!</div>
-  <div class="meta">993K views · 2 months ago</div>
+  <div class="meta">993K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SMZIp9mB5RU" target="_blank" rel="noopener" data-pub="1786567647000" data-views="976726" data-out="0.63" data-r50="" data-analysed="0">
@@ -2122,7 +2133,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:21</span>
   </div>
   <div class="t">Hacker and Admin FORBIDDEN LOVE!</div>
-  <div class="meta">977K views · 2 months ago</div>
+  <div class="meta">977K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LVOXECgkReA" target="_blank" rel="noopener" data-pub="1786481208000" data-views="2330246" data-out="1.9" data-r50="" data-analysed="0">
@@ -2132,7 +2143,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:26</span>
   </div>
   <div class="t">ENDER GIRL Crashes an ALL BOYS Block!</div>
-  <div class="meta">2.3M views · 2 months ago</div>
+  <div class="meta">2.3M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uNLhj-sqVu0" target="_blank" rel="noopener" data-pub="1786304134000" data-views="1726952" data-out="1.68" data-r50="" data-analysed="0">
@@ -2142,7 +2153,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:29</span>
   </div>
   <div class="t">EVERYONE Loves ME!</div>
-  <div class="meta">1.7M views · 2 months ago</div>
+  <div class="meta">1.7M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UQx8ZxqTP6I" target="_blank" rel="noopener" data-pub="1786216520000" data-views="1063814" data-out="0.97" data-r50="" data-analysed="0">
@@ -2152,7 +2163,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:56</span>
   </div>
   <div class="t">24 HOURS with LOVITY!</div>
-  <div class="meta">1.1M views · 2 months ago</div>
+  <div class="meta">1.1M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2TWBwQATZ6Q" target="_blank" rel="noopener" data-pub="1786130107000" data-views="1586788" data-out="1.6" data-r50="" data-analysed="0">
@@ -2162,7 +2173,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:46</span>
   </div>
   <div class="t">I&#39;m a BUTTER DOG!</div>
-  <div class="meta">1.6M views (28d) · 2 months ago</div>
+  <div class="meta">1.6M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Q6ub3uT0q6o" target="_blank" rel="noopener" data-pub="1786043725000" data-views="1087790" data-out="0.77" data-r50="" data-analysed="0">
@@ -2172,7 +2183,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:04</span>
   </div>
   <div class="t">Aphmau SNAPPED at Everyone!</div>
-  <div class="meta">1.1M views (28d) · 2 months ago</div>
+  <div class="meta">1.1M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DulHMUEdWoo" target="_blank" rel="noopener" data-pub="1785957309000" data-views="744564" data-out="0.58" data-r50="" data-analysed="0">
@@ -2182,7 +2193,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:23</span>
   </div>
   <div class="t">I’m BABY VERITY in Minecraft!</div>
-  <div class="meta">745K views (28d) · 2 months ago</div>
+  <div class="meta">745K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FyrE07xdcdk" target="_blank" rel="noopener" data-pub="1785870933000" data-views="652189" data-out="0.56" data-r50="" data-analysed="0">
@@ -2192,7 +2203,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:34</span>
   </div>
   <div class="t">Aphmau’s GLITCH Touch!</div>
-  <div class="meta">652K views (28d) · 2 months ago</div>
+  <div class="meta">652K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XyzpgXUXCsU" target="_blank" rel="noopener" data-pub="1785700082000" data-views="1645047" data-out="1.68" data-r50="" data-analysed="0">
@@ -2202,7 +2213,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:23</span>
   </div>
   <div class="t">Aphmau CANNOT be HURT!</div>
-  <div class="meta">1.6M views (28d) · 2 months ago</div>
+  <div class="meta">1.6M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=N1Tcp26YSw8" target="_blank" rel="noopener" data-pub="1785611712000" data-views="1023631" data-out="1.27" data-r50="" data-analysed="0">
@@ -2212,7 +2223,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:20</span>
   </div>
   <div class="t">YOUR BABY WOLF One Block!</div>
-  <div class="meta">1.0M views (28d) · 2 months ago</div>
+  <div class="meta">1.0M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=15F85WWgfGU" target="_blank" rel="noopener" data-pub="1785529079000" data-views="1233920" data-out="1.14" data-r50="" data-analysed="0">
@@ -2222,7 +2233,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:15</span>
   </div>
   <div class="t">ADOPTED By VERITY in Minecraft!</div>
-  <div class="meta">1.2M views (28d) · 2 months ago</div>
+  <div class="meta">1.2M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dNSJDoCNsjE" target="_blank" rel="noopener" data-pub="1785438901000" data-views="867629" data-out="0.76" data-r50="" data-analysed="0">
@@ -2242,7 +2253,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:06</span>
   </div>
   <div class="t">The ULTIMA WOLF has a CRUSH on ME!</div>
-  <div class="meta">1.6M views · 3 months ago</div>
+  <div class="meta">1.6M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IoXhhrODETI" target="_blank" rel="noopener" data-pub="1785269341000" data-views="808219" data-out="0.6" data-r50="" data-analysed="0">
@@ -2252,7 +2263,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:57</span>
   </div>
   <div class="t">YOU have a Secret CAMERA in Minecraft!</div>
-  <div class="meta">808K views · 3 months ago</div>
+  <div class="meta">808K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8si_Lt3qyLU" target="_blank" rel="noopener" data-pub="1785097762000" data-views="1337385" data-out="1.14" data-r50="" data-analysed="0">
@@ -2262,7 +2273,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:26</span>
   </div>
   <div class="t">Playing as VERITY in Minecraft!</div>
-  <div class="meta">1.3M views · 3 months ago</div>
+  <div class="meta">1.3M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G6VKL_9eFG4" target="_blank" rel="noopener" data-pub="1785013530000" data-views="1128845" data-out="0.94" data-r50="" data-analysed="0">
@@ -2272,7 +2283,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:19</span>
   </div>
   <div class="t">DO NOT Let APHMAU DIE!</div>
-  <div class="meta">1.1M views · 3 months ago</div>
+  <div class="meta">1.1M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8KilVV-9YVY" target="_blank" rel="noopener" data-pub="1784920515000" data-views="4818034" data-out="4.15" data-r50="" data-analysed="0">
@@ -2282,7 +2293,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:07</span>
   </div>
   <div class="t">HIDING on My Friends in MECCHA CHAMELEON!</div>
-  <div class="meta">4.8M views · 3 months ago</div>
+  <div class="meta">4.8M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CS3k0teyG5Y" target="_blank" rel="noopener" data-pub="1784840310000" data-views="930755" data-out="0.77" data-r50="" data-analysed="0">
@@ -2292,7 +2303,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:45</span>
   </div>
   <div class="t">Aphmau&#39;s HACKER LIFE in Minecraft!</div>
-  <div class="meta">931K views · 3 months ago</div>
+  <div class="meta">931K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=haxCRwCmX18" target="_blank" rel="noopener" data-pub="1784763324000" data-views="1209120" data-out="0.96" data-r50="" data-analysed="0">
@@ -2302,7 +2313,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:14</span>
   </div>
   <div class="t">STUCK on a VERITY One Block!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WA9O6kdDBgM" target="_blank" rel="noopener" data-pub="1784663846000" data-views="1193416" data-out="0.94" data-r50="" data-analysed="0">
@@ -2312,7 +2323,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:50</span>
   </div>
   <div class="t">Aphmau is ANGRY at Everyone!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-Qq2mq9ZwrI" target="_blank" rel="noopener" data-pub="1784488509000" data-views="719337" data-out="0.54" data-r50="" data-analysed="0">
@@ -2322,7 +2333,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:48</span>
   </div>
   <div class="t">No One Can STOP YOU!</div>
-  <div class="meta">719K views · 3 months ago</div>
+  <div class="meta">719K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Iu0Z2M_XzY4" target="_blank" rel="noopener" data-pub="1784402121000" data-views="1434760" data-out="1.19" data-r50="" data-analysed="0">
@@ -2332,7 +2343,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:31</span>
   </div>
   <div class="t">Hiding as AARON in MECCHA CHAMELEON!</div>
-  <div class="meta">1.4M views · 3 months ago</div>
+  <div class="meta">1.4M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vGI4m91TbH0" target="_blank" rel="noopener" data-pub="1784315740000" data-views="2119462" data-out="1.76" data-r50="" data-analysed="0">
@@ -2342,7 +2353,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:27</span>
   </div>
   <div class="t">YOU have 24 HOURS to LIVE!</div>
-  <div class="meta">2.1M views · 3 months ago</div>
+  <div class="meta">2.1M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-aYS8ktQSvc" target="_blank" rel="noopener" data-pub="1784229794000" data-views="815709" data-out="0.62" data-r50="" data-analysed="0">
@@ -2352,7 +2363,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:52</span>
   </div>
   <div class="t">Reborn as MOANA in Minecraft!</div>
-  <div class="meta">816K views · 3 months ago</div>
+  <div class="meta">816K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kU32D3l7u9E" target="_blank" rel="noopener" data-pub="1784148771000" data-views="1747060" data-out="1.46" data-r50="" data-analysed="0">
@@ -2362,7 +2373,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:17</span>
   </div>
   <div class="t">5 NIGHTS with VERITY in Minecraft!</div>
-  <div class="meta">1.7M views · 3 months ago</div>
+  <div class="meta">1.7M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LrE3QrO58QE" target="_blank" rel="noopener" data-pub="1784058340000" data-views="2002700" data-out="1.68" data-r50="" data-analysed="0">
@@ -2372,7 +2383,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:28</span>
   </div>
   <div class="t">EVERYONE HATES YOU!</div>
-  <div class="meta">2.0M views · 3 months ago</div>
+  <div class="meta">2.0M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ys1YtuJ9SyE" target="_blank" rel="noopener" data-pub="1783884763000" data-views="1135244" data-out="0.74" data-r50="" data-analysed="0">
@@ -2382,7 +2393,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:33</span>
   </div>
   <div class="t">Aphmau&#39;s SQUISHY TOUCH!</div>
-  <div class="meta">1.1M views · 3 months ago</div>
+  <div class="meta">1.1M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QJ8yJU8unpc" target="_blank" rel="noopener" data-pub="1783798318000" data-views="1217780" data-out="0.98" data-r50="" data-analysed="0">
@@ -2392,7 +2403,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:18</span>
   </div>
   <div class="t">YOU turned EVIL!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mxFmK_XE-_4" target="_blank" rel="noopener" data-pub="1783714452000" data-views="1169693" data-out="0.81" data-r50="" data-analysed="0">
@@ -2402,7 +2413,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:23</span>
   </div>
   <div class="t">My CREAKING Forbidden Love!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0tcGFfTKaAE" target="_blank" rel="noopener" data-pub="1783624500000" data-views="1324926" data-out="1.11" data-r50="" data-analysed="0">
@@ -2412,7 +2423,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:07</span>
   </div>
   <div class="t">EVERYONE is OBSESSED with YOU!</div>
-  <div class="meta">1.3M views · 3 months ago</div>
+  <div class="meta">1.3M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Tm8Y-8eizVc" target="_blank" rel="noopener" data-pub="1783539445000" data-views="5911857" data-out="4.95" data-r50="" data-analysed="0">
@@ -2422,7 +2433,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:41</span>
   </div>
   <div class="t">No One Can SAVE APHMAU!</div>
-  <div class="meta">5.9M views · 3 months ago</div>
+  <div class="meta">5.9M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VymXVFXWMbM" target="_blank" rel="noopener" data-pub="1783451726000" data-views="687752" data-out="0.52" data-r50="" data-analysed="0">
@@ -2432,7 +2443,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:58</span>
   </div>
   <div class="t">YOU and Aphmau are LINKED!</div>
-  <div class="meta">688K views · 3 months ago</div>
+  <div class="meta">688K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VrKZG9A17jw" target="_blank" rel="noopener" data-pub="1783278912000" data-views="1560858" data-out="1.25" data-r50="" data-analysed="0">
@@ -2442,7 +2453,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:28</span>
   </div>
   <div class="t">My WITHER Forbidden Boyfriend!</div>
-  <div class="meta">1.6M views · 3 months ago</div>
+  <div class="meta">1.6M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cLpC6TT2au8" target="_blank" rel="noopener" data-pub="1783192531000" data-views="1161549" data-out="0.88" data-r50="" data-analysed="0">
@@ -2452,7 +2463,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:00</span>
   </div>
   <div class="t">Painting BABY ANIMALS in MECCHA CHAMELEON!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SJMZJMr63Ew" target="_blank" rel="noopener" data-pub="1783106121000" data-views="1321965" data-out="0.98" data-r50="" data-analysed="0">
@@ -2462,7 +2473,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:33</span>
   </div>
   <div class="t">Running an ANIMAL HOSPITAL in Minecraft!</div>
-  <div class="meta">1.3M views · 3 months ago</div>
+  <div class="meta">1.3M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A5nqCIsMDFU" target="_blank" rel="noopener" data-pub="1783019733000" data-views="1870991" data-out="1.6" data-r50="" data-analysed="0">
@@ -2472,7 +2483,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:40</span>
   </div>
   <div class="t">YOU Become a GODDESS!</div>
-  <div class="meta">1.9M views · 3 months ago</div>
+  <div class="meta">1.9M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8r92f0fasg4" target="_blank" rel="noopener" data-pub="1782934389000" data-views="986572" data-out="0.69" data-r50="" data-analysed="0">
@@ -2482,7 +2493,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:53</span>
   </div>
   <div class="t">Playing as a HELPFUL ENDER WOLF!</div>
-  <div class="meta">987K views · 3 months ago</div>
+  <div class="meta">987K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wlBeUhVQxcU" target="_blank" rel="noopener" data-pub="1782846951000" data-views="1178381" data-out="0.83" data-r50="" data-analysed="0">
@@ -2502,7 +2513,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:17</span>
   </div>
   <div class="t">Hiding as APHMAU in MECCHA CHAMELEON!</div>
-  <div class="meta">1.5M views · 4 months ago</div>
+  <div class="meta">1.5M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=c2NpUcJ7eCg" target="_blank" rel="noopener" data-pub="1782587712000" data-views="988433" data-out="0.63" data-r50="" data-analysed="0">
@@ -2512,7 +2523,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:09</span>
   </div>
   <div class="t">Our SQUISHY Love is FORBIDDEN!</div>
-  <div class="meta">988K views · 4 months ago</div>
+  <div class="meta">988K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OpVC1JUb30I" target="_blank" rel="noopener" data-pub="1782508699000" data-views="1611565" data-out="1.29" data-r50="" data-analysed="0">
@@ -2522,7 +2533,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:07</span>
   </div>
   <div class="t">YOU are POSSESSED!</div>
-  <div class="meta">1.6M views · 4 months ago</div>
+  <div class="meta">1.6M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cYHujxn-NTg" target="_blank" rel="noopener" data-pub="1782423352000" data-views="1637839" data-out="1.31" data-r50="" data-analysed="0">
@@ -2532,7 +2543,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:15</span>
   </div>
   <div class="t">Aphmau Plays MECCHA CHAMELEON in Minecraft!</div>
-  <div class="meta">1.6M views · 4 months ago</div>
+  <div class="meta">1.6M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OPwjZwPXLIo" target="_blank" rel="noopener" data-pub="1782336985000" data-views="1933693" data-out="1.56" data-r50="" data-analysed="0">
@@ -2542,7 +2553,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:54</span>
   </div>
   <div class="t">Everyone WANTS to MARRY YOU!</div>
-  <div class="meta">1.9M views · 4 months ago</div>
+  <div class="meta">1.9M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=syGj73gnM9A" target="_blank" rel="noopener" data-pub="1782250487000" data-views="1154316" data-out="0.81" data-r50="" data-analysed="0">
@@ -2552,7 +2563,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:24</span>
   </div>
   <div class="t">The CREAKING BOY has a CRUSH ON ME?!?</div>
-  <div class="meta">1.2M views · 4 months ago</div>
+  <div class="meta">1.2M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kvpRDkO9Huc" target="_blank" rel="noopener" data-pub="1782070313000" data-views="1327557" data-out="0.95" data-r50="" data-analysed="0">
@@ -2562,7 +2573,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:42</span>
   </div>
   <div class="t">10 FRIENDS on a TOYSTORY BLOCK!</div>
-  <div class="meta">1.3M views · 4 months ago</div>
+  <div class="meta">1.3M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KP-IsRJLvB0" target="_blank" rel="noopener" data-pub="1781989360000" data-views="1135952" data-out="0.77" data-r50="" data-analysed="0">
@@ -2572,7 +2583,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:26</span>
   </div>
   <div class="t">The WOLF Chooses YOU!</div>
-  <div class="meta">1.1M views · 4 months ago</div>
+  <div class="meta">1.1M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EQf2JikX0SI" target="_blank" rel="noopener" data-pub="1781906942000" data-views="1086746" data-out="0.69" data-r50="" data-analysed="0">
@@ -2582,7 +2593,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:39</span>
   </div>
   <div class="t">Aphmau DRAWS YOU in Minecraft GARTIC PHONE!</div>
-  <div class="meta">1.1M views · 4 months ago</div>
+  <div class="meta">1.1M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A_vpOmcSipM" target="_blank" rel="noopener" data-pub="1781810132000" data-views="940843" data-out="0.6" data-r50="" data-analysed="0">
@@ -2592,7 +2603,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:37</span>
   </div>
   <div class="t">Aphmau LOST EVERYTHING in Minecraft…</div>
-  <div class="meta">941K views · 4 months ago</div>
+  <div class="meta">941K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V9w-Jlg9bnc" target="_blank" rel="noopener" data-pub="1781735206000" data-views="1815363" data-out="1.47" data-r50="" data-analysed="0">
@@ -2602,7 +2613,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:05</span>
   </div>
   <div class="t">My WARDEN Forbidden Love!</div>
-  <div class="meta">1.8M views · 4 months ago</div>
+  <div class="meta">1.8M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7_368LYIaVI" target="_blank" rel="noopener" data-pub="1781639868000" data-views="2936273" data-out="1.99" data-r50="" data-analysed="0">
@@ -2612,7 +2623,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:51</span>
   </div>
   <div class="t">Everyone BROKE YOUR HEART in Minecraft!</div>
-  <div class="meta">2.9M views · 4 months ago</div>
+  <div class="meta">2.9M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5hy9IKEXUSg" target="_blank" rel="noopener" data-pub="1781465824000" data-views="2041462" data-out="1.11" data-r50="" data-analysed="0">
@@ -2622,7 +2633,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:14</span>
   </div>
   <div class="t">I&#39;m OBSESSED with AARON!</div>
-  <div class="meta">2.0M views · 4 months ago</div>
+  <div class="meta">2.0M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oB2s9ghOWiE" target="_blank" rel="noopener" data-pub="1781378115000" data-views="4320728" data-out="2.34" data-r50="" data-analysed="0">
@@ -2632,7 +2643,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:34</span>
   </div>
   <div class="t">YOU are DEAD!</div>
-  <div class="meta">4.3M views · 4 months ago</div>
+  <div class="meta">4.3M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y968Gw_yCTQ" target="_blank" rel="noopener" data-pub="1781301285000" data-views="856629" data-out="0.44" data-r50="" data-analysed="0">
@@ -2642,7 +2653,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:12</span>
   </div>
   <div class="t">I&#39;m BREAKING FREE in Minecraft!</div>
-  <div class="meta">857K views · 4 months ago</div>
+  <div class="meta">857K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=n3JCfUxoYFA" target="_blank" rel="noopener" data-pub="1781219821000" data-views="1874448" data-out="0.99" data-r50="" data-analysed="0">
@@ -2652,7 +2663,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:25</span>
   </div>
   <div class="t">FALLING into the BACKROOMS...</div>
-  <div class="meta">1.9M views · 4 months ago</div>
+  <div class="meta">1.9M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2Ks_EztG4rk" target="_blank" rel="noopener" data-pub="1781128848000" data-views="3755769" data-out="2.27" data-r50="" data-analysed="0">
@@ -2662,7 +2673,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:07</span>
   </div>
   <div class="t">YOU SNAPPED in Minecraft!</div>
-  <div class="meta">3.8M views · 4 months ago</div>
+  <div class="meta">3.8M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Tn6CPA6M32w" target="_blank" rel="noopener" data-pub="1781045183000" data-views="1759644" data-out="1.47" data-r50="" data-analysed="0">
@@ -2672,7 +2683,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:52</span>
   </div>
   <div class="t">My FORBIDDEN Enderman LOVE STORY!</div>
-  <div class="meta">1.8M views · 4 months ago</div>
+  <div class="meta">1.8M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vHjKoISKWIs" target="_blank" rel="noopener" data-pub="1780946752000" data-views="671212" data-out="0.41" data-r50="" data-analysed="0">
@@ -2682,7 +2693,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:00</span>
   </div>
   <div class="t">Taking AARON to LOVE ISLAND!</div>
-  <div class="meta">671K views · 4 months ago</div>
+  <div class="meta">671K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oaPMXi2sqQQ" target="_blank" rel="noopener" data-pub="1780862825000" data-views="1544756" data-out="1.11" data-r50="" data-analysed="0">
@@ -2692,7 +2703,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:58</span>
   </div>
   <div class="t">YOU Become APHMAU???</div>
-  <div class="meta">1.5M views · 4 months ago</div>
+  <div class="meta">1.5M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JWywsFpRC0k" target="_blank" rel="noopener" data-pub="1780779758000" data-views="664492" data-out="0.52" data-r50="" data-analysed="0">
@@ -2702,7 +2713,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:47:54</span>
   </div>
   <div class="t">Aphmau PoV ENDERCUP! #Endercup #MinecraftPartner</div>
-  <div class="meta">664K views · 4 months ago</div>
+  <div class="meta">664K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wskPO1l3Law" target="_blank" rel="noopener" data-pub="1780779692000" data-views="843505" data-out="0.66" data-r50="" data-analysed="0">
@@ -2712,7 +2723,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:30</span>
   </div>
   <div class="t">Trying to REPLACE APHMAU?!</div>
-  <div class="meta">844K views · 4 months ago</div>
+  <div class="meta">844K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8yj8_Rwx_6A" target="_blank" rel="noopener" data-pub="1780608803000" data-views="2165545" data-out="2.21" data-r50="" data-analysed="0">
@@ -2722,7 +2733,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:53</span>
   </div>
   <div class="t">YOU are GLITCHED in Minecraft!</div>
-  <div class="meta">2.2M views · 4 months ago</div>
+  <div class="meta">2.2M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fnhFsBajnZ4" target="_blank" rel="noopener" data-pub="1780522625000" data-views="1015691" data-out="0.93" data-r50="" data-analysed="0">
@@ -2732,7 +2743,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:49</span>
   </div>
   <div class="t">I&#39;m a BABY ENDER DRAGON!</div>
-  <div class="meta">1.0M views · 4 months ago</div>
+  <div class="meta">1.0M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Vffb7r0NapQ" target="_blank" rel="noopener" data-pub="1780434143000" data-views="943652" data-out="0.83" data-r50="" data-analysed="0">
@@ -2742,7 +2753,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:10</span>
   </div>
   <div class="t">I KICKED OUT My CRUSH in Minecraft!</div>
-  <div class="meta">944K views · 4 months ago</div>
+  <div class="meta">944K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=McqAdXyt-ww" target="_blank" rel="noopener" data-pub="1780348291000" data-views="1248453" data-out="0.9" data-r50="" data-analysed="0">
@@ -2752,7 +2763,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:21</span>
   </div>
   <div class="t">The FIRE WOLF Saved ME!</div>
-  <div class="meta">1.2M views · 4 months ago</div>
+  <div class="meta">1.2M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UoBVyxLCXPs" target="_blank" rel="noopener" data-pub="1780255131000" data-views="2306485" data-out="2.04" data-r50="" data-analysed="0">
@@ -2772,7 +2783,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:03</span>
   </div>
   <div class="t">Something’s WRONG with APHMAU!</div>
-  <div class="meta">744K views · 5 months ago</div>
+  <div class="meta">744K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0HdrzSmjHwk" target="_blank" rel="noopener" data-pub="1780085742000" data-views="1769175" data-out="1.81" data-r50="" data-analysed="0">
@@ -2782,7 +2793,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:01</span>
   </div>
   <div class="t">YOU CANNOT Be CONTAINED!</div>
-  <div class="meta">1.8M views · 5 months ago</div>
+  <div class="meta">1.8M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=O0u5xVNVnh0" target="_blank" rel="noopener" data-pub="1779997483000" data-views="1750606" data-out="1.6" data-r50="" data-analysed="0">
@@ -2792,7 +2803,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:09</span>
   </div>
   <div class="t">GHOST BLOCK TEXT in Minecraft!</div>
-  <div class="meta">1.8M views · 5 months ago</div>
+  <div class="meta">1.8M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l9uNIZiR5oo" target="_blank" rel="noopener" data-pub="1779828720000" data-views="880970" data-out="0.61" data-r50="" data-analysed="0">
@@ -2802,7 +2813,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:44</span>
   </div>
   <div class="t">YOU Found My SECRET WORLD…</div>
-  <div class="meta">881K views · 5 months ago</div>
+  <div class="meta">881K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zJ6cfZ4pGc4" target="_blank" rel="noopener" data-pub="1779650102000" data-views="856267" data-out="0.59" data-r50="" data-analysed="0">
@@ -2812,7 +2823,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:03</span>
   </div>
   <div class="t">The RAIN Won&#39;t STOP...</div>
-  <div class="meta">856K views · 5 months ago</div>
+  <div class="meta">856K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v7MsmIR0YsM" target="_blank" rel="noopener" data-pub="1779563702000" data-views="3339553" data-out="3.75" data-r50="" data-analysed="0">
@@ -2822,7 +2833,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:46</span>
   </div>
   <div class="t">My ENDERMAN Forbidden Love!</div>
-  <div class="meta">3.3M views · 5 months ago</div>
+  <div class="meta">3.3M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AwUJuWIQ-kg" target="_blank" rel="noopener" data-pub="1779484687000" data-views="899479" data-out="0.89" data-r50="" data-analysed="0">
@@ -2832,7 +2843,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:12</span>
   </div>
   <div class="t">No One Can OUTSMART APHMAU!</div>
-  <div class="meta">899K views · 5 months ago</div>
+  <div class="meta">899K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Tuindv4_Zf8" target="_blank" rel="noopener" data-pub="1779392693000" data-views="1147914" data-out="1.3" data-r50="" data-analysed="0">
@@ -2842,7 +2853,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:14</span>
   </div>
   <div class="t">ROSALINA on an ALL BOYS Block!</div>
-  <div class="meta">1.1M views · 5 months ago</div>
+  <div class="meta">1.1M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Asq1yf0MMpw" target="_blank" rel="noopener" data-pub="1779310593000" data-views="688714" data-out="0.67" data-r50="" data-analysed="0">
@@ -2852,7 +2863,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:09</span>
   </div>
   <div class="t">Aphmau&#39;s ANIMAL DAYCARE!</div>
-  <div class="meta">689K views · 5 months ago</div>
+  <div class="meta">689K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6FmjZcrbrzA" target="_blank" rel="noopener" data-pub="1779218101000" data-views="3277438" data-out="3.67" data-r50="" data-analysed="0">
@@ -2862,7 +2873,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:54</span>
   </div>
   <div class="t">YOU are MAD at EVERYONE in Minecraft!</div>
-  <div class="meta">3.3M views · 5 months ago</div>
+  <div class="meta">3.3M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Vnq8Nn3U0j8" target="_blank" rel="noopener" data-pub="1779046050000" data-views="831990" data-out="0.81" data-r50="" data-analysed="0">
@@ -2872,7 +2883,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:53</span>
   </div>
   <div class="t">ALL YANDERE SLEEPOVER in Minecraft!</div>
-  <div class="meta">832K views · 5 months ago</div>
+  <div class="meta">832K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=05vM0OQTc3I" target="_blank" rel="noopener" data-pub="1778960166000" data-views="884692" data-out="0.71" data-r50="" data-analysed="0">
@@ -2882,7 +2893,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:24</span>
   </div>
   <div class="t">No One Can STOP APHMAU!</div>
-  <div class="meta">885K views · 5 months ago</div>
+  <div class="meta">885K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IHd3BU_UCSU" target="_blank" rel="noopener" data-pub="1778879247000" data-views="1909702" data-out="1.88" data-r50="" data-analysed="0">
@@ -2892,7 +2903,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:47</span>
   </div>
   <div class="t">My SECRET VACATION In Minecraft!</div>
-  <div class="meta">1.9M views · 5 months ago</div>
+  <div class="meta">1.9M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WhMPs7O1f1M" target="_blank" rel="noopener" data-pub="1778786103000" data-views="703125" data-out="0.49" data-r50="" data-analysed="0">
@@ -2902,7 +2913,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:04</span>
   </div>
   <div class="t">Aphmau&#39;s K-POP DEMON KITTEN Arc!</div>
-  <div class="meta">703K views · 5 months ago</div>
+  <div class="meta">703K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LQSGTvsM7aU" target="_blank" rel="noopener" data-pub="1778614701000" data-views="1336128" data-out="0.98" data-r50="" data-analysed="0">
@@ -2912,7 +2923,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:28</span>
   </div>
   <div class="t">Aphmau&#39;s PINK TOUCH!</div>
-  <div class="meta">1.3M views · 5 months ago</div>
+  <div class="meta">1.3M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qUNGlXBTtHs" target="_blank" rel="noopener" data-pub="1778441774000" data-views="2920273" data-out="2.12" data-r50="" data-analysed="0">
@@ -2922,7 +2933,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:27</span>
   </div>
   <div class="t">LILY LOVEBRAIDS has been CAPTURED!</div>
-  <div class="meta">2.9M views · 5 months ago</div>
+  <div class="meta">2.9M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cXhEpIZXTTM" target="_blank" rel="noopener" data-pub="1778359028000" data-views="1544790" data-out="0.93" data-r50="" data-analysed="0">
@@ -2932,7 +2943,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:57</span>
   </div>
   <div class="t">Aphmau TESTS Her FRIENDS in Minecraft!</div>
-  <div class="meta">1.5M views · 5 months ago</div>
+  <div class="meta">1.5M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G6R-TvmuE_Q" target="_blank" rel="noopener" data-pub="1778278993000" data-views="1179003" data-out="0.72" data-r50="" data-analysed="0">
@@ -2942,7 +2953,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:38</span>
   </div>
   <div class="t">No One KNOWS My SECRET IDENTITY!</div>
-  <div class="meta">1.2M views · 5 months ago</div>
+  <div class="meta">1.2M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3lf9HdiQtjk" target="_blank" rel="noopener" data-pub="1778185251000" data-views="1890625" data-out="1.16" data-r50="" data-analysed="0">
@@ -2952,7 +2963,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:13</span>
   </div>
   <div class="t">5 FRIENDS on an ELEMENTAL Skyblock!</div>
-  <div class="meta">1.9M views · 5 months ago</div>
+  <div class="meta">1.9M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PWQiY_XNuLU" target="_blank" rel="noopener" data-pub="1778013842000" data-views="1417068" data-out="0.66" data-r50="" data-analysed="0">
@@ -2962,7 +2973,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:30</span>
   </div>
   <div class="t">FIRST DAY at MONSTER KINDERGARTEN!</div>
-  <div class="meta">1.4M views · 5 months ago</div>
+  <div class="meta">1.4M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LpeTPsBS_Sg" target="_blank" rel="noopener" data-pub="1777843403000" data-views="2429326" data-out="1.35" data-r50="" data-analysed="0">
@@ -2972,7 +2983,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:04</span>
   </div>
   <div class="t">YOU Are My BABY KITTEN in Minecraft!</div>
-  <div class="meta">2.4M views · 5 months ago</div>
+  <div class="meta">2.4M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PoEIMLU4__c" target="_blank" rel="noopener" data-pub="1777749301000" data-views="1720558" data-out="0.8" data-r50="" data-analysed="0">
@@ -2982,7 +2993,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:02</span>
   </div>
   <div class="t">Trapping FRIENDS in my LILY LOVEBRAIDS Prison!</div>
-  <div class="meta">1.7M views · 5 months ago</div>
+  <div class="meta">1.7M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bovNMCpPeOc" target="_blank" rel="noopener" data-pub="1777669355000" data-views="2686974" data-out="1.49" data-r50="" data-analysed="0">
@@ -3002,7 +3013,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:27</span>
   </div>
   <div class="t">No One Can BEAT APHMAU!</div>
-  <div class="meta">2.4M views · 6 months ago</div>
+  <div class="meta">2.4M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A_G9fT8L9a8" target="_blank" rel="noopener" data-pub="1777230900000" data-views="1205119" data-out="0.47" data-r50="" data-analysed="0">
@@ -3012,7 +3023,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:50</span>
   </div>
   <div class="t">Having LILY LOVEBRAIDS Twins!</div>
-  <div class="meta">1.2M views · 6 months ago</div>
+  <div class="meta">1.2M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qlRDAeAo6Is" target="_blank" rel="noopener" data-pub="1777145705000" data-views="3074046" data-out="1.27" data-r50="" data-analysed="0">
@@ -3022,7 +3033,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:12</span>
   </div>
   <div class="t">Aphmau CANNOT Be CONTAINED…</div>
-  <div class="meta">3.1M views · 6 months ago</div>
+  <div class="meta">3.1M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dc83pvl8-Ec" target="_blank" rel="noopener" data-pub="1776972052000" data-views="742079" data-out="0.29" data-r50="" data-analysed="0">
@@ -3032,7 +3043,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:32</span>
   </div>
   <div class="t">Playing as a HUNGRY HIPPOMUS in Minecraft!</div>
-  <div class="meta">742K views · 6 months ago</div>
+  <div class="meta">742K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9g1gomThWq8" target="_blank" rel="noopener" data-pub="1776627630000" data-views="3990910" data-out="2.49" data-r50="" data-analysed="0">
@@ -3042,7 +3053,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:06</span>
   </div>
   <div class="t">Aphmau&#39;s FAMILY Chooses YOU!</div>
-  <div class="meta">4.0M views · 6 months ago</div>
+  <div class="meta">4.0M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kBYnGC0gJ30" target="_blank" rel="noopener" data-pub="1776542806000" data-views="5278168" data-out="3.29" data-r50="" data-analysed="0">
@@ -3052,7 +3063,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:47</span>
   </div>
   <div class="t">LILY LOVEBRAIDS Ruins an ALL BOYS One Block!</div>
-  <div class="meta">5.3M views · 6 months ago</div>
+  <div class="meta">5.3M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IzOdi1OjBjE" target="_blank" rel="noopener" data-pub="1776367003000" data-views="1596454" data-out="0.73" data-r50="" data-analysed="0">
@@ -3062,7 +3073,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:58</span>
   </div>
   <div class="t">This GODDESS is a BABY in Minecraft!</div>
-  <div class="meta">1.6M views · 6 months ago</div>
+  <div class="meta">1.6M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UY-y78CPGyg" target="_blank" rel="noopener" data-pub="1776199344000" data-views="1533103" data-out="0.7" data-r50="" data-analysed="0">
@@ -3072,7 +3083,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:50</span>
   </div>
   <div class="t">Who STOLE Aaron&#39;s DOG?</div>
-  <div class="meta">1.5M views · 6 months ago</div>
+  <div class="meta">1.5M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mVEg4d0CTMA" target="_blank" rel="noopener" data-pub="1776029054000" data-views="1918016" data-out="0.94" data-r50="" data-analysed="0">
@@ -3082,7 +3093,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:02</span>
   </div>
   <div class="t">Becoming a LILY LOVEBRAIDS Kitten!</div>
-  <div class="meta">1.9M views · 6 months ago</div>
+  <div class="meta">1.9M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LGFmC9pJ2Tw" target="_blank" rel="noopener" data-pub="1775937551000" data-views="1607901" data-out="0.73" data-r50="" data-analysed="0">
@@ -3092,7 +3103,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:09</span>
   </div>
   <div class="t">MERGING with my CRUSH in Minecraft!</div>
-  <div class="meta">1.6M views · 6 months ago</div>
+  <div class="meta">1.6M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VX9ezdvqAe4" target="_blank" rel="noopener" data-pub="1775848764000" data-views="2482450" data-out="1.41" data-r50="" data-analysed="0">
@@ -3102,7 +3113,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:18</span>
   </div>
   <div class="t">Playing as ROSALINA in Minecraft!</div>
-  <div class="meta">2.5M views · 6 months ago</div>
+  <div class="meta">2.5M views · 7 months ago</div>
   
 </a></div>
 <script>
@@ -3172,7 +3183,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:26</span>
   </div>
   <div class="t">ENDER GIRL Crashes an ALL BOYS Block!</div>
-  <div class="meta">2.3M views · 2 months ago</div>
+  <div class="meta">2.3M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Tuindv4_Zf8" target="_blank" rel="noopener" data-pub="1779392693000" data-views="1147914" data-out="1.3" data-r50="" data-analysed="0">
@@ -3182,7 +3193,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:14</span>
   </div>
   <div class="t">ROSALINA on an ALL BOYS Block!</div>
-  <div class="meta">1.1M views · 5 months ago</div>
+  <div class="meta">1.1M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kBYnGC0gJ30" target="_blank" rel="noopener" data-pub="1776542806000" data-views="5278168" data-out="3.29" data-r50="" data-analysed="0">
@@ -3192,7 +3203,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:47</span>
   </div>
   <div class="t">LILY LOVEBRAIDS Ruins an ALL BOYS One Block!</div>
-  <div class="meta">5.3M views · 6 months ago</div>
+  <div class="meta">5.3M views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -3214,7 +3225,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:29</span>
   </div>
   <div class="t">EVERYONE Loves ME!</div>
-  <div class="meta">1.7M views · 2 months ago</div>
+  <div class="meta">1.7M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0RMY7VmqsqA" target="_blank" rel="noopener" data-pub="1786738540000" data-views="2848285" data-out="2.46" data-r50="" data-analysed="0">
@@ -3224,7 +3235,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:39</span>
   </div>
   <div class="t">Everyone BROKE My HEART!</div>
-  <div class="meta">2.8M views · 2 months ago</div>
+  <div class="meta">2.8M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OPwjZwPXLIo" target="_blank" rel="noopener" data-pub="1782336985000" data-views="1933693" data-out="1.56" data-r50="" data-analysed="0">
@@ -3234,7 +3245,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:54</span>
   </div>
   <div class="t">Everyone WANTS to MARRY YOU!</div>
-  <div class="meta">1.9M views · 4 months ago</div>
+  <div class="meta">1.9M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EUJQG_HZwJs" target="_blank" rel="noopener" data-pub="1786821333000" data-views="1383377" data-out="1.38" data-r50="" data-analysed="0">
@@ -3244,7 +3255,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:39</span>
   </div>
   <div class="t">Getting REVENGE on My FRIENDS!</div>
-  <div class="meta">1.4M views · 2 months ago</div>
+  <div class="meta">1.4M views · 3 months ago</div>
   
 </a></div>
 </details>
@@ -3266,7 +3277,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:48</span>
   </div>
   <div class="t">No One Can STOP YOU!</div>
-  <div class="meta">719K views · 3 months ago</div>
+  <div class="meta">719K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Tm8Y-8eizVc" target="_blank" rel="noopener" data-pub="1783539445000" data-views="5911857" data-out="4.95" data-r50="" data-analysed="0">
@@ -3276,7 +3287,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:41</span>
   </div>
   <div class="t">No One Can SAVE APHMAU!</div>
-  <div class="meta">5.9M views · 3 months ago</div>
+  <div class="meta">5.9M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AwUJuWIQ-kg" target="_blank" rel="noopener" data-pub="1779484687000" data-views="899479" data-out="0.89" data-r50="" data-analysed="0">
@@ -3286,7 +3297,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:12</span>
   </div>
   <div class="t">No One Can OUTSMART APHMAU!</div>
-  <div class="meta">899K views · 5 months ago</div>
+  <div class="meta">899K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=05vM0OQTc3I" target="_blank" rel="noopener" data-pub="1778960166000" data-views="884692" data-out="0.71" data-r50="" data-analysed="0">
@@ -3296,7 +3307,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:24</span>
   </div>
   <div class="t">No One Can STOP APHMAU!</div>
-  <div class="meta">885K views · 5 months ago</div>
+  <div class="meta">885K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tYjDoPXtdL4" target="_blank" rel="noopener" data-pub="1777581289000" data-views="2415523" data-out="1.34" data-r50="" data-analysed="0">
@@ -3306,7 +3317,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:27</span>
   </div>
   <div class="t">No One Can BEAT APHMAU!</div>
-  <div class="meta">2.4M views · 6 months ago</div>
+  <div class="meta">2.4M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XyzpgXUXCsU" target="_blank" rel="noopener" data-pub="1785700082000" data-views="1645047" data-out="1.68" data-r50="" data-analysed="0">
@@ -3316,7 +3327,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:23</span>
   </div>
   <div class="t">Aphmau CANNOT be HURT!</div>
-  <div class="meta">1.6M views (28d) · 2 months ago</div>
+  <div class="meta">1.6M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qlRDAeAo6Is" target="_blank" rel="noopener" data-pub="1777145705000" data-views="3074046" data-out="1.27" data-r50="" data-analysed="0">
@@ -3326,7 +3337,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:12</span>
   </div>
   <div class="t">Aphmau CANNOT Be CONTAINED…</div>
-  <div class="meta">3.1M views · 6 months ago</div>
+  <div class="meta">3.1M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0HdrzSmjHwk" target="_blank" rel="noopener" data-pub="1780085742000" data-views="1769175" data-out="1.81" data-r50="" data-analysed="0">
@@ -3336,7 +3347,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:01</span>
   </div>
   <div class="t">YOU CANNOT Be CONTAINED!</div>
-  <div class="meta">1.8M views · 5 months ago</div>
+  <div class="meta">1.8M views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -3358,7 +3369,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:18</span>
   </div>
   <div class="t">YOU turned EVIL!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A5nqCIsMDFU" target="_blank" rel="noopener" data-pub="1783019733000" data-views="1870991" data-out="1.6" data-r50="" data-analysed="0">
@@ -3368,7 +3379,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:40</span>
   </div>
   <div class="t">YOU Become a GODDESS!</div>
-  <div class="meta">1.9M views · 3 months ago</div>
+  <div class="meta">1.9M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OpVC1JUb30I" target="_blank" rel="noopener" data-pub="1782508699000" data-views="1611565" data-out="1.29" data-r50="" data-analysed="0">
@@ -3378,7 +3389,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:07</span>
   </div>
   <div class="t">YOU are POSSESSED!</div>
-  <div class="meta">1.6M views · 4 months ago</div>
+  <div class="meta">1.6M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oB2s9ghOWiE" target="_blank" rel="noopener" data-pub="1781378115000" data-views="4320728" data-out="2.34" data-r50="" data-analysed="0">
@@ -3388,7 +3399,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:34</span>
   </div>
   <div class="t">YOU are DEAD!</div>
-  <div class="meta">4.3M views · 4 months ago</div>
+  <div class="meta">4.3M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oaPMXi2sqQQ" target="_blank" rel="noopener" data-pub="1780862825000" data-views="1544756" data-out="1.11" data-r50="" data-analysed="0">
@@ -3398,7 +3409,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:58</span>
   </div>
   <div class="t">YOU Become APHMAU???</div>
-  <div class="meta">1.5M views · 4 months ago</div>
+  <div class="meta">1.5M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LrE3QrO58QE" target="_blank" rel="noopener" data-pub="1784058340000" data-views="2002700" data-out="1.68" data-r50="" data-analysed="0">
@@ -3408,7 +3419,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:28</span>
   </div>
   <div class="t">EVERYONE HATES YOU!</div>
-  <div class="meta">2.0M views · 3 months ago</div>
+  <div class="meta">2.0M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VymXVFXWMbM" target="_blank" rel="noopener" data-pub="1783451726000" data-views="687752" data-out="0.52" data-r50="" data-analysed="0">
@@ -3418,7 +3429,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:58</span>
   </div>
   <div class="t">YOU and Aphmau are LINKED!</div>
-  <div class="meta">688K views · 3 months ago</div>
+  <div class="meta">688K views · 4 months ago</div>
   
 </a></div>
 </details>
@@ -3440,7 +3451,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:27</span>
   </div>
   <div class="t">LILY LOVEBRAIDS has been CAPTURED!</div>
-  <div class="meta">2.9M views · 5 months ago</div>
+  <div class="meta">2.9M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PoEIMLU4__c" target="_blank" rel="noopener" data-pub="1777749301000" data-views="1720558" data-out="0.8" data-r50="" data-analysed="0">
@@ -3450,7 +3461,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:02</span>
   </div>
   <div class="t">Trapping FRIENDS in my LILY LOVEBRAIDS Prison!</div>
-  <div class="meta">1.7M views · 5 months ago</div>
+  <div class="meta">1.7M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A_G9fT8L9a8" target="_blank" rel="noopener" data-pub="1777230900000" data-views="1205119" data-out="0.47" data-r50="" data-analysed="0">
@@ -3460,7 +3471,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:50</span>
   </div>
   <div class="t">Having LILY LOVEBRAIDS Twins!</div>
-  <div class="meta">1.2M views · 6 months ago</div>
+  <div class="meta">1.2M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mVEg4d0CTMA" target="_blank" rel="noopener" data-pub="1776029054000" data-views="1918016" data-out="0.94" data-r50="" data-analysed="0">
@@ -3470,7 +3481,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:02</span>
   </div>
   <div class="t">Becoming a LILY LOVEBRAIDS Kitten!</div>
-  <div class="meta">1.9M views · 6 months ago</div>
+  <div class="meta">1.9M views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -3492,7 +3503,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:54</span>
   </div>
   <div class="t">My ENDERMAN Forbidden Marriage!</div>
-  <div class="meta">1.0M views · 2 months ago</div>
+  <div class="meta">1.0M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SMZIp9mB5RU" target="_blank" rel="noopener" data-pub="1786567647000" data-views="976726" data-out="0.63" data-r50="" data-analysed="0">
@@ -3502,7 +3513,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:21</span>
   </div>
   <div class="t">Hacker and Admin FORBIDDEN LOVE!</div>
-  <div class="meta">977K views · 2 months ago</div>
+  <div class="meta">977K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mxFmK_XE-_4" target="_blank" rel="noopener" data-pub="1783714452000" data-views="1169693" data-out="0.81" data-r50="" data-analysed="0">
@@ -3512,7 +3523,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:23</span>
   </div>
   <div class="t">My CREAKING Forbidden Love!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VrKZG9A17jw" target="_blank" rel="noopener" data-pub="1783278912000" data-views="1560858" data-out="1.25" data-r50="" data-analysed="0">
@@ -3522,7 +3533,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:28</span>
   </div>
   <div class="t">My WITHER Forbidden Boyfriend!</div>
-  <div class="meta">1.6M views · 3 months ago</div>
+  <div class="meta">1.6M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=c2NpUcJ7eCg" target="_blank" rel="noopener" data-pub="1782587712000" data-views="988433" data-out="0.63" data-r50="" data-analysed="0">
@@ -3532,7 +3543,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:09</span>
   </div>
   <div class="t">Our SQUISHY Love is FORBIDDEN!</div>
-  <div class="meta">988K views · 4 months ago</div>
+  <div class="meta">988K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V9w-Jlg9bnc" target="_blank" rel="noopener" data-pub="1781735206000" data-views="1815363" data-out="1.47" data-r50="" data-analysed="0">
@@ -3542,7 +3553,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:05</span>
   </div>
   <div class="t">My WARDEN Forbidden Love!</div>
-  <div class="meta">1.8M views · 4 months ago</div>
+  <div class="meta">1.8M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Tn6CPA6M32w" target="_blank" rel="noopener" data-pub="1781045183000" data-views="1759644" data-out="1.47" data-r50="" data-analysed="0">
@@ -3552,7 +3563,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:52</span>
   </div>
   <div class="t">My FORBIDDEN Enderman LOVE STORY!</div>
-  <div class="meta">1.8M views · 4 months ago</div>
+  <div class="meta">1.8M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v7MsmIR0YsM" target="_blank" rel="noopener" data-pub="1779563702000" data-views="3339553" data-out="3.75" data-r50="" data-analysed="0">
@@ -3562,7 +3573,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:46</span>
   </div>
   <div class="t">My ENDERMAN Forbidden Love!</div>
-  <div class="meta">3.3M views · 5 months ago</div>
+  <div class="meta">3.3M views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -3584,7 +3595,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:41</span>
   </div>
   <div class="t">HIDING as FAST FOOD in Meccha Chameleon!</div>
-  <div class="meta">1.3M views · 2 months ago</div>
+  <div class="meta">1.3M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8KilVV-9YVY" target="_blank" rel="noopener" data-pub="1784920515000" data-views="4818034" data-out="4.15" data-r50="" data-analysed="0">
@@ -3594,7 +3605,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:07</span>
   </div>
   <div class="t">HIDING on My Friends in MECCHA CHAMELEON!</div>
-  <div class="meta">4.8M views · 3 months ago</div>
+  <div class="meta">4.8M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Iu0Z2M_XzY4" target="_blank" rel="noopener" data-pub="1784402121000" data-views="1434760" data-out="1.19" data-r50="" data-analysed="0">
@@ -3604,7 +3615,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:31</span>
   </div>
   <div class="t">Hiding as AARON in MECCHA CHAMELEON!</div>
-  <div class="meta">1.4M views · 3 months ago</div>
+  <div class="meta">1.4M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_0v7FlSyDE4" target="_blank" rel="noopener" data-pub="1782681955000" data-views="1531863" data-out="1.04" data-r50="" data-analysed="0">
@@ -3614,7 +3625,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:17</span>
   </div>
   <div class="t">Hiding as APHMAU in MECCHA CHAMELEON!</div>
-  <div class="meta">1.5M views · 4 months ago</div>
+  <div class="meta">1.5M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cLpC6TT2au8" target="_blank" rel="noopener" data-pub="1783192531000" data-views="1161549" data-out="0.88" data-r50="" data-analysed="0">
@@ -3624,7 +3635,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:00</span>
   </div>
   <div class="t">Painting BABY ANIMALS in MECCHA CHAMELEON!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a></div>
 </details>
@@ -3644,7 +3655,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:51</span>
   </div>
   <div class="t">I&#39;m an ANOMALY in Minecraft!</div>
-  <div class="meta">1.2M views (28d) · 1 month ago</div>
+  <div class="meta">1.2M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TvpYb-0sNek" target="_blank" rel="noopener" data-pub="1788117300000" data-views="989225" data-out="0.89" data-r50="" data-analysed="0">
@@ -3654,7 +3665,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:36</span>
   </div>
   <div class="t">I’m a SQUISHY KITTEN in Minecraft!</div>
-  <div class="meta">989K views (28d) · 1 month ago</div>
+  <div class="meta">989K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9qzSwrKyWIk" target="_blank" rel="noopener" data-pub="1788031078000" data-views="1136010" data-out="1" data-r50="" data-analysed="0">
@@ -3674,7 +3685,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:49</span>
   </div>
   <div class="t">EVERYONE is CRASHING OUT!</div>
-  <div class="meta">861K views (28d) · 2 months ago</div>
+  <div class="meta">861K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y6xC1VOoKjk" target="_blank" rel="noopener" data-pub="1787859822000" data-views="1173507" data-out="0.95" data-r50="" data-analysed="0">
@@ -3684,7 +3695,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:45</span>
   </div>
   <div class="t">My FRIENDS are BUTTER!</div>
-  <div class="meta">1.2M views (28d) · 2 months ago</div>
+  <div class="meta">1.2M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jAJA2bKdkvk" target="_blank" rel="noopener" data-pub="1787771709000" data-views="2817767" data-out="2.32" data-r50="" data-analysed="0">
@@ -3694,7 +3705,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:45</span>
   </div>
   <div class="t">The BULLY Chose ME?!</div>
-  <div class="meta">2.8M views · 2 months ago</div>
+  <div class="meta">2.8M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L0-UqmnR6C4" target="_blank" rel="noopener" data-pub="1787691522000" data-views="1217350" data-out="1" data-r50="" data-analysed="0">
@@ -3704,7 +3715,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:19</span>
   </div>
   <div class="t">My SHIFT at MIDNIGHT!</div>
-  <div class="meta">1.2M views · 2 months ago</div>
+  <div class="meta">1.2M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-JXPDdZAv9A" target="_blank" rel="noopener" data-pub="1787512526000" data-views="1498141" data-out="1.23" data-r50="" data-analysed="0">
@@ -3714,7 +3725,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:28</span>
   </div>
   <div class="t">I&#39;m NOT JEALOUS in Minecraft!</div>
-  <div class="meta">1.5M views · 2 months ago</div>
+  <div class="meta">1.5M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fvEgxNclEdU" target="_blank" rel="noopener" data-pub="1787426100000" data-views="2060366" data-out="1.69" data-r50="" data-analysed="0">
@@ -3724,7 +3735,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:29</span>
   </div>
   <div class="t">Having a VERITY FAMILY!</div>
-  <div class="meta">2.1M views · 2 months ago</div>
+  <div class="meta">2.1M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5iOrE7bg5h4" target="_blank" rel="noopener" data-pub="1787339725000" data-views="641920" data-out="0.51" data-r50="" data-analysed="0">
@@ -3734,7 +3745,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:26</span>
   </div>
   <div class="t">HACKING AARON Using My Phone!</div>
-  <div class="meta">642K views · 2 months ago</div>
+  <div class="meta">642K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QhO64pacMWo" target="_blank" rel="noopener" data-pub="1787253771000" data-views="960883" data-out="0.76" data-r50="" data-analysed="0">
@@ -3744,7 +3755,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:04</span>
   </div>
   <div class="t">Saved by SPIDER-MAN in Minecraft!</div>
-  <div class="meta">961K views · 2 months ago</div>
+  <div class="meta">961K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sXFM76otEI4" target="_blank" rel="noopener" data-pub="1787080709000" data-views="520848" data-out="0.45" data-r50="" data-analysed="0">
@@ -3754,7 +3765,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:04</span>
   </div>
   <div class="t">Aphmau SAVES the BOYS!</div>
-  <div class="meta">521K views · 2 months ago</div>
+  <div class="meta">521K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R-m6PtWhQJY" target="_blank" rel="noopener" data-pub="1786654215000" data-views="992734" data-out="0.81" data-r50="" data-analysed="0">
@@ -3764,7 +3775,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:20</span>
   </div>
   <div class="t">Having a VERITY Sleepover!</div>
-  <div class="meta">993K views · 2 months ago</div>
+  <div class="meta">993K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UQx8ZxqTP6I" target="_blank" rel="noopener" data-pub="1786216520000" data-views="1063814" data-out="0.97" data-r50="" data-analysed="0">
@@ -3774,7 +3785,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:56</span>
   </div>
   <div class="t">24 HOURS with LOVITY!</div>
-  <div class="meta">1.1M views · 2 months ago</div>
+  <div class="meta">1.1M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2TWBwQATZ6Q" target="_blank" rel="noopener" data-pub="1786130107000" data-views="1586788" data-out="1.6" data-r50="" data-analysed="0">
@@ -3784,7 +3795,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:46</span>
   </div>
   <div class="t">I&#39;m a BUTTER DOG!</div>
-  <div class="meta">1.6M views (28d) · 2 months ago</div>
+  <div class="meta">1.6M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Q6ub3uT0q6o" target="_blank" rel="noopener" data-pub="1786043725000" data-views="1087790" data-out="0.77" data-r50="" data-analysed="0">
@@ -3794,7 +3805,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:04</span>
   </div>
   <div class="t">Aphmau SNAPPED at Everyone!</div>
-  <div class="meta">1.1M views (28d) · 2 months ago</div>
+  <div class="meta">1.1M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DulHMUEdWoo" target="_blank" rel="noopener" data-pub="1785957309000" data-views="744564" data-out="0.58" data-r50="" data-analysed="0">
@@ -3804,7 +3815,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:23</span>
   </div>
   <div class="t">I’m BABY VERITY in Minecraft!</div>
-  <div class="meta">745K views (28d) · 2 months ago</div>
+  <div class="meta">745K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FyrE07xdcdk" target="_blank" rel="noopener" data-pub="1785870933000" data-views="652189" data-out="0.56" data-r50="" data-analysed="0">
@@ -3814,7 +3825,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:34</span>
   </div>
   <div class="t">Aphmau’s GLITCH Touch!</div>
-  <div class="meta">652K views (28d) · 2 months ago</div>
+  <div class="meta">652K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=N1Tcp26YSw8" target="_blank" rel="noopener" data-pub="1785611712000" data-views="1023631" data-out="1.27" data-r50="" data-analysed="0">
@@ -3824,7 +3835,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:20</span>
   </div>
   <div class="t">YOUR BABY WOLF One Block!</div>
-  <div class="meta">1.0M views (28d) · 2 months ago</div>
+  <div class="meta">1.0M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=15F85WWgfGU" target="_blank" rel="noopener" data-pub="1785529079000" data-views="1233920" data-out="1.14" data-r50="" data-analysed="0">
@@ -3834,7 +3845,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:15</span>
   </div>
   <div class="t">ADOPTED By VERITY in Minecraft!</div>
-  <div class="meta">1.2M views (28d) · 2 months ago</div>
+  <div class="meta">1.2M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dNSJDoCNsjE" target="_blank" rel="noopener" data-pub="1785438901000" data-views="867629" data-out="0.76" data-r50="" data-analysed="0">
@@ -3854,7 +3865,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:06</span>
   </div>
   <div class="t">The ULTIMA WOLF has a CRUSH on ME!</div>
-  <div class="meta">1.6M views · 3 months ago</div>
+  <div class="meta">1.6M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IoXhhrODETI" target="_blank" rel="noopener" data-pub="1785269341000" data-views="808219" data-out="0.6" data-r50="" data-analysed="0">
@@ -3864,7 +3875,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:57</span>
   </div>
   <div class="t">YOU have a Secret CAMERA in Minecraft!</div>
-  <div class="meta">808K views · 3 months ago</div>
+  <div class="meta">808K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8si_Lt3qyLU" target="_blank" rel="noopener" data-pub="1785097762000" data-views="1337385" data-out="1.14" data-r50="" data-analysed="0">
@@ -3874,7 +3885,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:26</span>
   </div>
   <div class="t">Playing as VERITY in Minecraft!</div>
-  <div class="meta">1.3M views · 3 months ago</div>
+  <div class="meta">1.3M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G6VKL_9eFG4" target="_blank" rel="noopener" data-pub="1785013530000" data-views="1128845" data-out="0.94" data-r50="" data-analysed="0">
@@ -3884,7 +3895,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:19</span>
   </div>
   <div class="t">DO NOT Let APHMAU DIE!</div>
-  <div class="meta">1.1M views · 3 months ago</div>
+  <div class="meta">1.1M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CS3k0teyG5Y" target="_blank" rel="noopener" data-pub="1784840310000" data-views="930755" data-out="0.77" data-r50="" data-analysed="0">
@@ -3894,7 +3905,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:45</span>
   </div>
   <div class="t">Aphmau&#39;s HACKER LIFE in Minecraft!</div>
-  <div class="meta">931K views · 3 months ago</div>
+  <div class="meta">931K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=haxCRwCmX18" target="_blank" rel="noopener" data-pub="1784763324000" data-views="1209120" data-out="0.96" data-r50="" data-analysed="0">
@@ -3904,7 +3915,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:14</span>
   </div>
   <div class="t">STUCK on a VERITY One Block!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WA9O6kdDBgM" target="_blank" rel="noopener" data-pub="1784663846000" data-views="1193416" data-out="0.94" data-r50="" data-analysed="0">
@@ -3914,7 +3925,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:50</span>
   </div>
   <div class="t">Aphmau is ANGRY at Everyone!</div>
-  <div class="meta">1.2M views · 3 months ago</div>
+  <div class="meta">1.2M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vGI4m91TbH0" target="_blank" rel="noopener" data-pub="1784315740000" data-views="2119462" data-out="1.76" data-r50="" data-analysed="0">
@@ -3924,7 +3935,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:27</span>
   </div>
   <div class="t">YOU have 24 HOURS to LIVE!</div>
-  <div class="meta">2.1M views · 3 months ago</div>
+  <div class="meta">2.1M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-aYS8ktQSvc" target="_blank" rel="noopener" data-pub="1784229794000" data-views="815709" data-out="0.62" data-r50="" data-analysed="0">
@@ -3934,7 +3945,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:52</span>
   </div>
   <div class="t">Reborn as MOANA in Minecraft!</div>
-  <div class="meta">816K views · 3 months ago</div>
+  <div class="meta">816K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kU32D3l7u9E" target="_blank" rel="noopener" data-pub="1784148771000" data-views="1747060" data-out="1.46" data-r50="" data-analysed="0">
@@ -3944,7 +3955,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:17</span>
   </div>
   <div class="t">5 NIGHTS with VERITY in Minecraft!</div>
-  <div class="meta">1.7M views · 3 months ago</div>
+  <div class="meta">1.7M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ys1YtuJ9SyE" target="_blank" rel="noopener" data-pub="1783884763000" data-views="1135244" data-out="0.74" data-r50="" data-analysed="0">
@@ -3954,7 +3965,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:33</span>
   </div>
   <div class="t">Aphmau&#39;s SQUISHY TOUCH!</div>
-  <div class="meta">1.1M views · 3 months ago</div>
+  <div class="meta">1.1M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0tcGFfTKaAE" target="_blank" rel="noopener" data-pub="1783624500000" data-views="1324926" data-out="1.11" data-r50="" data-analysed="0">
@@ -3964,7 +3975,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:07</span>
   </div>
   <div class="t">EVERYONE is OBSESSED with YOU!</div>
-  <div class="meta">1.3M views · 3 months ago</div>
+  <div class="meta">1.3M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SJMZJMr63Ew" target="_blank" rel="noopener" data-pub="1783106121000" data-views="1321965" data-out="0.98" data-r50="" data-analysed="0">
@@ -3974,7 +3985,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:33</span>
   </div>
   <div class="t">Running an ANIMAL HOSPITAL in Minecraft!</div>
-  <div class="meta">1.3M views · 3 months ago</div>
+  <div class="meta">1.3M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8r92f0fasg4" target="_blank" rel="noopener" data-pub="1782934389000" data-views="986572" data-out="0.69" data-r50="" data-analysed="0">
@@ -3984,7 +3995,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:53</span>
   </div>
   <div class="t">Playing as a HELPFUL ENDER WOLF!</div>
-  <div class="meta">987K views · 3 months ago</div>
+  <div class="meta">987K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wlBeUhVQxcU" target="_blank" rel="noopener" data-pub="1782846951000" data-views="1178381" data-out="0.83" data-r50="" data-analysed="0">
@@ -4004,7 +4015,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:15</span>
   </div>
   <div class="t">Aphmau Plays MECCHA CHAMELEON in Minecraft!</div>
-  <div class="meta">1.6M views · 4 months ago</div>
+  <div class="meta">1.6M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=syGj73gnM9A" target="_blank" rel="noopener" data-pub="1782250487000" data-views="1154316" data-out="0.81" data-r50="" data-analysed="0">
@@ -4014,7 +4025,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:24</span>
   </div>
   <div class="t">The CREAKING BOY has a CRUSH ON ME?!?</div>
-  <div class="meta">1.2M views · 4 months ago</div>
+  <div class="meta">1.2M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kvpRDkO9Huc" target="_blank" rel="noopener" data-pub="1782070313000" data-views="1327557" data-out="0.95" data-r50="" data-analysed="0">
@@ -4024,7 +4035,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:42</span>
   </div>
   <div class="t">10 FRIENDS on a TOYSTORY BLOCK!</div>
-  <div class="meta">1.3M views · 4 months ago</div>
+  <div class="meta">1.3M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KP-IsRJLvB0" target="_blank" rel="noopener" data-pub="1781989360000" data-views="1135952" data-out="0.77" data-r50="" data-analysed="0">
@@ -4034,7 +4045,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:26</span>
   </div>
   <div class="t">The WOLF Chooses YOU!</div>
-  <div class="meta">1.1M views · 4 months ago</div>
+  <div class="meta">1.1M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EQf2JikX0SI" target="_blank" rel="noopener" data-pub="1781906942000" data-views="1086746" data-out="0.69" data-r50="" data-analysed="0">
@@ -4044,7 +4055,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:39</span>
   </div>
   <div class="t">Aphmau DRAWS YOU in Minecraft GARTIC PHONE!</div>
-  <div class="meta">1.1M views · 4 months ago</div>
+  <div class="meta">1.1M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A_vpOmcSipM" target="_blank" rel="noopener" data-pub="1781810132000" data-views="940843" data-out="0.6" data-r50="" data-analysed="0">
@@ -4054,7 +4065,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:37</span>
   </div>
   <div class="t">Aphmau LOST EVERYTHING in Minecraft…</div>
-  <div class="meta">941K views · 4 months ago</div>
+  <div class="meta">941K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7_368LYIaVI" target="_blank" rel="noopener" data-pub="1781639868000" data-views="2936273" data-out="1.99" data-r50="" data-analysed="0">
@@ -4064,7 +4075,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:51</span>
   </div>
   <div class="t">Everyone BROKE YOUR HEART in Minecraft!</div>
-  <div class="meta">2.9M views · 4 months ago</div>
+  <div class="meta">2.9M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5hy9IKEXUSg" target="_blank" rel="noopener" data-pub="1781465824000" data-views="2041462" data-out="1.11" data-r50="" data-analysed="0">
@@ -4074,7 +4085,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:14</span>
   </div>
   <div class="t">I&#39;m OBSESSED with AARON!</div>
-  <div class="meta">2.0M views · 4 months ago</div>
+  <div class="meta">2.0M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y968Gw_yCTQ" target="_blank" rel="noopener" data-pub="1781301285000" data-views="856629" data-out="0.44" data-r50="" data-analysed="0">
@@ -4084,7 +4095,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:12</span>
   </div>
   <div class="t">I&#39;m BREAKING FREE in Minecraft!</div>
-  <div class="meta">857K views · 4 months ago</div>
+  <div class="meta">857K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=n3JCfUxoYFA" target="_blank" rel="noopener" data-pub="1781219821000" data-views="1874448" data-out="0.99" data-r50="" data-analysed="0">
@@ -4094,7 +4105,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:25</span>
   </div>
   <div class="t">FALLING into the BACKROOMS...</div>
-  <div class="meta">1.9M views · 4 months ago</div>
+  <div class="meta">1.9M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2Ks_EztG4rk" target="_blank" rel="noopener" data-pub="1781128848000" data-views="3755769" data-out="2.27" data-r50="" data-analysed="0">
@@ -4104,7 +4115,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:07</span>
   </div>
   <div class="t">YOU SNAPPED in Minecraft!</div>
-  <div class="meta">3.8M views · 4 months ago</div>
+  <div class="meta">3.8M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vHjKoISKWIs" target="_blank" rel="noopener" data-pub="1780946752000" data-views="671212" data-out="0.41" data-r50="" data-analysed="0">
@@ -4114,7 +4125,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:00</span>
   </div>
   <div class="t">Taking AARON to LOVE ISLAND!</div>
-  <div class="meta">671K views · 4 months ago</div>
+  <div class="meta">671K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JWywsFpRC0k" target="_blank" rel="noopener" data-pub="1780779758000" data-views="664492" data-out="0.52" data-r50="" data-analysed="0">
@@ -4124,7 +4135,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:47:54</span>
   </div>
   <div class="t">Aphmau PoV ENDERCUP! #Endercup #MinecraftPartner</div>
-  <div class="meta">664K views · 4 months ago</div>
+  <div class="meta">664K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wskPO1l3Law" target="_blank" rel="noopener" data-pub="1780779692000" data-views="843505" data-out="0.66" data-r50="" data-analysed="0">
@@ -4134,7 +4145,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:30</span>
   </div>
   <div class="t">Trying to REPLACE APHMAU?!</div>
-  <div class="meta">844K views · 4 months ago</div>
+  <div class="meta">844K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8yj8_Rwx_6A" target="_blank" rel="noopener" data-pub="1780608803000" data-views="2165545" data-out="2.21" data-r50="" data-analysed="0">
@@ -4144,7 +4155,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:53</span>
   </div>
   <div class="t">YOU are GLITCHED in Minecraft!</div>
-  <div class="meta">2.2M views · 4 months ago</div>
+  <div class="meta">2.2M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fnhFsBajnZ4" target="_blank" rel="noopener" data-pub="1780522625000" data-views="1015691" data-out="0.93" data-r50="" data-analysed="0">
@@ -4154,7 +4165,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:49</span>
   </div>
   <div class="t">I&#39;m a BABY ENDER DRAGON!</div>
-  <div class="meta">1.0M views · 4 months ago</div>
+  <div class="meta">1.0M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Vffb7r0NapQ" target="_blank" rel="noopener" data-pub="1780434143000" data-views="943652" data-out="0.83" data-r50="" data-analysed="0">
@@ -4164,7 +4175,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:10</span>
   </div>
   <div class="t">I KICKED OUT My CRUSH in Minecraft!</div>
-  <div class="meta">944K views · 4 months ago</div>
+  <div class="meta">944K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=McqAdXyt-ww" target="_blank" rel="noopener" data-pub="1780348291000" data-views="1248453" data-out="0.9" data-r50="" data-analysed="0">
@@ -4174,7 +4185,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:21</span>
   </div>
   <div class="t">The FIRE WOLF Saved ME!</div>
-  <div class="meta">1.2M views · 4 months ago</div>
+  <div class="meta">1.2M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UoBVyxLCXPs" target="_blank" rel="noopener" data-pub="1780255131000" data-views="2306485" data-out="2.04" data-r50="" data-analysed="0">
@@ -4194,7 +4205,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:03</span>
   </div>
   <div class="t">Something’s WRONG with APHMAU!</div>
-  <div class="meta">744K views · 5 months ago</div>
+  <div class="meta">744K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=O0u5xVNVnh0" target="_blank" rel="noopener" data-pub="1779997483000" data-views="1750606" data-out="1.6" data-r50="" data-analysed="0">
@@ -4204,7 +4215,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:09</span>
   </div>
   <div class="t">GHOST BLOCK TEXT in Minecraft!</div>
-  <div class="meta">1.8M views · 5 months ago</div>
+  <div class="meta">1.8M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l9uNIZiR5oo" target="_blank" rel="noopener" data-pub="1779828720000" data-views="880970" data-out="0.61" data-r50="" data-analysed="0">
@@ -4214,7 +4225,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:44</span>
   </div>
   <div class="t">YOU Found My SECRET WORLD…</div>
-  <div class="meta">881K views · 5 months ago</div>
+  <div class="meta">881K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zJ6cfZ4pGc4" target="_blank" rel="noopener" data-pub="1779650102000" data-views="856267" data-out="0.59" data-r50="" data-analysed="0">
@@ -4224,7 +4235,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:03</span>
   </div>
   <div class="t">The RAIN Won&#39;t STOP...</div>
-  <div class="meta">856K views · 5 months ago</div>
+  <div class="meta">856K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Asq1yf0MMpw" target="_blank" rel="noopener" data-pub="1779310593000" data-views="688714" data-out="0.67" data-r50="" data-analysed="0">
@@ -4234,7 +4245,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:09</span>
   </div>
   <div class="t">Aphmau&#39;s ANIMAL DAYCARE!</div>
-  <div class="meta">689K views · 5 months ago</div>
+  <div class="meta">689K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6FmjZcrbrzA" target="_blank" rel="noopener" data-pub="1779218101000" data-views="3277438" data-out="3.67" data-r50="" data-analysed="0">
@@ -4244,7 +4255,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:54</span>
   </div>
   <div class="t">YOU are MAD at EVERYONE in Minecraft!</div>
-  <div class="meta">3.3M views · 5 months ago</div>
+  <div class="meta">3.3M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Vnq8Nn3U0j8" target="_blank" rel="noopener" data-pub="1779046050000" data-views="831990" data-out="0.81" data-r50="" data-analysed="0">
@@ -4254,7 +4265,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:53</span>
   </div>
   <div class="t">ALL YANDERE SLEEPOVER in Minecraft!</div>
-  <div class="meta">832K views · 5 months ago</div>
+  <div class="meta">832K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IHd3BU_UCSU" target="_blank" rel="noopener" data-pub="1778879247000" data-views="1909702" data-out="1.88" data-r50="" data-analysed="0">
@@ -4264,7 +4275,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:47</span>
   </div>
   <div class="t">My SECRET VACATION In Minecraft!</div>
-  <div class="meta">1.9M views · 5 months ago</div>
+  <div class="meta">1.9M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WhMPs7O1f1M" target="_blank" rel="noopener" data-pub="1778786103000" data-views="703125" data-out="0.49" data-r50="" data-analysed="0">
@@ -4274,7 +4285,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:04</span>
   </div>
   <div class="t">Aphmau&#39;s K-POP DEMON KITTEN Arc!</div>
-  <div class="meta">703K views · 5 months ago</div>
+  <div class="meta">703K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LQSGTvsM7aU" target="_blank" rel="noopener" data-pub="1778614701000" data-views="1336128" data-out="0.98" data-r50="" data-analysed="0">
@@ -4284,7 +4295,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:28</span>
   </div>
   <div class="t">Aphmau&#39;s PINK TOUCH!</div>
-  <div class="meta">1.3M views · 5 months ago</div>
+  <div class="meta">1.3M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cXhEpIZXTTM" target="_blank" rel="noopener" data-pub="1778359028000" data-views="1544790" data-out="0.93" data-r50="" data-analysed="0">
@@ -4294,7 +4305,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:57</span>
   </div>
   <div class="t">Aphmau TESTS Her FRIENDS in Minecraft!</div>
-  <div class="meta">1.5M views · 5 months ago</div>
+  <div class="meta">1.5M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G6R-TvmuE_Q" target="_blank" rel="noopener" data-pub="1778278993000" data-views="1179003" data-out="0.72" data-r50="" data-analysed="0">
@@ -4304,7 +4315,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:38</span>
   </div>
   <div class="t">No One KNOWS My SECRET IDENTITY!</div>
-  <div class="meta">1.2M views · 5 months ago</div>
+  <div class="meta">1.2M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3lf9HdiQtjk" target="_blank" rel="noopener" data-pub="1778185251000" data-views="1890625" data-out="1.16" data-r50="" data-analysed="0">
@@ -4314,7 +4325,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:13</span>
   </div>
   <div class="t">5 FRIENDS on an ELEMENTAL Skyblock!</div>
-  <div class="meta">1.9M views · 5 months ago</div>
+  <div class="meta">1.9M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PWQiY_XNuLU" target="_blank" rel="noopener" data-pub="1778013842000" data-views="1417068" data-out="0.66" data-r50="" data-analysed="0">
@@ -4324,7 +4335,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:30</span>
   </div>
   <div class="t">FIRST DAY at MONSTER KINDERGARTEN!</div>
-  <div class="meta">1.4M views · 5 months ago</div>
+  <div class="meta">1.4M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LpeTPsBS_Sg" target="_blank" rel="noopener" data-pub="1777843403000" data-views="2429326" data-out="1.35" data-r50="" data-analysed="0">
@@ -4334,7 +4345,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:04</span>
   </div>
   <div class="t">YOU Are My BABY KITTEN in Minecraft!</div>
-  <div class="meta">2.4M views · 5 months ago</div>
+  <div class="meta">2.4M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bovNMCpPeOc" target="_blank" rel="noopener" data-pub="1777669355000" data-views="2686974" data-out="1.49" data-r50="" data-analysed="0">
@@ -4354,7 +4365,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:32</span>
   </div>
   <div class="t">Playing as a HUNGRY HIPPOMUS in Minecraft!</div>
-  <div class="meta">742K views · 6 months ago</div>
+  <div class="meta">742K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9g1gomThWq8" target="_blank" rel="noopener" data-pub="1776627630000" data-views="3990910" data-out="2.49" data-r50="" data-analysed="0">
@@ -4364,7 +4375,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:06</span>
   </div>
   <div class="t">Aphmau&#39;s FAMILY Chooses YOU!</div>
-  <div class="meta">4.0M views · 6 months ago</div>
+  <div class="meta">4.0M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IzOdi1OjBjE" target="_blank" rel="noopener" data-pub="1776367003000" data-views="1596454" data-out="0.73" data-r50="" data-analysed="0">
@@ -4374,7 +4385,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:58</span>
   </div>
   <div class="t">This GODDESS is a BABY in Minecraft!</div>
-  <div class="meta">1.6M views · 6 months ago</div>
+  <div class="meta">1.6M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UY-y78CPGyg" target="_blank" rel="noopener" data-pub="1776199344000" data-views="1533103" data-out="0.7" data-r50="" data-analysed="0">
@@ -4384,7 +4395,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:50</span>
   </div>
   <div class="t">Who STOLE Aaron&#39;s DOG?</div>
-  <div class="meta">1.5M views · 6 months ago</div>
+  <div class="meta">1.5M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LGFmC9pJ2Tw" target="_blank" rel="noopener" data-pub="1775937551000" data-views="1607901" data-out="0.73" data-r50="" data-analysed="0">
@@ -4394,7 +4405,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:09</span>
   </div>
   <div class="t">MERGING with my CRUSH in Minecraft!</div>
-  <div class="meta">1.6M views · 6 months ago</div>
+  <div class="meta">1.6M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VX9ezdvqAe4" target="_blank" rel="noopener" data-pub="1775848764000" data-views="2482450" data-out="1.41" data-r50="" data-analysed="0">
@@ -4404,7 +4415,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:18</span>
   </div>
   <div class="t">Playing as ROSALINA in Minecraft!</div>
-  <div class="meta">2.5M views · 6 months ago</div>
+  <div class="meta">2.5M views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -4429,7 +4440,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

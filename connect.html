@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1353,6 +1364,9 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
 .cx table.tbl th{color:var(--teal); font-size:12px; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap}
 .cx table.tbl tr:last-child td{border-bottom:0}
 .cx table.tbl code{font-size:12.5px; white-space:nowrap}
+.cx ol.steps{margin:0 0 10px; padding-left:22px; color:var(--grey); line-height:1.6}
+.cx ol.steps li{margin:0 0 4px; overflow-wrap:anywhere}
+.cx p.record{margin:0 0 22px; color:var(--grey); font-size:13.5px}
 .cx dl.defs{margin:0}
 .cx dl.defs dt{margin:16px 0 4px; color:var(--teal)}
 .cx dl.defs dd{margin:0; color:var(--grey); line-height:1.6}
@@ -1363,15 +1377,15 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
 <div class="cx">
 <h1>Connect your AI to this intelligence</h1>
 <p class="lede">Hand this page to whoever runs your AI assistant. It has everything the
-assistant needs to connect: one file to download, one key to ask for, and the exact
-configuration block. There is nothing to install and no package to keep up to date.</p>
+assistant needs to connect: one address to paste and a sign-in or, for an assistant that takes a file,
+one file to download, one key to ask for, and the exact configuration block. There is nothing to install and no package to keep up to date.</p>
 
 <div class="note">
   <h3>Read this first</h3>
   <p>Most of this knowledge base has never been quantified, and that is the honest
   state of it rather than a gap being papered over. A claim the battery cannot measure
   sits on the record because a practitioner asserted it, and is labelled as such.</p>
-  <p>The probe battery reaches retention curves, runtime, publish dates and upload cadence, view counts, titles, the first minute of speech, format libraries, click-through rate, average view duration and average percentage viewed, the position of a detected sponsor read or payoff, the last 8% of the curve as an outro and thumbnail pixel statistics: brightness, contrast, colour and edge density. Outside it: what a thumbnail depicts: faces, text and focal points, anything else on screen, revenue and a viewer's internal motive. Neither reachable nor out of reach, and published as exactly that — in the store, read by no probe: impressions, net subscriber change, engaged views and watch time. impressions: 3,702 videos across 19 channels carry a first-28-day impression count beside their CTR (measured 2026-09-11). Read by the autoresearch vocabulary, not the battery: frontier.ts registers an `impressions` accessor and the harness has scored with it. net subscriber change: 3,937 videos carry a first-28-day net subscriber change and 3,939 carry a lifetime one, across the 19 Studio-pulled channels (measured 2026-09-11). Read by the autoresearch vocabulary, not the battery: frontier.ts registers `subs-per-view` over the same field, with views declared as its denominator so the same-series gate refuses the rate against its own divisor. engaged views: 3,937 videos carry a first-28-day engaged-view count beside their view count, on the same 19 channels (measured 2026-09-11). Read by the autoresearch vocabulary, not the battery: frontier.ts registers `engaged-share`, and it is a near-constant column — the frontier's tie-mass ceiling discards it on all but two channels, so the quantity is present and nearly always carries no variation to measure. watch time: 3,937 videos carry first-28-day watch-time hours and 3,939 carry the lifetime figure, on the same 19 channels (measured 2026-09-11). Read by the autoresearch vocabulary, not the battery: frontier.ts registers `watch-time-hours`. It is the one of the four closest to a duplicate of something measured — watch time is views times average view duration, and the battery reads AVD directly — so an accessor here needs a reason it is not the identity.</p>
+  <p>The probe battery reaches retention curves, runtime, publish dates and upload cadence, view counts, titles, the first minute of speech, format libraries, click-through rate, average view duration and average percentage viewed, the position of a detected sponsor read or payoff, the last 8% of the curve as an outro and thumbnail pixel statistics: brightness, contrast, colour and edge density. Outside it: what a thumbnail depicts: faces, text and focal points, anything else on screen, revenue and a viewer's internal motive. In the store and not yet read by any probe: impressions, net subscriber change, engaged views and watch time.</p>
   <p>So every answer carries what it rests on: how consistently a claim held, on how
   many <em>independent</em> channels, and an explicit list of what it does not
   establish. An assistant that quotes a claim without those is misreporting it.</p>
@@ -1381,13 +1395,26 @@ configuration block. There is nothing to install and no package to keep up to da
 <p>Point your assistant at <a href="llms.txt"><code>https://majieddd.github.io/influint-channels-public/llms.txt</code></a> and
 it can do the rest itself.</p>
 
-<div class="note warn">
-  <h3>The API host is not published in this build</h3>
-  <p>Every address below is a placeholder. Ask your contact at Influint for the
-  host as well as the key: an address guessed from a build environment is worse
-  than one you had to ask for, because a dead host and a wrong key look
-  identical from your side.</p>
-</div>
+<h2>Connect by address</h2>
+<p>The quickest way: one address to paste and a sign-in. Nothing to install and no key. Access is by invitation. Ask your contact at Influint to invite the Google account you will sign in with. The invitation names the channels you can read. There is no key and no file.</p>
+<pre class="code">https://api.influint.app/mcp</pre>
+<h3>claude.ai and the Claude desktop app</h3>
+<ol class="steps"><li>In claude.ai, open Plugins, press Add and choose Add custom connector.</li><li>Name it Influint and paste the address: https://api.influint.app/mcp</li><li>Press Continue. It finds the sign-in by itself: leave what it marks as detected, and press Add.</li><li>Sign in with the Google account your invitation was sent to.</li><li>Check that the page names that account and your channels, then press Allow.</li></ol>
+<p class="record">Run on 27 November 2026: it connected, listed exactly the channel on the invitation, and the connector was there in the desktop app too.</p>
+<h3>ChatGPT</h3>
+<ol class="steps"><li>Open Plugins, press the plus button and choose Add custom MCP server.</li><li>Name it Influint and paste the address as the server URL: https://api.influint.app/mcp</li><li>Leave authentication on OAuth. Read ChatGPT's warning about custom servers, tick the box under it and press Create as a plugin.</li><li>Press Continue to Influint. Sign in with the Google account your invitation was sent to.</li><li>Check that the page names that account and your channels, then press Allow.</li><li>In a chat, type @Influint to pick it.</li></ol>
+<p class="record">Run on 27 November 2026: it connected on a workspace account and listed exactly the channel on the invitation. Whether your plan offers Add custom MCP server is ChatGPT's to say.</p>
+<h3>Claude Code</h3>
+<pre class="code">claude mcp add --transport http influint https://api.influint.app/mcp
+claude mcp login influint</pre>
+<ol class="steps"><li>Run the two commands. The second opens your browser.</li><li>Sign in with the Google account your invitation was sent to.</li><li>Check that the page names that account and your channels, then press Allow.</li></ol>
+<p class="record">These two commands were run against this service on 26 November 2026 with a stand-in for Google. They have not been run at the live address yet.</p>
+<p>Codex has not been tried at this address. Use its key steps.</p>
+
+
+
+
+<p>The three steps below are the other way in: a file and a key, for an assistant that cannot sign in at an address.</p>
 
 <h2>1. Get a key</h2>
 <p>Ask your contact at Influint. Keys are read-only: they can look at the evidence base
@@ -1407,7 +1434,7 @@ file, no dependencies, Node 18 or newer.</p>
       "command": "node",
       "args": ["/absolute/path/to/yt-intelligence-mcp.mjs"],
       "env": {
-        "YT_INTELLIGENCE_URL": "&lt;ask Influint for the API host&gt;",
+        "YT_INTELLIGENCE_URL": "https://api.influint.app/api/intelligence",
         "YT_INTELLIGENCE_KEY": "&lt;your key&gt;"
       }
     }
@@ -1415,19 +1442,44 @@ file, no dependencies, Node 18 or newer.</p>
 }</pre>
 <p>Claude Code, one line:</p>
 <pre class="code">claude mcp add yt-intelligence \
-  --env YT_INTELLIGENCE_URL=&lt;ask Influint for the API host&gt; \
+  --env YT_INTELLIGENCE_URL=https://api.influint.app/api/intelligence \
   --env YT_INTELLIGENCE_KEY=&lt;your key&gt; \
   -- node /absolute/path/to/yt-intelligence-mcp.mjs</pre>
 
 <h2>Or call it over HTTP</h2>
-<pre class="code">curl -H "Authorization: Bearer &lt;your key&gt;" "&lt;ask Influint for the API host&gt;/state"</pre>
+<pre class="code">curl -H "Authorization: Bearer &lt;your key&gt;" "https://api.influint.app/api/intelligence/state"</pre>
 <div class="tblwrap"><table class="tbl">
   <thead><tr><th>Endpoint</th><th>Tool name</th><th>Parameters</th><th>What it answers</th></tr></thead>
-  <tbody><tr><td><code>/api/intelligence/state</code></td><td><code>intelligence_state</code></td><td>none</td><td>How much of the knowledge base is measured, how many claims share one test, and what is waiting on a human. Call it first.</td></tr><tr><td><code>/api/intelligence/catalogue</code></td><td><code>intelligence_catalogue</code></td><td>none</td><td>What is here, how good it is, and how it may be used: state, every channel and the workflow register, in one call.</td></tr><tr><td><code>/api/intelligence/vocabulary</code></td><td><code>intelligence_vocabulary</code></td><td>none</td><td>Every legal value: standings, categories, niches, probe ids, unit nouns, and each tool's caps with the reason.</td></tr><tr><td><code>/api/intelligence/claims</code></td><td><code>intelligence_claims</code></td><td>niche, category, standing, measuredOnly, limit, prohibitionLimit</td><td>The claims that apply to a channel, routed by niche, WITH the prohibitions: things our own data refuted. Says what it omitted.</td></tr><tr><td><code>/api/intelligence/claim?id=&lt;id&gt;</code></td><td><code>intelligence_claim_evidence</code></td><td>id (required)</td><td>One claim's full record: the probe, every per-unit reading, the niche breakdown, and an explicit list of what it does NOT establish.</td></tr><tr><td><code>/api/intelligence/channels</code></td><td><code>list_channels</code></td><td>none</td><td>Every channel in the knowledge base, with niche, scale band and analysis depth.</td></tr><tr><td><code>/api/intelligence/actions?channelId=&lt;UC...&gt;</code></td><td><code>channel_action_list</code></td><td>channelId (required)</td><td>The prioritised moves for one channel, ordered by viewers recoverable, each with the confidence behind it.</td></tr><tr><td><code>/api/intelligence/channelBrief?channelId=&lt;UC...&gt;</code></td><td><code>channel_brief</code></td><td>channelId (required)</td><td>The action list with every cited claim's evidence and limits already attached. One call instead of one per claim.</td></tr><tr><td><code>/api/intelligence/channelFacts?channelId=&lt;UC...&gt;</code></td><td><code>channel_facts</code></td><td>channelId (required)</td><td>Where this channel sits against its marketplace and the fleet: runtime, title length, click-through, watch duration and the retention curve at four marks.</td></tr><tr><td><code>/api/intelligence/workflows</code></td><td><code>list_workflows</code></td><td>none</td><td>The ways this system is operated, each with what it looks at and the ONLY modes it may apply a claim in. Read this first.</td></tr><tr><td><code>/api/intelligence/workflow?id=&lt;id&gt;</code></td><td><code>workflow_intelligence</code></td><td>id (required), niche, limit</td><td>The claims one workflow may apply, bucketed by mode: rules, priors (with evidence), hypotheses, prohibitions, do-not-repeat.</td></tr><tr><td><code>/api/intelligence/workflowContext?channelId=&lt;UC...&gt;&amp;workflowId=&lt;id&gt;</code></td><td><code>workflow_context</code></td><td>channelId (required), workflowId (required), limit</td><td>One workflow, routed by a channel's OWN confirmed niche, with the registry row and the mode contract. Three calls in one.</td></tr><tr><td><code>/api/intelligence/deliverable?channelId=&lt;UC...&gt;&amp;kind=&lt;kind&gt;</code></td><td><code>channel_deliverable</code></td><td>channelId (required), kind (required), workflowId</td><td>A finished document for one channel — action plan, production plan, packaging brief, standing report or workflow brief — as Markdown, with its structure.</td></tr></tbody>
+  <tbody><tr><td><code>/api/intelligence/state</code></td><td><code>intelligence_state</code></td><td>none</td><td>How much of the knowledge base is measured, how many claims share one test, and what is waiting on a human. Call it first.</td></tr><tr><td><code>/api/intelligence/catalogue</code></td><td><code>intelligence_catalogue</code></td><td>none</td><td>What is here, how good it is, and how it may be used: state, the channels you can read and the workflow register, in one call.</td></tr><tr><td><code>/api/intelligence/vocabulary</code></td><td><code>intelligence_vocabulary</code></td><td>none</td><td>Every legal value: standings, categories, niches, probe ids, unit nouns, and each tool's caps with the reason.</td></tr><tr><td><code>/api/intelligence/claims</code></td><td><code>intelligence_claims</code></td><td>niche, category, standing, measuredOnly, include, limit, prohibitionLimit</td><td>The claims that apply to a channel, routed by niche, WITH the prohibitions: things our own data refuted. Says what it omitted.</td></tr><tr><td><code>/api/intelligence/claim?id=&lt;id&gt;</code></td><td><code>intelligence_claim_evidence</code></td><td>id (required)</td><td>One claim's full record: the probe, every per-unit reading, the niche breakdown, and an explicit list of what it does NOT establish.</td></tr><tr><td><code>/api/intelligence/channels</code></td><td><code>list_channels</code></td><td>none</td><td>The channels you can read, with niche, scale band and analysis depth.</td></tr><tr><td><code>/api/intelligence/actions?channelId=&lt;UC...&gt;</code></td><td><code>channel_action_list</code></td><td>channelId (required)</td><td>The prioritised moves for one channel, ordered by viewers recoverable, each with the confidence behind it.</td></tr><tr><td><code>/api/intelligence/channelBrief?channelId=&lt;UC...&gt;</code></td><td><code>channel_brief</code></td><td>channelId (required)</td><td>The action list with every cited claim's evidence and limits already attached. One call instead of one per claim.</td></tr><tr><td><code>/api/intelligence/channelFacts?channelId=&lt;UC...&gt;</code></td><td><code>channel_facts</code></td><td>channelId (required)</td><td>Where this channel sits against its marketplace and the fleet: runtime, title length, click-through, watch duration and the retention curve at four marks.</td></tr><tr><td><code>/api/intelligence/workflows</code></td><td><code>list_workflows</code></td><td>none</td><td>The ways this system is operated, each with what it looks at and the ONLY modes it may apply a claim in. Read this first.</td></tr><tr><td><code>/api/intelligence/workflow?id=&lt;id&gt;</code></td><td><code>workflow_intelligence</code></td><td>id (required), niche, limit</td><td>The claims one workflow may apply, bucketed by mode: rules, priors (with evidence), hypotheses, prohibitions, do-not-repeat.</td></tr><tr><td><code>/api/intelligence/workflowContext?channelId=&lt;UC...&gt;&amp;workflowId=&lt;id&gt;</code></td><td><code>workflow_context</code></td><td>channelId (required), workflowId (required), limit</td><td>One workflow, routed by a channel's OWN confirmed niche, with the registry row and the mode contract. Three calls in one.</td></tr><tr><td><code>/api/intelligence/stageGuide</code></td><td><code>stage_guide</code></td><td>stage</td><td>The method for one stage of a creator's work: which tool comes first, how a claim may be applied there, what never to say. With no stage, the list of stages.</td></tr><tr><td><code>/api/intelligence/deliverable?channelId=&lt;UC...&gt;&amp;kind=&lt;kind&gt;</code></td><td><code>channel_deliverable</code></td><td>channelId (required), kind (required), workflowId</td><td>A finished document for one channel — action plan, production plan, packaging brief, standing report or workflow brief — as Markdown, with its structure.</td></tr><tr><td><code>/api/intelligence/ideaCheck?channelId=&lt;UC...&gt;&amp;idea=&lt;idea&gt;</code></td><td><code>idea_check</code></td><td>channelId (required), idea (required)</td><td>Which of one channel's own videos an idea resembles, how those did against the channel's norm, and what that projects.</td></tr><tr><td><code>/api/intelligence/titleCheck?channelId=&lt;UC...&gt;&amp;title=&lt;title&gt;</code></td><td><code>title_check</code></td><td>channelId (required), title (required)</td><td>The shapes a draft title fits, and how one channel's own titles in each shape scored against its norm.</td></tr><tr><td><code>/api/intelligence/outlineCheck?outline=&lt;json&gt;</code></td><td><code>outline_check</code></td><td>outline (required)</td><td>Whether an outline has the parts the scriptwriting method asks for, and which drafting mistakes it may be making.</td></tr><tr><td><code>/api/intelligence/videoRetention?channelId=&lt;UC...&gt;</code></td><td><code>video_retention</code></td><td>channelId (required), videoId</td><td>One video's retention at fixed marks beside the channel's own recent uploads, with the written notes on its flagged moments.</td></tr></tbody>
 </table></div>
 <p>A mistyped parameter is refused with the legal values, never answered with an empty
 list. The write side of this system is not here at all: the `derive` and `remeasure`
 categories run on a local machine only, and this API will not mount one.</p>
+
+<h2>Give your assistant the method for each stage</h2>
+<p>The tools answer questions. A method says which to ask first at a stage of your work,
+how far a claim can be leaned on there, and what the assistant must never state. There
+are 7, one for each stage, and each reaches an assistant three ways with the same text:
+as a skill file it installs, through the <code>stage_guide</code> tool it calls, or as a prompt
+you pick from your client's own list once the connector is added.</p>
+<div class="tblwrap"><table class="tbl">
+  <thead><tr><th>Stage</th><th>Use it when</th><th>Skill file</th></tr></thead>
+  <tbody><tr><td>Channel audit: where the channel stands and what to do next</td><td>a creator asks how their channel is doing, which of clickability, watchability and replayability to work on first, or what to do next</td><td><a href="skills/influint-channel-audit/SKILL.md"><code>influint-channel-audit</code></a></td></tr><tr><td>Ideation: what to make next</td><td>a creator asks what to make next, brings an idea to be checked, or asks what an idea might get</td><td><a href="skills/influint-ideation/SKILL.md"><code>influint-ideation</code></a></td></tr><tr><td>Packaging: titles and thumbnails</td><td>a creator is drafting or choosing a title or a thumbnail, or asks which packaging works on their channel</td><td><a href="skills/influint-packaging/SKILL.md"><code>influint-packaging</code></a></td></tr><tr><td>Creative: the hook, the segments and the outline</td><td>a creator is outlining or scripting a video, or asks for a hook or a structure</td><td><a href="skills/influint-creative/SKILL.md"><code>influint-creative</code></a></td></tr><tr><td>Production: length, cadence, cost and the sponsor read</td><td>a creator is planning a shoot: how long a video should run, how often to publish, what it will cost, or where a sponsor read sits</td><td><a href="skills/influint-production/SKILL.md"><code>influint-production</code></a></td></tr><tr><td>Post-production: where a video held its audience, and the edit</td><td>a creator is editing a video, or asks where a published one lost or kept its audience and what to change in the cut</td><td><a href="skills/influint-post-production/SKILL.md"><code>influint-post-production</code></a></td></tr><tr><td>Reading the evidence: what is known, and what it rests on</td><td>a creator asks what is known about YouTube, whether a piece of advice holds, or what a claim rests on</td><td><a href="skills/influint-evidence/SKILL.md"><code>influint-evidence</code></a></td></tr></tbody>
+</table></div>
+
+<h2>Settings you can change</h2>
+<p>Each goes in the <code>env</code> block of the connector's entry, beside the URL and the key.
+Two kinds are listed and the difference matters: a setting <em>enforced by code</em> holds, and
+the answer says what it left out; one that is <em>asked of the assistant</em> is a request it may
+run past. A value that cannot be used is refused on every call, by name, and is never
+replaced by a default.</p>
+<div class="tblwrap"><table class="tbl">
+  <thead><tr><th>Setting</th><th>What it does</th><th>Left out</th><th>What moving it costs</th></tr></thead>
+  <tbody><tr><td><code>YT_INTELLIGENCE_CLAIM_LIMIT</code><br>Claims returned<br><small>Enforced by code</small></td><td>How many claims the claims tool returns when a call does not say. A call that names its own number gets that number. Takes a whole number from 1 to 200.</td><td>the tool's own default, 60</td><td>Lower is a lighter answer with more left out, and the answer says how many of how many. Higher is more to read on every call.</td></tr><tr><td><code>YT_INTELLIGENCE_PROHIBITION_LIMIT</code><br>Moves not to make returned<br><small>Enforced by code</small></td><td>How many refuted claims travel with a claims answer when a call does not say. Takes a whole number from 1 to 100.</td><td>the tool's own default, 25</td><td>These are the moves the data argues against. Fewer is a lighter answer and less protection against advice that already failed.</td></tr><tr><td><code>YT_INTELLIGENCE_WORKFLOW_LIMIT</code><br>A workflow's claims returned<br><small>Enforced by code</small></td><td>How many claims come back in each bucket when a workflow's claims are read and a call does not say. Takes a whole number from 1 to 100.</td><td>the tool's own default, 40</td><td>Lower is a lighter answer; a stage worked from fewer claims has fewer rules, priors and moves not to make in front of it.</td></tr><tr><td><code>YT_INTELLIGENCE_MAX_RESULT_TOKENS</code><br>Ceiling on one answer<br><small>Enforced by code</small></td><td>The most one tool answer may weigh, in tokens counted as characters over four. An answer over it is built again with its caps lowered until it fits, and says what was lowered. An answer with no cap to lower is withheld, with its size. Takes a whole number from 2,000 to 200,000.</td><td>20,000</td><td>Lower keeps more of the conversation's room and cuts more. Without a ceiling one call can return every claim in the store.</td></tr><tr><td><code>YT_INTELLIGENCE_ANSWER_WORDS</code><br>Answer length<br><small>Asked of the assistant, not enforced</small></td><td>Asks the assistant, in the server's first words, to keep an answer to this many words, and never to leave out a limit or a caveat a tool returned to fit. Unset, nothing about length is said. Takes a whole number from 50 to 2,000.</td><td>nothing is asked</td><td>A request and not a cut: a model may run past it. Measured on 2026-11-23, asked for 180 words this way: the middle answer came to 178 words, and 11 of 28 answers ran past 180. The half of the request about limits is not shown to keep them: an answer carried a limit it was handed in 20 of 26 cases with it and in 18 of 24 with the length alone. What moved them was room: asked for in the answer's own form, 17 of 53 answers told 180 words carried none of their limits, and 3 of 50 told 400. So under 400 words expect caveats to go first.</td></tr><tr><td><code>YT_INTELLIGENCE_OUTPUT_SCHEMAS</code><br>Tool list detail<br><small>Enforced by code</small></td><td>Publishes each tool's full output schema with the tool list, and structured content with each answer, for a client that validates it. Takes 1 or 0.</td><td>off</td><td>Several times the tool list an assistant reads on connecting. Off, the list says what each tool returns in one line.</td></tr></tbody>
+</table></div>
+<p>3 of these fill a cap when a call does not name one; a call that names its own number
+always gets that number. Over plain HTTP the same settings go in the
+<code>x-influint-settings</code> header, as <code>claimLimit=&lt;number&gt;;prohibitionLimit=&lt;number&gt;;workflowClaimLimit=&lt;number&gt;;maxResultTokens=&lt;number&gt;</code>.</p>
 
 <h2>How to read an answer</h2>
 <dl class="defs"><dt><code>standing</code></dt><dd>Where a claim sits on the evidence ladder. theory = nobody has measured it. candidate-law = measured once with a real effect. law = reproduced across channels AND signed by a person. warning = a known failure mode. Standing moves DOWN as well as up.</dd><dt><code>evidence.units / unitNoun</code></dt><dd>How many INDEPENDENT things the reading rests on, and what kind of thing. Three readings from one crawl are not three channels, so the noun is never assumed.</dd><dt><code>evidence.causalRung</code></dt><dd>What kind of claim the evidence can support: correlation, consistent, dose-response, temporal, intervention. Earned by the DESIGN of the test, never read off the effect size. A hundred consistent correlations are still a correlation.</dd><dt><code>evidence.grade</code></dt><dd>How much the evidence supports ACTING: untested, weak, moderate, strong. Separate axis from causalRung, deliberately.</dd><dt><code>limits</code></dt><dd>What this claim does NOT establish, generated from its own record. Read it before repeating the claim as fact.</dd><dt><code>prohibitions</code></dt><dd>Claims our data refuted. These travel with every answer because they are the most valuable thing here and the easiest to leave behind.</dd></dl>

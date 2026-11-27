@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1498,7 +1509,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:52</span>
   </div>
   <div class="t">We Need to Fix This Before Winter!</div>
-  <div class="meta">37K views · 4 days ago</div>
+  <div class="meta">37K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-v1nsUZswds" target="_blank" rel="noopener" data-pub="1791727224000" data-views="45395" data-out="0.97" data-r50="" data-analysed="0">
@@ -1508,7 +1519,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:43</span>
   </div>
   <div class="t">This Was Worse Than We Thought!</div>
-  <div class="meta">45K views · 18 days ago</div>
+  <div class="meta">45K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kDPawi-jftc" target="_blank" rel="noopener" data-pub="1791122407000" data-views="55547" data-out="1.24" data-r50="" data-analysed="0">
@@ -1518,7 +1529,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:57</span>
   </div>
   <div class="t">We Can&#39;t Believe How Much Work This Week Was!</div>
-  <div class="meta">56K views · 25 days ago</div>
+  <div class="meta">56K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6h9FMBgsYTo" target="_blank" rel="noopener" data-pub="1790517611000" data-views="49613" data-out="1.1" data-r50="" data-analysed="0">
@@ -1528,7 +1539,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:01</span>
   </div>
   <div class="t">Huge Progress on Stone House Renovation &amp; Autumn Garden Reset!</div>
-  <div class="meta">50K views (28d) · 1 month ago</div>
+  <div class="meta">50K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dfMBlP3Zp0s" target="_blank" rel="noopener" data-pub="1789912825000" data-views="43521" data-out="0.94" data-r50="" data-analysed="0">
@@ -1538,7 +1549,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:16</span>
   </div>
   <div class="t">Is This The Hardest Part of The Renovation Yet?!</div>
-  <div class="meta">44K views (28d) · 1 month ago</div>
+  <div class="meta">44K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lJdlTBJS248" target="_blank" rel="noopener" data-pub="1789308005000" data-views="82680" data-out="1.88" data-r50="" data-analysed="0">
@@ -1548,7 +1559,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:28</span>
   </div>
   <div class="t">We&#39;ve Waited So Long For This!</div>
-  <div class="meta">83K views (28d) · 1 month ago</div>
+  <div class="meta">83K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SsGzx5_HsC0" target="_blank" rel="noopener" data-pub="1788703211000" data-views="36636" data-out="0.75" data-r50="" data-analysed="0">
@@ -1558,7 +1569,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:53</span>
   </div>
   <div class="t">We Found an Unstable Wall in Our 100-Year-Old Stone House!</div>
-  <div class="meta">37K views (28d) · 1 month ago</div>
+  <div class="meta">37K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LUQ6rCLa2wA" target="_blank" rel="noopener" data-pub="1788098437000" data-views="50506" data-out="1.1" data-r50="" data-analysed="0">
@@ -1578,7 +1589,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:26</span>
   </div>
   <div class="t">Extreme Roof Removal on Our 100-Year-Old Stone House (By Hand)</div>
-  <div class="meta">35K views · 2 months ago</div>
+  <div class="meta">35K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HKmSPfZ395o" target="_blank" rel="noopener" data-pub="1786888826000" data-views="41398" data-out="0.93" data-r50="" data-analysed="0">
@@ -1588,7 +1599,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:55</span>
   </div>
   <div class="t">The SCARIEST Step Yet?! Off Grid Homestead Stone House Renovation</div>
-  <div class="meta">41K views · 2 months ago</div>
+  <div class="meta">41K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=arf5WPAel5E" target="_blank" rel="noopener" data-pub="1785679238000" data-views="67013" data-out="1.73" data-r50="" data-analysed="0">
@@ -1598,7 +1609,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:36</span>
   </div>
   <div class="t">We’re Tearing Down to Build Up on Our Off Grid Homestead</div>
-  <div class="meta">67K views (28d) · 2 months ago</div>
+  <div class="meta">67K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-S5un2nkXpI" target="_blank" rel="noopener" data-pub="1785074426000" data-views="44151" data-out="0.93" data-r50="" data-analysed="0">
@@ -1608,7 +1619,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:31</span>
   </div>
   <div class="t">WEEKS of Beginner Stone Masonry Work FINALLY Paid Off on Our Off Grid Homestead</div>
-  <div class="meta">44K views · 3 months ago</div>
+  <div class="meta">44K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WEIOjGW36dI" target="_blank" rel="noopener" data-pub="1784469623000" data-views="37839" data-out="0.87" data-r50="" data-analysed="0">
@@ -1618,7 +1629,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:33</span>
   </div>
   <div class="t">CENTURY OLD Stone Wall On Our Homestead Has a Hidden Problem: Can We Restore It? (Off Grid Build)</div>
-  <div class="meta">38K views · 3 months ago</div>
+  <div class="meta">38K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8Q6Ctm5BT8k" target="_blank" rel="noopener" data-pub="1783864812000" data-views="70092" data-out="1.66" data-r50="" data-analysed="0">
@@ -1628,7 +1639,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:21</span>
   </div>
   <div class="t">We Spent DAYS Digging Out The Cave on Our Homestead</div>
-  <div class="meta">70K views · 3 months ago</div>
+  <div class="meta">70K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cckQAkf3iNk" target="_blank" rel="noopener" data-pub="1783260014000" data-views="76851" data-out="1.9" data-r50="" data-analysed="0">
@@ -1638,7 +1649,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:45</span>
   </div>
   <div class="t">BRUTAL Groundwork Begins Our Biggest Homestead Project Yet</div>
-  <div class="meta">77K views · 3 months ago</div>
+  <div class="meta">77K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZbzduuUDvSk" target="_blank" rel="noopener" data-pub="1782655234000" data-views="43249" data-out="1.17" data-r50="" data-analysed="0">
@@ -1648,7 +1659,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:33</span>
   </div>
   <div class="t">We Cleared the Most DANGEROUS Part of Our Abandoned Land (+ We Have a BIG Announcement!)</div>
-  <div class="meta">43K views · 4 months ago</div>
+  <div class="meta">43K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ksk_ohTjh4w" target="_blank" rel="noopener" data-pub="1782050407000" data-views="30252" data-out="0.77" data-r50="" data-analysed="0">
@@ -1658,7 +1669,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:00</span>
   </div>
   <div class="t">The Most DIFFICULT Job on the Homestead Yet!</div>
-  <div class="meta">30K views · 4 months ago</div>
+  <div class="meta">30K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cQeuMprIMq0" target="_blank" rel="noopener" data-pub="1781445609000" data-views="34232" data-out="0.9" data-r50="" data-analysed="0">
@@ -1668,7 +1679,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:25</span>
   </div>
   <div class="t">MAJOR Land Clearing + Planting Food Forest on Abandoned Italian Homestead</div>
-  <div class="meta">34K views · 4 months ago</div>
+  <div class="meta">34K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KT-zn8MTpzU" target="_blank" rel="noopener" data-pub="1780671615000" data-views="35993" data-out="1.12" data-r50="" data-analysed="0">
@@ -1678,7 +1689,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:09</span>
   </div>
   <div class="t">We Built ALL OF THIS In 90 Days | Abandoned Land Start To Finish Timelapse (Year 2 OFF-GRID)</div>
-  <div class="meta">36K views · 4 months ago</div>
+  <div class="meta">36K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=73urjRzkq-8" target="_blank" rel="noopener" data-pub="1780236037000" data-views="28399" data-out="0.88" data-r50="" data-analysed="0">
@@ -1698,7 +1709,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:55</span>
   </div>
   <div class="t">We&#39;re TRANSFORMING This Raw Land into an OFF-GRID Homestead</div>
-  <div class="meta">40K views · 5 months ago</div>
+  <div class="meta">40K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BIUUrqT02uU" target="_blank" rel="noopener" data-pub="1779004809000" data-views="28539" data-out="0.89" data-r50="" data-analysed="0">
@@ -1708,7 +1719,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:47</span>
   </div>
   <div class="t">This Week NOTHING Went Right 😅 | Off Grid Homestead Reality</div>
-  <div class="meta">29K views · 5 months ago</div>
+  <div class="meta">29K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tDyuptm_ens" target="_blank" rel="noopener" data-pub="1778400062000" data-views="30168" data-out="0.95" data-r50="" data-analysed="0">
@@ -1718,7 +1729,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:33</span>
   </div>
   <div class="t">We FINALLY Built It — And It&#39;s INCREDIBLE (Off-Grid Homestead)</div>
-  <div class="meta">30K views · 5 months ago</div>
+  <div class="meta">30K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LyogHK48szU" target="_blank" rel="noopener" data-pub="1777795231000" data-views="29507" data-out="0.98" data-r50="" data-analysed="0">
@@ -1728,7 +1739,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:39</span>
   </div>
   <div class="t">We&#39;re Starting Something NEW on Our Off Grid Homestead</div>
-  <div class="meta">30K views · 5 months ago</div>
+  <div class="meta">30K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gEx3LSTQmRA" target="_blank" rel="noopener" data-pub="1777190443000" data-views="35511" data-out="1.19" data-r50="" data-analysed="0">
@@ -1738,7 +1749,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:44</span>
   </div>
   <div class="t">We&#39;re Transforming This NEGLECTED Land Into a Thriving Homestead</div>
-  <div class="meta">36K views · 6 months ago</div>
+  <div class="meta">36K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zi_LnrwijNI" target="_blank" rel="noopener" data-pub="1776610889000" data-views="21687" data-out="0.66" data-r50="" data-analysed="0">
@@ -1748,7 +1759,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:01</span>
   </div>
   <div class="t">TWO Massive Projects, ONE Week: Off-Grid Homestead Challenge</div>
-  <div class="meta">22K views · 6 months ago</div>
+  <div class="meta">22K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oo8POy9azmI" target="_blank" rel="noopener" data-pub="1774796454000" data-views="30058" data-out="1.01" data-r50="" data-analysed="0">
@@ -1758,7 +1769,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:31</span>
   </div>
   <div class="t">Everything We Do in Spring to Build Our Dream Garden: Homesteading Off Grid</div>
-  <div class="meta">30K views · 7 months ago</div>
+  <div class="meta">30K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mebXbwfNkfM" target="_blank" rel="noopener" data-pub="1774195260000" data-views="35181" data-out="1.18" data-r50="" data-analysed="0">
@@ -1768,7 +1779,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:18</span>
   </div>
   <div class="t">BUILDING OUR OFF-GRID PARADISE BY HAND: Italy OFF-GRID Homestead</div>
-  <div class="meta">35K views · 7 months ago</div>
+  <div class="meta">35K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RenZ8_okqVc" target="_blank" rel="noopener" data-pub="1773590440000" data-views="88300" data-out="2.93" data-r50="" data-analysed="0">
@@ -1778,7 +1789,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:23</span>
   </div>
   <div class="t">IT&#39;S FINALLY HAPPENING: Our Off-Grid Garden Begins</div>
-  <div class="meta">88K views · 7 months ago</div>
+  <div class="meta">88K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RYrggTu9Ir8" target="_blank" rel="noopener" data-pub="1772985640000" data-views="16417" data-out="0.5" data-r50="" data-analysed="0">
@@ -1788,7 +1799,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:05</span>
   </div>
   <div class="t">Chaos on the Homestead: Returning after 3 months!</div>
-  <div class="meta">16K views · 7 months ago</div>
+  <div class="meta">16K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-gtXydCDBec" target="_blank" rel="noopener" data-pub="1768748401000" data-views="896078" data-out="30.92" data-r50="" data-analysed="0">
@@ -1798,7 +1809,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:00</span>
   </div>
   <div class="t">Everything We Built in 9 Months on Our Homestead: Timelapse</div>
-  <div class="meta">896K views · 9 months ago</div>
+  <div class="meta">896K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U-5oM-aojF8" target="_blank" rel="noopener" data-pub="1765724461000" data-views="39900" data-out="1.58" data-r50="" data-analysed="0">
@@ -1808,7 +1819,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:18</span>
   </div>
   <div class="t">One Last Week on the Homestead Before Winter Takes Over (we&#39;re back in spring)</div>
-  <div class="meta">40K views · 10 months ago</div>
+  <div class="meta">40K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vz8fVi5VHBA" target="_blank" rel="noopener" data-pub="1765119717000" data-views="30398" data-out="1.2" data-r50="" data-analysed="0">
@@ -1818,7 +1829,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:55</span>
   </div>
   <div class="t">MASSIVE LAND DEVELOPMENTS: Abandoned Land Transformed Into Off-Grid Homestead</div>
-  <div class="meta">30K views · 10 months ago</div>
+  <div class="meta">30K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1tlMVu5CjV4" target="_blank" rel="noopener" data-pub="1764514804000" data-views="15125" data-out="0.6" data-r50="" data-analysed="0">
@@ -1828,7 +1839,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:42</span>
   </div>
   <div class="t">One Man, 7 Days, Zero Help | Off-Grid Building in Italy</div>
-  <div class="meta">15K views · 11 months ago</div>
+  <div class="meta">15K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TbHjuy-iiMs" target="_blank" rel="noopener" data-pub="1763913650000" data-views="16844" data-out="0.66" data-r50="" data-analysed="0">
@@ -1838,7 +1849,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:44</span>
   </div>
   <div class="t">Our Homestead Was Missing Something... So We Built THIS!</div>
-  <div class="meta">17K views · 11 months ago</div>
+  <div class="meta">17K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1JurOZPo90Y" target="_blank" rel="noopener" data-pub="1763308803000" data-views="27565" data-out="1.23" data-r50="" data-analysed="0">
@@ -1848,7 +1859,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:40</span>
   </div>
   <div class="t">We Waited So Long For This! Building an OFF GRID Homestead</div>
-  <div class="meta">28K views · 11 months ago</div>
+  <div class="meta">28K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=H16tlZiy1Nk" target="_blank" rel="noopener" data-pub="1762704020000" data-views="23096" data-out="1.17" data-r50="" data-analysed="0">
@@ -1858,7 +1869,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:18</span>
   </div>
   <div class="t">We Turned Abandoned Land Into a Dream Garden! Off-Grid Homestead Italy</div>
-  <div class="meta">23K views · 11 months ago</div>
+  <div class="meta">23K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eCZM1Bp__Fo" target="_blank" rel="noopener" data-pub="1762099256000" data-views="21781" data-out="1.13" data-r50="" data-analysed="0">
@@ -1868,7 +1879,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:03</span>
   </div>
   <div class="t">Turning ABANDONED Land Into OFF GRID Paradise (Our Dream Homestead)</div>
-  <div class="meta">22K views · 0 years ago</div>
+  <div class="meta">22K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=imbNNFI79rA" target="_blank" rel="noopener" data-pub="1761494471000" data-views="36859" data-out="1.91" data-r50="" data-analysed="0">
@@ -2278,7 +2289,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:09</span>
   </div>
   <div class="t">We Built ALL OF THIS In 90 Days | Abandoned Land Start To Finish Timelapse (Year 2 OFF-GRID)</div>
-  <div class="meta">36K views · 4 months ago</div>
+  <div class="meta">36K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-gtXydCDBec" target="_blank" rel="noopener" data-pub="1768748401000" data-views="896078" data-out="30.92" data-r50="" data-analysed="0">
@@ -2288,7 +2299,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:00</span>
   </div>
   <div class="t">Everything We Built in 9 Months on Our Homestead: Timelapse</div>
-  <div class="meta">896K views · 9 months ago</div>
+  <div class="meta">896K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kj2UOfE_qgg" target="_blank" rel="noopener" data-pub="1753023673000" data-views="49346" data-out="2.69" data-r50="" data-analysed="0">
@@ -2330,7 +2341,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:55</span>
   </div>
   <div class="t">We&#39;re TRANSFORMING This Raw Land into an OFF-GRID Homestead</div>
-  <div class="meta">40K views · 5 months ago</div>
+  <div class="meta">40K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gEx3LSTQmRA" target="_blank" rel="noopener" data-pub="1777190443000" data-views="35511" data-out="1.19" data-r50="" data-analysed="0">
@@ -2340,7 +2351,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:44</span>
   </div>
   <div class="t">We&#39;re Transforming This NEGLECTED Land Into a Thriving Homestead</div>
-  <div class="meta">36K views · 6 months ago</div>
+  <div class="meta">36K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vz8fVi5VHBA" target="_blank" rel="noopener" data-pub="1765119717000" data-views="30398" data-out="1.2" data-r50="" data-analysed="0">
@@ -2350,7 +2361,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:55</span>
   </div>
   <div class="t">MASSIVE LAND DEVELOPMENTS: Abandoned Land Transformed Into Off-Grid Homestead</div>
-  <div class="meta">30K views · 10 months ago</div>
+  <div class="meta">30K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=H16tlZiy1Nk" target="_blank" rel="noopener" data-pub="1762704020000" data-views="23096" data-out="1.17" data-r50="" data-analysed="0">
@@ -2360,7 +2371,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:18</span>
   </div>
   <div class="t">We Turned Abandoned Land Into a Dream Garden! Off-Grid Homestead Italy</div>
-  <div class="meta">23K views · 11 months ago</div>
+  <div class="meta">23K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eCZM1Bp__Fo" target="_blank" rel="noopener" data-pub="1762099256000" data-views="21781" data-out="1.13" data-r50="" data-analysed="0">
@@ -2370,7 +2381,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:03</span>
   </div>
   <div class="t">Turning ABANDONED Land Into OFF GRID Paradise (Our Dream Homestead)</div>
-  <div class="meta">22K views · 0 years ago</div>
+  <div class="meta">22K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=imbNNFI79rA" target="_blank" rel="noopener" data-pub="1761494471000" data-views="36859" data-out="1.91" data-r50="" data-analysed="0">
@@ -2524,7 +2535,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:33</span>
   </div>
   <div class="t">We Cleared the Most DANGEROUS Part of Our Abandoned Land (+ We Have a BIG Announcement!)</div>
-  <div class="meta">43K views · 4 months ago</div>
+  <div class="meta">43K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cckQAkf3iNk" target="_blank" rel="noopener" data-pub="1783260014000" data-views="76851" data-out="1.9" data-r50="" data-analysed="0">
@@ -2534,7 +2545,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:45</span>
   </div>
   <div class="t">BRUTAL Groundwork Begins Our Biggest Homestead Project Yet</div>
-  <div class="meta">77K views · 3 months ago</div>
+  <div class="meta">77K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cQeuMprIMq0" target="_blank" rel="noopener" data-pub="1781445609000" data-views="34232" data-out="0.9" data-r50="" data-analysed="0">
@@ -2544,7 +2555,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:25</span>
   </div>
   <div class="t">MAJOR Land Clearing + Planting Food Forest on Abandoned Italian Homestead</div>
-  <div class="meta">34K views · 4 months ago</div>
+  <div class="meta">34K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HxJN_K7Q77U" target="_blank" rel="noopener" data-pub="1759060835000" data-views="14312" data-out="0.74" data-r50="" data-analysed="0">
@@ -2596,7 +2607,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:26</span>
   </div>
   <div class="t">Extreme Roof Removal on Our 100-Year-Old Stone House (By Hand)</div>
-  <div class="meta">35K views · 2 months ago</div>
+  <div class="meta">35K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HKmSPfZ395o" target="_blank" rel="noopener" data-pub="1786888826000" data-views="41398" data-out="0.93" data-r50="" data-analysed="0">
@@ -2606,7 +2617,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:55</span>
   </div>
   <div class="t">The SCARIEST Step Yet?! Off Grid Homestead Stone House Renovation</div>
-  <div class="meta">41K views · 2 months ago</div>
+  <div class="meta">41K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=arf5WPAel5E" target="_blank" rel="noopener" data-pub="1785679238000" data-views="67013" data-out="1.73" data-r50="" data-analysed="0">
@@ -2616,7 +2627,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:36</span>
   </div>
   <div class="t">We’re Tearing Down to Build Up on Our Off Grid Homestead</div>
-  <div class="meta">67K views (28d) · 2 months ago</div>
+  <div class="meta">67K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-S5un2nkXpI" target="_blank" rel="noopener" data-pub="1785074426000" data-views="44151" data-out="0.93" data-r50="" data-analysed="0">
@@ -2626,7 +2637,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:31</span>
   </div>
   <div class="t">WEEKS of Beginner Stone Masonry Work FINALLY Paid Off on Our Off Grid Homestead</div>
-  <div class="meta">44K views · 3 months ago</div>
+  <div class="meta">44K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WEIOjGW36dI" target="_blank" rel="noopener" data-pub="1784469623000" data-views="37839" data-out="0.87" data-r50="" data-analysed="0">
@@ -2636,7 +2647,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:33</span>
   </div>
   <div class="t">CENTURY OLD Stone Wall On Our Homestead Has a Hidden Problem: Can We Restore It? (Off Grid Build)</div>
-  <div class="meta">38K views · 3 months ago</div>
+  <div class="meta">38K views · 4 months ago</div>
   
 </a></div>
 </details>
@@ -2658,7 +2669,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:47</span>
   </div>
   <div class="t">This Week NOTHING Went Right 😅 | Off Grid Homestead Reality</div>
-  <div class="meta">29K views · 5 months ago</div>
+  <div class="meta">29K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LyogHK48szU" target="_blank" rel="noopener" data-pub="1777795231000" data-views="29507" data-out="0.98" data-r50="" data-analysed="0">
@@ -2668,7 +2679,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:39</span>
   </div>
   <div class="t">We&#39;re Starting Something NEW on Our Off Grid Homestead</div>
-  <div class="meta">30K views · 5 months ago</div>
+  <div class="meta">30K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zi_LnrwijNI" target="_blank" rel="noopener" data-pub="1776610889000" data-views="21687" data-out="0.66" data-r50="" data-analysed="0">
@@ -2678,7 +2689,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:01</span>
   </div>
   <div class="t">TWO Massive Projects, ONE Week: Off-Grid Homestead Challenge</div>
-  <div class="meta">22K views · 6 months ago</div>
+  <div class="meta">22K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RYrggTu9Ir8" target="_blank" rel="noopener" data-pub="1772985640000" data-views="16417" data-out="0.5" data-r50="" data-analysed="0">
@@ -2688,7 +2699,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:05</span>
   </div>
   <div class="t">Chaos on the Homestead: Returning after 3 months!</div>
-  <div class="meta">16K views · 7 months ago</div>
+  <div class="meta">16K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U-5oM-aojF8" target="_blank" rel="noopener" data-pub="1765724461000" data-views="39900" data-out="1.58" data-r50="" data-analysed="0">
@@ -2698,7 +2709,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:18</span>
   </div>
   <div class="t">One Last Week on the Homestead Before Winter Takes Over (we&#39;re back in spring)</div>
-  <div class="meta">40K views · 10 months ago</div>
+  <div class="meta">40K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j_JoPzTweAs" target="_blank" rel="noopener" data-pub="1750604130000" data-views="16758" data-out="0.93" data-r50="" data-analysed="0">
@@ -2730,7 +2741,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:33</span>
   </div>
   <div class="t">We FINALLY Built It — And It&#39;s INCREDIBLE (Off-Grid Homestead)</div>
-  <div class="meta">30K views · 5 months ago</div>
+  <div class="meta">30K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TbHjuy-iiMs" target="_blank" rel="noopener" data-pub="1763913650000" data-views="16844" data-out="0.66" data-r50="" data-analysed="0">
@@ -2740,7 +2751,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:44</span>
   </div>
   <div class="t">Our Homestead Was Missing Something... So We Built THIS!</div>
-  <div class="meta">17K views · 11 months ago</div>
+  <div class="meta">17K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1JurOZPo90Y" target="_blank" rel="noopener" data-pub="1763308803000" data-views="27565" data-out="1.23" data-r50="" data-analysed="0">
@@ -2750,7 +2761,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:40</span>
   </div>
   <div class="t">We Waited So Long For This! Building an OFF GRID Homestead</div>
-  <div class="meta">28K views · 11 months ago</div>
+  <div class="meta">28K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X8xHMHG0IMg" target="_blank" rel="noopener" data-pub="1757246457000" data-views="15335" data-out="0.82" data-r50="" data-analysed="0">
@@ -2780,7 +2791,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:18</span>
   </div>
   <div class="t">BUILDING OUR OFF-GRID PARADISE BY HAND: Italy OFF-GRID Homestead</div>
-  <div class="meta">35K views · 7 months ago</div>
+  <div class="meta">35K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=n0clrsW8Yyw" target="_blank" rel="noopener" data-pub="1748786466000" data-views="18119" data-out="0.98" data-r50="" data-analysed="0">
@@ -2800,7 +2811,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:42</span>
   </div>
   <div class="t">One Man, 7 Days, Zero Help | Off-Grid Building in Italy</div>
-  <div class="meta">15K views · 11 months ago</div>
+  <div class="meta">15K views · 0 years ago</div>
   
 </a></div>
 </details>
@@ -2822,7 +2833,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:31</span>
   </div>
   <div class="t">Everything We Do in Spring to Build Our Dream Garden: Homesteading Off Grid</div>
-  <div class="meta">30K views · 7 months ago</div>
+  <div class="meta">30K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RenZ8_okqVc" target="_blank" rel="noopener" data-pub="1773590440000" data-views="88300" data-out="2.93" data-r50="" data-analysed="0">
@@ -2832,7 +2843,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:23</span>
   </div>
   <div class="t">IT&#39;S FINALLY HAPPENING: Our Off-Grid Garden Begins</div>
-  <div class="meta">88K views · 7 months ago</div>
+  <div class="meta">88K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F5Dt5co_R6I" target="_blank" rel="noopener" data-pub="1760878833000" data-views="13067" data-out="0.61" data-r50="" data-analysed="0">
@@ -2956,7 +2967,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:21</span>
   </div>
   <div class="t">We Spent DAYS Digging Out The Cave on Our Homestead</div>
-  <div class="meta">70K views · 3 months ago</div>
+  <div class="meta">70K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ksk_ohTjh4w" target="_blank" rel="noopener" data-pub="1782050407000" data-views="30252" data-out="0.77" data-r50="" data-analysed="0">
@@ -2966,7 +2977,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:00</span>
   </div>
   <div class="t">The Most DIFFICULT Job on the Homestead Yet!</div>
-  <div class="meta">30K views · 4 months ago</div>
+  <div class="meta">30K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=73urjRzkq-8" target="_blank" rel="noopener" data-pub="1780236037000" data-views="28399" data-out="0.88" data-r50="" data-analysed="0">
@@ -3061,7 +3072,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1551,7 +1562,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:01</span>
   </div>
   <div class="t">I don&#39;t know why they don&#39;t make woodworking videos like this anymore</div>
-  <div class="meta">710K views (28d) · 27 days ago</div>
+  <div class="meta">710K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cGJSNIqsLY8" target="_blank" rel="noopener" data-pub="1779042664000" data-views="874073" data-out="2.88" data-r50="" data-analysed="0">
@@ -1561,7 +1572,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:18</span>
   </div>
   <div class="t">27 Million People Watched Me Build This</div>
-  <div class="meta">874K views · 5 months ago</div>
+  <div class="meta">874K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DTB55ii5GHY" target="_blank" rel="noopener" data-pub="1761590896000" data-views="225732" data-out="0.41" data-r50="" data-analysed="0">
@@ -1591,7 +1602,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:50</span>
   </div>
   <div class="t">Really Big Custom Cutting Board</div>
-  <div class="meta">40K views · 1 year ago</div>
+  <div class="meta">40K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Z6SRBB_gSSA" target="_blank" rel="noopener" data-pub="1730146118000" data-views="31171" data-out="0.07" data-r50="" data-analysed="0">
@@ -1911,7 +1922,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:42</span>
   </div>
   <div class="t">One of a Kind Coffee Table</div>
-  <div class="meta">2.6M views · 4 years ago</div>
+  <div class="meta">2.6M views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y0zSFgxehbI" target="_blank" rel="noopener" data-pub="1635357808000" data-views="9361" data-out="0.04" data-r50="" data-analysed="0">
@@ -2081,7 +2092,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:42</span>
   </div>
   <div class="t">One of a Kind Coffee Table</div>
-  <div class="meta">2.6M views · 4 years ago</div>
+  <div class="meta">2.6M views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JhEVEdB7fPA" target="_blank" rel="noopener" data-pub="1660306194000" data-views="2596496" data-out="118.39" data-r50="" data-analysed="0">
@@ -2413,7 +2424,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:50</span>
   </div>
   <div class="t">Really Big Custom Cutting Board</div>
-  <div class="meta">40K views · 1 year ago</div>
+  <div class="meta">40K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vAjybdq7ZSU" target="_blank" rel="noopener" data-pub="1728331808000" data-views="29511" data-out="0.07" data-r50="" data-analysed="0">
@@ -2473,7 +2484,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:18</span>
   </div>
   <div class="t">27 Million People Watched Me Build This</div>
-  <div class="meta">874K views · 5 months ago</div>
+  <div class="meta">874K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DTB55ii5GHY" target="_blank" rel="noopener" data-pub="1761590896000" data-views="225732" data-out="0.41" data-r50="" data-analysed="0">
@@ -2598,7 +2609,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1524,7 +1535,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:13</span>
   </div>
   <div class="t">Spinning Dangerous Objects At Dangerous Speeds</div>
-  <div class="meta">652K views · 15 days ago</div>
+  <div class="meta">652K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bxCmggK84Eo" target="_blank" rel="noopener" data-pub="1789833593000" data-views="494198" data-out="0.88" data-r50="" data-analysed="0">
@@ -1534,7 +1545,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:57</span>
   </div>
   <div class="t">Scamming Mark Rober Without Science</div>
-  <div class="meta">494K views (28d) · 1 month ago</div>
+  <div class="meta">494K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pJhcsXJ-atY" target="_blank" rel="noopener" data-pub="1789251780000" data-views="376891" data-out="0.73" data-r50="" data-analysed="0">
@@ -1544,7 +1555,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:37</span>
   </div>
   <div class="t">What If You Swiped The Waterjet With Cut Proof Gloves?</div>
-  <div class="meta">377K views (28d) · 1 month ago</div>
+  <div class="meta">377K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0ZK3tbELeyg" target="_blank" rel="noopener" data-pub="1788008427000" data-views="161806" data-out="0.34" data-r50="" data-analysed="0">
@@ -1564,7 +1575,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:57</span>
   </div>
   <div class="t">What If Knives Were Made Of Salt?</div>
-  <div class="meta">560K views · 2 months ago</div>
+  <div class="meta">560K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mpe7onl5de4" target="_blank" rel="noopener" data-pub="1785409092000" data-views="1641498" data-out="3.05" data-r50="" data-analysed="0">
@@ -1584,7 +1595,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:10</span>
   </div>
   <div class="t">I Tested Spike Proof Tires To Escape Police</div>
-  <div class="meta">609K views · 4 months ago</div>
+  <div class="meta">609K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9YgZGe1dBlg" target="_blank" rel="noopener" data-pub="1781960409000" data-views="6046606" data-out="11.25" data-r50="" data-analysed="0">
@@ -1594,7 +1605,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:38</span>
   </div>
   <div class="t">What If Frying Pans Were Made Of Salt?</div>
-  <div class="meta">6.0M views · 4 months ago</div>
+  <div class="meta">6.0M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dX7iNIqPPm8" target="_blank" rel="noopener" data-pub="1778335266000" data-views="444881" data-out="0.76" data-r50="" data-analysed="0">
@@ -1604,7 +1615,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:58</span>
   </div>
   <div class="t">Modern Olympic Medals Suck, So I Made Them Better</div>
-  <div class="meta">445K views · 5 months ago</div>
+  <div class="meta">445K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NZiX1aYvogs" target="_blank" rel="noopener" data-pub="1772281038000" data-views="1544019" data-out="2.28" data-r50="" data-analysed="0">
@@ -1614,7 +1625,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:16</span>
   </div>
   <div class="t">This Video Is For People With ADHD</div>
-  <div class="meta">1.5M views · 8 months ago</div>
+  <div class="meta">1.5M views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DsB3SOIKTXI" target="_blank" rel="noopener" data-pub="1766242836000" data-views="742435" data-out="0.62" data-r50="" data-analysed="0">
@@ -1624,7 +1635,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:38</span>
   </div>
   <div class="t">Driving on Every Shape Except a Circle</div>
-  <div class="meta">742K views · 10 months ago</div>
+  <div class="meta">742K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jLlqCKWwlmc" target="_blank" rel="noopener" data-pub="1763839091000" data-views="578963" data-out="0.49" data-r50="" data-analysed="0">
@@ -1634,7 +1645,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:28:30</span>
   </div>
   <div class="t">These Balls Weren&#39;t Meant To Exist</div>
-  <div class="meta">579K views · 11 months ago</div>
+  <div class="meta">579K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OmJX6yRPzWA" target="_blank" rel="noopener" data-pub="1760796039000" data-views="2497238" data-out="3.16" data-r50="" data-analysed="0">
@@ -1794,7 +1805,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:17</span>
   </div>
   <div class="t">What Happens If You Swipe A Laser Cutter?</div>
-  <div class="meta">499K views · 1 year ago</div>
+  <div class="meta">499K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=I0rTdWKK3dk" target="_blank" rel="noopener" data-pub="1729947630000" data-views="1553478" data-out="2.04" data-r50="" data-analysed="0">
@@ -2004,7 +2015,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:53</span>
   </div>
   <div class="t">What REALLY Happens When You Swipe The Waterjet?</div>
-  <div class="meta">160K views · 2 years ago</div>
+  <div class="meta">160K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=89qAF0TeP-c" target="_blank" rel="noopener" data-pub="1699106405000" data-views="1397008" data-out="8.55" data-r50="" data-analysed="0">
@@ -2014,7 +2025,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:03</span>
   </div>
   <div class="t">YouTube’s $700 “Gold” Play Button Is Actually Just Plywood</div>
-  <div class="meta">1.4M views · 2 years ago</div>
+  <div class="meta">1.4M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hQ8dEtiLlFA" target="_blank" rel="noopener" data-pub="1697896823000" data-views="167058" data-out="0.95" data-r50="" data-analysed="0">
@@ -2234,7 +2245,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:20</span>
   </div>
   <div class="t">What Would Happen If You Swiped A Running Lawnmower?</div>
-  <div class="meta">423K views · 3 years ago</div>
+  <div class="meta">423K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hC9ouanoitE" target="_blank" rel="noopener" data-pub="1668268831000" data-views="82952" data-out="0.69" data-r50="" data-analysed="0">
@@ -2244,7 +2255,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:41</span>
   </div>
   <div class="t">2000° Molten Metal Vs 60,000 PSI Waterjet - What Happens?</div>
-  <div class="meta">83K views · 3 years ago</div>
+  <div class="meta">83K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WL49R8x5qC4" target="_blank" rel="noopener" data-pub="1667660431000" data-views="92563" data-out="0.8" data-r50="" data-analysed="0">
@@ -2254,7 +2265,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:06</span>
   </div>
   <div class="t">Can You Curve An Unstoppable Water Stream?</div>
-  <div class="meta">93K views · 3 years ago</div>
+  <div class="meta">93K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ih51SUyEu4Y" target="_blank" rel="noopener" data-pub="1667055611000" data-views="1338208" data-out="15.75" data-r50="" data-analysed="0">
@@ -2694,7 +2705,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:08</span>
   </div>
   <div class="t">Giant Paper Wasp Nest Cast In Epoxy Resin And Cut In Half</div>
-  <div class="meta">680K views · 4 years ago</div>
+  <div class="meta">680K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BJHivHXFqEw" target="_blank" rel="noopener" data-pub="1637427610000" data-views="222992" data-out="1.26" data-r50="" data-analysed="0">
@@ -2704,7 +2715,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:08</span>
   </div>
   <div class="t">World&#39;s Lightest Bat For Guaranteed Homeruns</div>
-  <div class="meta">223K views · 4 years ago</div>
+  <div class="meta">223K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mbQicPVVZKs" target="_blank" rel="noopener" data-pub="1636214416000" data-views="126139" data-out="0.78" data-r50="" data-analysed="0">
@@ -2714,7 +2725,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:43</span>
   </div>
   <div class="t">2000 Degree Meteorite Vs. Ballistic Gel</div>
-  <div class="meta">126K views · 4 years ago</div>
+  <div class="meta">126K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=z0Hp1yugzAA" target="_blank" rel="noopener" data-pub="1635617746000" data-views="909009" data-out="8.04" data-r50="" data-analysed="0">
@@ -2724,7 +2735,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:45</span>
   </div>
   <div class="t">Can A Waterjet Save You In The Squid Game Candy Trial?</div>
-  <div class="meta">909K views · 4 years ago</div>
+  <div class="meta">909K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ooswkJwbOOg" target="_blank" rel="noopener" data-pub="1634997631000" data-views="46620" data-out="0.27" data-r50="" data-analysed="0">
@@ -3084,7 +3095,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:08</span>
   </div>
   <div class="t">World&#39;s Brightest Flashlight vs 60,000 PSI Waterjet</div>
-  <div class="meta">127K views · 5 years ago</div>
+  <div class="meta">127K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bcGQZTAjO90" target="_blank" rel="noopener" data-pub="1605985204000" data-views="233991" data-out="1.9" data-r50="" data-analysed="0">
@@ -3094,7 +3105,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:08</span>
   </div>
   <div class="t">Guillotine vs Lighters In Slow Motion</div>
-  <div class="meta">234K views · 5 years ago</div>
+  <div class="meta">234K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hKBNswGiKAk" target="_blank" rel="noopener" data-pub="1605286830000" data-views="99002" data-out="0.55" data-r50="" data-analysed="0">
@@ -3104,7 +3115,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:23</span>
   </div>
   <div class="t">Why is the PS5 So Big? | Waterjet Channel PS5 Review</div>
-  <div class="meta">99K views · 5 years ago</div>
+  <div class="meta">99K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zEp9ydUTSnU" target="_blank" rel="noopener" data-pub="1604689210000" data-views="1157844" data-out="6.42" data-r50="" data-analysed="0">
@@ -3114,7 +3125,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:29</span>
   </div>
   <div class="t">Worlds Heaviest Bat for Guaranteed Home Runs</div>
-  <div class="meta">1.2M views · 5 years ago</div>
+  <div class="meta">1.2M views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=swPoKdLcZV4" target="_blank" rel="noopener" data-pub="1604080817000" data-views="795585" data-out="4.41" data-r50="" data-analysed="0">
@@ -3124,7 +3135,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:43</span>
   </div>
   <div class="t">Horse Intestinal Stone Cut in Half with Waterjet</div>
-  <div class="meta">796K views · 5 years ago</div>
+  <div class="meta">796K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y89-QFCbQWw" target="_blank" rel="noopener" data-pub="1603563565000" data-views="81636" data-out="0.2" data-r50="" data-analysed="0">
@@ -3554,7 +3565,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:21</span>
   </div>
   <div class="t">How does a spine work? | Fascinating Cross-Section</div>
-  <div class="meta">92K views · 6 years ago</div>
+  <div class="meta">92K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xW1HUEnhKEQ" target="_blank" rel="noopener" data-pub="1574445610000" data-views="1451814" data-out="7.44" data-r50="" data-analysed="0">
@@ -3564,7 +3575,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:42</span>
   </div>
   <div class="t">Spool a Turbocharger with a 60,000 PSI Waterjet | Absolutely Terrifying</div>
-  <div class="meta">1.5M views · 6 years ago</div>
+  <div class="meta">1.5M views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QiqUVKDdcxs" target="_blank" rel="noopener" data-pub="1573844405000" data-views="242064" data-out="1.34" data-r50="" data-analysed="0">
@@ -3574,7 +3585,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:30</span>
   </div>
   <div class="t">Brain Coral vs Waterjet - Interesting Cross-Section</div>
-  <div class="meta">242K views · 6 years ago</div>
+  <div class="meta">242K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PwKtK9AapQg" target="_blank" rel="noopener" data-pub="1573239602000" data-views="93646" data-out="0.48" data-r50="" data-analysed="0">
@@ -3584,7 +3595,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:04</span>
   </div>
   <div class="t">Garrett Turbo vs 60,000 PSI Waterjet | How does a Turbo Work?</div>
-  <div class="meta">94K views · 6 years ago</div>
+  <div class="meta">94K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bDwXbWmwR7U" target="_blank" rel="noopener" data-pub="1572548405000" data-views="206671" data-out="1.12" data-r50="" data-analysed="0">
@@ -3594,7 +3605,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:47</span>
   </div>
   <div class="t">CNC Intricate Pumpkin Carving Machine</div>
-  <div class="meta">207K views · 6 years ago</div>
+  <div class="meta">207K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dxA159s0n8k" target="_blank" rel="noopener" data-pub="1572296468000" data-views="183825" data-out="0.93" data-r50="" data-analysed="0">
@@ -4084,7 +4095,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:55</span>
   </div>
   <div class="t">Mini Drone VS Beard</div>
-  <div class="meta">100K views · 7 years ago</div>
+  <div class="meta">100K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L_Bx6oQ80Iw" target="_blank" rel="noopener" data-pub="1542398733000" data-views="102838" data-out="0.36" data-r50="" data-analysed="0">
@@ -4094,7 +4105,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:41</span>
   </div>
   <div class="t">Waterjet vs Eggs, Tomatoes and Other Food - in Super Slow Motion</div>
-  <div class="meta">103K views · 7 years ago</div>
+  <div class="meta">103K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oH8YY4LG6-w" target="_blank" rel="noopener" data-pub="1541804596000" data-views="639051" data-out="2.28" data-r50="" data-analysed="0">
@@ -4104,7 +4115,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:48</span>
   </div>
   <div class="t">Steel Toe Boots vs. Car - Random Machine Shop Experiments</div>
-  <div class="meta">639K views · 7 years ago</div>
+  <div class="meta">639K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=t-uMqmxg8cY" target="_blank" rel="noopener" data-pub="1541182454000" data-views="191041" data-out="0.56" data-r50="" data-analysed="0">
@@ -4114,7 +4125,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:23</span>
   </div>
   <div class="t">Fix a Hammer with Flex Tape?</div>
-  <div class="meta">191K views · 7 years ago</div>
+  <div class="meta">191K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qTLFuhZpM9M" target="_blank" rel="noopener" data-pub="1540577942000" data-views="1061255" data-out="7.22" data-r50="" data-analysed="0">
@@ -4574,7 +4585,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:28</span>
   </div>
   <div class="t">Making Timascus Ring With A 60,000 PSI Waterjet Cutter - Titanium Damascus -  waterjet cutting</div>
-  <div class="meta">1.5M views · 8 years ago</div>
+  <div class="meta">1.5M views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=quL14Csmi_Y" target="_blank" rel="noopener" data-pub="1510952402000" data-views="4427862" data-out="4.55" data-r50="" data-analysed="0">
@@ -4584,7 +4595,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:17</span>
   </div>
   <div class="t">Cutting An Anvil In Half With A 60,000 PSI Waterjet -  whats inside an Anvil? - Scandal</div>
-  <div class="meta">4.4M views · 8 years ago</div>
+  <div class="meta">4.4M views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VAvYD5f7BtI" target="_blank" rel="noopener" data-pub="1510344001000" data-views="1733154" data-out="4.04" data-r50="" data-analysed="0">
@@ -4594,7 +4605,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:21</span>
   </div>
   <div class="t">Rattlesnake Cut In Half With 60,000 PSI Waterjet -  whats inside a rattle snake</div>
-  <div class="meta">1.7M views · 8 years ago</div>
+  <div class="meta">1.7M views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2g5I_pPjCtg" target="_blank" rel="noopener" data-pub="1509737401000" data-views="2355156" data-out="5.52" data-r50="" data-analysed="0">
@@ -4604,7 +4615,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:13</span>
   </div>
   <div class="t">45,000 RPM Exploding Skateboard Wheel With A 60,000 PSI Waterjet Cutter - Slow Mo - Part 2</div>
-  <div class="meta">2.4M views · 8 years ago</div>
+  <div class="meta">2.4M views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iu6HWyrxcw0" target="_blank" rel="noopener" data-pub="1509130807000" data-views="176177" data-out="0.18" data-r50="" data-analysed="0">
@@ -5264,7 +5275,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:56</span>
   </div>
   <div class="t">Shotgun vs 60,000 PSI Waterjet</div>
-  <div class="meta">440K views · 9 years ago</div>
+  <div class="meta">440K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nEcESltqTcY" target="_blank" rel="noopener" data-pub="1479826802000" data-views="429786" data-out="0.52" data-r50="" data-analysed="0">
@@ -5274,7 +5285,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:12</span>
   </div>
   <div class="t">Hidden Gun In Hollow Book - Waterjet Channel</div>
-  <div class="meta">430K views · 9 years ago</div>
+  <div class="meta">430K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rwgZCKK9I5Y" target="_blank" rel="noopener" data-pub="1479222003000" data-views="1124450" data-out="1.79" data-r50="" data-analysed="0">
@@ -5284,7 +5295,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:01</span>
   </div>
   <div class="t">Cutting Titanium Batarangs With A 60,000 PSI Waterjet</div>
-  <div class="meta">1.1M views · 9 years ago</div>
+  <div class="meta">1.1M views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ssFlCSb_wLs" target="_blank" rel="noopener" data-pub="1478876405000" data-views="837351" data-out="1.93" data-r50="" data-analysed="0">
@@ -5294,7 +5305,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:10</span>
   </div>
   <div class="t">Cutting An SLR Camera With A 60,000 PSI Waterjet</div>
-  <div class="meta">837K views · 9 years ago</div>
+  <div class="meta">837K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6jqzUuxDiPw" target="_blank" rel="noopener" data-pub="1478703600000" data-views="123813" data-out="0.2" data-r50="" data-analysed="0">
@@ -5304,7 +5315,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:28</span>
   </div>
   <div class="t">Springbok Antelope Skull vs A 60,000 PSI Waterjet</div>
-  <div class="meta">124K views · 9 years ago</div>
+  <div class="meta">124K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xb80YB_5DYE" target="_blank" rel="noopener" data-pub="1477057380000" data-views="1595079" data-out="3.05" data-r50="" data-analysed="0">
@@ -5494,7 +5505,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:13</span>
   </div>
   <div class="t">45,000 RPM Exploding Skateboard Wheel With A 60,000 PSI Waterjet Cutter - Slow Mo - Part 2</div>
-  <div class="meta">2.4M views · 8 years ago</div>
+  <div class="meta">2.4M views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZpoyoPSiB3M" target="_blank" rel="noopener" data-pub="1498924807000" data-views="4417877" data-out="9.63" data-r50="" data-analysed="0">
@@ -5800,7 +5811,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:08</span>
   </div>
   <div class="t">Giant Paper Wasp Nest Cast In Epoxy Resin And Cut In Half</div>
-  <div class="meta">680K views · 4 years ago</div>
+  <div class="meta">680K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bC-x9Gb2vCQ" target="_blank" rel="noopener" data-pub="1553274021000" data-views="113401" data-out="0.31" data-r50="" data-analysed="0">
@@ -6040,7 +6051,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:17</span>
   </div>
   <div class="t">Cutting An Anvil In Half With A 60,000 PSI Waterjet -  whats inside an Anvil? - Scandal</div>
-  <div class="meta">4.4M views · 8 years ago</div>
+  <div class="meta">4.4M views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VAvYD5f7BtI" target="_blank" rel="noopener" data-pub="1510344001000" data-views="1733154" data-out="4.04" data-r50="" data-analysed="0">
@@ -6050,7 +6061,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:21</span>
   </div>
   <div class="t">Rattlesnake Cut In Half With 60,000 PSI Waterjet -  whats inside a rattle snake</div>
-  <div class="meta">1.7M views · 8 years ago</div>
+  <div class="meta">1.7M views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R5jhRn4mRMQ" target="_blank" rel="noopener" data-pub="1498665606000" data-views="1721860" data-out="3.76" data-r50="" data-analysed="0">
@@ -6202,7 +6213,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:41</span>
   </div>
   <div class="t">2000° Molten Metal Vs 60,000 PSI Waterjet - What Happens?</div>
-  <div class="meta">83K views · 3 years ago</div>
+  <div class="meta">83K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bwMaeALDJIU" target="_blank" rel="noopener" data-pub="1610740806000" data-views="405160" data-out="3.62" data-r50="" data-analysed="0">
@@ -6222,7 +6233,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:08</span>
   </div>
   <div class="t">World&#39;s Brightest Flashlight vs 60,000 PSI Waterjet</div>
-  <div class="meta">127K views · 5 years ago</div>
+  <div class="meta">127K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uAeSvAAfOj4" target="_blank" rel="noopener" data-pub="1607194806000" data-views="3476638" data-out="31.08" data-r50="" data-analysed="0">
@@ -6302,7 +6313,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:04</span>
   </div>
   <div class="t">Garrett Turbo vs 60,000 PSI Waterjet | How does a Turbo Work?</div>
-  <div class="meta">94K views · 6 years ago</div>
+  <div class="meta">94K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ggKEqfdEoZI" target="_blank" rel="noopener" data-pub="1570212010000" data-views="186583" data-out="0.9" data-r50="" data-analysed="0">
@@ -6672,7 +6683,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:56</span>
   </div>
   <div class="t">Shotgun vs 60,000 PSI Waterjet</div>
-  <div class="meta">440K views · 9 years ago</div>
+  <div class="meta">440K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6jqzUuxDiPw" target="_blank" rel="noopener" data-pub="1478703600000" data-views="123813" data-out="0.2" data-r50="" data-analysed="0">
@@ -6682,7 +6693,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:28</span>
   </div>
   <div class="t">Springbok Antelope Skull vs A 60,000 PSI Waterjet</div>
-  <div class="meta">124K views · 9 years ago</div>
+  <div class="meta">124K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=liRLJxxU1xo" target="_blank" rel="noopener" data-pub="1475600034000" data-views="436522" data-out="0.66" data-r50="" data-analysed="0">
@@ -7036,7 +7047,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:10</span>
   </div>
   <div class="t">I Tested Spike Proof Tires To Escape Police</div>
-  <div class="meta">609K views · 4 months ago</div>
+  <div class="meta">609K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WDYLFV7TsNY" target="_blank" rel="noopener" data-pub="1752937250000" data-views="3103532" data-out="1.96" data-r50="" data-analysed="0">
@@ -7128,7 +7139,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:58</span>
   </div>
   <div class="t">Modern Olympic Medals Suck, So I Made Them Better</div>
-  <div class="meta">445K views · 5 months ago</div>
+  <div class="meta">445K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Pez8qKwRoLg" target="_blank" rel="noopener" data-pub="1756562441000" data-views="566942" data-out="0.34" data-r50="" data-analysed="0">
@@ -7290,7 +7301,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:57</span>
   </div>
   <div class="t">What If Knives Were Made Of Salt?</div>
-  <div class="meta">560K views · 2 months ago</div>
+  <div class="meta">560K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9YgZGe1dBlg" target="_blank" rel="noopener" data-pub="1781960409000" data-views="6046606" data-out="11.25" data-r50="" data-analysed="0">
@@ -7300,7 +7311,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:38</span>
   </div>
   <div class="t">What If Frying Pans Were Made Of Salt?</div>
-  <div class="meta">6.0M views · 4 months ago</div>
+  <div class="meta">6.0M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZiV7SGRUXY4" target="_blank" rel="noopener" data-pub="1654358456000" data-views="153746" data-out="0.16" data-r50="" data-analysed="0">
@@ -7350,7 +7361,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:28:30</span>
   </div>
   <div class="t">These Balls Weren&#39;t Meant To Exist</div>
-  <div class="meta">579K views · 11 months ago</div>
+  <div class="meta">579K views · 1 year ago</div>
   
 </a></div>
 </details>
@@ -7370,7 +7381,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:16</span>
   </div>
   <div class="t">This Video Is For People With ADHD</div>
-  <div class="meta">1.5M views · 8 months ago</div>
+  <div class="meta">1.5M views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DsB3SOIKTXI" target="_blank" rel="noopener" data-pub="1766242836000" data-views="742435" data-out="0.62" data-r50="" data-analysed="0">
@@ -7380,7 +7391,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:38</span>
   </div>
   <div class="t">Driving on Every Shape Except a Circle</div>
-  <div class="meta">742K views · 10 months ago</div>
+  <div class="meta">742K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OmJX6yRPzWA" target="_blank" rel="noopener" data-pub="1760796039000" data-views="2497238" data-out="3.16" data-r50="" data-analysed="0">
@@ -7420,7 +7431,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:17</span>
   </div>
   <div class="t">What Happens If You Swipe A Laser Cutter?</div>
-  <div class="meta">499K views · 1 year ago</div>
+  <div class="meta">499K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=I0rTdWKK3dk" target="_blank" rel="noopener" data-pub="1729947630000" data-views="1553478" data-out="2.04" data-r50="" data-analysed="0">
@@ -7520,7 +7531,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:53</span>
   </div>
   <div class="t">What REALLY Happens When You Swipe The Waterjet?</div>
-  <div class="meta">160K views · 2 years ago</div>
+  <div class="meta">160K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=89qAF0TeP-c" target="_blank" rel="noopener" data-pub="1699106405000" data-views="1397008" data-out="8.55" data-r50="" data-analysed="0">
@@ -7530,7 +7541,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:03</span>
   </div>
   <div class="t">YouTube’s $700 “Gold” Play Button Is Actually Just Plywood</div>
-  <div class="meta">1.4M views · 2 years ago</div>
+  <div class="meta">1.4M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hQ8dEtiLlFA" target="_blank" rel="noopener" data-pub="1697896823000" data-views="167058" data-out="0.95" data-r50="" data-analysed="0">
@@ -7690,7 +7701,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:20</span>
   </div>
   <div class="t">What Would Happen If You Swiped A Running Lawnmower?</div>
-  <div class="meta">423K views · 3 years ago</div>
+  <div class="meta">423K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WL49R8x5qC4" target="_blank" rel="noopener" data-pub="1667660431000" data-views="92563" data-out="0.8" data-r50="" data-analysed="0">
@@ -7700,7 +7711,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:06</span>
   </div>
   <div class="t">Can You Curve An Unstoppable Water Stream?</div>
-  <div class="meta">93K views · 3 years ago</div>
+  <div class="meta">93K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ih51SUyEu4Y" target="_blank" rel="noopener" data-pub="1667055611000" data-views="1338208" data-out="15.75" data-r50="" data-analysed="0">
@@ -7930,7 +7941,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:08</span>
   </div>
   <div class="t">World&#39;s Lightest Bat For Guaranteed Homeruns</div>
-  <div class="meta">223K views · 4 years ago</div>
+  <div class="meta">223K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mbQicPVVZKs" target="_blank" rel="noopener" data-pub="1636214416000" data-views="126139" data-out="0.78" data-r50="" data-analysed="0">
@@ -7940,7 +7951,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:43</span>
   </div>
   <div class="t">2000 Degree Meteorite Vs. Ballistic Gel</div>
-  <div class="meta">126K views · 4 years ago</div>
+  <div class="meta">126K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=z0Hp1yugzAA" target="_blank" rel="noopener" data-pub="1635617746000" data-views="909009" data-out="8.04" data-r50="" data-analysed="0">
@@ -7950,7 +7961,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:45</span>
   </div>
   <div class="t">Can A Waterjet Save You In The Squid Game Candy Trial?</div>
-  <div class="meta">909K views · 4 years ago</div>
+  <div class="meta">909K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ooswkJwbOOg" target="_blank" rel="noopener" data-pub="1634997631000" data-views="46620" data-out="0.27" data-r50="" data-analysed="0">
@@ -8130,7 +8141,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:08</span>
   </div>
   <div class="t">Guillotine vs Lighters In Slow Motion</div>
-  <div class="meta">234K views · 5 years ago</div>
+  <div class="meta">234K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hKBNswGiKAk" target="_blank" rel="noopener" data-pub="1605286830000" data-views="99002" data-out="0.55" data-r50="" data-analysed="0">
@@ -8140,7 +8151,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:23</span>
   </div>
   <div class="t">Why is the PS5 So Big? | Waterjet Channel PS5 Review</div>
-  <div class="meta">99K views · 5 years ago</div>
+  <div class="meta">99K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zEp9ydUTSnU" target="_blank" rel="noopener" data-pub="1604689210000" data-views="1157844" data-out="6.42" data-r50="" data-analysed="0">
@@ -8150,7 +8161,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:29</span>
   </div>
   <div class="t">Worlds Heaviest Bat for Guaranteed Home Runs</div>
-  <div class="meta">1.2M views · 5 years ago</div>
+  <div class="meta">1.2M views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=swPoKdLcZV4" target="_blank" rel="noopener" data-pub="1604080817000" data-views="795585" data-out="4.41" data-r50="" data-analysed="0">
@@ -8160,7 +8171,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:43</span>
   </div>
   <div class="t">Horse Intestinal Stone Cut in Half with Waterjet</div>
-  <div class="meta">796K views · 5 years ago</div>
+  <div class="meta">796K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y89-QFCbQWw" target="_blank" rel="noopener" data-pub="1603563565000" data-views="81636" data-out="0.2" data-r50="" data-analysed="0">
@@ -8490,7 +8501,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:21</span>
   </div>
   <div class="t">How does a spine work? | Fascinating Cross-Section</div>
-  <div class="meta">92K views · 6 years ago</div>
+  <div class="meta">92K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xW1HUEnhKEQ" target="_blank" rel="noopener" data-pub="1574445610000" data-views="1451814" data-out="7.44" data-r50="" data-analysed="0">
@@ -8500,7 +8511,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:42</span>
   </div>
   <div class="t">Spool a Turbocharger with a 60,000 PSI Waterjet | Absolutely Terrifying</div>
-  <div class="meta">1.5M views · 6 years ago</div>
+  <div class="meta">1.5M views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QiqUVKDdcxs" target="_blank" rel="noopener" data-pub="1573844405000" data-views="242064" data-out="1.34" data-r50="" data-analysed="0">
@@ -8510,7 +8521,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:30</span>
   </div>
   <div class="t">Brain Coral vs Waterjet - Interesting Cross-Section</div>
-  <div class="meta">242K views · 6 years ago</div>
+  <div class="meta">242K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bDwXbWmwR7U" target="_blank" rel="noopener" data-pub="1572548405000" data-views="206671" data-out="1.12" data-r50="" data-analysed="0">
@@ -8520,7 +8531,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:47</span>
   </div>
   <div class="t">CNC Intricate Pumpkin Carving Machine</div>
-  <div class="meta">207K views · 6 years ago</div>
+  <div class="meta">207K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dxA159s0n8k" target="_blank" rel="noopener" data-pub="1572296468000" data-views="183825" data-out="0.93" data-r50="" data-analysed="0">
@@ -8870,7 +8881,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:55</span>
   </div>
   <div class="t">Mini Drone VS Beard</div>
-  <div class="meta">100K views · 7 years ago</div>
+  <div class="meta">100K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L_Bx6oQ80Iw" target="_blank" rel="noopener" data-pub="1542398733000" data-views="102838" data-out="0.36" data-r50="" data-analysed="0">
@@ -8880,7 +8891,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:41</span>
   </div>
   <div class="t">Waterjet vs Eggs, Tomatoes and Other Food - in Super Slow Motion</div>
-  <div class="meta">103K views · 7 years ago</div>
+  <div class="meta">103K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oH8YY4LG6-w" target="_blank" rel="noopener" data-pub="1541804596000" data-views="639051" data-out="2.28" data-r50="" data-analysed="0">
@@ -8890,7 +8901,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:48</span>
   </div>
   <div class="t">Steel Toe Boots vs. Car - Random Machine Shop Experiments</div>
-  <div class="meta">639K views · 7 years ago</div>
+  <div class="meta">639K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=t-uMqmxg8cY" target="_blank" rel="noopener" data-pub="1541182454000" data-views="191041" data-out="0.56" data-r50="" data-analysed="0">
@@ -8900,7 +8911,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:23</span>
   </div>
   <div class="t">Fix a Hammer with Flex Tape?</div>
-  <div class="meta">191K views · 7 years ago</div>
+  <div class="meta">191K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ufs3zlxvy2A" target="_blank" rel="noopener" data-pub="1539971944000" data-views="348964" data-out="1.33" data-r50="" data-analysed="0">
@@ -9080,7 +9091,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:28</span>
   </div>
   <div class="t">Making Timascus Ring With A 60,000 PSI Waterjet Cutter - Titanium Damascus -  waterjet cutting</div>
-  <div class="meta">1.5M views · 8 years ago</div>
+  <div class="meta">1.5M views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iu6HWyrxcw0" target="_blank" rel="noopener" data-pub="1509130807000" data-views="176177" data-out="0.18" data-r50="" data-analysed="0">
@@ -9280,7 +9291,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:12</span>
   </div>
   <div class="t">Hidden Gun In Hollow Book - Waterjet Channel</div>
-  <div class="meta">430K views · 9 years ago</div>
+  <div class="meta">430K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rwgZCKK9I5Y" target="_blank" rel="noopener" data-pub="1479222003000" data-views="1124450" data-out="1.79" data-r50="" data-analysed="0">
@@ -9290,7 +9301,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:01</span>
   </div>
   <div class="t">Cutting Titanium Batarangs With A 60,000 PSI Waterjet</div>
-  <div class="meta">1.1M views · 9 years ago</div>
+  <div class="meta">1.1M views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ssFlCSb_wLs" target="_blank" rel="noopener" data-pub="1478876405000" data-views="837351" data-out="1.93" data-r50="" data-analysed="0">
@@ -9300,7 +9311,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:10</span>
   </div>
   <div class="t">Cutting An SLR Camera With A 60,000 PSI Waterjet</div>
-  <div class="meta">837K views · 9 years ago</div>
+  <div class="meta">837K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WrWJGUIQfLM" target="_blank" rel="noopener" data-pub="1476453603000" data-views="404415" data-out="0.61" data-r50="" data-analysed="0">
@@ -9355,7 +9366,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

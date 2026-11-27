@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1524,7 +1535,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:50</span>
   </div>
   <div class="t">Nightstands Are Wrong!!! (Build THIS Instead)</div>
-  <div class="meta">171K views · 18 days ago</div>
+  <div class="meta">171K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wQX1kB-FioA" target="_blank" rel="noopener" data-pub="1789778144000" data-views="216615" data-out="2.59" data-r50="" data-analysed="0">
@@ -1534,7 +1545,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">45:32</span>
   </div>
   <div class="t">If Apple Inc. Made a Table...</div>
-  <div class="meta">217K views (28d) · 1 month ago</div>
+  <div class="meta">217K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Dl1msTf2sPQ" target="_blank" rel="noopener" data-pub="1780162519000" data-views="89475" data-out="0.83" data-r50="" data-analysed="0">
@@ -1544,7 +1555,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:51</span>
   </div>
   <div class="t">Building a Table (also a safe)</div>
-  <div class="meta">89K views · 5 months ago</div>
+  <div class="meta">89K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l_0H56PBSeo" target="_blank" rel="noopener" data-pub="1766397677000" data-views="53224" data-out="0.5" data-r50="" data-analysed="0">
@@ -1554,7 +1565,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:40</span>
   </div>
   <div class="t">Making SECRET Furniture To SLEEP at Work</div>
-  <div class="meta">53K views · 10 months ago</div>
+  <div class="meta">53K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xgJxbSUsUhs" target="_blank" rel="noopener" data-pub="1748016105000" data-views="99260" data-out="1.19" data-r50="" data-analysed="0">
@@ -1724,7 +1735,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:59</span>
   </div>
   <div class="t">ENOUGH Cutting Boards!!! Make THIS Instead.... (ep.2)</div>
-  <div class="meta">493K views · 3 years ago</div>
+  <div class="meta">493K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UA8oYK0GCaI" target="_blank" rel="noopener" data-pub="1667604297000" data-views="253355" data-out="0.9" data-r50="" data-analysed="0">
@@ -1734,7 +1745,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:14</span>
   </div>
   <div class="t">Amazing Wooden Table Top Design</div>
-  <div class="meta">253K views · 3 years ago</div>
+  <div class="meta">253K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rkuc30_HvCk" target="_blank" rel="noopener" data-pub="1665057637000" data-views="367770" data-out="1.63" data-r50="" data-analysed="0">
@@ -1864,7 +1875,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:10</span>
   </div>
   <div class="t">Wood-bending Hack to Craft a $7,000 Bistro Table</div>
-  <div class="meta">251K views · 4 years ago</div>
+  <div class="meta">251K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WdTzB6PwrxE" target="_blank" rel="noopener" data-pub="1635624903000" data-views="166772" data-out="1.58" data-r50="" data-analysed="0">
@@ -1874,7 +1885,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:31</span>
   </div>
   <div class="t">INCREDIBLE TEXTURE | Making a Walnut Cabinet</div>
-  <div class="meta">167K views · 4 years ago</div>
+  <div class="meta">167K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l9ddCp8I32U" target="_blank" rel="noopener" data-pub="1634233927000" data-views="116252" data-out="0.89" data-r50="" data-analysed="0">
@@ -2134,7 +2145,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:10</span>
   </div>
   <div class="t">Wood-bending Hack to Craft a $7,000 Bistro Table</div>
-  <div class="meta">251K views · 4 years ago</div>
+  <div class="meta">251K views · 5 years ago</div>
   
 </a></div>
 </details>
@@ -2166,7 +2177,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:59</span>
   </div>
   <div class="t">ENOUGH Cutting Boards!!! Make THIS Instead.... (ep.2)</div>
-  <div class="meta">493K views · 3 years ago</div>
+  <div class="meta">493K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rkuc30_HvCk" target="_blank" rel="noopener" data-pub="1665057637000" data-views="367770" data-out="1.63" data-r50="" data-analysed="0">
@@ -2416,7 +2427,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:31</span>
   </div>
   <div class="t">INCREDIBLE TEXTURE | Making a Walnut Cabinet</div>
-  <div class="meta">167K views · 4 years ago</div>
+  <div class="meta">167K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4wjvcI4a9f4" target="_blank" rel="noopener" data-pub="1629947076000" data-views="89638" data-out="0.63" data-r50="" data-analysed="0">
@@ -2446,7 +2457,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">47:51</span>
   </div>
   <div class="t">Building a Table (also a safe)</div>
-  <div class="meta">89K views · 5 months ago</div>
+  <div class="meta">89K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l_0H56PBSeo" target="_blank" rel="noopener" data-pub="1766397677000" data-views="53224" data-out="0.5" data-r50="" data-analysed="0">
@@ -2456,7 +2467,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:40</span>
   </div>
   <div class="t">Making SECRET Furniture To SLEEP at Work</div>
-  <div class="meta">53K views · 10 months ago</div>
+  <div class="meta">53K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=37lV-oA19Zg" target="_blank" rel="noopener" data-pub="1734901203000" data-views="115443" data-out="1.31" data-r50="" data-analysed="0">
@@ -2536,7 +2547,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:14</span>
   </div>
   <div class="t">Amazing Wooden Table Top Design</div>
-  <div class="meta">253K views · 3 years ago</div>
+  <div class="meta">253K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HzZfm6xuMBs" target="_blank" rel="noopener" data-pub="1664452810000" data-views="904704" data-out="4.02" data-r50="" data-analysed="0">
@@ -2721,7 +2732,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

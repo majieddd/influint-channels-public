@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1446,7 +1457,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:16:50</span>
   </div>
   <div class="t">This Prevost Bus Is Fighting Us EVERY Inch of the Way!</div>
-  <div class="meta">34K views · 1 day ago</div>
+  <div class="meta">34K views · 29 days ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IPUnAPT_kEg" target="_blank" rel="noopener" data-pub="1793130088000" data-views="40233" data-out="0.63" data-r50="" data-analysed="0">
@@ -1456,7 +1467,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">41:07</span>
   </div>
   <div class="t">We Found WAY More Problems Than Expected on This Prevost!</div>
-  <div class="meta">40K views · 1 day ago</div>
+  <div class="meta">40K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-6DG6SIVv2w" target="_blank" rel="noopener" data-pub="1792956748000" data-views="70565" data-out="1.46" data-r50="" data-analysed="0">
@@ -1466,7 +1477,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:57</span>
   </div>
   <div class="t">Sparks Were Flying! This Bus Had SERIOUS Problems!</div>
-  <div class="meta">71K views · 3 days ago</div>
+  <div class="meta">71K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=O2oT75vRJMs" target="_blank" rel="noopener" data-pub="1792606553000" data-views="56411" data-out="1.02" data-r50="" data-analysed="0">
@@ -1476,7 +1487,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:55</span>
   </div>
   <div class="t">RV/Bus Inspection We Found WAY More Problems Than We Expected! </div>
-  <div class="meta">56K views · 7 days ago</div>
+  <div class="meta">56K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=t4EKHjwa7T0" target="_blank" rel="noopener" data-pub="1792259207000" data-views="24685" data-out="0.38" data-r50="" data-analysed="0">
@@ -1486,7 +1497,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:08</span>
   </div>
   <div class="t">A 1947 Greyhound Returns to Main Street America</div>
-  <div class="meta">25K views · 11 days ago</div>
+  <div class="meta">25K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QMln7lVmaaA" target="_blank" rel="noopener" data-pub="1792195942000" data-views="34801" data-out="0.54" data-r50="" data-analysed="0">
@@ -1496,7 +1507,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:10</span>
   </div>
   <div class="t">The Cobbler&#39;s Kids Have No Shoes… Mechanic Edition!</div>
-  <div class="meta">35K views · 12 days ago</div>
+  <div class="meta">35K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KyKku4wn0-g" target="_blank" rel="noopener" data-pub="1792096999000" data-views="84182" data-out="1.46" data-r50="" data-analysed="0">
@@ -1506,7 +1517,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:11</span>
   </div>
   <div class="t">When Was the Last Time a Greyhound Bus Stopped Here?</div>
-  <div class="meta">84K views · 13 days ago</div>
+  <div class="meta">84K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=s8pdM_6dV5U" target="_blank" rel="noopener" data-pub="1791929312000" data-views="78843" data-out="1.32" data-r50="" data-analysed="0">
@@ -1516,7 +1527,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">48:37</span>
   </div>
   <div class="t">You Won&#39;t Believe What We Found Between These Axle Mounts!</div>
-  <div class="meta">79K views · 15 days ago</div>
+  <div class="meta">79K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=d185RELTWz8" target="_blank" rel="noopener" data-pub="1791811816000" data-views="76416" data-out="1.28" data-r50="" data-analysed="0">
@@ -1526,7 +1537,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:59</span>
   </div>
   <div class="t">50 Years of Oxidation Hid THIS Incredible Paint!</div>
-  <div class="meta">76K views · 17 days ago</div>
+  <div class="meta">76K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EA03Mv4tWjU" target="_blank" rel="noopener" data-pub="1791680050000" data-views="58725" data-out="0.83" data-r50="" data-analysed="0">
@@ -1536,7 +1547,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:14</span>
   </div>
   <div class="t">Scenicruiser - Beautiful Paint Hiding Under 50 Years of Neglect!</div>
-  <div class="meta">59K views · 18 days ago</div>
+  <div class="meta">59K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=83aWOa5IW00" target="_blank" rel="noopener" data-pub="1791595150000" data-views="44587" data-out="0.6" data-r50="" data-analysed="0">
@@ -1546,7 +1557,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:45</span>
   </div>
   <div class="t">We Found Suspension Parts FINGER LOOSE on This Prevost!</div>
-  <div class="meta">45K views · 19 days ago</div>
+  <div class="meta">45K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XTkMJx_laXo" target="_blank" rel="noopener" data-pub="1791425803000" data-views="60451" data-out="0.81" data-r50="" data-analysed="0">
@@ -1556,7 +1567,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">45:49</span>
   </div>
   <div class="t">This 50-Year-Old Bus Fought Us ALL DAY… Then Katie Stole the Show!</div>
-  <div class="meta">60K views · 21 days ago</div>
+  <div class="meta">60K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VEtCoWW5_NE" target="_blank" rel="noopener" data-pub="1791333830000" data-views="68037" data-out="0.91" data-r50="" data-analysed="0">
@@ -1566,7 +1577,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:35</span>
   </div>
   <div class="t">Alaska Trip Nearly DESTROYED This Prevost!</div>
-  <div class="meta">68K views · 22 days ago</div>
+  <div class="meta">68K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TyMpzXRwofY" target="_blank" rel="noopener" data-pub="1791242446000" data-views="74226" data-out="1.03" data-r50="" data-analysed="0">
@@ -1576,7 +1587,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:52</span>
   </div>
   <div class="t">This Bus Survived Alaska… But Look What It Did to It!  Bus Repair Bingo!  </div>
-  <div class="meta">74K views · 23 days ago</div>
+  <div class="meta">74K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZRf-wreHXiY" target="_blank" rel="noopener" data-pub="1791150879000" data-views="75528" data-out="1.09" data-r50="" data-analysed="0">
@@ -1586,7 +1597,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:10</span>
   </div>
   <div class="t">After the Rear End Disaster… We Checked the Transmission</div>
-  <div class="meta">76K views · 24 days ago</div>
+  <div class="meta">76K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VZ3mrPH_Obk" target="_blank" rel="noopener" data-pub="1791056096000" data-views="80323" data-out="1.13" data-r50="" data-analysed="0">
@@ -1596,7 +1607,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:36</span>
   </div>
   <div class="t">The Scenicruiser’s Rear End Has to Come Out!</div>
-  <div class="meta">80K views · 25 days ago</div>
+  <div class="meta">80K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=H3uXb5eRdgY" target="_blank" rel="noopener" data-pub="1790904718000" data-views="98184" data-out="1.38" data-r50="" data-analysed="0">
@@ -1606,7 +1617,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:51</span>
   </div>
   <div class="t">Our Scenicruiser Budget Just Took a HUGE Hit</div>
-  <div class="meta">98K views (28d) · 27 days ago</div>
+  <div class="meta">98K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qs8kw2wIOy8" target="_blank" rel="noopener" data-pub="1790527486000" data-views="70028" data-out="0.93" data-r50="" data-analysed="0">
@@ -1616,7 +1627,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:41</span>
   </div>
   <div class="t">70 Yr Old Bus - The Scenicruiser Rescue Project!</div>
-  <div class="meta">70K views (28d) · 1 month ago</div>
+  <div class="meta">70K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6PNeVW3NvGk" target="_blank" rel="noopener" data-pub="1790443988000" data-views="71910" data-out="0.94" data-r50="" data-analysed="0">
@@ -1626,7 +1637,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:58</span>
   </div>
   <div class="t">4104 Bus Rescue Continues — Brakes, Air Tanks &amp; Electrical Problems</div>
-  <div class="meta">72K views (28d) · 1 month ago</div>
+  <div class="meta">72K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=x8fmqAzbby8" target="_blank" rel="noopener" data-pub="1790296139000" data-views="50713" data-out="0.66" data-r50="" data-analysed="0">
@@ -1636,7 +1647,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:13</span>
   </div>
   <div class="t">Every Single Bolt on This Wanderlodge Is Fighting Us!</div>
-  <div class="meta">51K views (28d) · 1 month ago</div>
+  <div class="meta">51K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m2q0LLHb8bc" target="_blank" rel="noopener" data-pub="1790203706000" data-views="77253" data-out="1.07" data-r50="" data-analysed="0">
@@ -1646,7 +1657,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:27</span>
   </div>
   <div class="t">Another Fire?! The Scenicruiser Resurrection Fights Back! </div>
-  <div class="meta">77K views (28d) · 1 month ago</div>
+  <div class="meta">77K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sHy26ppFYOE" target="_blank" rel="noopener" data-pub="1790034952000" data-views="62360" data-out="0.82" data-r50="" data-analysed="0">
@@ -1656,7 +1667,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:15</span>
   </div>
   <div class="t">Can We Bring This 70yr Old Scenicruiser Aluminum Back?</div>
-  <div class="meta">62K views (28d) · 1 month ago</div>
+  <div class="meta">62K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MrYy4KvcL08" target="_blank" rel="noopener" data-pub="1789868245000" data-views="71337" data-out="0.82" data-r50="" data-analysed="0">
@@ -1666,7 +1677,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:06</span>
   </div>
   <div class="t">This Prevost Had Major Problems… Now Look at It!</div>
-  <div class="meta">71K views (28d) · 1 month ago</div>
+  <div class="meta">71K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tMTF8o_uJis" target="_blank" rel="noopener" data-pub="1789769472000" data-views="101730" data-out="1.08" data-r50="" data-analysed="0">
@@ -1676,7 +1687,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">39:12</span>
   </div>
   <div class="t">Something Catastrophic Happened To This Scenicruisers Hub</div>
-  <div class="meta">102K views (28d) · 1 month ago</div>
+  <div class="meta">102K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zQ7llpuf_4s" target="_blank" rel="noopener" data-pub="1789688506000" data-views="112270" data-out="1.25" data-r50="" data-analysed="0">
@@ -1686,7 +1697,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:06</span>
   </div>
   <div class="t">Scenicruiser Rust Issues.  Everything Is A Battle </div>
-  <div class="meta">112K views (28d) · 1 month ago</div>
+  <div class="meta">112K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MB9yiIUBZoE" target="_blank" rel="noopener" data-pub="1789523017000" data-views="115420" data-out="1.17" data-r50="" data-analysed="0">
@@ -1696,7 +1707,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:00</span>
   </div>
   <div class="t">Engine Disaster Is Finally Over - Surprise Ending!</div>
-  <div class="meta">115K views (28d) · 1 month ago</div>
+  <div class="meta">115K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YVFULeRo0no" target="_blank" rel="noopener" data-pub="1789328548000" data-views="195862" data-out="1.98" data-r50="" data-analysed="0">
@@ -1706,7 +1717,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">39:46</span>
   </div>
   <div class="t">Scenicruiser Project — How Bad Can It Be?</div>
-  <div class="meta">196K views (28d) · 1 month ago</div>
+  <div class="meta">196K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yhzdAvMdnSo" target="_blank" rel="noopener" data-pub="1789178722000" data-views="144329" data-out="1.53" data-r50="" data-analysed="0">
@@ -1716,7 +1727,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:14</span>
   </div>
   <div class="t">Burned-Up Wheel Bearing Was Just the Beginning - Scenicruiser Project </div>
-  <div class="meta">144K views (28d) · 1 month ago</div>
+  <div class="meta">144K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2pY3T2Qylbo" target="_blank" rel="noopener" data-pub="1789085149000" data-views="72952" data-out="0.69" data-r50="" data-analysed="0">
@@ -1726,7 +1737,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:36</span>
   </div>
   <div class="t">After a $30,000 Failed Engine Rebuild… It’s Finally Time to Drive!</div>
-  <div class="meta">73K views (28d) · 1 month ago</div>
+  <div class="meta">73K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UcVH0hPzxf0" target="_blank" rel="noopener" data-pub="1788998076000" data-views="94808" data-out="0.91" data-r50="" data-analysed="0">
@@ -1736,7 +1747,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:14</span>
   </div>
   <div class="t">Something Went Very Wrong With This Fishbowl Bus</div>
-  <div class="meta">95K views (28d) · 1 month ago</div>
+  <div class="meta">95K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QoICQVXSWDI" target="_blank" rel="noopener" data-pub="1788820924000" data-views="92061" data-out="0.85" data-r50="" data-analysed="0">
@@ -1746,7 +1757,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:31</span>
   </div>
   <div class="t">Our Scenicruiser Runs… But It’s Still Not Safe to Drive</div>
-  <div class="meta">92K views (28d) · 1 month ago</div>
+  <div class="meta">92K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_vAajqML4SA" target="_blank" rel="noopener" data-pub="1788723759000" data-views="65367" data-out="0.69" data-r50="" data-analysed="0">
@@ -1756,7 +1767,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:50</span>
   </div>
   <div class="t">Can This Old Scenicruiser Shine Again?</div>
-  <div class="meta">65K views (28d) · 1 month ago</div>
+  <div class="meta">65K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uim1HZJ-7CE" target="_blank" rel="noopener" data-pub="1788638694000" data-views="81289" data-out="0.99" data-r50="" data-analysed="0">
@@ -1766,7 +1777,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:48</span>
   </div>
   <div class="t">Our Scenicruiser Project Almost Went Up In Flames</div>
-  <div class="meta">81K views (28d) · 1 month ago</div>
+  <div class="meta">81K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y691pGzDn40" target="_blank" rel="noopener" data-pub="1788569224000" data-views="116537" data-out="1.37" data-r50="" data-analysed="0">
@@ -1776,7 +1787,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:32</span>
   </div>
   <div class="t">Bought This Wanderlodge Without an Inspection… Big Mistake</div>
-  <div class="meta">117K views (28d) · 1 month ago</div>
+  <div class="meta">117K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5fofu16repg" target="_blank" rel="noopener" data-pub="1788479424000" data-views="243376" data-out="2.96" data-r50="" data-analysed="0">
@@ -1786,7 +1797,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:21</span>
   </div>
   <div class="t">Scenicruiser Bus Liberty Conversion. Newest addition to the Fleet</div>
-  <div class="meta">243K views (28d) · 1 month ago</div>
+  <div class="meta">243K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ddF6E-RmjOg" target="_blank" rel="noopener" data-pub="1788309917000" data-views="51486" data-out="0.53" data-r50="" data-analysed="0">
@@ -1796,7 +1807,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:06</span>
   </div>
   <div class="t">We Kept Digging Into This Prevost… It Got Worse</div>
-  <div class="meta">51K views (28d) · 1 month ago</div>
+  <div class="meta">51K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CaSKSG23ta8" target="_blank" rel="noopener" data-pub="1788224804000" data-views="74255" data-out="0.79" data-r50="" data-analysed="0">
@@ -1806,7 +1817,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:15</span>
   </div>
   <div class="t">This Prevost Had Only ONE Good Brake!</div>
-  <div class="meta">74K views (28d) · 1 month ago</div>
+  <div class="meta">74K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F63HDKq_QoM" target="_blank" rel="noopener" data-pub="1788125426000" data-views="99359" data-out="1.08" data-r50="" data-analysed="0">
@@ -1816,7 +1827,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:03</span>
   </div>
   <div class="t">$50,000 Later… This Vintage Bus Is Finally Back!</div>
-  <div class="meta">99K views (28d) · 1 month ago</div>
+  <div class="meta">99K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kn65_isdrCE" target="_blank" rel="noopener" data-pub="1788032992000" data-views="103742" data-out="1.11" data-r50="" data-analysed="0">
@@ -1836,7 +1847,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:05</span>
   </div>
   <div class="t">Almost Done With This $30,000 Engine Disaster… Then We Found This</div>
-  <div class="meta">87K views · 2 months ago</div>
+  <div class="meta">87K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UxxjIf0Li7o" target="_blank" rel="noopener" data-pub="1787619648000" data-views="155058" data-out="2.08" data-r50="" data-analysed="0">
@@ -1846,7 +1857,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:03</span>
   </div>
   <div class="t">We Found Something Terrifying During This RV Inspection!</div>
-  <div class="meta">155K views · 2 months ago</div>
+  <div class="meta">155K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2pHGthYfh7g" target="_blank" rel="noopener" data-pub="1787524998000" data-views="39851" data-out="0.49" data-r50="" data-analysed="0">
@@ -1856,7 +1867,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:34</span>
   </div>
   <div class="t">This Vintage Bus Was Almost Too Far Gone… Now it’s safe!</div>
-  <div class="meta">40K views · 2 months ago</div>
+  <div class="meta">40K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nxtmIKNUBVA" target="_blank" rel="noopener" data-pub="1787440089000" data-views="37455" data-out="0.46" data-r50="" data-analysed="0">
@@ -1866,7 +1877,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:25</span>
   </div>
   <div class="t">He Bought a Bus From Overseas… Now He Needs EVERYTHING</div>
-  <div class="meta">37K views · 2 months ago</div>
+  <div class="meta">37K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F7jy6RUfIvg" target="_blank" rel="noopener" data-pub="1787334582000" data-views="71294" data-out="0.89" data-r50="" data-analysed="0">
@@ -1876,7 +1887,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:55</span>
   </div>
   <div class="t">He Kept Asking to Buy My Truck... So l Gave It to Him</div>
-  <div class="meta">71K views · 2 months ago</div>
+  <div class="meta">71K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4BudxZHNv64" target="_blank" rel="noopener" data-pub="1787231326000" data-views="73604" data-out="1.04" data-r50="" data-analysed="0">
@@ -1886,7 +1897,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:19</span>
   </div>
   <div class="t">$50,000 Later, We’re Starting Over With Another Engine! </div>
-  <div class="meta">74K views · 2 months ago</div>
+  <div class="meta">74K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OBvA9d73esY" target="_blank" rel="noopener" data-pub="1786636054000" data-views="70357" data-out="1.01" data-r50="" data-analysed="0">
@@ -1896,7 +1907,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">45:36</span>
   </div>
   <div class="t">After a $30,000 Rebuild Disaster… It’s Replacement Time!</div>
-  <div class="meta">70K views · 2 months ago</div>
+  <div class="meta">70K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YleCYAIp5_Q" target="_blank" rel="noopener" data-pub="1786408135000" data-views="48369" data-out="0.68" data-r50="" data-analysed="0">
@@ -1906,7 +1917,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:18</span>
   </div>
   <div class="t">Will it start after new injectors? Detroit Diesel 671 </div>
-  <div class="meta">48K views · 2 months ago</div>
+  <div class="meta">48K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SfJP8gdeCvo" target="_blank" rel="noopener" data-pub="1786063298000" data-views="67365" data-out="0.95" data-r50="" data-analysed="0">
@@ -1916,7 +1927,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:03</span>
   </div>
   <div class="t">After $250,000 In Repairs… We Found More Problems</div>
-  <div class="meta">67K views · 2 months ago</div>
+  <div class="meta">67K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=maXPpB64nWg" target="_blank" rel="noopener" data-pub="1785707269000" data-views="115005" data-out="1.62" data-r50="" data-analysed="0">
@@ -1926,7 +1937,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">45:19</span>
   </div>
   <div class="t">Buying a Luxury RV Without an Inspection… What Could Go Wrong?</div>
-  <div class="meta">115K views · 2 months ago</div>
+  <div class="meta">115K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ewe-tNi4-ac" target="_blank" rel="noopener" data-pub="1785022532000" data-views="94166" data-out="1.88" data-r50="" data-analysed="0">
@@ -1936,7 +1947,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">44:25</span>
   </div>
   <div class="t">$30,000 Wasted - The Replacement Diesel Engine Almost Ran Away!</div>
-  <div class="meta">94K views · 3 months ago</div>
+  <div class="meta">94K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UHHVeUkQLP0" target="_blank" rel="noopener" data-pub="1784510096000" data-views="51633" data-out="0.66" data-r50="" data-analysed="0">
@@ -1946,7 +1957,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:39</span>
   </div>
   <div class="t">We Refused To Install Turbo #4 Until We Tried This! </div>
-  <div class="meta">52K views · 3 months ago</div>
+  <div class="meta">52K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Z64xc7YK0_s" target="_blank" rel="noopener" data-pub="1784078640000" data-views="191999" data-out="4.51" data-r50="" data-analysed="0">
@@ -1956,7 +1967,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:50</span>
   </div>
   <div class="t">The Dangerous Issues Discovered On This RV Inspection</div>
-  <div class="meta">192K views · 3 months ago</div>
+  <div class="meta">192K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ous5M5xfvXc" target="_blank" rel="noopener" data-pub="1783816510000" data-views="42769" data-out="0.91" data-r50="" data-analysed="0">
@@ -1966,7 +1977,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:29</span>
   </div>
   <div class="t">Sitting is taking a toll on this RV.  </div>
-  <div class="meta">43K views · 3 months ago</div>
+  <div class="meta">43K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cJ8cSxBAooo" target="_blank" rel="noopener" data-pub="1783616398000" data-views="35635" data-out="0.75" data-r50="" data-analysed="0">
@@ -1976,7 +1987,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:36</span>
   </div>
   <div class="t">It Couldn’t Be the Turbo… Right?  Installing 3 turbos and still not working!!</div>
-  <div class="meta">36K views · 3 months ago</div>
+  <div class="meta">36K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3vPDuX4f3Z4" target="_blank" rel="noopener" data-pub="1783555718000" data-views="29935" data-out="0.63" data-r50="" data-analysed="0">
@@ -1986,7 +1997,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:13</span>
   </div>
   <div class="t">RV Chassis Inspection!  Several Safety Issues Uncovered! </div>
-  <div class="meta">30K views · 3 months ago</div>
+  <div class="meta">30K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VXVReriTdUc" target="_blank" rel="noopener" data-pub="1783269867000" data-views="87938" data-out="2.28" data-r50="" data-analysed="0">
@@ -1996,7 +2007,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:21</span>
   </div>
   <div class="t">$250,000 Later... It Still Wasn&#39;t Back on the Road</div>
-  <div class="meta">88K views · 3 months ago</div>
+  <div class="meta">88K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1oIrXTuEHI0" target="_blank" rel="noopener" data-pub="1782867943000" data-views="35966" data-out="0.86" data-r50="" data-analysed="0">
@@ -2016,7 +2027,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:38</span>
   </div>
   <div class="t">Brakes, Bearings &amp; Air Leaks —  Prevost Needed Help</div>
-  <div class="meta">42K views · 4 months ago</div>
+  <div class="meta">42K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m_DCwnjoC9o" target="_blank" rel="noopener" data-pub="1782677115000" data-views="77203" data-out="1.85" data-r50="" data-analysed="0">
@@ -2026,7 +2037,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:05</span>
   </div>
   <div class="t">The Truth Behind This $30,000 Engine Failure!  Was The Engine Murdered?</div>
-  <div class="meta">77K views · 4 months ago</div>
+  <div class="meta">77K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eBcXrkGC5QQ" target="_blank" rel="noopener" data-pub="1782594625000" data-views="35077" data-out="0.71" data-r50="" data-analysed="0">
@@ -2036,7 +2047,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:13</span>
   </div>
   <div class="t">The Radiator Was the Real Problem!  Overheating Solved!!</div>
-  <div class="meta">35K views · 4 months ago</div>
+  <div class="meta">35K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BZKnUBihm38" target="_blank" rel="noopener" data-pub="1782485600000" data-views="41033" data-out="0.83" data-r50="" data-analysed="0">
@@ -2046,7 +2057,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:35</span>
   </div>
   <div class="t">Salesman Said It Was “Well Maintained”… Our Inspection Said Otherwise</div>
-  <div class="meta">41K views · 4 months ago</div>
+  <div class="meta">41K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RAywuFC_Pp0" target="_blank" rel="noopener" data-pub="1782067619000" data-views="81861" data-out="1.65" data-r50="" data-analysed="0">
@@ -2056,7 +2067,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:04</span>
   </div>
   <div class="t">Luxury Prevost Is Getting Hotter &amp; Starting to Smoke</div>
-  <div class="meta">82K views · 4 months ago</div>
+  <div class="meta">82K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TRkh1rGKdE8" target="_blank" rel="noopener" data-pub="1781977697000" data-views="57080" data-out="1.06" data-r50="" data-analysed="0">
@@ -2066,7 +2077,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:35</span>
   </div>
   <div class="t">This Bus Shouldn’t Have Been on the highway! We Saved It!</div>
-  <div class="meta">57K views · 4 months ago</div>
+  <div class="meta">57K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zduuuMqgabA" target="_blank" rel="noopener" data-pub="1780796213000" data-views="65606" data-out="1.15" data-r50="" data-analysed="0">
@@ -2076,7 +2087,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:50</span>
   </div>
   <div class="t">Bringing This Bus Back From The Edge</div>
-  <div class="meta">66K views · 4 months ago</div>
+  <div class="meta">66K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BSSAJCwQma0" target="_blank" rel="noopener" data-pub="1780446721000" data-views="57064" data-out="0.84" data-r50="" data-analysed="0">
@@ -2086,7 +2097,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:25</span>
   </div>
   <div class="t">Close To Catastrophic Failure On The Highway!</div>
-  <div class="meta">57K views · 4 months ago</div>
+  <div class="meta">57K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kQRIekkWueg" target="_blank" rel="noopener" data-pub="1780272016000" data-views="12201" data-out="0.18" data-r50="" data-analysed="0">
@@ -2106,7 +2117,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:37</span>
   </div>
   <div class="t">Bad Radiators Nearly Killed This Detroit Diesel!</div>
-  <div class="meta">50K views · 5 months ago</div>
+  <div class="meta">50K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NmjiPMkNzE8" target="_blank" rel="noopener" data-pub="1780093172000" data-views="94076" data-out="1.53" data-r50="" data-analysed="0">
@@ -2116,7 +2127,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">51:46</span>
   </div>
   <div class="t">Can Decades Of Neglected Maintenance Be Undone?</div>
-  <div class="meta">94K views · 5 months ago</div>
+  <div class="meta">94K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dyOaJ-wkMpc" target="_blank" rel="noopener" data-pub="1780014714000" data-views="157786" data-out="2.57" data-r50="" data-analysed="0">
@@ -2126,7 +2137,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:49</span>
   </div>
   <div class="t">This Engine Rebuild Was Doomed From Day 1</div>
-  <div class="meta">158K views · 5 months ago</div>
+  <div class="meta">158K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=o5DawkyY4VQ" target="_blank" rel="noopener" data-pub="1778960202000" data-views="69948" data-out="1.28" data-r50="" data-analysed="0">
@@ -2136,7 +2147,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:59</span>
   </div>
   <div class="t">20 Year Old RV vs Alaska | Will It Make It?</div>
-  <div class="meta">70K views · 5 months ago</div>
+  <div class="meta">70K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LntrSnTjuyI" target="_blank" rel="noopener" data-pub="1778277788000" data-views="343557" data-out="6.22" data-r50="" data-analysed="0">
@@ -2146,7 +2157,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:28</span>
   </div>
   <div class="t">He Spent $30,000… And The Engine Got WORSE</div>
-  <div class="meta">344K views · 5 months ago</div>
+  <div class="meta">344K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vFlFUD2_I64" target="_blank" rel="noopener" data-pub="1777423408000" data-views="17206" data-out="0.31" data-r50="" data-analysed="0">
@@ -2156,7 +2167,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:07</span>
   </div>
   <div class="t">That Leak Isn&#39;t Getting Better on Its Own</div>
-  <div class="meta">17K views · 6 months ago</div>
+  <div class="meta">17K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=i1gJfYwcx5Q" target="_blank" rel="noopener" data-pub="1777332496000" data-views="52418" data-out="1.19" data-r50="" data-analysed="0">
@@ -2166,7 +2177,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:47</span>
   </div>
   <div class="t">Foretravel RV In For Inspection. What Will We Find Wrong?</div>
-  <div class="meta">52K views · 6 months ago</div>
+  <div class="meta">52K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Bpu9Azji_i0" target="_blank" rel="noopener" data-pub="1777225263000" data-views="29469" data-out="0.53" data-r50="" data-analysed="0">
@@ -2176,7 +2187,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:43</span>
   </div>
   <div class="t">Trailer With No Brakes! Heavy Equipment Repairs </div>
-  <div class="meta">29K views · 6 months ago</div>
+  <div class="meta">29K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ftzJ6UdiL9Y" target="_blank" rel="noopener" data-pub="1777136394000" data-views="30474" data-out="0.55" data-r50="" data-analysed="0">
@@ -2186,7 +2197,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:48</span>
   </div>
   <div class="t">No More DUST! Building a Driveway for Heavy Vehicles.</div>
-  <div class="meta">30K views · 6 months ago</div>
+  <div class="meta">30K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YmxKdYLMtKg" target="_blank" rel="noopener" data-pub="1777059038000" data-views="68747" data-out="1.66" data-r50="" data-analysed="0">
@@ -2196,7 +2207,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">57:05</span>
   </div>
   <div class="t">Bus Fails Inspection! Out Of Service until Repairs completed! </div>
-  <div class="meta">69K views · 6 months ago</div>
+  <div class="meta">69K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y4-MgR0SNqI" target="_blank" rel="noopener" data-pub="1776961502000" data-views="92652" data-out="2.24" data-r50="" data-analysed="0">
@@ -2206,7 +2217,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:04</span>
   </div>
   <div class="t">$10,000 Later - This Prevost Is Finally Fixed (LiFePO4 Upgrade update)</div>
-  <div class="meta">93K views · 6 months ago</div>
+  <div class="meta">93K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xFOVEwlqn2U" target="_blank" rel="noopener" data-pub="1776905210000" data-views="57980" data-out="1.4" data-r50="" data-analysed="0">
@@ -2216,7 +2227,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:14</span>
   </div>
   <div class="t">We Fixed the Brakes… Then Found THIS in the Engine 😳</div>
-  <div class="meta">58K views · 6 months ago</div>
+  <div class="meta">58K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y1AH40nxCNk" target="_blank" rel="noopener" data-pub="1776875347000" data-views="77560" data-out="1.87" data-r50="" data-analysed="0">
@@ -2226,7 +2237,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:46</span>
   </div>
   <div class="t">1950’s Bus Was Left for Dead… We’re Bringing It Back!</div>
-  <div class="meta">78K views · 6 months ago</div>
+  <div class="meta">78K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UjWgyH1eQHQ" target="_blank" rel="noopener" data-pub="1776731192000" data-views="28680" data-out="0.57" data-r50="" data-analysed="0">
@@ -2236,7 +2247,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:24</span>
   </div>
   <div class="t">Clearing Trees &amp; Grading Our Bus Shop Turnaround - Major Upgrade!</div>
-  <div class="meta">29K views · 6 months ago</div>
+  <div class="meta">29K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=T60Stqvpmcs" target="_blank" rel="noopener" data-pub="1776635137000" data-views="27582" data-out="0.54" data-r50="" data-analysed="0">
@@ -2246,7 +2257,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:04</span>
   </div>
   <div class="t">1947 Bus Cleanup Challenge: Will It Be Ready in Time?</div>
-  <div class="meta">28K views · 6 months ago</div>
+  <div class="meta">28K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pJ6S1fIYgr8" target="_blank" rel="noopener" data-pub="1776214627000" data-views="43286" data-out="0.81" data-r50="" data-analysed="0">
@@ -2256,7 +2267,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:56</span>
   </div>
   <div class="t">Overweight, Unsafe, and over $10K in Repairs…</div>
-  <div class="meta">43K views · 6 months ago</div>
+  <div class="meta">43K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xDO7wjHo40M" target="_blank" rel="noopener" data-pub="1776044382000" data-views="45014" data-out="0.98" data-r50="" data-analysed="0">
@@ -2266,7 +2277,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:08</span>
   </div>
   <div class="t">Detroit Diesel - The ICONIC 2 Stroke Diesel Sound </div>
-  <div class="meta">45K views · 6 months ago</div>
+  <div class="meta">45K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=K7Utq4QX4MA" target="_blank" rel="noopener" data-pub="1775957016000" data-views="91296" data-out="2.07" data-r50="" data-analysed="0">
@@ -2276,7 +2287,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:24</span>
   </div>
   <div class="t">The Deferred Maintenance Bill FINALLY Comes Due!</div>
-  <div class="meta">91K views · 6 months ago</div>
+  <div class="meta">91K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iUJI00uECPg" target="_blank" rel="noopener" data-pub="1775563275000" data-views="48998" data-out="1.11" data-r50="" data-analysed="0">
@@ -2286,7 +2297,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:33</span>
   </div>
   <div class="t">Vintage RV Test Drive Goes Wrong | Electrical Fixes</div>
-  <div class="meta">49K views · 6 months ago</div>
+  <div class="meta">49K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Sg4_kRPD7Is" target="_blank" rel="noopener" data-pub="1775304051000" data-views="32512" data-out="0.68" data-r50="" data-analysed="0">
@@ -2296,7 +2307,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:49</span>
   </div>
   <div class="t">Bus Rescue - Fighting To Get This 1960’s  Bus Safely Back On The Road!</div>
-  <div class="meta">33K views · 6 months ago</div>
+  <div class="meta">33K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3aLMJYkKF3M" target="_blank" rel="noopener" data-pub="1775131212000" data-views="74277" data-out="1.81" data-r50="" data-analysed="0">
@@ -2316,7 +2327,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:39</span>
   </div>
   <div class="t">2nd Chance At Life, Saving This RV For An Epic Road Trip! </div>
-  <div class="meta">47K views · 7 months ago</div>
+  <div class="meta">47K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6EceXjnpL5M" target="_blank" rel="noopener" data-pub="1774927006000" data-views="16229" data-out="0.34" data-r50="" data-analysed="0">
@@ -2326,7 +2337,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">43:20</span>
   </div>
   <div class="t">Prevost bus inspection Bus Grease Monkey is live!</div>
-  <div class="meta">16K views · 7 months ago</div>
+  <div class="meta">16K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jREdVOJ1JX8" target="_blank" rel="noopener" data-pub="1774699200000" data-views="35019" data-out="0.74" data-r50="" data-analysed="0">
@@ -2336,7 +2347,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:37</span>
   </div>
   <div class="t">Rat infested Bus! Nothing On The Dash Works</div>
-  <div class="meta">35K views · 7 months ago</div>
+  <div class="meta">35K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4_WOlUgXzQE" target="_blank" rel="noopener" data-pub="1774526411000" data-views="55128" data-out="1.27" data-r50="" data-analysed="0">
@@ -2346,7 +2357,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:39</span>
   </div>
   <div class="t">Bus Rescue - Rusted Bolts Everywhere</div>
-  <div class="meta">55K views · 7 months ago</div>
+  <div class="meta">55K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R21UJQW_fAM" target="_blank" rel="noopener" data-pub="1774353647000" data-views="31591" data-out="0.67" data-r50="" data-analysed="0">
@@ -2356,7 +2367,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">51:13</span>
   </div>
   <div class="t">This Resurrected Bus Conversion Gave Him a Second Chance</div>
-  <div class="meta">32K views · 7 months ago</div>
+  <div class="meta">32K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vOzEu2cOKbk" target="_blank" rel="noopener" data-pub="1774094495000" data-views="47679" data-out="1.1" data-r50="" data-analysed="0">
@@ -2366,7 +2377,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:03</span>
   </div>
   <div class="t">Rescue Bus Arrived! Pressure Washing Video, Cummins Upgrade Frustration, Bearing Job Update, &amp; More</div>
-  <div class="meta">48K views · 7 months ago</div>
+  <div class="meta">48K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=q5OfM63y0pI" target="_blank" rel="noopener" data-pub="1773921696000" data-views="66753" data-out="1.54" data-r50="" data-analysed="0">
@@ -2376,7 +2387,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:49</span>
   </div>
   <div class="t">Bus Rescue!  Will it Drive?  </div>
-  <div class="meta">67K views · 7 months ago</div>
+  <div class="meta">67K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y1CK3z2Uaeo" target="_blank" rel="noopener" data-pub="1773748863000" data-views="39753" data-out="0.84" data-r50="" data-analysed="0">
@@ -2386,7 +2397,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:58</span>
   </div>
   <div class="t">Important Bus Rescue Trip Announcement &amp; Preparations </div>
-  <div class="meta">40K views · 7 months ago</div>
+  <div class="meta">40K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uYZxBWU3b9E" target="_blank" rel="noopener" data-pub="1773489694000" data-views="211393" data-out="4.88" data-r50="" data-analysed="0">
@@ -2396,7 +2407,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:21</span>
   </div>
   <div class="t">Will It Start &amp; Drive?  Abandoned By A Barn Bus Rescue </div>
-  <div class="meta">211K views · 7 months ago</div>
+  <div class="meta">211K views · 8 months ago</div>
   
 </a></div>
 <script>
@@ -2466,7 +2477,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:05</span>
   </div>
   <div class="t">Almost Done With This $30,000 Engine Disaster… Then We Found This</div>
-  <div class="meta">87K views · 2 months ago</div>
+  <div class="meta">87K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OBvA9d73esY" target="_blank" rel="noopener" data-pub="1786636054000" data-views="70357" data-out="1.01" data-r50="" data-analysed="0">
@@ -2476,7 +2487,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">45:36</span>
   </div>
   <div class="t">After a $30,000 Rebuild Disaster… It’s Replacement Time!</div>
-  <div class="meta">70K views · 2 months ago</div>
+  <div class="meta">70K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ewe-tNi4-ac" target="_blank" rel="noopener" data-pub="1785022532000" data-views="94166" data-out="1.88" data-r50="" data-analysed="0">
@@ -2486,7 +2497,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">44:25</span>
   </div>
   <div class="t">$30,000 Wasted - The Replacement Diesel Engine Almost Ran Away!</div>
-  <div class="meta">94K views · 3 months ago</div>
+  <div class="meta">94K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m_DCwnjoC9o" target="_blank" rel="noopener" data-pub="1782677115000" data-views="77203" data-out="1.85" data-r50="" data-analysed="0">
@@ -2496,7 +2507,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:05</span>
   </div>
   <div class="t">The Truth Behind This $30,000 Engine Failure!  Was The Engine Murdered?</div>
-  <div class="meta">77K views · 4 months ago</div>
+  <div class="meta">77K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LntrSnTjuyI" target="_blank" rel="noopener" data-pub="1778277788000" data-views="343557" data-out="6.22" data-r50="" data-analysed="0">
@@ -2506,7 +2517,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:28</span>
   </div>
   <div class="t">He Spent $30,000… And The Engine Got WORSE</div>
-  <div class="meta">344K views · 5 months ago</div>
+  <div class="meta">344K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dyOaJ-wkMpc" target="_blank" rel="noopener" data-pub="1780014714000" data-views="157786" data-out="2.57" data-r50="" data-analysed="0">
@@ -2516,7 +2527,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">38:49</span>
   </div>
   <div class="t">This Engine Rebuild Was Doomed From Day 1</div>
-  <div class="meta">158K views · 5 months ago</div>
+  <div class="meta">158K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2548,7 +2559,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:25</span>
   </div>
   <div class="t">Close To Catastrophic Failure On The Highway!</div>
-  <div class="meta">57K views · 4 months ago</div>
+  <div class="meta">57K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kn65_isdrCE" target="_blank" rel="noopener" data-pub="1788032992000" data-views="103742" data-out="1.11" data-r50="" data-analysed="0">
@@ -2580,7 +2591,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:03</span>
   </div>
   <div class="t">We Found Something Terrifying During This RV Inspection!</div>
-  <div class="meta">155K views · 2 months ago</div>
+  <div class="meta">155K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Z64xc7YK0_s" target="_blank" rel="noopener" data-pub="1784078640000" data-views="191999" data-out="4.51" data-r50="" data-analysed="0">
@@ -2590,7 +2601,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:50</span>
   </div>
   <div class="t">The Dangerous Issues Discovered On This RV Inspection</div>
-  <div class="meta">192K views · 3 months ago</div>
+  <div class="meta">192K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3vPDuX4f3Z4" target="_blank" rel="noopener" data-pub="1783555718000" data-views="29935" data-out="0.63" data-r50="" data-analysed="0">
@@ -2600,7 +2611,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:13</span>
   </div>
   <div class="t">RV Chassis Inspection!  Several Safety Issues Uncovered! </div>
-  <div class="meta">30K views · 3 months ago</div>
+  <div class="meta">30K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BZKnUBihm38" target="_blank" rel="noopener" data-pub="1782485600000" data-views="41033" data-out="0.83" data-r50="" data-analysed="0">
@@ -2610,7 +2621,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:35</span>
   </div>
   <div class="t">Salesman Said It Was “Well Maintained”… Our Inspection Said Otherwise</div>
-  <div class="meta">41K views · 4 months ago</div>
+  <div class="meta">41K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=i1gJfYwcx5Q" target="_blank" rel="noopener" data-pub="1777332496000" data-views="52418" data-out="1.19" data-r50="" data-analysed="0">
@@ -2620,7 +2631,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:47</span>
   </div>
   <div class="t">Foretravel RV In For Inspection. What Will We Find Wrong?</div>
-  <div class="meta">52K views · 6 months ago</div>
+  <div class="meta">52K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YmxKdYLMtKg" target="_blank" rel="noopener" data-pub="1777059038000" data-views="68747" data-out="1.66" data-r50="" data-analysed="0">
@@ -2630,7 +2641,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">57:05</span>
   </div>
   <div class="t">Bus Fails Inspection! Out Of Service until Repairs completed! </div>
-  <div class="meta">69K views · 6 months ago</div>
+  <div class="meta">69K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6EceXjnpL5M" target="_blank" rel="noopener" data-pub="1774927006000" data-views="16229" data-out="0.34" data-r50="" data-analysed="0">
@@ -2640,7 +2651,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">43:20</span>
   </div>
   <div class="t">Prevost bus inspection Bus Grease Monkey is live!</div>
-  <div class="meta">16K views · 7 months ago</div>
+  <div class="meta">16K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=maXPpB64nWg" target="_blank" rel="noopener" data-pub="1785707269000" data-views="115005" data-out="1.62" data-r50="" data-analysed="0">
@@ -2650,7 +2661,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">45:19</span>
   </div>
   <div class="t">Buying a Luxury RV Without an Inspection… What Could Go Wrong?</div>
-  <div class="meta">115K views · 2 months ago</div>
+  <div class="meta">115K views · 3 months ago</div>
   
 </a></div>
 </details>
@@ -2672,7 +2683,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:15</span>
   </div>
   <div class="t">This Prevost Had Only ONE Good Brake!</div>
-  <div class="meta">74K views (28d) · 1 month ago</div>
+  <div class="meta">74K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Iet15xPWbWo" target="_blank" rel="noopener" data-pub="1782779203000" data-views="42312" data-out="0.86" data-r50="" data-analysed="0">
@@ -2682,7 +2693,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:38</span>
   </div>
   <div class="t">Brakes, Bearings &amp; Air Leaks —  Prevost Needed Help</div>
-  <div class="meta">42K views · 4 months ago</div>
+  <div class="meta">42K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RAywuFC_Pp0" target="_blank" rel="noopener" data-pub="1782067619000" data-views="81861" data-out="1.65" data-r50="" data-analysed="0">
@@ -2692,7 +2703,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:04</span>
   </div>
   <div class="t">Luxury Prevost Is Getting Hotter &amp; Starting to Smoke</div>
-  <div class="meta">82K views · 4 months ago</div>
+  <div class="meta">82K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xFOVEwlqn2U" target="_blank" rel="noopener" data-pub="1776905210000" data-views="57980" data-out="1.4" data-r50="" data-analysed="0">
@@ -2702,7 +2713,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:14</span>
   </div>
   <div class="t">We Fixed the Brakes… Then Found THIS in the Engine 😳</div>
-  <div class="meta">58K views · 6 months ago</div>
+  <div class="meta">58K views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -2724,7 +2735,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:03</span>
   </div>
   <div class="t">$50,000 Later… This Vintage Bus Is Finally Back!</div>
-  <div class="meta">99K views (28d) · 1 month ago</div>
+  <div class="meta">99K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4BudxZHNv64" target="_blank" rel="noopener" data-pub="1787231326000" data-views="73604" data-out="1.04" data-r50="" data-analysed="0">
@@ -2734,7 +2745,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:19</span>
   </div>
   <div class="t">$50,000 Later, We’re Starting Over With Another Engine! </div>
-  <div class="meta">74K views · 2 months ago</div>
+  <div class="meta">74K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SfJP8gdeCvo" target="_blank" rel="noopener" data-pub="1786063298000" data-views="67365" data-out="0.95" data-r50="" data-analysed="0">
@@ -2744,7 +2755,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:03</span>
   </div>
   <div class="t">After $250,000 In Repairs… We Found More Problems</div>
-  <div class="meta">67K views · 2 months ago</div>
+  <div class="meta">67K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VXVReriTdUc" target="_blank" rel="noopener" data-pub="1783269867000" data-views="87938" data-out="2.28" data-r50="" data-analysed="0">
@@ -2754,7 +2765,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:21</span>
   </div>
   <div class="t">$250,000 Later... It Still Wasn&#39;t Back on the Road</div>
-  <div class="meta">88K views · 3 months ago</div>
+  <div class="meta">88K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y4-MgR0SNqI" target="_blank" rel="noopener" data-pub="1776961502000" data-views="92652" data-out="2.24" data-r50="" data-analysed="0">
@@ -2764,7 +2775,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:04</span>
   </div>
   <div class="t">$10,000 Later - This Prevost Is Finally Fixed (LiFePO4 Upgrade update)</div>
-  <div class="meta">93K views · 6 months ago</div>
+  <div class="meta">93K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pJ6S1fIYgr8" target="_blank" rel="noopener" data-pub="1776214627000" data-views="43286" data-out="0.81" data-r50="" data-analysed="0">
@@ -2774,7 +2785,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:56</span>
   </div>
   <div class="t">Overweight, Unsafe, and over $10K in Repairs…</div>
-  <div class="meta">43K views · 6 months ago</div>
+  <div class="meta">43K views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -2796,7 +2807,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:49</span>
   </div>
   <div class="t">Bus Rescue - Fighting To Get This 1960’s  Bus Safely Back On The Road!</div>
-  <div class="meta">33K views · 6 months ago</div>
+  <div class="meta">33K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4_WOlUgXzQE" target="_blank" rel="noopener" data-pub="1774526411000" data-views="55128" data-out="1.27" data-r50="" data-analysed="0">
@@ -2806,7 +2817,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:39</span>
   </div>
   <div class="t">Bus Rescue - Rusted Bolts Everywhere</div>
-  <div class="meta">55K views · 7 months ago</div>
+  <div class="meta">55K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vOzEu2cOKbk" target="_blank" rel="noopener" data-pub="1774094495000" data-views="47679" data-out="1.1" data-r50="" data-analysed="0">
@@ -2816,7 +2827,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">38:03</span>
   </div>
   <div class="t">Rescue Bus Arrived! Pressure Washing Video, Cummins Upgrade Frustration, Bearing Job Update, &amp; More</div>
-  <div class="meta">48K views · 7 months ago</div>
+  <div class="meta">48K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=q5OfM63y0pI" target="_blank" rel="noopener" data-pub="1773921696000" data-views="66753" data-out="1.54" data-r50="" data-analysed="0">
@@ -2826,7 +2837,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:49</span>
   </div>
   <div class="t">Bus Rescue!  Will it Drive?  </div>
-  <div class="meta">67K views · 7 months ago</div>
+  <div class="meta">67K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y1CK3z2Uaeo" target="_blank" rel="noopener" data-pub="1773748863000" data-views="39753" data-out="0.84" data-r50="" data-analysed="0">
@@ -2836,7 +2847,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:58</span>
   </div>
   <div class="t">Important Bus Rescue Trip Announcement &amp; Preparations </div>
-  <div class="meta">40K views · 7 months ago</div>
+  <div class="meta">40K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uYZxBWU3b9E" target="_blank" rel="noopener" data-pub="1773489694000" data-views="211393" data-out="4.88" data-r50="" data-analysed="0">
@@ -2846,7 +2857,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:21</span>
   </div>
   <div class="t">Will It Start &amp; Drive?  Abandoned By A Barn Bus Rescue </div>
-  <div class="meta">211K views · 7 months ago</div>
+  <div class="meta">211K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2pHGthYfh7g" target="_blank" rel="noopener" data-pub="1787524998000" data-views="39851" data-out="0.49" data-r50="" data-analysed="0">
@@ -2856,7 +2867,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:34</span>
   </div>
   <div class="t">This Vintage Bus Was Almost Too Far Gone… Now it’s safe!</div>
-  <div class="meta">40K views · 2 months ago</div>
+  <div class="meta">40K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TRkh1rGKdE8" target="_blank" rel="noopener" data-pub="1781977697000" data-views="57080" data-out="1.06" data-r50="" data-analysed="0">
@@ -2866,7 +2877,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:35</span>
   </div>
   <div class="t">This Bus Shouldn’t Have Been on the highway! We Saved It!</div>
-  <div class="meta">57K views · 4 months ago</div>
+  <div class="meta">57K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zduuuMqgabA" target="_blank" rel="noopener" data-pub="1780796213000" data-views="65606" data-out="1.15" data-r50="" data-analysed="0">
@@ -2876,7 +2887,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:50</span>
   </div>
   <div class="t">Bringing This Bus Back From The Edge</div>
-  <div class="meta">66K views · 4 months ago</div>
+  <div class="meta">66K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y1AH40nxCNk" target="_blank" rel="noopener" data-pub="1776875347000" data-views="77560" data-out="1.87" data-r50="" data-analysed="0">
@@ -2886,7 +2897,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:46</span>
   </div>
   <div class="t">1950’s Bus Was Left for Dead… We’re Bringing It Back!</div>
-  <div class="meta">78K views · 6 months ago</div>
+  <div class="meta">78K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=T60Stqvpmcs" target="_blank" rel="noopener" data-pub="1776635137000" data-views="27582" data-out="0.54" data-r50="" data-analysed="0">
@@ -2896,7 +2907,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:04</span>
   </div>
   <div class="t">1947 Bus Cleanup Challenge: Will It Be Ready in Time?</div>
-  <div class="meta">28K views · 6 months ago</div>
+  <div class="meta">28K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R21UJQW_fAM" target="_blank" rel="noopener" data-pub="1774353647000" data-views="31591" data-out="0.67" data-r50="" data-analysed="0">
@@ -2906,7 +2917,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">51:13</span>
   </div>
   <div class="t">This Resurrected Bus Conversion Gave Him a Second Chance</div>
-  <div class="meta">32K views · 7 months ago</div>
+  <div class="meta">32K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jREdVOJ1JX8" target="_blank" rel="noopener" data-pub="1774699200000" data-views="35019" data-out="0.74" data-r50="" data-analysed="0">
@@ -2916,7 +2927,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:37</span>
   </div>
   <div class="t">Rat infested Bus! Nothing On The Dash Works</div>
-  <div class="meta">35K views · 7 months ago</div>
+  <div class="meta">35K views · 8 months ago</div>
   
 </a></div>
 </details>
@@ -2948,7 +2959,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:37</span>
   </div>
   <div class="t">Bad Radiators Nearly Killed This Detroit Diesel!</div>
-  <div class="meta">50K views · 5 months ago</div>
+  <div class="meta">50K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xDO7wjHo40M" target="_blank" rel="noopener" data-pub="1776044382000" data-views="45014" data-out="0.98" data-r50="" data-analysed="0">
@@ -2958,7 +2969,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:08</span>
   </div>
   <div class="t">Detroit Diesel - The ICONIC 2 Stroke Diesel Sound </div>
-  <div class="meta">45K views · 6 months ago</div>
+  <div class="meta">45K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cJ8cSxBAooo" target="_blank" rel="noopener" data-pub="1783616398000" data-views="35635" data-out="0.75" data-r50="" data-analysed="0">
@@ -2968,7 +2979,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:36</span>
   </div>
   <div class="t">It Couldn’t Be the Turbo… Right?  Installing 3 turbos and still not working!!</div>
-  <div class="meta">36K views · 3 months ago</div>
+  <div class="meta">36K views · 4 months ago</div>
   
 </a></div>
 </details>
@@ -2988,7 +2999,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:25</span>
   </div>
   <div class="t">He Bought a Bus From Overseas… Now He Needs EVERYTHING</div>
-  <div class="meta">37K views · 2 months ago</div>
+  <div class="meta">37K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F7jy6RUfIvg" target="_blank" rel="noopener" data-pub="1787334582000" data-views="71294" data-out="0.89" data-r50="" data-analysed="0">
@@ -2998,7 +3009,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:55</span>
   </div>
   <div class="t">He Kept Asking to Buy My Truck... So l Gave It to Him</div>
-  <div class="meta">71K views · 2 months ago</div>
+  <div class="meta">71K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YleCYAIp5_Q" target="_blank" rel="noopener" data-pub="1786408135000" data-views="48369" data-out="0.68" data-r50="" data-analysed="0">
@@ -3008,7 +3019,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:18</span>
   </div>
   <div class="t">Will it start after new injectors? Detroit Diesel 671 </div>
-  <div class="meta">48K views · 2 months ago</div>
+  <div class="meta">48K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UHHVeUkQLP0" target="_blank" rel="noopener" data-pub="1784510096000" data-views="51633" data-out="0.66" data-r50="" data-analysed="0">
@@ -3018,7 +3029,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:39</span>
   </div>
   <div class="t">We Refused To Install Turbo #4 Until We Tried This! </div>
-  <div class="meta">52K views · 3 months ago</div>
+  <div class="meta">52K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ous5M5xfvXc" target="_blank" rel="noopener" data-pub="1783816510000" data-views="42769" data-out="0.91" data-r50="" data-analysed="0">
@@ -3028,7 +3039,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:29</span>
   </div>
   <div class="t">Sitting is taking a toll on this RV.  </div>
-  <div class="meta">43K views · 3 months ago</div>
+  <div class="meta">43K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eBcXrkGC5QQ" target="_blank" rel="noopener" data-pub="1782594625000" data-views="35077" data-out="0.71" data-r50="" data-analysed="0">
@@ -3038,7 +3049,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:13</span>
   </div>
   <div class="t">The Radiator Was the Real Problem!  Overheating Solved!!</div>
-  <div class="meta">35K views · 4 months ago</div>
+  <div class="meta">35K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kQRIekkWueg" target="_blank" rel="noopener" data-pub="1780272016000" data-views="12201" data-out="0.18" data-r50="" data-analysed="0">
@@ -3058,7 +3069,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">51:46</span>
   </div>
   <div class="t">Can Decades Of Neglected Maintenance Be Undone?</div>
-  <div class="meta">94K views · 5 months ago</div>
+  <div class="meta">94K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=o5DawkyY4VQ" target="_blank" rel="noopener" data-pub="1778960202000" data-views="69948" data-out="1.28" data-r50="" data-analysed="0">
@@ -3068,7 +3079,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:59</span>
   </div>
   <div class="t">20 Year Old RV vs Alaska | Will It Make It?</div>
-  <div class="meta">70K views · 5 months ago</div>
+  <div class="meta">70K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vFlFUD2_I64" target="_blank" rel="noopener" data-pub="1777423408000" data-views="17206" data-out="0.31" data-r50="" data-analysed="0">
@@ -3078,7 +3089,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:07</span>
   </div>
   <div class="t">That Leak Isn&#39;t Getting Better on Its Own</div>
-  <div class="meta">17K views · 6 months ago</div>
+  <div class="meta">17K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Bpu9Azji_i0" target="_blank" rel="noopener" data-pub="1777225263000" data-views="29469" data-out="0.53" data-r50="" data-analysed="0">
@@ -3088,7 +3099,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:43</span>
   </div>
   <div class="t">Trailer With No Brakes! Heavy Equipment Repairs </div>
-  <div class="meta">29K views · 6 months ago</div>
+  <div class="meta">29K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ftzJ6UdiL9Y" target="_blank" rel="noopener" data-pub="1777136394000" data-views="30474" data-out="0.55" data-r50="" data-analysed="0">
@@ -3098,7 +3109,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:48</span>
   </div>
   <div class="t">No More DUST! Building a Driveway for Heavy Vehicles.</div>
-  <div class="meta">30K views · 6 months ago</div>
+  <div class="meta">30K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UjWgyH1eQHQ" target="_blank" rel="noopener" data-pub="1776731192000" data-views="28680" data-out="0.57" data-r50="" data-analysed="0">
@@ -3108,7 +3119,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:24</span>
   </div>
   <div class="t">Clearing Trees &amp; Grading Our Bus Shop Turnaround - Major Upgrade!</div>
-  <div class="meta">29K views · 6 months ago</div>
+  <div class="meta">29K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=K7Utq4QX4MA" target="_blank" rel="noopener" data-pub="1775957016000" data-views="91296" data-out="2.07" data-r50="" data-analysed="0">
@@ -3118,7 +3129,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:24</span>
   </div>
   <div class="t">The Deferred Maintenance Bill FINALLY Comes Due!</div>
-  <div class="meta">91K views · 6 months ago</div>
+  <div class="meta">91K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iUJI00uECPg" target="_blank" rel="noopener" data-pub="1775563275000" data-views="48998" data-out="1.11" data-r50="" data-analysed="0">
@@ -3128,7 +3139,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:33</span>
   </div>
   <div class="t">Vintage RV Test Drive Goes Wrong | Electrical Fixes</div>
-  <div class="meta">49K views · 6 months ago</div>
+  <div class="meta">49K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NojYY9-VSB8" target="_blank" rel="noopener" data-pub="1774958400000" data-views="46935" data-out="1.14" data-r50="" data-analysed="0">
@@ -3138,7 +3149,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:39</span>
   </div>
   <div class="t">2nd Chance At Life, Saving This RV For An Epic Road Trip! </div>
-  <div class="meta">47K views · 7 months ago</div>
+  <div class="meta">47K views · 8 months ago</div>
   
 </a></div>
 </details>
@@ -3163,7 +3174,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

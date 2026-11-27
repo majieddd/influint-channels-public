@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1498,7 +1509,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:41</span>
   </div>
   <div class="t">Small Retired Life - Living in the &quot;In Between&quot;</div>
-  <div class="meta">22K views · 2 days ago</div>
+  <div class="meta">22K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_p882LfYfNs" target="_blank" rel="noopener" data-pub="1791905401000" data-views="42026" data-out="1.48" data-r50="" data-analysed="0">
@@ -1508,7 +1519,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:21</span>
   </div>
   <div class="t">Why I Purchased An Old, Tired Apartment Instead of A Newer One - Dream Life Diaries Ep. 10</div>
-  <div class="meta">42K views · 16 days ago</div>
+  <div class="meta">42K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IdSja1IeZCQ" target="_blank" rel="noopener" data-pub="1791308733000" data-views="23153" data-out="0.67" data-r50="" data-analysed="0">
@@ -1518,7 +1529,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:58</span>
   </div>
   <div class="t">Renovation Update - It Needs to Get Ugly First! Dream Life Diaries Ep. 9 (correct version)</div>
-  <div class="meta">23K views · 22 days ago</div>
+  <div class="meta">23K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NaRkLtN3jvQ" target="_blank" rel="noopener" data-pub="1790695804000" data-views="30343" data-out="0.93" data-r50="" data-analysed="0">
@@ -1538,7 +1549,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:32</span>
   </div>
   <div class="t">Downsizing Reality - the Weeks That Nearly Broke Me! Dream Life Diaries Ep. 7</div>
-  <div class="meta">38K views (28d) · 1 month ago</div>
+  <div class="meta">38K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XJLY90_rBJs" target="_blank" rel="noopener" data-pub="1789486222000" data-views="25813" data-out="0.65" data-r50="" data-analysed="0">
@@ -1548,7 +1559,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:58</span>
   </div>
   <div class="t">Downsizing - Breaking Down Renovation Costs on my New Condo - Dream Life Diaries Ep. 6</div>
-  <div class="meta">26K views (28d) · 1 month ago</div>
+  <div class="meta">26K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=k-4JJ9TjEQ8" target="_blank" rel="noopener" data-pub="1788881401000" data-views="20275" data-out="0.59" data-r50="" data-analysed="0">
@@ -1558,7 +1569,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:23</span>
   </div>
   <div class="t">What I&#39;m Loving, Buying, and Reading - Summer Edition</div>
-  <div class="meta">20K views (28d) · 1 month ago</div>
+  <div class="meta">20K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fxUpKUQwDbM" target="_blank" rel="noopener" data-pub="1788276624000" data-views="46645" data-out="1.7" data-r50="" data-analysed="0">
@@ -1568,7 +1579,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:38</span>
   </div>
   <div class="t">Downsizing Reality Check - the Expenses Add Fast: Dream Life Diaries Ep. 5</div>
-  <div class="meta">47K views (28d) · 1 month ago</div>
+  <div class="meta">47K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HK8GfsQNgzM" target="_blank" rel="noopener" data-pub="1787671801000" data-views="52905" data-out="1.62" data-r50="" data-analysed="0">
@@ -1578,7 +1589,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:54</span>
   </div>
   <div class="t">Downsizing - My Ugly Condo Apartment Tour - Dream Life Diaries Ep. 4</div>
-  <div class="meta">53K views · 2 months ago</div>
+  <div class="meta">53K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Phdg1Ul-ZlU" target="_blank" rel="noopener" data-pub="1787067014000" data-views="102400" data-out="4.36" data-r50="" data-analysed="0">
@@ -1588,7 +1599,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:26</span>
   </div>
   <div class="t">Why We Stop Going Out in Our 60&#39;s (and Honestly I Get It!)</div>
-  <div class="meta">102K views · 2 months ago</div>
+  <div class="meta">102K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nV4LuqSU6jk" target="_blank" rel="noopener" data-pub="1786462221000" data-views="11276" data-out="0.35" data-r50="" data-analysed="0">
@@ -1598,7 +1609,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:43</span>
   </div>
   <div class="t">2 years on YouTube - the Great, the Good, the Bad and the Ugly…and $$$</div>
-  <div class="meta">11K views · 2 months ago</div>
+  <div class="meta">11K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yrGx1D6-_b4" target="_blank" rel="noopener" data-pub="1785857438000" data-views="15057" data-out="0.49" data-r50="" data-analysed="0">
@@ -1608,7 +1619,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:53</span>
   </div>
   <div class="t">5 Things I&#39;ve Stopped Doing in My 60&#39;s</div>
-  <div class="meta">15K views (28d) · 2 months ago</div>
+  <div class="meta">15K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ji-ob5wMqro" target="_blank" rel="noopener" data-pub="1785252639000" data-views="43672" data-out="2.76" data-r50="" data-analysed="0">
@@ -1618,7 +1629,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:51</span>
   </div>
   <div class="t">Downsizing - I Bought an Apartment - What&#39;s Next?  Dream Life Diaries Ep. 3</div>
-  <div class="meta">44K views · 3 months ago</div>
+  <div class="meta">44K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qa1-e8AX0PU" target="_blank" rel="noopener" data-pub="1784647807000" data-views="12948" data-out="0.77" data-r50="" data-analysed="0">
@@ -1628,7 +1639,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:53</span>
   </div>
   <div class="t">The Truth About Creating a Dream Retirement - Dream Life Diaries Ep. 2</div>
-  <div class="meta">13K views · 3 months ago</div>
+  <div class="meta">13K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_w62QvOi28w" target="_blank" rel="noopener" data-pub="1784043036000" data-views="13751" data-out="0.87" data-r50="" data-analysed="0">
@@ -1638,7 +1649,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:56</span>
   </div>
   <div class="t">Things I Never Declutter</div>
-  <div class="meta">14K views · 3 months ago</div>
+  <div class="meta">14K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=khCV673W-zk" target="_blank" rel="noopener" data-pub="1783438226000" data-views="23524" data-out="1.48" data-r50="" data-analysed="0">
@@ -1648,7 +1659,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:12</span>
   </div>
   <div class="t">The Retirement Conversation Has Changed!</div>
-  <div class="meta">24K views · 3 months ago</div>
+  <div class="meta">24K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BuppBBkl3JM" target="_blank" rel="noopener" data-pub="1782833433000" data-views="15364" data-out="0.75" data-r50="" data-analysed="0">
@@ -1668,7 +1679,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:06</span>
   </div>
   <div class="t">Small Retired Life Vlog - Home, Garden, Errands, Meals...Everyday Life!</div>
-  <div class="meta">17K views · 4 months ago</div>
+  <div class="meta">17K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1HYlhQh7bEM" target="_blank" rel="noopener" data-pub="1781623818000" data-views="14805" data-out="0.73" data-r50="" data-analysed="0">
@@ -1678,7 +1689,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:01</span>
   </div>
   <div class="t">Happily Retired...So Why Do I Feel Like I Failed Sometimes?</div>
-  <div class="meta">15K views · 4 months ago</div>
+  <div class="meta">15K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bIGz671SwkQ" target="_blank" rel="noopener" data-pub="1781019020000" data-views="26067" data-out="1.6" data-r50="" data-analysed="0">
@@ -1688,7 +1699,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:22</span>
   </div>
   <div class="t">Updated Retirement Budget / How Much Do I Spend?</div>
-  <div class="meta">26K views · 4 months ago</div>
+  <div class="meta">26K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2mp08mlfjps" target="_blank" rel="noopener" data-pub="1780414217000" data-views="36261" data-out="2.23" data-r50="" data-analysed="0">
@@ -1698,7 +1709,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:43</span>
   </div>
   <div class="t">Exit the Rat Race - Retire Early if You Can</div>
-  <div class="meta">36K views · 4 months ago</div>
+  <div class="meta">36K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=d7LriQaiNdE" target="_blank" rel="noopener" data-pub="1779831021000" data-views="9485" data-out="0.51" data-r50="" data-analysed="0">
@@ -1708,7 +1719,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:53</span>
   </div>
   <div class="t">Over 50? Don&#39;t Fall for this Scam!</div>
-  <div class="meta">9K views · 5 months ago</div>
+  <div class="meta">9K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7J3FCe77lbY" target="_blank" rel="noopener" data-pub="1779204603000" data-views="66035" data-out="3.76" data-r50="" data-analysed="0">
@@ -1718,7 +1729,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:22</span>
   </div>
   <div class="t">A Solo and Retired Gal&#39;s Costco Haul</div>
-  <div class="meta">66K views · 5 months ago</div>
+  <div class="meta">66K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-laYWDox3BE" target="_blank" rel="noopener" data-pub="1778599800000" data-views="8765" data-out="0.38" data-r50="" data-analysed="0">
@@ -1728,7 +1739,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:21</span>
   </div>
   <div class="t">Hot Girl Summer….at 64</div>
-  <div class="meta">9K views · 5 months ago</div>
+  <div class="meta">9K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QzwjZtKk3Q8" target="_blank" rel="noopener" data-pub="1777995024000" data-views="20288" data-out="1.69" data-r50="" data-analysed="0">
@@ -1738,7 +1749,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:02</span>
   </div>
   <div class="t">The Simplest Rule I Follow in Retirement</div>
-  <div class="meta">20K views · 5 months ago</div>
+  <div class="meta">20K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-iPhIEF4POc" target="_blank" rel="noopener" data-pub="1777303800000" data-views="11517" data-out="0.7" data-r50="" data-analysed="0">
@@ -1748,7 +1759,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:05</span>
   </div>
   <div class="t">Spring Reset for My Home and My Small Retired Life</div>
-  <div class="meta">12K views · 6 months ago</div>
+  <div class="meta">12K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Vr_p8YAe5hE" target="_blank" rel="noopener" data-pub="1776785431000" data-views="59109" data-out="4.29" data-r50="" data-analysed="0">
@@ -1758,7 +1769,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:05</span>
   </div>
   <div class="t">The TRUTH About Aging (No One Wants to Say This!)</div>
-  <div class="meta">59K views · 6 months ago</div>
+  <div class="meta">59K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qbn4ujK8_1A" target="_blank" rel="noopener" data-pub="1776180616000" data-views="10389" data-out="0.75" data-r50="" data-analysed="0">
@@ -1768,7 +1779,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:04</span>
   </div>
   <div class="t">Retired...But Still Working? Let&#39;s Talk!</div>
-  <div class="meta">10K views · 6 months ago</div>
+  <div class="meta">10K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-G8BmpVa-80" target="_blank" rel="noopener" data-pub="1775575800000" data-views="12464" data-out="0.91" data-r50="" data-analysed="0">
@@ -1778,7 +1789,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:25</span>
   </div>
   <div class="t">The Truth About Transitions When You Are Retired</div>
-  <div class="meta">12K views · 6 months ago</div>
+  <div class="meta">12K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SQrLMen1gks" target="_blank" rel="noopener" data-pub="1774971022000" data-views="43976" data-out="3.53" data-r50="" data-analysed="0">
@@ -1788,7 +1799,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:30</span>
   </div>
   <div class="t">Dating in My 60s? Nope, I&#39;m Good!</div>
-  <div class="meta">44K views · 7 months ago</div>
+  <div class="meta">44K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j9I1IN1T2VQ" target="_blank" rel="noopener" data-pub="1774366233000" data-views="15078" data-out="1.19" data-r50="" data-analysed="0">
@@ -1798,7 +1809,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:47</span>
   </div>
   <div class="t">A Retired Life in Two Countries? Here&#39;s My SMART Plan! Dream Life Diaries Ep. 1</div>
-  <div class="meta">15K views · 7 months ago</div>
+  <div class="meta">15K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dwTM9y1FYzE" target="_blank" rel="noopener" data-pub="1773761425000" data-views="10733" data-out="0.84" data-r50="" data-analysed="0">
@@ -1808,7 +1819,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:53</span>
   </div>
   <div class="t">What I Bought While Traveling in Melbourne - Over 60 Style</div>
-  <div class="meta">11K views · 7 months ago</div>
+  <div class="meta">11K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=09Ud2tiV5nM" target="_blank" rel="noopener" data-pub="1773156601000" data-views="12456" data-out="0.98" data-r50="" data-analysed="0">
@@ -1818,7 +1829,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:45</span>
   </div>
   <div class="t">You Retired...But Life Didn&#39;t!</div>
-  <div class="meta">12K views · 7 months ago</div>
+  <div class="meta">12K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2-_yTgORD2g" target="_blank" rel="noopener" data-pub="1772555400000" data-views="15875" data-out="1.35" data-r50="" data-analysed="0">
@@ -1838,7 +1849,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:24</span>
   </div>
   <div class="t">When Your Body Changes the Rules – Over 60 Health</div>
-  <div class="meta">13K views · 8 months ago</div>
+  <div class="meta">13K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gBVBIaH_Uck" target="_blank" rel="noopener" data-pub="1771345818000" data-views="10421" data-out="0.82" data-r50="" data-analysed="0">
@@ -1848,7 +1859,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:55</span>
   </div>
   <div class="t">What Travelling With Less Taught Me - Kind Minimalism</div>
-  <div class="meta">10K views · 8 months ago</div>
+  <div class="meta">10K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jWzylQu7Beg" target="_blank" rel="noopener" data-pub="1770741018000" data-views="11022" data-out="0.85" data-r50="" data-analysed="0">
@@ -1858,7 +1869,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:29</span>
   </div>
   <div class="t">Defy Ageism and Live Longer and Better</div>
-  <div class="meta">11K views · 8 months ago</div>
+  <div class="meta">11K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=q3OilJFairQ" target="_blank" rel="noopener" data-pub="1770136223000" data-views="8848" data-out="0.66" data-r50="" data-analysed="0">
@@ -1868,7 +1879,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:00</span>
   </div>
   <div class="t">Go Beyond the Bucket List in Retirement...or Anytime!</div>
-  <div class="meta">9K views · 8 months ago</div>
+  <div class="meta">9K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=b_zzuemdp9M" target="_blank" rel="noopener" data-pub="1769531412000" data-views="20621" data-out="1.58" data-r50="" data-analysed="0">
@@ -1878,7 +1889,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:50</span>
   </div>
   <div class="t">Over 60? Don’t Wait, This Is the Time!</div>
-  <div class="meta">21K views · 9 months ago</div>
+  <div class="meta">21K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eXxzKj2kzUE" target="_blank" rel="noopener" data-pub="1768926631000" data-views="50247" data-out="3.83" data-r50="" data-analysed="0">
@@ -1888,7 +1899,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:03</span>
   </div>
   <div class="t">Retired? Then Clean Like a Monk!</div>
-  <div class="meta">50K views · 9 months ago</div>
+  <div class="meta">50K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tJ3aB1JQEAs" target="_blank" rel="noopener" data-pub="1768321832000" data-views="13057" data-out="0.88" data-r50="" data-analysed="0">
@@ -1898,7 +1909,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:26</span>
   </div>
   <div class="t">2026 Retirement Trends and What They Reveal About Us</div>
-  <div class="meta">13K views · 9 months ago</div>
+  <div class="meta">13K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jEHU6SfnuQA" target="_blank" rel="noopener" data-pub="1767717031000" data-views="13837" data-out="0.95" data-r50="" data-analysed="0">
@@ -1908,7 +1919,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:24</span>
   </div>
   <div class="t">Planning for a New Year - 5 Steps for Planning My Calm Retired Life for 2026</div>
-  <div class="meta">14K views · 9 months ago</div>
+  <div class="meta">14K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rHKCpBdMpPE" target="_blank" rel="noopener" data-pub="1767112233000" data-views="15924" data-out="0.92" data-r50="" data-analysed="0">
@@ -1918,7 +1929,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:54</span>
   </div>
   <div class="t">Reflecting on the Year...The Small Retired Life Way</div>
-  <div class="meta">16K views · 10 months ago</div>
+  <div class="meta">16K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F3GUHrnls10" target="_blank" rel="noopener" data-pub="1766507407000" data-views="13209" data-out="0.88" data-r50="" data-analysed="0">
@@ -1928,7 +1939,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:31</span>
   </div>
   <div class="t">A Small Retired Life Christmas Vlog - Biscotti, Crafting and My Winter Sweater Collection</div>
-  <div class="meta">13K views · 10 months ago</div>
+  <div class="meta">13K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FalQh5J1QpQ" target="_blank" rel="noopener" data-pub="1765902608000" data-views="58016" data-out="3.86" data-r50="" data-analysed="0">
@@ -1938,7 +1949,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:16</span>
   </div>
   <div class="t">Navigating the Holiday Season When Single and Retired</div>
-  <div class="meta">58K views · 10 months ago</div>
+  <div class="meta">58K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5olJh34oGpA" target="_blank" rel="noopener" data-pub="1765297809000" data-views="13303" data-out="0.43" data-r50="" data-analysed="0">
@@ -1948,7 +1959,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:05</span>
   </div>
   <div class="t">The Small Retired Life Christmas Gift Guide - 2025 Edition</div>
-  <div class="meta">13K views · 10 months ago</div>
+  <div class="meta">13K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rT9OMHqDQZA" target="_blank" rel="noopener" data-pub="1764693032000" data-views="50285" data-out="2.79" data-r50="" data-analysed="0">
@@ -1968,7 +1979,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:27</span>
   </div>
   <div class="t">Have I Tried Botox, Fillers, Facials at Over 60? Well...It All Started with Bunion Surgery!</div>
-  <div class="meta">14K views · 11 months ago</div>
+  <div class="meta">14K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bHvAAPGFwkI" target="_blank" rel="noopener" data-pub="1763742625000" data-views="20115" data-out="0.41" data-r50="" data-analysed="0">
@@ -1978,7 +1989,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:35</span>
   </div>
   <div class="t">For the Lonely People – Self-care in Retirement</div>
-  <div class="meta">20K views · 11 months ago</div>
+  <div class="meta">20K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PTJzy89OGoI" target="_blank" rel="noopener" data-pub="1763483409000" data-views="52691" data-out="1.19" data-r50="" data-analysed="0">
@@ -1988,7 +1999,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:34</span>
   </div>
   <div class="t">Retirement&#39;s Best Kept Secret – Live a Boring Life!</div>
-  <div class="meta">53K views · 11 months ago</div>
+  <div class="meta">53K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gomhj7zf1Xw" target="_blank" rel="noopener" data-pub="1762878613000" data-views="41190" data-out="1.05" data-r50="" data-analysed="0">
@@ -1998,7 +2009,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:42</span>
   </div>
   <div class="t">How 60s Kids Are Redefining Retirement!</div>
-  <div class="meta">41K views · 11 months ago</div>
+  <div class="meta">41K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tWo6nLqgX-o" target="_blank" rel="noopener" data-pub="1762239662000" data-views="47712" data-out="1.32" data-r50="" data-analysed="0">
@@ -2008,7 +2019,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:49</span>
   </div>
   <div class="t">Zero Cares Given -- Retired Life Edition</div>
-  <div class="meta">48K views · 11 months ago</div>
+  <div class="meta">48K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lZ3sYFJj1Sg" target="_blank" rel="noopener" data-pub="1761665435000" data-views="84869" data-out="2.36" data-r50="" data-analysed="0">
@@ -2568,7 +2579,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:58</span>
   </div>
   <div class="t">Spend a weekend with me in my small retired life</div>
-  <div class="meta">14K views · 1 year ago</div>
+  <div class="meta">14K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JViWMnyMvOo" target="_blank" rel="noopener" data-pub="1732033803000" data-views="23715" data-out="0.65" data-r50="" data-analysed="0">
@@ -2578,7 +2589,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:35</span>
   </div>
   <div class="t">How I Decorate for Christmas for my Small Retired Life</div>
-  <div class="meta">24K views · 1 year ago</div>
+  <div class="meta">24K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rXpreVX6w3Y" target="_blank" rel="noopener" data-pub="1731429019000" data-views="18795" data-out="0.67" data-r50="" data-analysed="0">
@@ -2588,7 +2599,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:34</span>
   </div>
   <div class="t">From Novice to Investor: How I Invest to fund my Retirement</div>
-  <div class="meta">19K views · 1 year ago</div>
+  <div class="meta">19K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sWOfN8vORIk" target="_blank" rel="noopener" data-pub="1730824211000" data-views="75719" data-out="3.09" data-r50="" data-analysed="0">
@@ -2598,7 +2609,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:13</span>
   </div>
   <div class="t">How this 62-year old monetized her channel in 5 weeks</div>
-  <div class="meta">76K views · 1 year ago</div>
+  <div class="meta">76K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wur37bB42CU" target="_blank" rel="noopener" data-pub="1730215811000" data-views="261077" data-out="11.55" data-r50="" data-analysed="0">
@@ -2778,7 +2789,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:38</span>
   </div>
   <div class="t">Downsizing Reality Check - the Expenses Add Fast: Dream Life Diaries Ep. 5</div>
-  <div class="meta">47K views (28d) · 1 month ago</div>
+  <div class="meta">47K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HK8GfsQNgzM" target="_blank" rel="noopener" data-pub="1787671801000" data-views="52905" data-out="1.62" data-r50="" data-analysed="0">
@@ -2788,7 +2799,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:54</span>
   </div>
   <div class="t">Downsizing - My Ugly Condo Apartment Tour - Dream Life Diaries Ep. 4</div>
-  <div class="meta">53K views · 2 months ago</div>
+  <div class="meta">53K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ji-ob5wMqro" target="_blank" rel="noopener" data-pub="1785252639000" data-views="43672" data-out="2.76" data-r50="" data-analysed="0">
@@ -2798,7 +2809,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:51</span>
   </div>
   <div class="t">Downsizing - I Bought an Apartment - What&#39;s Next?  Dream Life Diaries Ep. 3</div>
-  <div class="meta">44K views · 3 months ago</div>
+  <div class="meta">44K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qa1-e8AX0PU" target="_blank" rel="noopener" data-pub="1784647807000" data-views="12948" data-out="0.77" data-r50="" data-analysed="0">
@@ -2808,7 +2819,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:53</span>
   </div>
   <div class="t">The Truth About Creating a Dream Retirement - Dream Life Diaries Ep. 2</div>
-  <div class="meta">13K views · 3 months ago</div>
+  <div class="meta">13K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j9I1IN1T2VQ" target="_blank" rel="noopener" data-pub="1774366233000" data-views="15078" data-out="1.19" data-r50="" data-analysed="0">
@@ -2818,7 +2829,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:47</span>
   </div>
   <div class="t">A Retired Life in Two Countries? Here&#39;s My SMART Plan! Dream Life Diaries Ep. 1</div>
-  <div class="meta">15K views · 7 months ago</div>
+  <div class="meta">15K views · 8 months ago</div>
   
 </a></div>
 </details>
@@ -2880,7 +2891,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:24</span>
   </div>
   <div class="t">Planning for a New Year - 5 Steps for Planning My Calm Retired Life for 2026</div>
-  <div class="meta">14K views · 9 months ago</div>
+  <div class="meta">14K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1FJUcXx5bvg" target="_blank" rel="noopener" data-pub="1747150203000" data-views="84242" data-out="3.98" data-r50="" data-analysed="0">
@@ -2972,7 +2983,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:05</span>
   </div>
   <div class="t">The TRUTH About Aging (No One Wants to Say This!)</div>
-  <div class="meta">59K views · 6 months ago</div>
+  <div class="meta">59K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-G8BmpVa-80" target="_blank" rel="noopener" data-pub="1775575800000" data-views="12464" data-out="0.91" data-r50="" data-analysed="0">
@@ -2982,7 +2993,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:25</span>
   </div>
   <div class="t">The Truth About Transitions When You Are Retired</div>
-  <div class="meta">12K views · 6 months ago</div>
+  <div class="meta">12K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XZ8ABbBl-uY" target="_blank" rel="noopener" data-pub="1746549369000" data-views="42660" data-out="1.78" data-r50="" data-analysed="0">
@@ -3024,7 +3035,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:22</span>
   </div>
   <div class="t">Updated Retirement Budget / How Much Do I Spend?</div>
-  <div class="meta">26K views · 4 months ago</div>
+  <div class="meta">26K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8PXhF7z4eYY" target="_blank" rel="noopener" data-pub="1759851005000" data-views="47838" data-out="1.9" data-r50="" data-analysed="0">
@@ -3084,7 +3095,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:34</span>
   </div>
   <div class="t">From Novice to Investor: How I Invest to fund my Retirement</div>
-  <div class="meta">19K views · 1 year ago</div>
+  <div class="meta">19K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AjCLq7LmMTU" target="_blank" rel="noopener" data-pub="1748964605000" data-views="20973" data-out="1.03" data-r50="" data-analysed="0">
@@ -3116,7 +3127,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:26</span>
   </div>
   <div class="t">Why We Stop Going Out in Our 60&#39;s (and Honestly I Get It!)</div>
-  <div class="meta">102K views · 2 months ago</div>
+  <div class="meta">102K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yrGx1D6-_b4" target="_blank" rel="noopener" data-pub="1785857438000" data-views="15057" data-out="0.49" data-r50="" data-analysed="0">
@@ -3126,7 +3137,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:53</span>
   </div>
   <div class="t">5 Things I&#39;ve Stopped Doing in My 60&#39;s</div>
-  <div class="meta">15K views (28d) · 2 months ago</div>
+  <div class="meta">15K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-laYWDox3BE" target="_blank" rel="noopener" data-pub="1778599800000" data-views="8765" data-out="0.38" data-r50="" data-analysed="0">
@@ -3136,7 +3147,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:21</span>
   </div>
   <div class="t">Hot Girl Summer….at 64</div>
-  <div class="meta">9K views · 5 months ago</div>
+  <div class="meta">9K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SQrLMen1gks" target="_blank" rel="noopener" data-pub="1774971022000" data-views="43976" data-out="3.53" data-r50="" data-analysed="0">
@@ -3146,7 +3157,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:30</span>
   </div>
   <div class="t">Dating in My 60s? Nope, I&#39;m Good!</div>
-  <div class="meta">44K views · 7 months ago</div>
+  <div class="meta">44K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dwTM9y1FYzE" target="_blank" rel="noopener" data-pub="1773761425000" data-views="10733" data-out="0.84" data-r50="" data-analysed="0">
@@ -3156,7 +3167,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:53</span>
   </div>
   <div class="t">What I Bought While Traveling in Melbourne - Over 60 Style</div>
-  <div class="meta">11K views · 7 months ago</div>
+  <div class="meta">11K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=emMGy_lLISI" target="_blank" rel="noopener" data-pub="1771950620000" data-views="12974" data-out="1.11" data-r50="" data-analysed="0">
@@ -3166,7 +3177,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:24</span>
   </div>
   <div class="t">When Your Body Changes the Rules – Over 60 Health</div>
-  <div class="meta">13K views · 8 months ago</div>
+  <div class="meta">13K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=b_zzuemdp9M" target="_blank" rel="noopener" data-pub="1769531412000" data-views="20621" data-out="1.58" data-r50="" data-analysed="0">
@@ -3176,7 +3187,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:50</span>
   </div>
   <div class="t">Over 60? Don’t Wait, This Is the Time!</div>
-  <div class="meta">21K views · 9 months ago</div>
+  <div class="meta">21K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8uUurrXlLf4" target="_blank" rel="noopener" data-pub="1764088204000" data-views="14142" data-out="0.32" data-r50="" data-analysed="0">
@@ -3186,7 +3197,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:27</span>
   </div>
   <div class="t">Have I Tried Botox, Fillers, Facials at Over 60? Well...It All Started with Bunion Surgery!</div>
-  <div class="meta">14K views · 11 months ago</div>
+  <div class="meta">14K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gomhj7zf1Xw" target="_blank" rel="noopener" data-pub="1762878613000" data-views="41190" data-out="1.05" data-r50="" data-analysed="0">
@@ -3196,7 +3207,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:42</span>
   </div>
   <div class="t">How 60s Kids Are Redefining Retirement!</div>
-  <div class="meta">41K views · 11 months ago</div>
+  <div class="meta">41K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=awrEf0p-k_c" target="_blank" rel="noopener" data-pub="1749310201000" data-views="24842" data-out="1.45" data-r50="" data-analysed="0">
@@ -3318,7 +3329,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:06</span>
   </div>
   <div class="t">Small Retired Life Vlog - Home, Garden, Errands, Meals...Everyday Life!</div>
-  <div class="meta">17K views · 4 months ago</div>
+  <div class="meta">17K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-iPhIEF4POc" target="_blank" rel="noopener" data-pub="1777303800000" data-views="11517" data-out="0.7" data-r50="" data-analysed="0">
@@ -3328,7 +3339,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:05</span>
   </div>
   <div class="t">Spring Reset for My Home and My Small Retired Life</div>
-  <div class="meta">12K views · 6 months ago</div>
+  <div class="meta">12K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AGmO95SJ53Q" target="_blank" rel="noopener" data-pub="1757777406000" data-views="8792" data-out="0.31" data-r50="" data-analysed="0">
@@ -3388,7 +3399,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:58</span>
   </div>
   <div class="t">Spend a weekend with me in my small retired life</div>
-  <div class="meta">14K views · 1 year ago</div>
+  <div class="meta">14K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wur37bB42CU" target="_blank" rel="noopener" data-pub="1730215811000" data-views="261077" data-out="11.55" data-r50="" data-analysed="0">
@@ -3430,7 +3441,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:54</span>
   </div>
   <div class="t">Reflecting on the Year...The Small Retired Life Way</div>
-  <div class="meta">16K views · 10 months ago</div>
+  <div class="meta">16K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F3GUHrnls10" target="_blank" rel="noopener" data-pub="1766507407000" data-views="13209" data-out="0.88" data-r50="" data-analysed="0">
@@ -3440,7 +3451,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:31</span>
   </div>
   <div class="t">A Small Retired Life Christmas Vlog - Biscotti, Crafting and My Winter Sweater Collection</div>
-  <div class="meta">13K views · 10 months ago</div>
+  <div class="meta">13K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FalQh5J1QpQ" target="_blank" rel="noopener" data-pub="1765902608000" data-views="58016" data-out="3.86" data-r50="" data-analysed="0">
@@ -3450,7 +3461,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:16</span>
   </div>
   <div class="t">Navigating the Holiday Season When Single and Retired</div>
-  <div class="meta">58K views · 10 months ago</div>
+  <div class="meta">58K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5olJh34oGpA" target="_blank" rel="noopener" data-pub="1765297809000" data-views="13303" data-out="0.43" data-r50="" data-analysed="0">
@@ -3460,7 +3471,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:05</span>
   </div>
   <div class="t">The Small Retired Life Christmas Gift Guide - 2025 Edition</div>
-  <div class="meta">13K views · 10 months ago</div>
+  <div class="meta">13K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rT9OMHqDQZA" target="_blank" rel="noopener" data-pub="1764693032000" data-views="50285" data-out="2.79" data-r50="" data-analysed="0">
@@ -3480,7 +3491,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:35</span>
   </div>
   <div class="t">How I Decorate for Christmas for my Small Retired Life</div>
-  <div class="meta">24K views · 1 year ago</div>
+  <div class="meta">24K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=s8X8ZO93MX0" target="_blank" rel="noopener" data-pub="1733848209000" data-views="13873" data-out="0.52" data-r50="" data-analysed="0">
@@ -3512,7 +3523,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:56</span>
   </div>
   <div class="t">Things I Never Declutter</div>
-  <div class="meta">14K views · 3 months ago</div>
+  <div class="meta">14K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LpGY2FUhl1s" target="_blank" rel="noopener" data-pub="1751988623000" data-views="36482" data-out="2.03" data-r50="" data-analysed="0">
@@ -3572,7 +3583,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:55</span>
   </div>
   <div class="t">What Travelling With Less Taught Me - Kind Minimalism</div>
-  <div class="meta">10K views · 8 months ago</div>
+  <div class="meta">10K views · 9 months ago</div>
   
 </a></div>
 </details>
@@ -3654,7 +3665,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:43</span>
   </div>
   <div class="t">2 years on YouTube - the Great, the Good, the Bad and the Ugly…and $$$</div>
-  <div class="meta">11K views · 2 months ago</div>
+  <div class="meta">11K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=khCV673W-zk" target="_blank" rel="noopener" data-pub="1783438226000" data-views="23524" data-out="1.48" data-r50="" data-analysed="0">
@@ -3664,7 +3675,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:12</span>
   </div>
   <div class="t">The Retirement Conversation Has Changed!</div>
-  <div class="meta">24K views · 3 months ago</div>
+  <div class="meta">24K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BuppBBkl3JM" target="_blank" rel="noopener" data-pub="1782833433000" data-views="15364" data-out="0.75" data-r50="" data-analysed="0">
@@ -3684,7 +3695,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:01</span>
   </div>
   <div class="t">Happily Retired...So Why Do I Feel Like I Failed Sometimes?</div>
-  <div class="meta">15K views · 4 months ago</div>
+  <div class="meta">15K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2mp08mlfjps" target="_blank" rel="noopener" data-pub="1780414217000" data-views="36261" data-out="2.23" data-r50="" data-analysed="0">
@@ -3694,7 +3705,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:43</span>
   </div>
   <div class="t">Exit the Rat Race - Retire Early if You Can</div>
-  <div class="meta">36K views · 4 months ago</div>
+  <div class="meta">36K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=d7LriQaiNdE" target="_blank" rel="noopener" data-pub="1779831021000" data-views="9485" data-out="0.51" data-r50="" data-analysed="0">
@@ -3704,7 +3715,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:53</span>
   </div>
   <div class="t">Over 50? Don&#39;t Fall for this Scam!</div>
-  <div class="meta">9K views · 5 months ago</div>
+  <div class="meta">9K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7J3FCe77lbY" target="_blank" rel="noopener" data-pub="1779204603000" data-views="66035" data-out="3.76" data-r50="" data-analysed="0">
@@ -3714,7 +3725,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:22</span>
   </div>
   <div class="t">A Solo and Retired Gal&#39;s Costco Haul</div>
-  <div class="meta">66K views · 5 months ago</div>
+  <div class="meta">66K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QzwjZtKk3Q8" target="_blank" rel="noopener" data-pub="1777995024000" data-views="20288" data-out="1.69" data-r50="" data-analysed="0">
@@ -3724,7 +3735,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:02</span>
   </div>
   <div class="t">The Simplest Rule I Follow in Retirement</div>
-  <div class="meta">20K views · 5 months ago</div>
+  <div class="meta">20K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qbn4ujK8_1A" target="_blank" rel="noopener" data-pub="1776180616000" data-views="10389" data-out="0.75" data-r50="" data-analysed="0">
@@ -3734,7 +3745,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:04</span>
   </div>
   <div class="t">Retired...But Still Working? Let&#39;s Talk!</div>
-  <div class="meta">10K views · 6 months ago</div>
+  <div class="meta">10K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=09Ud2tiV5nM" target="_blank" rel="noopener" data-pub="1773156601000" data-views="12456" data-out="0.98" data-r50="" data-analysed="0">
@@ -3744,7 +3755,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:45</span>
   </div>
   <div class="t">You Retired...But Life Didn&#39;t!</div>
-  <div class="meta">12K views · 7 months ago</div>
+  <div class="meta">12K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jWzylQu7Beg" target="_blank" rel="noopener" data-pub="1770741018000" data-views="11022" data-out="0.85" data-r50="" data-analysed="0">
@@ -3754,7 +3765,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:29</span>
   </div>
   <div class="t">Defy Ageism and Live Longer and Better</div>
-  <div class="meta">11K views · 8 months ago</div>
+  <div class="meta">11K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=q3OilJFairQ" target="_blank" rel="noopener" data-pub="1770136223000" data-views="8848" data-out="0.66" data-r50="" data-analysed="0">
@@ -3764,7 +3775,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:00</span>
   </div>
   <div class="t">Go Beyond the Bucket List in Retirement...or Anytime!</div>
-  <div class="meta">9K views · 8 months ago</div>
+  <div class="meta">9K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eXxzKj2kzUE" target="_blank" rel="noopener" data-pub="1768926631000" data-views="50247" data-out="3.83" data-r50="" data-analysed="0">
@@ -3774,7 +3785,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:03</span>
   </div>
   <div class="t">Retired? Then Clean Like a Monk!</div>
-  <div class="meta">50K views · 9 months ago</div>
+  <div class="meta">50K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tJ3aB1JQEAs" target="_blank" rel="noopener" data-pub="1768321832000" data-views="13057" data-out="0.88" data-r50="" data-analysed="0">
@@ -3784,7 +3795,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:26</span>
   </div>
   <div class="t">2026 Retirement Trends and What They Reveal About Us</div>
-  <div class="meta">13K views · 9 months ago</div>
+  <div class="meta">13K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bHvAAPGFwkI" target="_blank" rel="noopener" data-pub="1763742625000" data-views="20115" data-out="0.41" data-r50="" data-analysed="0">
@@ -3794,7 +3805,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:35</span>
   </div>
   <div class="t">For the Lonely People – Self-care in Retirement</div>
-  <div class="meta">20K views · 11 months ago</div>
+  <div class="meta">20K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PTJzy89OGoI" target="_blank" rel="noopener" data-pub="1763483409000" data-views="52691" data-out="1.19" data-r50="" data-analysed="0">
@@ -3804,7 +3815,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:34</span>
   </div>
   <div class="t">Retirement&#39;s Best Kept Secret – Live a Boring Life!</div>
-  <div class="meta">53K views · 11 months ago</div>
+  <div class="meta">53K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tWo6nLqgX-o" target="_blank" rel="noopener" data-pub="1762239662000" data-views="47712" data-out="1.32" data-r50="" data-analysed="0">
@@ -3814,7 +3825,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:49</span>
   </div>
   <div class="t">Zero Cares Given -- Retired Life Edition</div>
-  <div class="meta">48K views · 11 months ago</div>
+  <div class="meta">48K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lZ3sYFJj1Sg" target="_blank" rel="noopener" data-pub="1761665435000" data-views="84869" data-out="2.36" data-r50="" data-analysed="0">
@@ -4014,7 +4025,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:13</span>
   </div>
   <div class="t">How this 62-year old monetized her channel in 5 weeks</div>
-  <div class="meta">76K views · 1 year ago</div>
+  <div class="meta">76K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=izzonpn5OcY" target="_blank" rel="noopener" data-pub="1724771703000" data-views="857658" data-out="19.22" data-r50="" data-analysed="0">
@@ -4049,7 +4060,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

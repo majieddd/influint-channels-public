@@ -15,31 +15,59 @@ average view duration and average percentage viewed, the position of a detected
 sponsor read or payoff, the last 8% of the curve as an outro and thumbnail pixel
 statistics: brightness, contrast, colour and edge density. Outside it: what a
 thumbnail depicts: faces, text and focal points, anything else on screen, revenue and
-a viewer's internal motive. Neither reachable nor out of reach, and published as
-exactly that — in the store, read by no probe: impressions, net subscriber change,
-engaged views and watch time. impressions: 3,702 videos across 19 channels carry a
-first-28-day impression count beside their CTR (measured 2026-09-11). Read by the
-autoresearch vocabulary, not the battery: frontier.ts registers an `impressions`
-accessor and the harness has scored with it. net subscriber change: 3,937 videos carry
-a first-28-day net subscriber change and 3,939 carry a lifetime one, across the 19
-Studio-pulled channels (measured 2026-09-11). Read by the autoresearch vocabulary, not
-the battery: frontier.ts registers `subs-per-view` over the same field, with views
-declared as its denominator so the same-series gate refuses the rate against its own
-divisor. engaged views: 3,937 videos carry a first-28-day engaged-view count beside
-their view count, on the same 19 channels (measured 2026-09-11). Read by the
-autoresearch vocabulary, not the battery: frontier.ts registers `engaged-share`, and
-it is a near-constant column — the frontier's tie-mass ceiling discards it on all but
-two channels, so the quantity is present and nearly always carries no variation to
-measure. watch time: 3,937 videos carry first-28-day watch-time hours and 3,939 carry
-the lifetime figure, on the same 19 channels (measured 2026-09-11). Read by the
-autoresearch vocabulary, not the battery: frontier.ts registers `watch-time-hours`. It
-is the one of the four closest to a duplicate of something measured — watch time is
-views times average view duration, and the battery reads AVD directly — so an accessor
-here needs a reason it is not the identity.
+a viewer's internal motive. In the store and not yet read by any probe: impressions,
+net subscriber change, engaged views and watch time.
 
 Never present a claim as established without checking its standing and its limits.
 
-## Connect over MCP (recommended)
+## Connect by address: nothing to install and no key
+
+Access is by invitation. Ask your contact at Influint to invite the Google account you
+will sign in with. The invitation names the channels you can read. There is no key and
+no file.
+
+  https://api.influint.app/mcp
+
+It is an MCP endpoint over HTTP with sign-in. An assistant that is given the address
+finds how to sign in from the address itself, and the person is asked on a page of
+ours whether to allow it. It only reads.
+
+claude.ai and the Claude desktop app:
+  1. In claude.ai, open Plugins, press Add and choose Add custom connector.
+  2. Name it Influint and paste the address: https://api.influint.app/mcp
+  3. Press Continue. It finds the sign-in by itself: leave what it marks as
+     detected, and press Add.
+  4. Sign in with the Google account your invitation was sent to.
+  5. Check that the page names that account and your channels, then press Allow.
+  Run on 27 November 2026: it connected, listed exactly the channel on the
+  invitation, and the connector was there in the desktop app too.
+
+ChatGPT:
+  1. Open Plugins, press the plus button and choose Add custom MCP server.
+  2. Name it Influint and paste the address as the server URL:
+     https://api.influint.app/mcp
+  3. Leave authentication on OAuth. Read ChatGPT's warning about custom servers,
+     tick the box under it and press Create as a plugin.
+  4. Press Continue to Influint. Sign in with the Google account your invitation
+     was sent to.
+  5. Check that the page names that account and your channels, then press Allow.
+  6. In a chat, type @Influint to pick it.
+  Run on 27 November 2026: it connected on a workspace account and listed exactly
+  the channel on the invitation. Whether your plan offers Add custom MCP server is
+  ChatGPT's to say.
+
+Claude Code:
+  claude mcp add --transport http influint https://api.influint.app/mcp
+  claude mcp login influint
+  1. Run the two commands. The second opens your browser.
+  2. Sign in with the Google account your invitation was sent to.
+  3. Check that the page names that account and your channels, then press Allow.
+  These two commands were run against this service on 26 November 2026 with a
+  stand-in for Google. They have not been run at the live address yet.
+
+Codex has not been tried at this address. Use its key steps.
+
+## Connect over MCP with a file and a key
 
 One file, no dependencies, Node 18 or newer.
 
@@ -55,23 +83,20 @@ One file, no dependencies, Node 18 or newer.
       "command": "node",
       "args": ["/absolute/path/to/yt-intelligence-mcp.mjs"],
       "env": {
-        "YT_INTELLIGENCE_URL": "<ask Influint for the API host>",
+        "YT_INTELLIGENCE_URL": "https://api.influint.app/api/intelligence",
         "YT_INTELLIGENCE_KEY": "<your key>"
       }
     }
   }
 }
 
-For Claude Code: claude mcp add yt-intelligence --env YT_INTELLIGENCE_URL=<ask Influint for the API host> --env YT_INTELLIGENCE_KEY=<your key> -- node /absolute/path/to/yt-intelligence-mcp.mjs
+For Claude Code: claude mcp add yt-intelligence --env YT_INTELLIGENCE_URL=https://api.influint.app/api/intelligence --env YT_INTELLIGENCE_KEY=<your key> -- node /absolute/path/to/yt-intelligence-mcp.mjs
 
 ## Connect over HTTP
 
-NOTE: this build has no API host configured, so the address below is a
-placeholder. Ask your contact at Influint for the host as well as the key.
-
 Every endpoint is GET, returns JSON, and needs a bearer token:
 
-  curl -H "Authorization: Bearer <your key>" "<ask Influint for the API host>/state"
+  curl -H "Authorization: Bearer <your key>" "https://api.influint.app/api/intelligence/state"
 
 - GET /api/intelligence/state
   tool name: intelligence_state (over HTTP the path segment is `state`; both spellings resolve)
@@ -85,8 +110,8 @@ Every endpoint is GET, returns JSON, and needs a bearer token:
   tool name: intelligence_catalogue (over HTTP the path segment is `catalogue`; both spellings resolve)
   category: channels
   params: none
-  What is here, how good it is, and how it may be used: state, every channel and the
-  workflow register, in one call.
+  What is here, how good it is, and how it may be used: state, the channels you can
+  read and the workflow register, in one call.
   returns: The state answer, the channel list and the workflow register, verbatim.
 
 - GET /api/intelligence/vocabulary
@@ -101,7 +126,7 @@ Every endpoint is GET, returns JSON, and needs a bearer token:
 - GET /api/intelligence/claims
   tool name: intelligence_claims (over HTTP the path segment is `claims`; both spellings resolve)
   category: claims
-  params: niche, category, standing, measuredOnly, limit, prohibitionLimit
+  params: niche, category, standing, measuredOnly, include, limit, prohibitionLimit
     niche (string) — The channel's marketplace, e.g. maker-build, vlog-lifestyle,
       true-crime. Dialects are canonicalised (woodworking becomes maker-build).
       Open: the legal set is the niches the store actually carries, which this table
@@ -118,10 +143,15 @@ Every endpoint is GET, returns JSON, and needs a bearer token:
       of: law, candidate-law, warning, theory.
     measuredOnly (boolean) — Only claims with a reading behind them. Accepts
       true/1/yes or false/0/no; anything else is refused. Default false.
+    include (string) — `evidenced`: claims with a counted measurement, laws a
+      person signed, and split beliefs with a measured part. `all`: every claim. A
+      creator's key defaults to `evidenced` and the operator's to `all`; naming a
+      `standing` returns it whole. `omitted` counts what was left out. One of:
+      evidenced, all.
     limit (number) — How many claims come back. Default 60.
     prohibitionLimit (number) — How many refuted claims come back. Separate from
-      `limit`, which never reached them: on the live store 12 of 37 were unreachable
-      at any `limit` until this parameter existed. Default 25.
+      `limit`, which never reaches them. When this cap drops any, `omitted` on the
+      answer says how many of how many. Default 25.
   The claims that apply to a channel, routed by niche, WITH the prohibitions: things
   our own data refuted. Says what it omitted.
   returns: The matching claims, the prohibitions that travel with every answer, and
@@ -141,7 +171,7 @@ Every endpoint is GET, returns JSON, and needs a bearer token:
   tool name: list_channels (over HTTP the path segment is `channels`; both spellings resolve)
   category: channels
   params: none
-  Every channel in the knowledge base, with niche, scale band and analysis depth.
+  The channels you can read, with niche, scale band and analysis depth.
   returns: One row per channel, largest catalogue first.
 
 - GET /api/intelligence/actions?channelId=<UC...>
@@ -213,6 +243,17 @@ Every endpoint is GET, returns JSON, and needs a bearer token:
   returns: The channel row, how it was routed, the registry entry, the bucketed
   claims, and the mode contract.
 
+- GET /api/intelligence/stageGuide
+  tool name: stage_guide (over HTTP the path segment is `stageGuide`; both spellings resolve)
+  category: workflows
+  params: stage
+    stage (string) — The stage to return the method for. Omit it for the list of
+      stages. One of: channel-audit, ideation, packaging, creative, production,
+      post-production, evidence.
+  The method for one stage of a creator's work: which tool comes first, how a claim
+  may be applied there, what never to say. With no stage, the list of stages.
+  returns: The stages and when each applies; for a named stage, its method as text.
+
 - GET /api/intelligence/deliverable?channelId=<UC...>&kind=<kind>
   tool name: channel_deliverable (over HTTP the path segment is `deliverable`; both spellings resolve)
   category: channels
@@ -225,6 +266,55 @@ Every endpoint is GET, returns JSON, and needs a bearer token:
   A finished document for one channel — action plan, production plan, packaging
   brief, standing report or workflow brief — as Markdown, with its structure.
   returns: The document as Markdown, and the structure it was rendered from.
+
+- GET /api/intelligence/ideaCheck?channelId=<UC...>&idea=<idea>
+  tool name: idea_check (over HTTP the path segment is `ideaCheck`; both spellings resolve)
+  category: channels
+  params: channelId (required), idea (required)
+    channelId (string) — A YouTube channel id. Required.
+    idea (string) — The idea as a working title or one line. Required.
+  Which of one channel's own videos an idea resembles, how those did against the
+  channel's norm, and what that projects.
+  returns: The comparables with their scores, a summary, a projection or the reason
+  there is none, and what the arithmetic cannot see.
+
+- GET /api/intelligence/titleCheck?channelId=<UC...>&title=<title>
+  tool name: title_check (over HTTP the path segment is `titleCheck`; both spellings resolve)
+  category: channels
+  params: channelId (required), title (required)
+    channelId (string) — A YouTube channel id. Required.
+    title (string) — The draft title, as it would be published. Required.
+  The shapes a draft title fits, and how one channel's own titles in each shape
+  scored against its norm.
+  returns: The shapes the title fits with this channel's own figure for each, its
+  length beside the channel's, and what a shape cannot tell you.
+
+- GET /api/intelligence/outlineCheck?outline=<json>
+  tool name: outline_check (over HTTP the path segment is `outlineCheck`; both spellings resolve)
+  category: workflows
+  params: outline (required)
+    outline (string) — JSON: {"level": 1|2|3, "audience": {"segment", "emotion",
+      "whyInterested"}, "hook": {"kind": "education", "target", "transformation",
+      "stakes"} or {"kind": "entertainment", "character", "concept", "stakes"},
+      "segments": [{"title", "setup", "tension", "payoff", "transition"}]}.
+      Required.
+  Whether an outline has the parts the scriptwriting method asks for, and which
+  drafting mistakes it may be making.
+  returns: Whether it holds, what is missing, the drafting suspicions, and what a
+  structure check cannot see.
+
+- GET /api/intelligence/videoRetention?channelId=<UC...>
+  tool name: video_retention (over HTTP the path segment is `videoRetention`; both spellings resolve)
+  category: channels
+  params: channelId (required), videoId
+    channelId (string) — A YouTube channel id. Required.
+    videoId (string) — One of that channel's video ids. Omit it for the most
+      recent upload that carries a curve; the answer lists the recent uploads to
+      pick from.
+  One video's retention at fixed marks beside the channel's own recent uploads, with
+  the written notes on its flagged moments.
+  returns: The marks with the channel's median and the video's rank at each, the
+  flagged moments with their notes, and what a curve cannot say.
 
 A 503 means the API is switched off on that deployment, not that your key is wrong.
 A 401 means the key is missing, wrong or revoked. Both responses say which.
@@ -246,6 +336,102 @@ mounted over HTTP at all, whichever file a tool in them is added to:
     reversible) beside the evidence rather than into it.
   remeasure — Re-derives standings from stored curves. Pure arithmetic, no API and
     no model calls — and it MOVES standings.
+
+## The method for each stage of a creator's work
+
+The tools answer questions. A method says which to ask first at a stage, how a claim's
+standing lets you use it there, what every answer must carry and what never to state.
+There are 7, one for each stage. Read a stage's method before you work that stage.
+
+- channel-audit: Channel audit: where the channel stands and what to do next
+  Use it when a creator asks how their channel is doing, which of clickability,
+  watchability and replayability to work on first, or what to do next.
+  skill file: https://majieddd.github.io/influint-channels-public/skills/influint-channel-audit/SKILL.md
+- ideation: Ideation: what to make next
+  Use it when a creator asks what to make next, brings an idea to be checked, or
+  asks what an idea might get.
+  skill file: https://majieddd.github.io/influint-channels-public/skills/influint-ideation/SKILL.md
+- packaging: Packaging: titles and thumbnails
+  Use it when a creator is drafting or choosing a title or a thumbnail, or asks
+  which packaging works on their channel.
+  skill file: https://majieddd.github.io/influint-channels-public/skills/influint-packaging/SKILL.md
+- creative: Creative: the hook, the segments and the outline
+  Use it when a creator is outlining or scripting a video, or asks for a hook or a
+  structure.
+  skill file: https://majieddd.github.io/influint-channels-public/skills/influint-creative/SKILL.md
+- production: Production: length, cadence, cost and the sponsor read
+  Use it when a creator is planning a shoot: how long a video should run, how often
+  to publish, what it will cost, or where a sponsor read sits.
+  skill file: https://majieddd.github.io/influint-channels-public/skills/influint-production/SKILL.md
+- post-production: Post-production: where a video held its audience, and the edit
+  Use it when a creator is editing a video, or asks where a published one lost or
+  kept its audience and what to change in the cut.
+  skill file: https://majieddd.github.io/influint-channels-public/skills/influint-post-production/SKILL.md
+- evidence: Reading the evidence: what is known, and what it rests on
+  Use it when a creator asks what is known about YouTube, whether a piece of advice
+  holds, or what a claim rests on.
+  skill file: https://majieddd.github.io/influint-channels-public/skills/influint-evidence/SKILL.md
+
+Three ways to get one, and all three are the same text:
+
+- Install the skill file, if your assistant has skills. Each is one Markdown file.
+- Call the `stage_guide` tool with the stage's id. With no stage it lists them.
+- Pick the prompt of the skill's name from your client's prompt list. The connector
+  offers all 7, and a picked prompt is put into the conversation as your message.
+
+## Settings you can change
+
+Each goes in the `env` block of the connector's entry in your client's config, beside
+the URL and the key. Leave one out and what is written after "Unset" applies. A value
+that cannot be used is refused on every call, by name, and never replaced by a default.
+
+- YT_INTELLIGENCE_CLAIM_LIMIT: Claims returned. Enforced by code.
+  How many claims the claims tool returns when a call does not say. A call that
+  names its own number gets that number. Takes a whole number from 1 to 200. Unset:
+  the tool's own default, 60.
+  Cost: Lower is a lighter answer with more left out, and the answer says how many
+  of how many. Higher is more to read on every call.
+- YT_INTELLIGENCE_PROHIBITION_LIMIT: Moves not to make returned. Enforced by code.
+  How many refuted claims travel with a claims answer when a call does not say.
+  Takes a whole number from 1 to 100. Unset: the tool's own default, 25.
+  Cost: These are the moves the data argues against. Fewer is a lighter answer and
+  less protection against advice that already failed.
+- YT_INTELLIGENCE_WORKFLOW_LIMIT: A workflow's claims returned. Enforced by code.
+  How many claims come back in each bucket when a workflow's claims are read and a
+  call does not say. Takes a whole number from 1 to 100. Unset: the tool's own
+  default, 40.
+  Cost: Lower is a lighter answer; a stage worked from fewer claims has fewer rules,
+  priors and moves not to make in front of it.
+- YT_INTELLIGENCE_MAX_RESULT_TOKENS: Ceiling on one answer. Enforced by code.
+  The most one tool answer may weigh, in tokens counted as characters over four. An
+  answer over it is built again with its caps lowered until it fits, and says what
+  was lowered. An answer with no cap to lower is withheld, with its size. Takes a
+  whole number from 2,000 to 200,000. Unset: 20,000.
+  Cost: Lower keeps more of the conversation's room and cuts more. Without a ceiling
+  one call can return every claim in the store.
+- YT_INTELLIGENCE_ANSWER_WORDS: Answer length. Asked of the assistant, not enforced.
+  Asks the assistant, in the server's first words, to keep an answer to this many
+  words, and never to leave out a limit or a caveat a tool returned to fit. Unset,
+  nothing about length is said. Takes a whole number from 50 to 2,000. Unset:
+  nothing is asked.
+  Cost: A request and not a cut: a model may run past it. Measured on 2026-11-23,
+  asked for 180 words this way: the middle answer came to 178 words, and 11 of 28
+  answers ran past 180. The half of the request about limits is not shown to keep
+  them: an answer carried a limit it was handed in 20 of 26 cases with it and in 18
+  of 24 with the length alone. What moved them was room: asked for in the answer's
+  own form, 17 of 53 answers told 180 words carried none of their limits, and 3 of
+  50 told 400. So under 400 words expect caveats to go first.
+- YT_INTELLIGENCE_OUTPUT_SCHEMAS: Tool list detail. Enforced by code.
+  Publishes each tool's full output schema with the tool list, and structured
+  content with each answer, for a client that validates it. Takes 1 or 0. Unset:
+  off.
+  Cost: Several times the tool list an assistant reads on connecting. Off, the list
+  says what each tool returns in one line.
+
+3 of these fill a cap when a call does not name one. A call that names its own
+number always gets that number. Over plain HTTP the same settings go in the
+`x-influint-settings` header, as `claimLimit=<number>;prohibitionLimit=<number>;workflowClaimLimit=<number>;maxResultTokens=<number>`. A caller that sends none is
+answered at the tools' own defaults, with no ceiling on an answer.
 
 ## How to read an answer
 

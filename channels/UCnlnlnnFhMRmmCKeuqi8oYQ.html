@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1471,7 +1482,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:30</span>
   </div>
   <div class="t">I Finally Set Up my Flattening Jig</div>
-  <div class="meta">19K views (28d) · 29 days ago</div>
+  <div class="meta">19K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7mgkVIN77sc" target="_blank" rel="noopener" data-pub="1788093930000" data-views="32242" data-out="2.47" data-r50="" data-analysed="0">
@@ -1491,7 +1502,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:15</span>
   </div>
   <div class="t">We have a problem...</div>
-  <div class="meta">32K views · 3 months ago</div>
+  <div class="meta">32K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ojsv61GZl2g" target="_blank" rel="noopener" data-pub="1783965573000" data-views="8036" data-out="0.5" data-r50="" data-analysed="0">
@@ -1501,7 +1512,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">41:46</span>
   </div>
   <div class="t">I Made a Picnic Basket….Go-Kart</div>
-  <div class="meta">8K views · 3 months ago</div>
+  <div class="meta">8K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kEpiXcso5So" target="_blank" rel="noopener" data-pub="1781256612000" data-views="10929" data-out="0.68" data-r50="" data-analysed="0">
@@ -1511,7 +1522,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:46</span>
   </div>
   <div class="t">It&#39;s Not a Speaker.</div>
-  <div class="meta">11K views · 4 months ago</div>
+  <div class="meta">11K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EB0mj8ZENLo" target="_blank" rel="noopener" data-pub="1778527156000" data-views="11663" data-out="0.89" data-r50="" data-analysed="0">
@@ -1521,7 +1532,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:36</span>
   </div>
   <div class="t">I&#39;d Never Heard of this tool..</div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mT3Xc6Ra3J8" target="_blank" rel="noopener" data-pub="1777760369000" data-views="6995" data-out="0.53" data-r50="" data-analysed="0">
@@ -1531,7 +1542,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:44</span>
   </div>
   <div class="t">Building a Lumber Yard… But Also a Go-Kart</div>
-  <div class="meta">7K views · 5 months ago</div>
+  <div class="meta">7K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1TahaiM2XRM" target="_blank" rel="noopener" data-pub="1776106800000" data-views="14770" data-out="1.28" data-r50="" data-analysed="0">
@@ -1541,7 +1552,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:27</span>
   </div>
   <div class="t">They Called Me Back....</div>
-  <div class="meta">15K views · 6 months ago</div>
+  <div class="meta">15K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0PfgGpDmf4w" target="_blank" rel="noopener" data-pub="1771968914000" data-views="17326" data-out="1.32" data-r50="" data-analysed="0">
@@ -1551,7 +1562,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:26</span>
   </div>
   <div class="t">I Started a Lumber Yard!</div>
-  <div class="meta">17K views · 8 months ago</div>
+  <div class="meta">17K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2Mmfq0EB_vA" target="_blank" rel="noopener" data-pub="1770410700000" data-views="18457" data-out="1.25" data-r50="" data-analysed="0">
@@ -1561,7 +1572,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:47</span>
   </div>
   <div class="t">THIS Will Grow My Business</div>
-  <div class="meta">18K views · 8 months ago</div>
+  <div class="meta">18K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pCLe082I3hg" target="_blank" rel="noopener" data-pub="1769360999000" data-views="11479" data-out="0.72" data-r50="" data-analysed="0">
@@ -1571,7 +1582,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:18</span>
   </div>
   <div class="t">Time To Get Organized</div>
-  <div class="meta">11K views · 9 months ago</div>
+  <div class="meta">11K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zi9qxuE208s" target="_blank" rel="noopener" data-pub="1765710000000" data-views="14650" data-out="0.82" data-r50="" data-analysed="0">
@@ -1581,7 +1592,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:11</span>
   </div>
   <div class="t">The Impossible Cube-in-a-Cube… But GIANT</div>
-  <div class="meta">15K views · 10 months ago</div>
+  <div class="meta">15K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=miZhMKnm_xA" target="_blank" rel="noopener" data-pub="1764241295000" data-views="23629" data-out="1.68" data-r50="" data-analysed="0">
@@ -1591,7 +1602,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">50:56</span>
   </div>
   <div class="t">I sold My First Table</div>
-  <div class="meta">24K views · 11 months ago</div>
+  <div class="meta">24K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oKuRmXuIYC0" target="_blank" rel="noopener" data-pub="1762555009000" data-views="41714" data-out="2.97" data-r50="" data-analysed="0">
@@ -1601,7 +1612,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:35</span>
   </div>
   <div class="t">I May Be In Over My Head...</div>
-  <div class="meta">42K views · 11 months ago</div>
+  <div class="meta">42K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=E2EvX4FYV7M" target="_blank" rel="noopener" data-pub="1761162694000" data-views="13104" data-out="0.57" data-r50="" data-analysed="0">
@@ -1741,7 +1752,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:25</span>
   </div>
   <div class="t">First Time Doing THIS By Myself.</div>
-  <div class="meta">32K views · 1 year ago</div>
+  <div class="meta">32K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lJ2xUjsmTe4" target="_blank" rel="noopener" data-pub="1729943048000" data-views="117932" data-out="5.54" data-r50="" data-analysed="0">
@@ -1971,7 +1982,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:15</span>
   </div>
   <div class="t">We have a problem...</div>
-  <div class="meta">32K views · 3 months ago</div>
+  <div class="meta">32K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1TahaiM2XRM" target="_blank" rel="noopener" data-pub="1776106800000" data-views="14770" data-out="1.28" data-r50="" data-analysed="0">
@@ -1981,7 +1992,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:27</span>
   </div>
   <div class="t">They Called Me Back....</div>
-  <div class="meta">15K views · 6 months ago</div>
+  <div class="meta">15K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oKuRmXuIYC0" target="_blank" rel="noopener" data-pub="1762555009000" data-views="41714" data-out="2.97" data-r50="" data-analysed="0">
@@ -1991,7 +2002,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:35</span>
   </div>
   <div class="t">I May Be In Over My Head...</div>
-  <div class="meta">42K views · 11 months ago</div>
+  <div class="meta">42K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wl0V8TwcpU0" target="_blank" rel="noopener" data-pub="1731980909000" data-views="32189" data-out="1.51" data-r50="" data-analysed="0">
@@ -2001,7 +2012,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:25</span>
   </div>
   <div class="t">First Time Doing THIS By Myself.</div>
-  <div class="meta">32K views · 1 year ago</div>
+  <div class="meta">32K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lJ2xUjsmTe4" target="_blank" rel="noopener" data-pub="1729943048000" data-views="117932" data-out="5.54" data-r50="" data-analysed="0">
@@ -2063,7 +2074,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:36</span>
   </div>
   <div class="t">I&#39;d Never Heard of this tool..</div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mJb9PgsKtlo" target="_blank" rel="noopener" data-pub="1750788046000" data-views="33396" data-out="1.43" data-r50="" data-analysed="0">
@@ -2235,7 +2246,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:18</span>
   </div>
   <div class="t">Time To Get Organized</div>
-  <div class="meta">11K views · 9 months ago</div>
+  <div class="meta">11K views · 10 months ago</div>
   
 </a></div>
 </details>
@@ -2257,7 +2268,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">41:46</span>
   </div>
   <div class="t">I Made a Picnic Basket….Go-Kart</div>
-  <div class="meta">8K views · 3 months ago</div>
+  <div class="meta">8K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nC3H1gDc1y4" target="_blank" rel="noopener" data-pub="1740828307000" data-views="16277" data-out="0.5" data-r50="" data-analysed="0">
@@ -2359,7 +2370,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">50:56</span>
   </div>
   <div class="t">I sold My First Table</div>
-  <div class="meta">24K views · 11 months ago</div>
+  <div class="meta">24K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2Mmfq0EB_vA" target="_blank" rel="noopener" data-pub="1770410700000" data-views="18457" data-out="1.25" data-r50="" data-analysed="0">
@@ -2369,7 +2380,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:47</span>
   </div>
   <div class="t">THIS Will Grow My Business</div>
-  <div class="meta">18K views · 8 months ago</div>
+  <div class="meta">18K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FNvTh4AkZ1Y" target="_blank" rel="noopener" data-pub="1736074819000" data-views="21412" data-out="0.8" data-r50="" data-analysed="0">
@@ -2399,7 +2410,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:46</span>
   </div>
   <div class="t">It&#39;s Not a Speaker.</div>
-  <div class="meta">11K views · 4 months ago</div>
+  <div class="meta">11K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zi9qxuE208s" target="_blank" rel="noopener" data-pub="1765710000000" data-views="14650" data-out="0.82" data-r50="" data-analysed="0">
@@ -2409,7 +2420,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:11</span>
   </div>
   <div class="t">The Impossible Cube-in-a-Cube… But GIANT</div>
-  <div class="meta">15K views · 10 months ago</div>
+  <div class="meta">15K views · 11 months ago</div>
   
 </a></div>
 </details>
@@ -2431,7 +2442,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:26</span>
   </div>
   <div class="t">I Started a Lumber Yard!</div>
-  <div class="meta">17K views · 8 months ago</div>
+  <div class="meta">17K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mT3Xc6Ra3J8" target="_blank" rel="noopener" data-pub="1777760369000" data-views="6995" data-out="0.53" data-r50="" data-analysed="0">
@@ -2441,7 +2452,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:44</span>
   </div>
   <div class="t">Building a Lumber Yard… But Also a Go-Kart</div>
-  <div class="meta">7K views · 5 months ago</div>
+  <div class="meta">7K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=87Qz5LisP_8" target="_blank" rel="noopener" data-pub="1757450561000" data-views="7467" data-out="0.32" data-r50="" data-analysed="0">
@@ -2477,7 +2488,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1498,7 +1509,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:51</span>
   </div>
   <div class="t">My Sharona (The Knack) - Live in Québec - Luca Stricagnoli</div>
-  <div class="meta">48K views · 19 days ago</div>
+  <div class="meta">48K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rtQ-P_o65OE" target="_blank" rel="noopener" data-pub="1788617590000" data-views="33053" data-out="0.23" data-r50="" data-analysed="0">
@@ -1508,7 +1519,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:48</span>
   </div>
   <div class="t">Shape Of My Heart (Sting) - Live in Colorado - Luca Stricagnoli</div>
-  <div class="meta">33K views (28d) · 1 month ago</div>
+  <div class="meta">33K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w27J5W3STN8" target="_blank" rel="noopener" data-pub="1786203565000" data-views="90938" data-out="0.58" data-r50="" data-analysed="0">
@@ -1518,7 +1529,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:43</span>
   </div>
   <div class="t">The Sound of Silence (Simon &amp; Garfunkel) - Live in Gatineau - Luca Stricagnoli</div>
-  <div class="meta">91K views · 2 months ago</div>
+  <div class="meta">91K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ue7QbzjZM8A" target="_blank" rel="noopener" data-pub="1783785735000" data-views="487776" data-out="4.88" data-r50="" data-analysed="0">
@@ -1528,7 +1539,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:34</span>
   </div>
   <div class="t">Feel Good Inc (GORILLAZ) - Live in Québec - Luca Stricagnoli</div>
-  <div class="meta">488K views · 3 months ago</div>
+  <div class="meta">488K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rtbjZTAzZhc" target="_blank" rel="noopener" data-pub="1781360864000" data-views="108922" data-out="0.74" data-r50="" data-analysed="0">
@@ -1538,7 +1549,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:06</span>
   </div>
   <div class="t">The Prodigy - Live in Berlin - Luca Stricagnoli</div>
-  <div class="meta">109K views · 4 months ago</div>
+  <div class="meta">109K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OUyWTyt_wGc" target="_blank" rel="noopener" data-pub="1774019407000" data-views="86889" data-out="0.56" data-r50="" data-analysed="0">
@@ -1548,7 +1559,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:14</span>
   </div>
   <div class="t">Behind Blue Eyes (THE WHO / LIMP BIZKIT version ) - Luca Stricagnoli</div>
-  <div class="meta">87K views · 7 months ago</div>
+  <div class="meta">87K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PLic9vFNWPE" target="_blank" rel="noopener" data-pub="1726243202000" data-views="203443" data-out="1.78" data-r50="" data-analysed="0">
@@ -1698,7 +1709,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:58</span>
   </div>
   <div class="t">SWEET HOME ALABAMA (Lynyrd Skynyrd) - Luca Stricagnoli | Fingerstyle Guitar Cover</div>
-  <div class="meta">2.4M views · 5 years ago</div>
+  <div class="meta">2.4M views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rXq1rvuN_lI" target="_blank" rel="noopener" data-pub="1600437603000" data-views="1403968" data-out="0.78" data-r50="" data-analysed="0">
@@ -1808,7 +1819,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:20</span>
   </div>
   <div class="t">GANGSTA´S PARADISE (Coolio/Stevie Wonder) - Luca Stricagnoli - Fingerstyle Guitar Cover Arrangement</div>
-  <div class="meta">7.9M views · 6 years ago</div>
+  <div class="meta">7.9M views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9h5nEQpErJg" target="_blank" rel="noopener" data-pub="1567181011000" data-views="13473699" data-out="7.34" data-r50="" data-analysed="0">
@@ -2206,7 +2217,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:58</span>
   </div>
   <div class="t">SWEET HOME ALABAMA (Lynyrd Skynyrd) - Luca Stricagnoli | Fingerstyle Guitar Cover</div>
-  <div class="meta">2.4M views · 5 years ago</div>
+  <div class="meta">2.4M views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w4RvYhhYATM" target="_blank" rel="noopener" data-pub="1598623817000" data-views="509807" data-out="0.28" data-r50="" data-analysed="0">
@@ -2256,7 +2267,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:20</span>
   </div>
   <div class="t">GANGSTA´S PARADISE (Coolio/Stevie Wonder) - Luca Stricagnoli - Fingerstyle Guitar Cover Arrangement</div>
-  <div class="meta">7.9M views · 6 years ago</div>
+  <div class="meta">7.9M views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HU2DghZESxE" target="_blank" rel="noopener" data-pub="1555082032000" data-views="1734563" data-out="0.54" data-r50="" data-analysed="0">
@@ -2276,7 +2287,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:14</span>
   </div>
   <div class="t">Behind Blue Eyes (THE WHO / LIMP BIZKIT version ) - Luca Stricagnoli</div>
-  <div class="meta">87K views · 7 months ago</div>
+  <div class="meta">87K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2aQeOCPpL0Y" target="_blank" rel="noopener" data-pub="1622210853000" data-views="496897" data-out="0.37" data-r50="" data-analysed="0">
@@ -2368,7 +2379,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:43</span>
   </div>
   <div class="t">The Sound of Silence (Simon &amp; Garfunkel) - Live in Gatineau - Luca Stricagnoli</div>
-  <div class="meta">91K views · 2 months ago</div>
+  <div class="meta">91K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ue7QbzjZM8A" target="_blank" rel="noopener" data-pub="1783785735000" data-views="487776" data-out="4.88" data-r50="" data-analysed="0">
@@ -2378,7 +2389,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:34</span>
   </div>
   <div class="t">Feel Good Inc (GORILLAZ) - Live in Québec - Luca Stricagnoli</div>
-  <div class="meta">488K views · 3 months ago</div>
+  <div class="meta">488K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rtbjZTAzZhc" target="_blank" rel="noopener" data-pub="1781360864000" data-views="108922" data-out="0.74" data-r50="" data-analysed="0">
@@ -2388,7 +2399,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:06</span>
   </div>
   <div class="t">The Prodigy - Live in Berlin - Luca Stricagnoli</div>
-  <div class="meta">109K views · 4 months ago</div>
+  <div class="meta">109K views · 5 months ago</div>
   
 </a></div>
 </details>
@@ -2463,7 +2474,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

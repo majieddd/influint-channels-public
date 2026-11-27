@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1419,7 +1430,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:17</span>
   </div>
   <div class="t">starting the LAUNDRY ROOM MAKEOVER 🧺 thrifting decor, adding beadboard + choosing wallpaper!</div>
-  <div class="meta">122K views · 6 days ago</div>
+  <div class="meta">122K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ITGVhcO4vP8" target="_blank" rel="noopener" data-pub="1792102752000" data-views="215669" data-out="1.35" data-r50="" data-analysed="0">
@@ -1429,7 +1440,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:25</span>
   </div>
   <div class="t">THRIFT WITH ME FOR FALL in CANADA 🇨🇦 back at the store where it ALL BEGAN!</div>
-  <div class="meta">216K views · 13 days ago</div>
+  <div class="meta">216K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=dJoFU_wcQQE" target="_blank" rel="noopener" data-pub="1791497652000" data-views="217714" data-out="1.37" data-r50="" data-analysed="0">
@@ -1439,7 +1450,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:15</span>
   </div>
   <div class="t">THRIFTING CUTE HOME ORGANIZATION finds 🧺 shelves, racks, baskets, decor + more!</div>
-  <div class="meta">218K views · 20 days ago</div>
+  <div class="meta">218K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Dh5vvhoaXYM" target="_blank" rel="noopener" data-pub="1790805606000" data-views="142032" data-out="0.79" data-r50="" data-analysed="0">
@@ -1449,7 +1460,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:49</span>
   </div>
   <div class="t">turning my home into a COZY COTTAGE! furniture flip, DIY window grids + curtains</div>
-  <div class="meta">142K views (28d) · 28 days ago</div>
+  <div class="meta">142K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1Wc0twPAmYY" target="_blank" rel="noopener" data-pub="1790353243000" data-views="157412" data-out="0.87" data-r50="" data-analysed="0">
@@ -1459,7 +1470,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:02</span>
   </div>
   <div class="t">THRIFT WITH ME for a REAL FALL! 🍂 *because 85° isn’t sweater weather...*</div>
-  <div class="meta">157K views (28d) · 1 month ago</div>
+  <div class="meta">157K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=__g7KCWx-O4" target="_blank" rel="noopener" data-pub="1789684451000" data-views="152696" data-out="0.8" data-r50="" data-analysed="0">
@@ -1469,7 +1480,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:29</span>
   </div>
   <div class="t">FALL HOME DECORATE WITH ME! styling thrift finds, fall florals + cozy decor! 🍁</div>
-  <div class="meta">153K views (28d) · 1 month ago</div>
+  <div class="meta">153K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TMuOAPpwIPE" target="_blank" rel="noopener" data-pub="1789081697000" data-views="191242" data-out="1.25" data-r50="" data-analysed="0">
@@ -1479,7 +1490,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:51</span>
   </div>
   <div class="t">THRIFT WITH ME for a COZY FALL HOME 🍂 fall florals, autumn decor + thrift flips! </div>
-  <div class="meta">191K views (28d) · 1 month ago</div>
+  <div class="meta">191K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R64SHdDjDtM" target="_blank" rel="noopener" data-pub="1788472921000" data-views="249722" data-out="1.81" data-r50="" data-analysed="0">
@@ -1489,7 +1500,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:57</span>
   </div>
   <div class="t">THRIFT WITH ME for your perfect FALL WISHLIST *cozy finds for cozy season* 🍂</div>
-  <div class="meta">250K views (28d) · 1 month ago</div>
+  <div class="meta">250K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Dp6_NCYvFTc" target="_blank" rel="noopener" data-pub="1787872583000" data-views="124102" data-out="0.82" data-r50="" data-analysed="0">
@@ -1499,7 +1510,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:27</span>
   </div>
   <div class="t">HOME DECOR THRIFT FLIPS! *cute makeovers for us girlies who can&#39;t sew*</div>
-  <div class="meta">124K views (28d) · 2 months ago</div>
+  <div class="meta">124K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X8O49qXLvzI" target="_blank" rel="noopener" data-pub="1787258642000" data-views="205164" data-out="1.44" data-r50="" data-analysed="0">
@@ -1509,7 +1520,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:00</span>
   </div>
   <div class="t">THRIFTING FALL HOME DECOR 🍂 cozy home finds for those cozy fall vibes!</div>
-  <div class="meta">205K views · 2 months ago</div>
+  <div class="meta">205K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZFSaSwUTNlI" target="_blank" rel="noopener" data-pub="1786664752000" data-views="112194" data-out="0.65" data-r50="" data-analysed="0">
@@ -1519,7 +1530,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:14</span>
   </div>
   <div class="t">EARLY FALL KITCHEN RESET! shop with me, pantry organization + FULL meal prep</div>
-  <div class="meta">112K views · 2 months ago</div>
+  <div class="meta">112K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=63XqP1lc2W4" target="_blank" rel="noopener" data-pub="1786054306000" data-views="143088" data-out="1.05" data-r50="" data-analysed="0">
@@ -1529,7 +1540,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:49</span>
   </div>
   <div class="t">a SUMMER TO FALL THRIFT WITH ME! 🍂 earthy tones, cabincore + woodsy vibes!</div>
-  <div class="meta">143K views · 2 months ago</div>
+  <div class="meta">143K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LGEE-3MKsg4" target="_blank" rel="noopener" data-pub="1785515409000" data-views="141694" data-out="1.17" data-r50="" data-analysed="0">
@@ -1549,7 +1560,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:12</span>
   </div>
   <div class="t">THRIFTING BUTTER MOM OUTFITS 🧈🧺 you don’t have to be a mom to LOVE THIS</div>
-  <div class="meta">98K views · 3 months ago</div>
+  <div class="meta">98K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jIE8fg1_r1k" target="_blank" rel="noopener" data-pub="1784244516000" data-views="653053" data-out="6.13" data-r50="" data-analysed="0">
@@ -1559,7 +1570,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:43</span>
   </div>
   <div class="t">ORGANIZE WITH ME! *cleaning out every closet bc I can’t live like this anymore…*</div>
-  <div class="meta">653K views · 3 months ago</div>
+  <div class="meta">653K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JKzgSltap1g" target="_blank" rel="noopener" data-pub="1783631565000" data-views="100836" data-out="0.93" data-r50="" data-analysed="0">
@@ -1569,7 +1580,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:52</span>
   </div>
   <div class="t">styling the COASTAL COTTAGE bedroom! DIY headboard + adding thrifted decor 🧺 </div>
-  <div class="meta">101K views · 3 months ago</div>
+  <div class="meta">101K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xt0QRI-MXI4" target="_blank" rel="noopener" data-pub="1783032374000" data-views="84941" data-out="0.86" data-r50="" data-analysed="0">
@@ -1579,7 +1590,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:32</span>
   </div>
   <div class="t">THRIFTING SUMMER HOME DECOR! 🌻 art, mirrors, lamps, pillows + cute decor!</div>
-  <div class="meta">85K views · 3 months ago</div>
+  <div class="meta">85K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PpMnK3KV-24" target="_blank" rel="noopener" data-pub="1782427111000" data-views="119895" data-out="1.26" data-r50="" data-analysed="0">
@@ -1589,7 +1600,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:56</span>
   </div>
   <div class="t">building a COASTAL COTTAGE bedroom! thrifting decor, wallpaper + furniture! 🧺 </div>
-  <div class="meta">120K views · 4 months ago</div>
+  <div class="meta">120K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=otuGmiXLu_c" target="_blank" rel="noopener" data-pub="1781881579000" data-views="91145" data-out="0.83" data-r50="" data-analysed="0">
@@ -1599,7 +1610,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:57</span>
   </div>
   <div class="t">finally FILLING MY HOME WITH PLANTS! 🪴 THRIFT, plant shop &amp; garden with me! </div>
-  <div class="meta">91K views · 4 months ago</div>
+  <div class="meta">91K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7SqATGC9HWw" target="_blank" rel="noopener" data-pub="1781219157000" data-views="93036" data-out="0.84" data-r50="" data-analysed="0">
@@ -1609,7 +1620,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:40</span>
   </div>
   <div class="t">THRIFT WITH ME for COASTAL OUTFITS! *whites, blues, linen, crochet + more* 🐚</div>
-  <div class="meta">93K views · 4 months ago</div>
+  <div class="meta">93K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R70dJBmykJU" target="_blank" rel="noopener" data-pub="1780613412000" data-views="84176" data-out="0.7" data-r50="" data-analysed="0">
@@ -1619,7 +1630,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:57</span>
   </div>
   <div class="t">THRIFT WITH ME for my BIRTHDAY! *gifting myself a new summer wardrobe*</div>
-  <div class="meta">84K views · 4 months ago</div>
+  <div class="meta">84K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZZLP2bRGtTQ" target="_blank" rel="noopener" data-pub="1780006272000" data-views="142027" data-out="1.3" data-r50="" data-analysed="0">
@@ -1629,7 +1640,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:26</span>
   </div>
   <div class="t">starting the PATIO MAKEOVER🌷checker floors, new furniture + decorate with me! </div>
-  <div class="meta">142K views · 5 months ago</div>
+  <div class="meta">142K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=o3K_YhWHFVY" target="_blank" rel="noopener" data-pub="1779393785000" data-views="120449" data-out="1" data-r50="" data-analysed="0">
@@ -1639,7 +1650,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:51</span>
   </div>
   <div class="t">THRIFTING for my DREAM BACKYARD!🌷 *manifesting my own little european villa*</div>
-  <div class="meta">120K views · 5 months ago</div>
+  <div class="meta">120K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=huES4WXYi7k" target="_blank" rel="noopener" data-pub="1778796502000" data-views="158253" data-out="1.26" data-r50="" data-analysed="0">
@@ -1649,7 +1660,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:38</span>
   </div>
   <div class="t">HOME DECLUTTER + ORGANIZE WITH ME *my name is haley and I’m a thriftaholic*</div>
-  <div class="meta">158K views · 5 months ago</div>
+  <div class="meta">158K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TKGj__iX5ZQ" target="_blank" rel="noopener" data-pub="1778187267000" data-views="159228" data-out="1.18" data-r50="" data-analysed="0">
@@ -1659,7 +1670,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:58</span>
   </div>
   <div class="t">THRIFT WITH ME for SUMMER 2026 TRENDS *colorful finds &amp; sunny vibes*🌞 </div>
-  <div class="meta">159K views · 5 months ago</div>
+  <div class="meta">159K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=f9Vab0R_Ln8" target="_blank" rel="noopener" data-pub="1777587366000" data-views="98213" data-out="0.7" data-r50="" data-analysed="0">
@@ -1669,7 +1680,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:58</span>
   </div>
   <div class="t">HOME DECOR THRIFT FLIPS! vintage art, fridge makeover + home organization! ✨ </div>
-  <div class="meta">98K views · 6 months ago</div>
+  <div class="meta">98K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=foMtdyBfsKQ" target="_blank" rel="noopener" data-pub="1776979299000" data-views="170937" data-out="1.32" data-r50="" data-analysed="0">
@@ -1679,7 +1690,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:53</span>
   </div>
   <div class="t">THRIFT WITH ME for the OLD MONEY aesthetic *pretending I have a trust fund*</div>
-  <div class="meta">171K views · 6 months ago</div>
+  <div class="meta">171K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9SFm2cxLiaw" target="_blank" rel="noopener" data-pub="1776381771000" data-views="130323" data-out="0.88" data-r50="" data-analysed="0">
@@ -1689,7 +1700,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:30</span>
   </div>
   <div class="t">THRIFT WITH ME for HOME DECOR that is *actually vintage* not “vintage inspired”</div>
-  <div class="meta">130K views · 6 months ago</div>
+  <div class="meta">130K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IanVZm_0_0w" target="_blank" rel="noopener" data-pub="1775838631000" data-views="139239" data-out="1.07" data-r50="" data-analysed="0">
@@ -1699,7 +1710,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:35</span>
   </div>
   <div class="t">THRIFT + ORGANIZE WITH ME 🧺 bench thrift flip + thrifted organization finds ✨</div>
-  <div class="meta">139K views · 6 months ago</div>
+  <div class="meta">139K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TNQiFQRxjpU" target="_blank" rel="noopener" data-pub="1775065597000" data-views="105800" data-out="0.81" data-r50="" data-analysed="0">
@@ -1719,7 +1730,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:45</span>
   </div>
   <div class="t">THRIFT + STYLE WITH ME 🌸 thrifting lamps, café curtains + my DREAM chair!</div>
-  <div class="meta">129K views · 7 months ago</div>
+  <div class="meta">129K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R3itMUqqHMI" target="_blank" rel="noopener" data-pub="1773958423000" data-views="222187" data-out="1.83" data-r50="" data-analysed="0">
@@ -1729,7 +1740,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:20</span>
   </div>
   <div class="t">DECORATING the house for SPRING! 🌷 styling all my thrift finds that YOU LOVED</div>
-  <div class="meta">222K views · 7 months ago</div>
+  <div class="meta">222K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MncTPFq7yl0" target="_blank" rel="noopener" data-pub="1773358222000" data-views="123745" data-out="1" data-r50="" data-analysed="0">
@@ -1739,7 +1750,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:59</span>
   </div>
   <div class="t">THRIFT WITH ME for MODEST spring outfits! *not just a crop top and shorts*</div>
-  <div class="meta">124K views · 7 months ago</div>
+  <div class="meta">124K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=36_1W5cS698" target="_blank" rel="noopener" data-pub="1772754487000" data-views="97787" data-out="0.81" data-r50="" data-analysed="0">
@@ -1749,7 +1760,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:28</span>
   </div>
   <div class="t">let’s SPRINGIFY this house! 🌸 shopping spring florals, new curtains + thrift flips!</div>
-  <div class="meta">98K views · 7 months ago</div>
+  <div class="meta">98K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=URPF8WVHhJQ" target="_blank" rel="noopener" data-pub="1772147738000" data-views="97401" data-out="0.77" data-r50="" data-analysed="0">
@@ -1759,7 +1770,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:56</span>
   </div>
   <div class="t">THRIFT WITH ME for COOL MOM FITS + BABY FINDS! *dressing my mini me* 🎀 </div>
-  <div class="meta">97K views · 8 months ago</div>
+  <div class="meta">97K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NhpUzqZCgro" target="_blank" rel="noopener" data-pub="1771540902000" data-views="118600" data-out="0.89" data-r50="" data-analysed="0">
@@ -1769,7 +1780,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:01</span>
   </div>
   <div class="t">THRIFT &amp; FLIP WITH ME! ✨ vintage desk makeover + fully thrifted gallery wall 🎀</div>
-  <div class="meta">119K views · 8 months ago</div>
+  <div class="meta">119K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SnfrjaN68Ck" target="_blank" rel="noopener" data-pub="1770933638000" data-views="277633" data-out="2.44" data-r50="" data-analysed="0">
@@ -1779,7 +1790,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:18</span>
   </div>
   <div class="t">THRIFTING SPRING HOME DECOR! cute home finds for those springtime vibes 🌷</div>
-  <div class="meta">278K views · 8 months ago</div>
+  <div class="meta">278K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ea2spx5LBqU" target="_blank" rel="noopener" data-pub="1770327067000" data-views="80390" data-out="0.71" data-r50="" data-analysed="0">
@@ -1789,7 +1800,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:11</span>
   </div>
   <div class="t">COTTAGECORE Room Makeover!🌷DIY floral wallpaper, gold paint &amp; thrift finds</div>
-  <div class="meta">80K views · 8 months ago</div>
+  <div class="meta">80K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-pmEQy2zn84" target="_blank" rel="noopener" data-pub="1769724234000" data-views="141837" data-out="1.24" data-r50="" data-analysed="0">
@@ -1799,7 +1810,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:32</span>
   </div>
   <div class="t">a VERY GIRLY thrift with me 🎀 *thrifting all things lace, ruffles, pinks and bows!*</div>
-  <div class="meta">142K views · 9 months ago</div>
+  <div class="meta">142K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AKYhzfkicTM" target="_blank" rel="noopener" data-pub="1769112373000" data-views="146725" data-out="1.13" data-r50="" data-analysed="0">
@@ -1809,7 +1820,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:55</span>
   </div>
   <div class="t">SPRING HOME RESET! 🌸 organize with me, breakfast corner + easy meal prep!</div>
-  <div class="meta">147K views · 9 months ago</div>
+  <div class="meta">147K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QQzBOe4bT1E" target="_blank" rel="noopener" data-pub="1768516209000" data-views="109290" data-out="0.76" data-r50="" data-analysed="0">
@@ -1819,7 +1830,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:03</span>
   </div>
   <div class="t">THRIFT WITH ME for the perfect WINTER WISHLIST *warm knits &amp; frosty fits* ❄️</div>
-  <div class="meta">109K views · 9 months ago</div>
+  <div class="meta">109K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9QC3v7yb6iU" target="_blank" rel="noopener" data-pub="1767914882000" data-views="106215" data-out="0.74" data-r50="" data-analysed="0">
@@ -1829,7 +1840,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:43</span>
   </div>
   <div class="t">making over the BLUE PLAYROOM of my DREAMS! *thrift, flip + decorate with me!*</div>
-  <div class="meta">106K views · 9 months ago</div>
+  <div class="meta">106K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hUvfWhQmEMY" target="_blank" rel="noopener" data-pub="1767300219000" data-views="157716" data-out="1.26" data-r50="" data-analysed="0">
@@ -1849,7 +1860,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:21</span>
   </div>
   <div class="t">THRIFT WITH ME for HOME DECOR 🏠 *making over my sad beige living room*</div>
-  <div class="meta">159K views · 10 months ago</div>
+  <div class="meta">159K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ADxjpe4E2ro" target="_blank" rel="noopener" data-pub="1765490473000" data-views="99830" data-out="0.67" data-r50="" data-analysed="0">
@@ -1859,7 +1870,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:05</span>
   </div>
   <div class="t">BABY GIRL’S ROOM MAKEOVER! vintage finds, thrift flip with me + whimsical decor</div>
-  <div class="meta">100K views · 10 months ago</div>
+  <div class="meta">100K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4DbFhsfdSS4" target="_blank" rel="noopener" data-pub="1764884456000" data-views="158208" data-out="1.31" data-r50="" data-analysed="0">
@@ -1869,7 +1880,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:03</span>
   </div>
   <div class="t">THRIFT WITH ME for a *non-boring* 2026 CAPSULE WARDROBE!</div>
-  <div class="meta">158K views · 10 months ago</div>
+  <div class="meta">158K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=db6d3TAjInI" target="_blank" rel="noopener" data-pub="1764285104000" data-views="71747" data-out="0.48" data-r50="" data-analysed="0">
@@ -1879,7 +1890,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:12</span>
   </div>
   <div class="t">starting the PLAYROOM/GUEST ROOM🧸 built-in bed, scallop trims + BLUE PAINT!</div>
-  <div class="meta">72K views · 11 months ago</div>
+  <div class="meta">72K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AaVA4A8JQgI" target="_blank" rel="noopener" data-pub="1763675446000" data-views="212823" data-out="1.95" data-r50="" data-analysed="0">
@@ -1889,7 +1900,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:15</span>
   </div>
   <div class="t">THRIFTING furniture + decor for every room in my home 🏠 these are SO GOOD!</div>
-  <div class="meta">213K views · 11 months ago</div>
+  <div class="meta">213K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8amdj_isyeU" target="_blank" rel="noopener" data-pub="1763072466000" data-views="96700" data-out="0.74" data-r50="" data-analysed="0">
@@ -1899,7 +1910,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:42</span>
   </div>
   <div class="t">FUN HOME UPDATES! furniture delivery, new room makeover + the PERFECT rug!</div>
-  <div class="meta">97K views · 11 months ago</div>
+  <div class="meta">97K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=C_61InB0hYY" target="_blank" rel="noopener" data-pub="1762471561000" data-views="141495" data-out="1.11" data-r50="" data-analysed="0">
@@ -1909,7 +1920,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:28</span>
   </div>
   <div class="t">THRIFT WITH ME for FALL OUTFITS on a $100 Budget *im actually shocked…* </div>
-  <div class="meta">141K views · 11 months ago</div>
+  <div class="meta">141K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sPFI6M1eSoU" target="_blank" rel="noopener" data-pub="1761856556000" data-views="90881" data-out="0.65" data-r50="" data-analysed="0">
@@ -1919,7 +1930,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:13</span>
   </div>
   <div class="t">DECORATING the dining room for FALL🍁 styling bookshelves with thrifted decor!</div>
-  <div class="meta">91K views · 0 years ago</div>
+  <div class="meta">91K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vBhVOlbe6S4" target="_blank" rel="noopener" data-pub="1761265239000" data-views="118794" data-out="0.81" data-r50="" data-analysed="0">
@@ -2159,7 +2170,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:00</span>
   </div>
   <div class="t">THRIFTING FALL HOME DECOR 🍂 cozy home finds for those cozy fall vibes!</div>
-  <div class="meta">205K views · 2 months ago</div>
+  <div class="meta">205K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xt0QRI-MXI4" target="_blank" rel="noopener" data-pub="1783032374000" data-views="84941" data-out="0.86" data-r50="" data-analysed="0">
@@ -2169,7 +2180,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:32</span>
   </div>
   <div class="t">THRIFTING SUMMER HOME DECOR! 🌻 art, mirrors, lamps, pillows + cute decor!</div>
-  <div class="meta">85K views · 3 months ago</div>
+  <div class="meta">85K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9SFm2cxLiaw" target="_blank" rel="noopener" data-pub="1776381771000" data-views="130323" data-out="0.88" data-r50="" data-analysed="0">
@@ -2179,7 +2190,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:30</span>
   </div>
   <div class="t">THRIFT WITH ME for HOME DECOR that is *actually vintage* not “vintage inspired”</div>
-  <div class="meta">130K views · 6 months ago</div>
+  <div class="meta">130K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SnfrjaN68Ck" target="_blank" rel="noopener" data-pub="1770933638000" data-views="277633" data-out="2.44" data-r50="" data-analysed="0">
@@ -2189,7 +2200,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:18</span>
   </div>
   <div class="t">THRIFTING SPRING HOME DECOR! cute home finds for those springtime vibes 🌷</div>
-  <div class="meta">278K views · 8 months ago</div>
+  <div class="meta">278K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Sled4WMZvhc" target="_blank" rel="noopener" data-pub="1766095452000" data-views="158943" data-out="1.24" data-r50="" data-analysed="0">
@@ -2199,7 +2210,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:21</span>
   </div>
   <div class="t">THRIFT WITH ME for HOME DECOR 🏠 *making over my sad beige living room*</div>
-  <div class="meta">159K views · 10 months ago</div>
+  <div class="meta">159K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AaVA4A8JQgI" target="_blank" rel="noopener" data-pub="1763675446000" data-views="212823" data-out="1.95" data-r50="" data-analysed="0">
@@ -2209,7 +2220,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:15</span>
   </div>
   <div class="t">THRIFTING furniture + decor for every room in my home 🏠 these are SO GOOD!</div>
-  <div class="meta">213K views · 11 months ago</div>
+  <div class="meta">213K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JGiJWeWY588" target="_blank" rel="noopener" data-pub="1758239837000" data-views="217666" data-out="1.44" data-r50="" data-analysed="0">
@@ -2249,7 +2260,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:49</span>
   </div>
   <div class="t">a SUMMER TO FALL THRIFT WITH ME! 🍂 earthy tones, cabincore + woodsy vibes!</div>
-  <div class="meta">143K views · 2 months ago</div>
+  <div class="meta">143K views · 3 months ago</div>
   
 </a></div>
 </details>
@@ -2281,7 +2292,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:43</span>
   </div>
   <div class="t">ORGANIZE WITH ME! *cleaning out every closet bc I can’t live like this anymore…*</div>
-  <div class="meta">653K views · 3 months ago</div>
+  <div class="meta">653K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=huES4WXYi7k" target="_blank" rel="noopener" data-pub="1778796502000" data-views="158253" data-out="1.26" data-r50="" data-analysed="0">
@@ -2291,7 +2302,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:38</span>
   </div>
   <div class="t">HOME DECLUTTER + ORGANIZE WITH ME *my name is haley and I’m a thriftaholic*</div>
-  <div class="meta">158K views · 5 months ago</div>
+  <div class="meta">158K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AKYhzfkicTM" target="_blank" rel="noopener" data-pub="1769112373000" data-views="146725" data-out="1.13" data-r50="" data-analysed="0">
@@ -2301,7 +2312,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:55</span>
   </div>
   <div class="t">SPRING HOME RESET! 🌸 organize with me, breakfast corner + easy meal prep!</div>
-  <div class="meta">147K views · 9 months ago</div>
+  <div class="meta">147K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZFSaSwUTNlI" target="_blank" rel="noopener" data-pub="1786664752000" data-views="112194" data-out="0.65" data-r50="" data-analysed="0">
@@ -2311,7 +2322,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:14</span>
   </div>
   <div class="t">EARLY FALL KITCHEN RESET! shop with me, pantry organization + FULL meal prep</div>
-  <div class="meta">112K views · 2 months ago</div>
+  <div class="meta">112K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0AEaFjG3d-s" target="_blank" rel="noopener" data-pub="1754004973000" data-views="189321" data-out="1.6" data-r50="" data-analysed="0">
@@ -2343,7 +2354,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:12</span>
   </div>
   <div class="t">THRIFTING BUTTER MOM OUTFITS 🧈🧺 you don’t have to be a mom to LOVE THIS</div>
-  <div class="meta">98K views · 3 months ago</div>
+  <div class="meta">98K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7SqATGC9HWw" target="_blank" rel="noopener" data-pub="1781219157000" data-views="93036" data-out="0.84" data-r50="" data-analysed="0">
@@ -2353,7 +2364,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:40</span>
   </div>
   <div class="t">THRIFT WITH ME for COASTAL OUTFITS! *whites, blues, linen, crochet + more* 🐚</div>
-  <div class="meta">93K views · 4 months ago</div>
+  <div class="meta">93K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=foMtdyBfsKQ" target="_blank" rel="noopener" data-pub="1776979299000" data-views="170937" data-out="1.32" data-r50="" data-analysed="0">
@@ -2363,7 +2374,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:53</span>
   </div>
   <div class="t">THRIFT WITH ME for the OLD MONEY aesthetic *pretending I have a trust fund*</div>
-  <div class="meta">171K views · 6 months ago</div>
+  <div class="meta">171K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TNQiFQRxjpU" target="_blank" rel="noopener" data-pub="1775065597000" data-views="105800" data-out="0.81" data-r50="" data-analysed="0">
@@ -2383,7 +2394,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:59</span>
   </div>
   <div class="t">THRIFT WITH ME for MODEST spring outfits! *not just a crop top and shorts*</div>
-  <div class="meta">124K views · 7 months ago</div>
+  <div class="meta">124K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-pmEQy2zn84" target="_blank" rel="noopener" data-pub="1769724234000" data-views="141837" data-out="1.24" data-r50="" data-analysed="0">
@@ -2393,7 +2404,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:32</span>
   </div>
   <div class="t">a VERY GIRLY thrift with me 🎀 *thrifting all things lace, ruffles, pinks and bows!*</div>
-  <div class="meta">142K views · 9 months ago</div>
+  <div class="meta">142K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QQzBOe4bT1E" target="_blank" rel="noopener" data-pub="1768516209000" data-views="109290" data-out="0.76" data-r50="" data-analysed="0">
@@ -2403,7 +2414,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:03</span>
   </div>
   <div class="t">THRIFT WITH ME for the perfect WINTER WISHLIST *warm knits &amp; frosty fits* ❄️</div>
-  <div class="meta">109K views · 9 months ago</div>
+  <div class="meta">109K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4DbFhsfdSS4" target="_blank" rel="noopener" data-pub="1764884456000" data-views="158208" data-out="1.31" data-r50="" data-analysed="0">
@@ -2413,7 +2424,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:03</span>
   </div>
   <div class="t">THRIFT WITH ME for a *non-boring* 2026 CAPSULE WARDROBE!</div>
-  <div class="meta">158K views · 10 months ago</div>
+  <div class="meta">158K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=C_61InB0hYY" target="_blank" rel="noopener" data-pub="1762471561000" data-views="141495" data-out="1.11" data-r50="" data-analysed="0">
@@ -2423,7 +2434,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:28</span>
   </div>
   <div class="t">THRIFT WITH ME for FALL OUTFITS on a $100 Budget *im actually shocked…* </div>
-  <div class="meta">141K views · 11 months ago</div>
+  <div class="meta">141K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tplo17c8KGo" target="_blank" rel="noopener" data-pub="1760655678000" data-views="152271" data-out="1.1" data-r50="" data-analysed="0">
@@ -2473,7 +2484,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:56</span>
   </div>
   <div class="t">THRIFT WITH ME for COOL MOM FITS + BABY FINDS! *dressing my mini me* 🎀 </div>
-  <div class="meta">97K views · 8 months ago</div>
+  <div class="meta">97K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R70dJBmykJU" target="_blank" rel="noopener" data-pub="1780613412000" data-views="84176" data-out="0.7" data-r50="" data-analysed="0">
@@ -2483,7 +2494,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:57</span>
   </div>
   <div class="t">THRIFT WITH ME for my BIRTHDAY! *gifting myself a new summer wardrobe*</div>
-  <div class="meta">84K views · 4 months ago</div>
+  <div class="meta">84K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TKGj__iX5ZQ" target="_blank" rel="noopener" data-pub="1778187267000" data-views="159228" data-out="1.18" data-r50="" data-analysed="0">
@@ -2493,7 +2504,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:58</span>
   </div>
   <div class="t">THRIFT WITH ME for SUMMER 2026 TRENDS *colorful finds &amp; sunny vibes*🌞 </div>
-  <div class="meta">159K views · 5 months ago</div>
+  <div class="meta">159K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2515,7 +2526,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:27</span>
   </div>
   <div class="t">HOME DECOR THRIFT FLIPS! *cute makeovers for us girlies who can&#39;t sew*</div>
-  <div class="meta">124K views (28d) · 2 months ago</div>
+  <div class="meta">124K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=f9Vab0R_Ln8" target="_blank" rel="noopener" data-pub="1777587366000" data-views="98213" data-out="0.7" data-r50="" data-analysed="0">
@@ -2525,7 +2536,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:58</span>
   </div>
   <div class="t">HOME DECOR THRIFT FLIPS! vintage art, fridge makeover + home organization! ✨ </div>
-  <div class="meta">98K views · 6 months ago</div>
+  <div class="meta">98K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IanVZm_0_0w" target="_blank" rel="noopener" data-pub="1775838631000" data-views="139239" data-out="1.07" data-r50="" data-analysed="0">
@@ -2535,7 +2546,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:35</span>
   </div>
   <div class="t">THRIFT + ORGANIZE WITH ME 🧺 bench thrift flip + thrifted organization finds ✨</div>
-  <div class="meta">139K views · 6 months ago</div>
+  <div class="meta">139K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NhpUzqZCgro" target="_blank" rel="noopener" data-pub="1771540902000" data-views="118600" data-out="0.89" data-r50="" data-analysed="0">
@@ -2545,7 +2556,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:01</span>
   </div>
   <div class="t">THRIFT &amp; FLIP WITH ME! ✨ vintage desk makeover + fully thrifted gallery wall 🎀</div>
-  <div class="meta">119K views · 8 months ago</div>
+  <div class="meta">119K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GfyXaHiUGPY" target="_blank" rel="noopener" data-pub="1774559681000" data-views="129464" data-out="1.02" data-r50="" data-analysed="0">
@@ -2555,7 +2566,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:45</span>
   </div>
   <div class="t">THRIFT + STYLE WITH ME 🌸 thrifting lamps, café curtains + my DREAM chair!</div>
-  <div class="meta">129K views · 7 months ago</div>
+  <div class="meta">129K views · 8 months ago</div>
   
 </a></div>
 </details>
@@ -2577,7 +2588,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:57</span>
   </div>
   <div class="t">finally FILLING MY HOME WITH PLANTS! 🪴 THRIFT, plant shop &amp; garden with me! </div>
-  <div class="meta">91K views · 4 months ago</div>
+  <div class="meta">91K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=o3K_YhWHFVY" target="_blank" rel="noopener" data-pub="1779393785000" data-views="120449" data-out="1" data-r50="" data-analysed="0">
@@ -2587,7 +2598,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:51</span>
   </div>
   <div class="t">THRIFTING for my DREAM BACKYARD!🌷 *manifesting my own little european villa*</div>
-  <div class="meta">120K views · 5 months ago</div>
+  <div class="meta">120K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hUvfWhQmEMY" target="_blank" rel="noopener" data-pub="1767300219000" data-views="157716" data-out="1.26" data-r50="" data-analysed="0">
@@ -2607,7 +2618,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:42</span>
   </div>
   <div class="t">FUN HOME UPDATES! furniture delivery, new room makeover + the PERFECT rug!</div>
-  <div class="meta">97K views · 11 months ago</div>
+  <div class="meta">97K views · 1 year ago</div>
   
 </a></div>
 </details>
@@ -2629,7 +2640,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:20</span>
   </div>
   <div class="t">DECORATING the house for SPRING! 🌷 styling all my thrift finds that YOU LOVED</div>
-  <div class="meta">222K views · 7 months ago</div>
+  <div class="meta">222K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=36_1W5cS698" target="_blank" rel="noopener" data-pub="1772754487000" data-views="97787" data-out="0.81" data-r50="" data-analysed="0">
@@ -2639,7 +2650,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:28</span>
   </div>
   <div class="t">let’s SPRINGIFY this house! 🌸 shopping spring florals, new curtains + thrift flips!</div>
-  <div class="meta">98K views · 7 months ago</div>
+  <div class="meta">98K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sPFI6M1eSoU" target="_blank" rel="noopener" data-pub="1761856556000" data-views="90881" data-out="0.65" data-r50="" data-analysed="0">
@@ -2649,7 +2660,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:13</span>
   </div>
   <div class="t">DECORATING the dining room for FALL🍁 styling bookshelves with thrifted decor!</div>
-  <div class="meta">91K views · 0 years ago</div>
+  <div class="meta">91K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TedOX11aUUw" target="_blank" rel="noopener" data-pub="1760044444000" data-views="136274" data-out="0.93" data-r50="" data-analysed="0">
@@ -2681,7 +2692,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:52</span>
   </div>
   <div class="t">styling the COASTAL COTTAGE bedroom! DIY headboard + adding thrifted decor 🧺 </div>
-  <div class="meta">101K views · 3 months ago</div>
+  <div class="meta">101K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PpMnK3KV-24" target="_blank" rel="noopener" data-pub="1782427111000" data-views="119895" data-out="1.26" data-r50="" data-analysed="0">
@@ -2691,7 +2702,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:56</span>
   </div>
   <div class="t">building a COASTAL COTTAGE bedroom! thrifting decor, wallpaper + furniture! 🧺 </div>
-  <div class="meta">120K views · 4 months ago</div>
+  <div class="meta">120K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ea2spx5LBqU" target="_blank" rel="noopener" data-pub="1770327067000" data-views="80390" data-out="0.71" data-r50="" data-analysed="0">
@@ -2701,7 +2712,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:11</span>
   </div>
   <div class="t">COTTAGECORE Room Makeover!🌷DIY floral wallpaper, gold paint &amp; thrift finds</div>
-  <div class="meta">80K views · 8 months ago</div>
+  <div class="meta">80K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ADxjpe4E2ro" target="_blank" rel="noopener" data-pub="1765490473000" data-views="99830" data-out="0.67" data-r50="" data-analysed="0">
@@ -2711,7 +2722,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:05</span>
   </div>
   <div class="t">BABY GIRL’S ROOM MAKEOVER! vintage finds, thrift flip with me + whimsical decor</div>
-  <div class="meta">100K views · 10 months ago</div>
+  <div class="meta">100K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=db6d3TAjInI" target="_blank" rel="noopener" data-pub="1764285104000" data-views="71747" data-out="0.48" data-r50="" data-analysed="0">
@@ -2721,7 +2732,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:12</span>
   </div>
   <div class="t">starting the PLAYROOM/GUEST ROOM🧸 built-in bed, scallop trims + BLUE PAINT!</div>
-  <div class="meta">72K views · 11 months ago</div>
+  <div class="meta">72K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vBhVOlbe6S4" target="_blank" rel="noopener" data-pub="1761265239000" data-views="118794" data-out="0.81" data-r50="" data-analysed="0">
@@ -2761,7 +2772,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:43</span>
   </div>
   <div class="t">making over the BLUE PLAYROOM of my DREAMS! *thrift, flip + decorate with me!*</div>
-  <div class="meta">106K views · 9 months ago</div>
+  <div class="meta">106K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=18nyc389KWE" target="_blank" rel="noopener" data-pub="1755214664000" data-views="89786" data-out="0.76" data-r50="" data-analysed="0">
@@ -2791,7 +2802,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:26</span>
   </div>
   <div class="t">starting the PATIO MAKEOVER🌷checker floors, new furniture + decorate with me! </div>
-  <div class="meta">142K views · 5 months ago</div>
+  <div class="meta">142K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BGRxKMNU4wA" target="_blank" rel="noopener" data-pub="1756423481000" data-views="113201" data-out="0.67" data-r50="" data-analysed="0">
@@ -2856,7 +2867,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

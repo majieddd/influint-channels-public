@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1498,7 +1509,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:24</span>
   </div>
   <div class="t">My Rotting Abandoned Cabin Gets a Huge Upgrade</div>
-  <div class="meta">112K views · 14 days ago</div>
+  <div class="meta">112K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=T-Dr_SvwyJw" target="_blank" rel="noopener" data-pub="1790614827000" data-views="105044" data-out="1.02" data-r50="" data-analysed="0">
@@ -1518,7 +1529,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">48:16</span>
   </div>
   <div class="t">Biggest Transformation on My Abandoned Cabin Yet (ep. 6)</div>
-  <div class="meta">95K views (28d) · 1 month ago</div>
+  <div class="meta">95K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fHFqNgVvOek" target="_blank" rel="noopener" data-pub="1788800436000" data-views="148384" data-out="1.49" data-r50="" data-analysed="0">
@@ -1528,7 +1539,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">39:33</span>
   </div>
   <div class="t">Saving My Abandoned Cabin From Rotting Away (ep. 5)</div>
-  <div class="meta">148K views (28d) · 1 month ago</div>
+  <div class="meta">148K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vT10QRSxhHE" target="_blank" rel="noopener" data-pub="1788195605000" data-views="84282" data-out="0.82" data-r50="" data-analysed="0">
@@ -1538,7 +1549,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:21</span>
   </div>
   <div class="t">3 Days Alone Restoring My Abandoned Cabins (ep. 4)</div>
-  <div class="meta">84K views (28d) · 1 month ago</div>
+  <div class="meta">84K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=06ERKIVv1KY" target="_blank" rel="noopener" data-pub="1786986034000" data-views="108490" data-out="1.07" data-r50="" data-analysed="0">
@@ -1548,7 +1559,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">49:39</span>
   </div>
   <div class="t">I Started Fixing My Rotting Abandoned Cabin (ep. 3)</div>
-  <div class="meta">108K views · 2 months ago</div>
+  <div class="meta">108K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5T2Z3qdZXuQ" target="_blank" rel="noopener" data-pub="1786381234000" data-views="202044" data-out="1.99" data-r50="" data-analysed="0">
@@ -1558,7 +1569,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:40</span>
   </div>
   <div class="t">I Started Restoring My Abandoned Cabins (Worse Than I Thought) ep. 2</div>
-  <div class="meta">202K views · 2 months ago</div>
+  <div class="meta">202K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X_7HTGeF8jM" target="_blank" rel="noopener" data-pub="1785070837000" data-views="23908" data-out="0.22" data-r50="" data-analysed="0">
@@ -1568,7 +1579,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:01</span>
   </div>
   <div class="t">I Bought 3 Abandoned Cabins (ep. 1)</div>
-  <div class="meta">24K views · 3 months ago</div>
+  <div class="meta">24K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3OgF1QgYNTA" target="_blank" rel="noopener" data-pub="1781798396000" data-views="12268" data-out="0.12" data-r50="" data-analysed="0">
@@ -1578,7 +1589,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:26</span>
   </div>
   <div class="t">Restoring an UGLY BLUE Painted Apothecary Cabinet</div>
-  <div class="meta">12K views · 4 months ago</div>
+  <div class="meta">12K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w0J6XIqFhiE" target="_blank" rel="noopener" data-pub="1777312800000" data-views="62283" data-out="0.8" data-r50="" data-analysed="0">
@@ -1588,7 +1599,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:34</span>
   </div>
   <div class="t">Restoration of a TEAL PAINTED Drop Leaf Table</div>
-  <div class="meta">62K views · 6 months ago</div>
+  <div class="meta">62K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0X_ELgo-0zA" target="_blank" rel="noopener" data-pub="1771171200000" data-views="21179" data-out="0.37" data-r50="" data-analysed="0">
@@ -1598,7 +1609,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:58</span>
   </div>
   <div class="t">Removing LEAD PAINT from an ANTIQUE Dressing Table</div>
-  <div class="meta">21K views · 8 months ago</div>
+  <div class="meta">21K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Lbh51Io2oXk" target="_blank" rel="noopener" data-pub="1765038808000" data-views="68007" data-out="2.61" data-r50="" data-analysed="0">
@@ -1608,7 +1619,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:20</span>
   </div>
   <div class="t">AMAZING Restoration of an ANTIQUE 24-Drawer Apothecary Cabinet</div>
-  <div class="meta">68K views · 10 months ago</div>
+  <div class="meta">68K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ld_bKjDIwOA" target="_blank" rel="noopener" data-pub="1758475692000" data-views="50782" data-out="0.84" data-r50="" data-analysed="0">
@@ -1688,7 +1699,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:49</span>
   </div>
   <div class="t">Amazing RESTORATION of a Painted ANTIQUE Eastlake Dresser</div>
-  <div class="meta">545K views · 1 year ago</div>
+  <div class="meta">545K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rSgqaZfImso" target="_blank" rel="noopener" data-pub="1729180863000" data-views="165358" data-out="2.06" data-r50="" data-analysed="0">
@@ -1858,7 +1869,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:27</span>
   </div>
   <div class="t">How to Paint Furniture Red</div>
-  <div class="meta">4K views · 2 years ago</div>
+  <div class="meta">4K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ld7HQAqqVoA" target="_blank" rel="noopener" data-pub="1698594202000" data-views="3080" data-out="0.07" data-r50="" data-analysed="0">
@@ -2108,7 +2119,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:58</span>
   </div>
   <div class="t">How I Whitewashed a Dining Room Table</div>
-  <div class="meta">97K views · 5 years ago</div>
+  <div class="meta">97K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JIyHA5vrc7w" target="_blank" rel="noopener" data-pub="1605122276000" data-views="36439" data-out="0.5" data-r50="" data-analysed="0">
@@ -2118,7 +2129,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:33</span>
   </div>
   <div class="t">Painting Furniture White | FB MARKETPLACE FURNITURE FLIP</div>
-  <div class="meta">36K views · 5 years ago</div>
+  <div class="meta">36K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L9XC60k6baw" target="_blank" rel="noopener" data-pub="1604368704000" data-views="20335" data-out="0.28" data-r50="" data-analysed="0">
@@ -2128,7 +2139,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:48</span>
   </div>
   <div class="t">THRIFT FLIP | Vintage Bar Cart Makeover</div>
-  <div class="meta">20K views · 5 years ago</div>
+  <div class="meta">20K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FOXzuOJHKP8" target="_blank" rel="noopener" data-pub="1603593647000" data-views="191310" data-out="2.62" data-r50="" data-analysed="0">
@@ -2238,7 +2249,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:51</span>
   </div>
   <div class="t">Vintage Floor Mirror Makeover From the Thrift Store: Furniture Makeover #7</div>
-  <div class="meta">2K views · 6 years ago</div>
+  <div class="meta">2K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nhReJ0L1AlI" target="_blank" rel="noopener" data-pub="1571148662000" data-views="7681" data-out="0.8" data-r50="" data-analysed="0">
@@ -2420,7 +2431,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:21</span>
   </div>
   <div class="t">3 Days Alone Restoring My Abandoned Cabins (ep. 4)</div>
-  <div class="meta">84K views (28d) · 1 month ago</div>
+  <div class="meta">84K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=06ERKIVv1KY" target="_blank" rel="noopener" data-pub="1786986034000" data-views="108490" data-out="1.07" data-r50="" data-analysed="0">
@@ -2430,7 +2441,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">49:39</span>
   </div>
   <div class="t">I Started Fixing My Rotting Abandoned Cabin (ep. 3)</div>
-  <div class="meta">108K views · 2 months ago</div>
+  <div class="meta">108K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5T2Z3qdZXuQ" target="_blank" rel="noopener" data-pub="1786381234000" data-views="202044" data-out="1.99" data-r50="" data-analysed="0">
@@ -2440,7 +2451,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">47:40</span>
   </div>
   <div class="t">I Started Restoring My Abandoned Cabins (Worse Than I Thought) ep. 2</div>
-  <div class="meta">202K views · 2 months ago</div>
+  <div class="meta">202K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X_7HTGeF8jM" target="_blank" rel="noopener" data-pub="1785070837000" data-views="23908" data-out="0.22" data-r50="" data-analysed="0">
@@ -2450,7 +2461,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:01</span>
   </div>
   <div class="t">I Bought 3 Abandoned Cabins (ep. 1)</div>
-  <div class="meta">24K views · 3 months ago</div>
+  <div class="meta">24K views · 4 months ago</div>
   
 </a></div>
 </details>
@@ -2472,7 +2483,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:27</span>
   </div>
   <div class="t">How to Paint Furniture Red</div>
-  <div class="meta">4K views · 2 years ago</div>
+  <div class="meta">4K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Tl0hpFpKsk8" target="_blank" rel="noopener" data-pub="1640970015000" data-views="18911" data-out="0.47" data-r50="" data-analysed="0">
@@ -2562,7 +2573,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:33</span>
   </div>
   <div class="t">Painting Furniture White | FB MARKETPLACE FURNITURE FLIP</div>
-  <div class="meta">36K views · 5 years ago</div>
+  <div class="meta">36K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FOXzuOJHKP8" target="_blank" rel="noopener" data-pub="1603593647000" data-views="191310" data-out="2.62" data-r50="" data-analysed="0">
@@ -2612,7 +2623,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:58</span>
   </div>
   <div class="t">How I Whitewashed a Dining Room Table</div>
-  <div class="meta">97K views · 5 years ago</div>
+  <div class="meta">97K views · 6 years ago</div>
   
 </a></div>
 </details>
@@ -2634,7 +2645,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:26</span>
   </div>
   <div class="t">Restoring an UGLY BLUE Painted Apothecary Cabinet</div>
-  <div class="meta">12K views · 4 months ago</div>
+  <div class="meta">12K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w0J6XIqFhiE" target="_blank" rel="noopener" data-pub="1777312800000" data-views="62283" data-out="0.8" data-r50="" data-analysed="0">
@@ -2644,7 +2655,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:34</span>
   </div>
   <div class="t">Restoration of a TEAL PAINTED Drop Leaf Table</div>
-  <div class="meta">62K views · 6 months ago</div>
+  <div class="meta">62K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0X_ELgo-0zA" target="_blank" rel="noopener" data-pub="1771171200000" data-views="21179" data-out="0.37" data-r50="" data-analysed="0">
@@ -2654,7 +2665,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:58</span>
   </div>
   <div class="t">Removing LEAD PAINT from an ANTIQUE Dressing Table</div>
-  <div class="meta">21K views · 8 months ago</div>
+  <div class="meta">21K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Lbh51Io2oXk" target="_blank" rel="noopener" data-pub="1765038808000" data-views="68007" data-out="2.61" data-r50="" data-analysed="0">
@@ -2664,7 +2675,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:20</span>
   </div>
   <div class="t">AMAZING Restoration of an ANTIQUE 24-Drawer Apothecary Cabinet</div>
-  <div class="meta">68K views · 10 months ago</div>
+  <div class="meta">68K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ld_bKjDIwOA" target="_blank" rel="noopener" data-pub="1758475692000" data-views="50782" data-out="0.84" data-r50="" data-analysed="0">
@@ -2734,7 +2745,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">42:49</span>
   </div>
   <div class="t">Amazing RESTORATION of a Painted ANTIQUE Eastlake Dresser</div>
-  <div class="meta">545K views · 1 year ago</div>
+  <div class="meta">545K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rSgqaZfImso" target="_blank" rel="noopener" data-pub="1729180863000" data-views="165358" data-out="2.06" data-r50="" data-analysed="0">
@@ -2966,7 +2977,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:51</span>
   </div>
   <div class="t">Vintage Floor Mirror Makeover From the Thrift Store: Furniture Makeover #7</div>
-  <div class="meta">2K views · 6 years ago</div>
+  <div class="meta">2K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JXESeEmnlPA" target="_blank" rel="noopener" data-pub="1569448485000" data-views="3962" data-out="0.37" data-r50="" data-analysed="0">
@@ -3118,7 +3129,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:48</span>
   </div>
   <div class="t">THRIFT FLIP | Vintage Bar Cart Makeover</div>
-  <div class="meta">20K views · 5 years ago</div>
+  <div class="meta">20K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7jh445mZNsY" target="_blank" rel="noopener" data-pub="1716307902000" data-views="25810" data-out="0.34" data-r50="" data-analysed="0">
@@ -3203,7 +3214,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

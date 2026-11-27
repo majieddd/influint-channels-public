@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1550,7 +1561,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:39:29</span>
   </div>
   <div class="t">25 Woodworking Gifts I Made (And You Can Too)</div>
-  <div class="meta">834 views · 1 day ago</div>
+  <div class="meta">834 views · 28 days ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ISRqygbQV0w" target="_blank" rel="noopener" data-pub="1792072813000" data-views="62659" data-out="0.69" data-r50="" data-analysed="0">
@@ -1560,7 +1571,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:09</span>
   </div>
   <div class="t">I Tried the French Cleat System and It Changed Everything</div>
-  <div class="meta">63K views · 14 days ago</div>
+  <div class="meta">63K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VtwxrW8scEs" target="_blank" rel="noopener" data-pub="1788445838000" data-views="33130" data-out="0.4" data-r50="" data-analysed="0">
@@ -1570,7 +1581,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:26</span>
   </div>
   <div class="t">Make these Halloween Lanterns with Any Router</div>
-  <div class="meta">33K views (28d) · 1 month ago</div>
+  <div class="meta">33K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jy_fAevByrg" target="_blank" rel="noopener" data-pub="1786111226000" data-views="73012" data-out="2.18" data-r50="" data-analysed="0">
@@ -1580,7 +1591,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:10</span>
   </div>
   <div class="t">3 Ways to Build a Hexagon Box</div>
-  <div class="meta">73K views (28d) · 2 months ago</div>
+  <div class="meta">73K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IehpKpEToIk" target="_blank" rel="noopener" data-pub="1766089686000" data-views="59466" data-out="0.64" data-r50="" data-analysed="0">
@@ -1590,7 +1601,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:34</span>
   </div>
   <div class="t">Time to Decide...</div>
-  <div class="meta">59K views · 10 months ago</div>
+  <div class="meta">59K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7jSAyT_LQj4" target="_blank" rel="noopener" data-pub="1743340982000" data-views="167219" data-out="1.21" data-r50="" data-analysed="0">
@@ -1630,7 +1641,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:31</span>
   </div>
   <div class="t">5 Woodworking Gifts You Can Make for the Holidays</div>
-  <div class="meta">123K views · 1 year ago</div>
+  <div class="meta">123K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vJ5aoxba1TQ" target="_blank" rel="noopener" data-pub="1729427453000" data-views="291049" data-out="2.11" data-r50="" data-analysed="0">
@@ -1720,7 +1731,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:33</span>
   </div>
   <div class="t">5 Woodworking Gifts You Can Make</div>
-  <div class="meta">196K views · 2 years ago</div>
+  <div class="meta">196K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jTVFU4iOifw" target="_blank" rel="noopener" data-pub="1697889642000" data-views="389084" data-out="1.67" data-r50="" data-analysed="0">
@@ -1830,7 +1841,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:38</span>
   </div>
   <div class="t">6 Woodworking Gifts You Can Make</div>
-  <div class="meta">558K views · 3 years ago</div>
+  <div class="meta">558K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MJyT0-Upvmw" target="_blank" rel="noopener" data-pub="1667134820000" data-views="58982" data-out="0.24" data-r50="" data-analysed="0">
@@ -1950,7 +1961,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:26</span>
   </div>
   <div class="t">Woodworking Gifts You Can Make</div>
-  <div class="meta">433K views · 4 years ago</div>
+  <div class="meta">433K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MsuU-lB9Lrg" target="_blank" rel="noopener" data-pub="1635082206000" data-views="318431" data-out="1.56" data-r50="" data-analysed="0">
@@ -2060,7 +2071,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:37</span>
   </div>
   <div class="t">DIY Holiday Gifts for the kitchen // Woodworking</div>
-  <div class="meta">238K views · 5 years ago</div>
+  <div class="meta">238K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NqDzmlhrmJA" target="_blank" rel="noopener" data-pub="1604506394000" data-views="808674" data-out="4.79" data-r50="" data-analysed="0">
@@ -2070,7 +2081,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:03</span>
   </div>
   <div class="t">4 Ways to Cut Circles in Wood // DIY Circle Cutting Jigs</div>
-  <div class="meta">809K views · 5 years ago</div>
+  <div class="meta">809K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AmWIRsswkIo" target="_blank" rel="noopener" data-pub="1602852511000" data-views="283566" data-out="1.68" data-r50="" data-analysed="0">
@@ -2180,7 +2191,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:58</span>
   </div>
   <div class="t">Wood &amp; Epoxy Hexagon Coasters</div>
-  <div class="meta">95K views · 6 years ago</div>
+  <div class="meta">95K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=txtyQ169F9w" target="_blank" rel="noopener" data-pub="1572350410000" data-views="312673" data-out="1.65" data-r50="" data-analysed="0">
@@ -2280,7 +2291,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:36</span>
   </div>
   <div class="t">6 Simple Gifts You Can Make From Wood</div>
-  <div class="meta">1.6M views · 7 years ago</div>
+  <div class="meta">1.6M views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YiDvT6_mcNI" target="_blank" rel="noopener" data-pub="1540905435000" data-views="314038" data-out="1.24" data-r50="" data-analysed="0">
@@ -2460,7 +2471,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:45</span>
   </div>
   <div class="t">How to make twin cutting boards (free checklist)</div>
-  <div class="meta">24K views · 8 years ago</div>
+  <div class="meta">24K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=srlvrRAJ6ME" target="_blank" rel="noopener" data-pub="1507572301000" data-views="21778" data-out="0.3" data-r50="" data-analysed="0">
@@ -2702,7 +2713,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:31</span>
   </div>
   <div class="t">5 Woodworking Gifts You Can Make for the Holidays</div>
-  <div class="meta">123K views · 1 year ago</div>
+  <div class="meta">123K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=f8tz0XjMyzM" target="_blank" rel="noopener" data-pub="1700312438000" data-views="196187" data-out="0.6" data-r50="" data-analysed="0">
@@ -2712,7 +2723,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:33</span>
   </div>
   <div class="t">5 Woodworking Gifts You Can Make</div>
-  <div class="meta">196K views · 2 years ago</div>
+  <div class="meta">196K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=duP5HKs4APo" target="_blank" rel="noopener" data-pub="1668869103000" data-views="558366" data-out="3.08" data-r50="" data-analysed="0">
@@ -2722,7 +2733,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:38</span>
   </div>
   <div class="t">6 Woodworking Gifts You Can Make</div>
-  <div class="meta">558K views · 3 years ago</div>
+  <div class="meta">558K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CeGejUN0_0E" target="_blank" rel="noopener" data-pub="1637159402000" data-views="433065" data-out="2.56" data-r50="" data-analysed="0">
@@ -2732,7 +2743,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:26</span>
   </div>
   <div class="t">Woodworking Gifts You Can Make</div>
-  <div class="meta">433K views · 4 years ago</div>
+  <div class="meta">433K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9l7J2UtUu1g" target="_blank" rel="noopener" data-pub="1542661517000" data-views="1645882" data-out="6.51" data-r50="" data-analysed="0">
@@ -2742,7 +2753,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:36</span>
   </div>
   <div class="t">6 Simple Gifts You Can Make From Wood</div>
-  <div class="meta">1.6M views · 7 years ago</div>
+  <div class="meta">1.6M views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AsYcRlfEkt4" target="_blank" rel="noopener" data-pub="1605279602000" data-views="237675" data-out="1.33" data-r50="" data-analysed="0">
@@ -2752,7 +2763,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:37</span>
   </div>
   <div class="t">DIY Holiday Gifts for the kitchen // Woodworking</div>
-  <div class="meta">238K views · 5 years ago</div>
+  <div class="meta">238K views · 6 years ago</div>
   
 </a></div>
 </details>
@@ -2948,7 +2959,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:10</span>
   </div>
   <div class="t">3 Ways to Build a Hexagon Box</div>
-  <div class="meta">73K views (28d) · 2 months ago</div>
+  <div class="meta">73K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eLzgsYiLM60" target="_blank" rel="noopener" data-pub="1664971234000" data-views="123804" data-out="0.51" data-r50="" data-analysed="0">
@@ -2988,7 +2999,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:58</span>
   </div>
   <div class="t">Wood &amp; Epoxy Hexagon Coasters</div>
-  <div class="meta">95K views · 6 years ago</div>
+  <div class="meta">95K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HoD1N9wA8J0" target="_blank" rel="noopener" data-pub="1558782292000" data-views="371567" data-out="1.65" data-r50="" data-analysed="0">
@@ -3232,7 +3243,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:03</span>
   </div>
   <div class="t">4 Ways to Cut Circles in Wood // DIY Circle Cutting Jigs</div>
-  <div class="meta">809K views · 5 years ago</div>
+  <div class="meta">809K views · 6 years ago</div>
   
 </a></div>
 </details>
@@ -3252,7 +3263,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:26</span>
   </div>
   <div class="t">Make these Halloween Lanterns with Any Router</div>
-  <div class="meta">33K views (28d) · 1 month ago</div>
+  <div class="meta">33K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IehpKpEToIk" target="_blank" rel="noopener" data-pub="1766089686000" data-views="59466" data-out="0.64" data-r50="" data-analysed="0">
@@ -3262,7 +3273,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:34</span>
   </div>
   <div class="t">Time to Decide...</div>
-  <div class="meta">59K views · 10 months ago</div>
+  <div class="meta">59K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7jSAyT_LQj4" target="_blank" rel="noopener" data-pub="1743340982000" data-views="167219" data-out="1.21" data-r50="" data-analysed="0">
@@ -3662,7 +3673,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:45</span>
   </div>
   <div class="t">How to make twin cutting boards (free checklist)</div>
-  <div class="meta">24K views · 8 years ago</div>
+  <div class="meta">24K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uMIVT7gStng" target="_blank" rel="noopener" data-pub="1506694776000" data-views="22673" data-out="0.32" data-r50="" data-analysed="0">
@@ -3727,7 +3738,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1445,7 +1456,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:22</span>
   </div>
   <div class="t">Why I Cut My Knife into 33 pieces</div>
-  <div class="meta">290K views · 12 days ago</div>
+  <div class="meta">290K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5aFNIXYu5ts" target="_blank" rel="noopener" data-pub="1791583399000" data-views="155561" data-out="0.93" data-r50="" data-analysed="0">
@@ -1455,7 +1466,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:29</span>
   </div>
   <div class="t">Turning a Gun into a Damascus Knife</div>
-  <div class="meta">156K views · 19 days ago</div>
+  <div class="meta">156K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OiVs85auk90" target="_blank" rel="noopener" data-pub="1790978416000" data-views="216796" data-out="1.6" data-r50="" data-analysed="0">
@@ -1465,7 +1476,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:20</span>
   </div>
   <div class="t">Uncle Sam’s Power Hammer</div>
-  <div class="meta">217K views (28d) · 26 days ago</div>
+  <div class="meta">217K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MPrX7Vv4OZ8" target="_blank" rel="noopener" data-pub="1790373623000" data-views="454952" data-out="3.35" data-r50="" data-analysed="0">
@@ -1475,7 +1486,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:22</span>
   </div>
   <div class="t">I Bought 10 Power Hammers</div>
-  <div class="meta">455K views (28d) · 1 month ago</div>
+  <div class="meta">455K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-E7S3y6QF5A" target="_blank" rel="noopener" data-pub="1789769001000" data-views="114918" data-out="0.62" data-r50="" data-analysed="0">
@@ -1485,7 +1496,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:17</span>
   </div>
   <div class="t">4 hands and 40,000lbs of machines- Stelter MFG 2 years in</div>
-  <div class="meta">115K views (28d) · 1 month ago</div>
+  <div class="meta">115K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=35I3o5AEy6k" target="_blank" rel="noopener" data-pub="1788559220000" data-views="368376" data-out="3.48" data-r50="" data-analysed="0">
@@ -1495,7 +1506,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:14</span>
   </div>
   <div class="t">Damascus Rebar Axe</div>
-  <div class="meta">368K views (28d) · 1 month ago</div>
+  <div class="meta">368K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FZ6ER26UDaE" target="_blank" rel="noopener" data-pub="1787349617000" data-views="83257" data-out="0.74" data-r50="" data-analysed="0">
@@ -1505,7 +1516,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:14</span>
   </div>
   <div class="t">The Power Hammer NEEDS this- It died</div>
-  <div class="meta">83K views · 2 months ago</div>
+  <div class="meta">83K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QoeqeWpf-Ds" target="_blank" rel="noopener" data-pub="1786835321000" data-views="99001" data-out="0.88" data-r50="" data-analysed="0">
@@ -1515,7 +1526,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:43</span>
   </div>
   <div class="t">Why A Bladesmith Can’t Forge Like A Farrier</div>
-  <div class="meta">99K views · 2 months ago</div>
+  <div class="meta">99K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eQmC4OEOdTQ" target="_blank" rel="noopener" data-pub="1786139947000" data-views="70621" data-out="0.7" data-r50="" data-analysed="0">
@@ -1525,7 +1536,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:34</span>
   </div>
   <div class="t">I Broke My Hand Getting This Fixed... Baby Beaudry Power Hammer Restoration PT 3</div>
-  <div class="meta">71K views (28d) · 2 months ago</div>
+  <div class="meta">71K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=E9WkjoeeZjk" target="_blank" rel="noopener" data-pub="1785536226000" data-views="74735" data-out="0.73" data-r50="" data-analysed="0">
@@ -1535,7 +1546,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:03</span>
   </div>
   <div class="t">Restoring the Baby Beaudry Power Hammer PT 2</div>
-  <div class="meta">75K views (28d) · 2 months ago</div>
+  <div class="meta">75K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=APdRd-lRnWw" target="_blank" rel="noopener" data-pub="1784498124000" data-views="107694" data-out="1.02" data-r50="" data-analysed="0">
@@ -1545,7 +1556,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:59</span>
   </div>
   <div class="t">Restoring The Baby Beaudry Power Hammer After 5 years  (Part 1)</div>
-  <div class="meta">108K views · 3 months ago</div>
+  <div class="meta">108K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ae95nG1LHxE" target="_blank" rel="noopener" data-pub="1783116015000" data-views="125068" data-out="1.21" data-r50="" data-analysed="0">
@@ -1555,7 +1566,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:44</span>
   </div>
   <div class="t">I Dropped Another Machine...</div>
-  <div class="meta">125K views · 3 months ago</div>
+  <div class="meta">125K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UpvXhZxBI0o" target="_blank" rel="noopener" data-pub="1781301635000" data-views="387440" data-out="3.84" data-r50="" data-analysed="0">
@@ -1565,7 +1576,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:43</span>
   </div>
   <div class="t">I Made The Best Chefs Knife in the World? </div>
-  <div class="meta">387K views · 4 months ago</div>
+  <div class="meta">387K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9ALRn6a_ovo" target="_blank" rel="noopener" data-pub="1780097281000" data-views="111275" data-out="0.99" data-r50="" data-analysed="0">
@@ -1575,7 +1586,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:15</span>
   </div>
   <div class="t">Can This Massive 1916 Bench Vise Be Saved? PT 2</div>
-  <div class="meta">111K views · 5 months ago</div>
+  <div class="meta">111K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=S9tQtulg-v4" target="_blank" rel="noopener" data-pub="1778882716000" data-views="153188" data-out="1.4" data-r50="" data-analysed="0">
@@ -1585,7 +1596,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:47</span>
   </div>
   <div class="t">Can This Massive 1916 Bench Vise Be Saved?</div>
-  <div class="meta">153K views · 5 months ago</div>
+  <div class="meta">153K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TPjbKeGQjnw" target="_blank" rel="noopener" data-pub="1777679426000" data-views="44426" data-out="0.39" data-r50="" data-analysed="0">
@@ -1605,7 +1616,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:30</span>
   </div>
   <div class="t">We Forged War Hammers: Fantasy VS Historical</div>
-  <div class="meta">94K views · 6 months ago</div>
+  <div class="meta">94K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cyyiI3A0y8w" target="_blank" rel="noopener" data-pub="1775404861000" data-views="116005" data-out="1.21" data-r50="" data-analysed="0">
@@ -1615,7 +1626,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">41:29</span>
   </div>
   <div class="t">Forging the Uruk-hai Berserker Sword from LOTR</div>
-  <div class="meta">116K views · 6 months ago</div>
+  <div class="meta">116K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bRoTRyiMjGM" target="_blank" rel="noopener" data-pub="1774303258000" data-views="63873" data-out="0.63" data-r50="" data-analysed="0">
@@ -1625,7 +1636,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">34:02</span>
   </div>
   <div class="t">You Won&#39;t Believe How Much Shot This Slings</div>
-  <div class="meta">64K views · 7 months ago</div>
+  <div class="meta">64K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OL70zP1iccY" target="_blank" rel="noopener" data-pub="1771192831000" data-views="97126" data-out="0.97" data-r50="" data-analysed="0">
@@ -1635,7 +1646,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:11</span>
   </div>
   <div class="t">I Made a Santoku With ONLY Hand Tools</div>
-  <div class="meta">97K views · 8 months ago</div>
+  <div class="meta">97K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1acPeFMYgwY" target="_blank" rel="noopener" data-pub="1770149557000" data-views="28632" data-out="0.28" data-r50="" data-analysed="0">
@@ -1645,7 +1656,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:46</span>
   </div>
   <div class="t">Making Mother-of-Pearl Earrings by Hand</div>
-  <div class="meta">29K views · 8 months ago</div>
+  <div class="meta">29K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3wKhxH1PKM0" target="_blank" rel="noopener" data-pub="1767563297000" data-views="105910" data-out="1.52" data-r50="" data-analysed="0">
@@ -1655,7 +1666,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:10</span>
   </div>
   <div class="t">Uncovering the Secrets of an Ancient Alloy</div>
-  <div class="meta">106K views · 9 months ago</div>
+  <div class="meta">106K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UIpGy2-z7hU" target="_blank" rel="noopener" data-pub="1765915235000" data-views="262218" data-out="3.77" data-r50="" data-analysed="0">
@@ -1665,7 +1676,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:30</span>
   </div>
   <div class="t">Steele vs Stelter Across the Pond! 4 Hr Crossbow Challenge</div>
-  <div class="meta">262K views · 10 months ago</div>
+  <div class="meta">262K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=N8SY0-hvHMA" target="_blank" rel="noopener" data-pub="1764374468000" data-views="1343302" data-out="20.37" data-r50="" data-analysed="0">
@@ -1675,7 +1686,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:11</span>
   </div>
   <div class="t">Forging The First Ever Titanium Recurve Bow (It worked)</div>
-  <div class="meta">1.3M views · 11 months ago</div>
+  <div class="meta">1.3M views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tiwjFFKhg90" target="_blank" rel="noopener" data-pub="1763160930000" data-views="82460" data-out="1.25" data-r50="" data-analysed="0">
@@ -1685,7 +1696,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:51</span>
   </div>
   <div class="t">7 months into one knife. Was it worth it?</div>
-  <div class="meta">82K views · 11 months ago</div>
+  <div class="meta">82K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mnUCdV8kqS4" target="_blank" rel="noopener" data-pub="1762727442000" data-views="38912" data-out="0.59" data-r50="" data-analysed="0">
@@ -1695,7 +1706,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:02</span>
   </div>
   <div class="t">Lotus Chef Knife pt. 10- Carving and Inlay </div>
-  <div class="meta">39K views · 11 months ago</div>
+  <div class="meta">39K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VFdl066gGhg" target="_blank" rel="noopener" data-pub="1762121029000" data-views="56827" data-out="0.89" data-r50="" data-analysed="0">
@@ -1705,7 +1716,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:10</span>
   </div>
   <div class="t">Don’t Fall For Lame Knife Marketing- The Wusthof Classic Chef (A Bladesmith’s Honest Review)</div>
-  <div class="meta">57K views · 0 years ago</div>
+  <div class="meta">57K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=esrF6CWUz9Y" target="_blank" rel="noopener" data-pub="1761513297000" data-views="44260" data-out="0.81" data-r50="" data-analysed="0">
@@ -2035,7 +2046,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:24</span>
   </div>
   <div class="t">Stelter Manufacturing Shop Update #2</div>
-  <div class="meta">50K views · 1 year ago</div>
+  <div class="meta">50K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BIY-Z_NZSQI" target="_blank" rel="noopener" data-pub="1731618873000" data-views="68271" data-out="1.18" data-r50="" data-analysed="0">
@@ -2045,7 +2056,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:45</span>
   </div>
   <div class="t">Did I Over Build This Vise Stand?</div>
-  <div class="meta">68K views · 1 year ago</div>
+  <div class="meta">68K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SQw8GJEni6M" target="_blank" rel="noopener" data-pub="1730497954000" data-views="80333" data-out="1.39" data-r50="" data-analysed="0">
@@ -2055,7 +2066,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:38</span>
   </div>
   <div class="t">I finally bought an old MACHINE that already works 🥲. (1943 DoAll G7)</div>
-  <div class="meta">80K views · 1 year ago</div>
+  <div class="meta">80K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ffo9iDE1Bes" target="_blank" rel="noopener" data-pub="1729461631000" data-views="66533" data-out="1.01" data-r50="" data-analysed="0">
@@ -2345,7 +2356,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:31</span>
   </div>
   <div class="t">Becoming a Master Bladesmith: Part 1</div>
-  <div class="meta">86K views · 2 years ago</div>
+  <div class="meta">86K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rOd6i1-IsJo" target="_blank" rel="noopener" data-pub="1698706143000" data-views="49161" data-out="0.61" data-r50="" data-analysed="0">
@@ -2355,7 +2366,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:45</span>
   </div>
   <div class="t">I Forged A Titanium Soup Ladle</div>
-  <div class="meta">49K views · 2 years ago</div>
+  <div class="meta">49K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5zLAMzegtmI" target="_blank" rel="noopener" data-pub="1697839203000" data-views="95227" data-out="1.19" data-r50="" data-analysed="0">
@@ -2985,7 +2996,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:18</span>
   </div>
   <div class="t">Tiny Anvils and Big Hammers</div>
-  <div class="meta">87K views · 4 years ago</div>
+  <div class="meta">87K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qGc4qXqNw2I" target="_blank" rel="noopener" data-pub="1635283152000" data-views="149256" data-out="1.19" data-r50="" data-analysed="0">
@@ -3225,7 +3236,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:10</span>
   </div>
   <div class="t">Don’t Fall For Lame Knife Marketing- The Wusthof Classic Chef (A Bladesmith’s Honest Review)</div>
-  <div class="meta">57K views · 0 years ago</div>
+  <div class="meta">57K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QfKchEcFyTo" target="_blank" rel="noopener" data-pub="1717336822000" data-views="61116" data-out="0.79" data-r50="" data-analysed="0">
@@ -3277,7 +3288,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:44</span>
   </div>
   <div class="t">I Dropped Another Machine...</div>
-  <div class="meta">125K views · 3 months ago</div>
+  <div class="meta">125K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9ALRn6a_ovo" target="_blank" rel="noopener" data-pub="1780097281000" data-views="111275" data-out="0.99" data-r50="" data-analysed="0">
@@ -3287,7 +3298,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:15</span>
   </div>
   <div class="t">Can This Massive 1916 Bench Vise Be Saved? PT 2</div>
-  <div class="meta">111K views · 5 months ago</div>
+  <div class="meta">111K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=S9tQtulg-v4" target="_blank" rel="noopener" data-pub="1778882716000" data-views="153188" data-out="1.4" data-r50="" data-analysed="0">
@@ -3297,7 +3308,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:47</span>
   </div>
   <div class="t">Can This Massive 1916 Bench Vise Be Saved?</div>
-  <div class="meta">153K views · 5 months ago</div>
+  <div class="meta">153K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=f0eWt2odrd8" target="_blank" rel="noopener" data-pub="1756231290000" data-views="86211" data-out="1.54" data-r50="" data-analysed="0">
@@ -3493,7 +3504,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:02</span>
   </div>
   <div class="t">Lotus Chef Knife pt. 10- Carving and Inlay </div>
-  <div class="meta">39K views · 11 months ago</div>
+  <div class="meta">39K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=esrF6CWUz9Y" target="_blank" rel="noopener" data-pub="1761513297000" data-views="44260" data-out="0.81" data-r50="" data-analysed="0">
@@ -3665,7 +3676,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:31</span>
   </div>
   <div class="t">Becoming a Master Bladesmith: Part 1</div>
-  <div class="meta">86K views · 2 years ago</div>
+  <div class="meta">86K views · 3 years ago</div>
   
 </a></div>
 </details>
@@ -3687,7 +3698,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:34</span>
   </div>
   <div class="t">I Broke My Hand Getting This Fixed... Baby Beaudry Power Hammer Restoration PT 3</div>
-  <div class="meta">71K views (28d) · 2 months ago</div>
+  <div class="meta">71K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=E9WkjoeeZjk" target="_blank" rel="noopener" data-pub="1785536226000" data-views="74735" data-out="0.73" data-r50="" data-analysed="0">
@@ -3697,7 +3708,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:03</span>
   </div>
   <div class="t">Restoring the Baby Beaudry Power Hammer PT 2</div>
-  <div class="meta">75K views (28d) · 2 months ago</div>
+  <div class="meta">75K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=APdRd-lRnWw" target="_blank" rel="noopener" data-pub="1784498124000" data-views="107694" data-out="1.02" data-r50="" data-analysed="0">
@@ -3707,7 +3718,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:59</span>
   </div>
   <div class="t">Restoring The Baby Beaudry Power Hammer After 5 years  (Part 1)</div>
-  <div class="meta">108K views · 3 months ago</div>
+  <div class="meta">108K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8qeJ0a4Ty5I" target="_blank" rel="noopener" data-pub="1693000804000" data-views="113857" data-out="1.66" data-r50="" data-analysed="0">
@@ -3739,7 +3750,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:24</span>
   </div>
   <div class="t">Stelter Manufacturing Shop Update #2</div>
-  <div class="meta">50K views · 1 year ago</div>
+  <div class="meta">50K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=I3bgQ3e-Erc" target="_blank" rel="noopener" data-pub="1725386177000" data-views="75236" data-out="1.13" data-r50="" data-analysed="0">
@@ -3811,7 +3822,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:30</span>
   </div>
   <div class="t">We Forged War Hammers: Fantasy VS Historical</div>
-  <div class="meta">94K views · 6 months ago</div>
+  <div class="meta">94K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cyyiI3A0y8w" target="_blank" rel="noopener" data-pub="1775404861000" data-views="116005" data-out="1.21" data-r50="" data-analysed="0">
@@ -3821,7 +3832,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">41:29</span>
   </div>
   <div class="t">Forging the Uruk-hai Berserker Sword from LOTR</div>
-  <div class="meta">116K views · 6 months ago</div>
+  <div class="meta">116K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=N8SY0-hvHMA" target="_blank" rel="noopener" data-pub="1764374468000" data-views="1343302" data-out="20.37" data-r50="" data-analysed="0">
@@ -3831,7 +3842,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:11</span>
   </div>
   <div class="t">Forging The First Ever Titanium Recurve Bow (It worked)</div>
-  <div class="meta">1.3M views · 11 months ago</div>
+  <div class="meta">1.3M views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7RGRcuL7Ae8" target="_blank" rel="noopener" data-pub="1751643554000" data-views="55189" data-out="0.83" data-r50="" data-analysed="0">
@@ -3881,7 +3892,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:45</span>
   </div>
   <div class="t">I Forged A Titanium Soup Ladle</div>
-  <div class="meta">49K views · 2 years ago</div>
+  <div class="meta">49K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=k06nPUgtZsg" target="_blank" rel="noopener" data-pub="1642953761000" data-views="130954" data-out="0.82" data-r50="" data-analysed="0">
@@ -3993,7 +4004,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:14</span>
   </div>
   <div class="t">The Power Hammer NEEDS this- It died</div>
-  <div class="meta">83K views · 2 months ago</div>
+  <div class="meta">83K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QoeqeWpf-Ds" target="_blank" rel="noopener" data-pub="1786835321000" data-views="99001" data-out="0.88" data-r50="" data-analysed="0">
@@ -4003,7 +4014,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:43</span>
   </div>
   <div class="t">Why A Bladesmith Can’t Forge Like A Farrier</div>
-  <div class="meta">99K views · 2 months ago</div>
+  <div class="meta">99K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UpvXhZxBI0o" target="_blank" rel="noopener" data-pub="1781301635000" data-views="387440" data-out="3.84" data-r50="" data-analysed="0">
@@ -4013,7 +4024,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:43</span>
   </div>
   <div class="t">I Made The Best Chefs Knife in the World? </div>
-  <div class="meta">387K views · 4 months ago</div>
+  <div class="meta">387K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TPjbKeGQjnw" target="_blank" rel="noopener" data-pub="1777679426000" data-views="44426" data-out="0.39" data-r50="" data-analysed="0">
@@ -4033,7 +4044,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:02</span>
   </div>
   <div class="t">You Won&#39;t Believe How Much Shot This Slings</div>
-  <div class="meta">64K views · 7 months ago</div>
+  <div class="meta">64K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OL70zP1iccY" target="_blank" rel="noopener" data-pub="1771192831000" data-views="97126" data-out="0.97" data-r50="" data-analysed="0">
@@ -4043,7 +4054,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">42:11</span>
   </div>
   <div class="t">I Made a Santoku With ONLY Hand Tools</div>
-  <div class="meta">97K views · 8 months ago</div>
+  <div class="meta">97K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1acPeFMYgwY" target="_blank" rel="noopener" data-pub="1770149557000" data-views="28632" data-out="0.28" data-r50="" data-analysed="0">
@@ -4053,7 +4064,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:46</span>
   </div>
   <div class="t">Making Mother-of-Pearl Earrings by Hand</div>
-  <div class="meta">29K views · 8 months ago</div>
+  <div class="meta">29K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3wKhxH1PKM0" target="_blank" rel="noopener" data-pub="1767563297000" data-views="105910" data-out="1.52" data-r50="" data-analysed="0">
@@ -4063,7 +4074,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:10</span>
   </div>
   <div class="t">Uncovering the Secrets of an Ancient Alloy</div>
-  <div class="meta">106K views · 9 months ago</div>
+  <div class="meta">106K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UIpGy2-z7hU" target="_blank" rel="noopener" data-pub="1765915235000" data-views="262218" data-out="3.77" data-r50="" data-analysed="0">
@@ -4073,7 +4084,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:30</span>
   </div>
   <div class="t">Steele vs Stelter Across the Pond! 4 Hr Crossbow Challenge</div>
-  <div class="meta">262K views · 10 months ago</div>
+  <div class="meta">262K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tiwjFFKhg90" target="_blank" rel="noopener" data-pub="1763160930000" data-views="82460" data-out="1.25" data-r50="" data-analysed="0">
@@ -4083,7 +4094,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:51</span>
   </div>
   <div class="t">7 months into one knife. Was it worth it?</div>
-  <div class="meta">82K views · 11 months ago</div>
+  <div class="meta">82K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qfqAM3q1ag8" target="_blank" rel="noopener" data-pub="1758320995000" data-views="46367" data-out="0.78" data-r50="" data-analysed="0">
@@ -4243,7 +4254,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:45</span>
   </div>
   <div class="t">Did I Over Build This Vise Stand?</div>
-  <div class="meta">68K views · 1 year ago</div>
+  <div class="meta">68K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SQw8GJEni6M" target="_blank" rel="noopener" data-pub="1730497954000" data-views="80333" data-out="1.39" data-r50="" data-analysed="0">
@@ -4253,7 +4264,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:38</span>
   </div>
   <div class="t">I finally bought an old MACHINE that already works 🥲. (1943 DoAll G7)</div>
-  <div class="meta">80K views · 1 year ago</div>
+  <div class="meta">80K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5OAUzIiRgmI" target="_blank" rel="noopener" data-pub="1728690914000" data-views="20853" data-out="0.31" data-r50="" data-analysed="0">
@@ -4923,7 +4934,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:18</span>
   </div>
   <div class="t">Tiny Anvils and Big Hammers</div>
-  <div class="meta">87K views · 4 years ago</div>
+  <div class="meta">87K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WjglZgs13l0" target="_blank" rel="noopener" data-pub="1632940139000" data-views="136512" data-out="1.04" data-r50="" data-analysed="0">
@@ -5018,7 +5029,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

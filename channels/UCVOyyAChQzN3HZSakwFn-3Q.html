@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1498,7 +1509,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:11</span>
   </div>
   <div class="t">I Put a Supercharged H2 Engine in this Tiny Truck!</div>
-  <div class="meta">149K views · 19 days ago</div>
+  <div class="meta">149K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kJ0ap1Jirfs" target="_blank" rel="noopener" data-pub="1785535373000" data-views="52085" data-out="0.58" data-r50="" data-analysed="0">
@@ -1508,7 +1519,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:33</span>
   </div>
   <div class="t">I Showed my Crazy Idea to Subaru!... and they said?</div>
-  <div class="meta">52K views (28d) · 2 months ago</div>
+  <div class="meta">52K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6Pot7iETIn8" target="_blank" rel="noopener" data-pub="1783113412000" data-views="95187" data-out="0.96" data-r50="" data-analysed="0">
@@ -1518,7 +1529,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:20</span>
   </div>
   <div class="t">This Tiny Race Car is about to get Stupid!</div>
-  <div class="meta">95K views · 3 months ago</div>
+  <div class="meta">95K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=M54L30OjoZI" target="_blank" rel="noopener" data-pub="1769180439000" data-views="94451" data-out="0.95" data-r50="" data-analysed="0">
@@ -1528,7 +1539,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:44</span>
   </div>
   <div class="t">I Built a Mini Rally Car... Now Toyota is Taking it to Monte Carlo!</div>
-  <div class="meta">94K views · 9 months ago</div>
+  <div class="meta">94K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PZP4QeukMWo" target="_blank" rel="noopener" data-pub="1761339000000" data-views="78113" data-out="0.82" data-r50="" data-analysed="0">
@@ -1608,7 +1619,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:12</span>
   </div>
   <div class="t">I turned a toddlers bike into an INSANE Electric Mini Bike</div>
-  <div class="meta">39K views · 1 year ago</div>
+  <div class="meta">39K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=K13gQrOgxgs" target="_blank" rel="noopener" data-pub="1729947632000" data-views="7009" data-out="0.13" data-r50="" data-analysed="0">
@@ -1678,7 +1689,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:59</span>
   </div>
   <div class="t">Proof you don&#39;t need Expensive Tools. Just a Swiss Army Knife</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AzhfVxBb_6g" target="_blank" rel="noopener" data-pub="1698357607000" data-views="790" data-out="0.19" data-r50="" data-analysed="0">
@@ -1888,7 +1899,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:04:33</span>
   </div>
   <div class="t">How a Maker can Change the World - Mike Troxel</div>
-  <div class="meta">122 views · 4 years ago</div>
+  <div class="meta">122 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=u3jRMO5w9sU" target="_blank" rel="noopener" data-pub="1633471221000" data-views="156" data-out="0.24" data-r50="" data-analysed="0">
@@ -1998,7 +2009,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:48:36</span>
   </div>
   <div class="t">Calculating Risk &amp; Teaching - The Red Smith</div>
-  <div class="meta">143 views · 5 years ago</div>
+  <div class="meta">143 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iPOA-Gk-5Og" target="_blank" rel="noopener" data-pub="1605394809000" data-views="365" data-out="1.83" data-r50="" data-analysed="0">
@@ -2008,7 +2019,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:13:11</span>
   </div>
   <div class="t">Networking Power - John Graziano (Graz Makes) Make Ideas Reality Podcast</div>
-  <div class="meta">365 views · 5 years ago</div>
+  <div class="meta">365 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4mudjvhjJbc" target="_blank" rel="noopener" data-pub="1604703600000" data-views="192" data-out="0.82" data-r50="" data-analysed="0">
@@ -2018,7 +2029,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:06:37</span>
   </div>
   <div class="t">Navigating Self Doubt - Bob Clagett ( I Like To Make Stuff) Make Ideas Reality Podcast</div>
-  <div class="meta">192 views · 5 years ago</div>
+  <div class="meta">192 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YVqOLtwjSKs" target="_blank" rel="noopener" data-pub="1604183508000" data-views="206" data-out="0.91" data-r50="" data-analysed="0">
@@ -2028,7 +2039,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:02:48</span>
   </div>
   <div class="t">Own Your Truth - Kristin and Justin are back</div>
-  <div class="meta">206 views · 5 years ago</div>
+  <div class="meta">206 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-ZsrQYyk0Cs" target="_blank" rel="noopener" data-pub="1603576801000" data-views="676" data-out="3.4" data-r50="" data-analysed="0">
@@ -2590,7 +2601,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:12</span>
   </div>
   <div class="t">I turned a toddlers bike into an INSANE Electric Mini Bike</div>
-  <div class="meta">39K views · 1 year ago</div>
+  <div class="meta">39K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jaIhlKNYR-s" target="_blank" rel="noopener" data-pub="1729342851000" data-views="265334" data-out="10.44" data-r50="" data-analysed="0">
@@ -2714,7 +2725,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:33</span>
   </div>
   <div class="t">I Showed my Crazy Idea to Subaru!... and they said?</div>
-  <div class="meta">52K views (28d) · 2 months ago</div>
+  <div class="meta">52K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6Pot7iETIn8" target="_blank" rel="noopener" data-pub="1783113412000" data-views="95187" data-out="0.96" data-r50="" data-analysed="0">
@@ -2724,7 +2735,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">38:20</span>
   </div>
   <div class="t">This Tiny Race Car is about to get Stupid!</div>
-  <div class="meta">95K views · 3 months ago</div>
+  <div class="meta">95K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=M54L30OjoZI" target="_blank" rel="noopener" data-pub="1769180439000" data-views="94451" data-out="0.95" data-r50="" data-analysed="0">
@@ -2734,7 +2745,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:44</span>
   </div>
   <div class="t">I Built a Mini Rally Car... Now Toyota is Taking it to Monte Carlo!</div>
-  <div class="meta">94K views · 9 months ago</div>
+  <div class="meta">94K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PZP4QeukMWo" target="_blank" rel="noopener" data-pub="1761339000000" data-views="78113" data-out="0.82" data-r50="" data-analysed="0">
@@ -2856,7 +2867,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:13:11</span>
   </div>
   <div class="t">Networking Power - John Graziano (Graz Makes) Make Ideas Reality Podcast</div>
-  <div class="meta">365 views · 5 years ago</div>
+  <div class="meta">365 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4mudjvhjJbc" target="_blank" rel="noopener" data-pub="1604703600000" data-views="192" data-out="0.82" data-r50="" data-analysed="0">
@@ -2866,7 +2877,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:06:37</span>
   </div>
   <div class="t">Navigating Self Doubt - Bob Clagett ( I Like To Make Stuff) Make Ideas Reality Podcast</div>
-  <div class="meta">192 views · 5 years ago</div>
+  <div class="meta">192 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kl6yeoxgzkU" target="_blank" rel="noopener" data-pub="1602326403000" data-views="135" data-out="0.5" data-r50="" data-analysed="0">
@@ -3116,7 +3127,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:04:33</span>
   </div>
   <div class="t">How a Maker can Change the World - Mike Troxel</div>
-  <div class="meta">122 views · 4 years ago</div>
+  <div class="meta">122 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NklO5gB0qw0" target="_blank" rel="noopener" data-pub="1630447218000" data-views="21348" data-out="48.19" data-r50="" data-analysed="0">
@@ -3136,7 +3147,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:48:36</span>
   </div>
   <div class="t">Calculating Risk &amp; Teaching - The Red Smith</div>
-  <div class="meta">143 views · 5 years ago</div>
+  <div class="meta">143 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-ZsrQYyk0Cs" target="_blank" rel="noopener" data-pub="1603576801000" data-views="676" data-out="3.4" data-r50="" data-analysed="0">
@@ -3248,7 +3259,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:02:48</span>
   </div>
   <div class="t">Own Your Truth - Kristin and Justin are back</div>
-  <div class="meta">206 views · 5 years ago</div>
+  <div class="meta">206 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e6_Rw9pFIQs" target="_blank" rel="noopener" data-pub="1592730701000" data-views="81" data-out="0.3" data-r50="" data-analysed="0">
@@ -3380,7 +3391,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:59</span>
   </div>
   <div class="t">Proof you don&#39;t need Expensive Tools. Just a Swiss Army Knife</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uYzTQ1pzPfk" target="_blank" rel="noopener" data-pub="1698126155000" data-views="4033" data-out="1.07" data-r50="" data-analysed="0">
@@ -3565,7 +3576,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1576,7 +1587,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:14:00</span>
   </div>
   <div class="t">Toxic Boy Mom Thinks She&#39;s Dating Her Son</div>
-  <div class="meta">52K views · 2 months ago</div>
+  <div class="meta">52K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=O1D3dpMohf4" target="_blank" rel="noopener" data-pub="1785948834000" data-views="96192" data-out="2.48" data-r50="" data-analysed="0">
@@ -1586,7 +1597,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">50:38</span>
   </div>
   <div class="t">&quot;LOOK AT ME&quot;: Influencers who can&#39;t survive without attention</div>
-  <div class="meta">96K views (28d) · 2 months ago</div>
+  <div class="meta">96K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=I7YAf2xDwjo" target="_blank" rel="noopener" data-pub="1784307065000" data-views="137790" data-out="2.24" data-r50="" data-analysed="0">
@@ -1596,7 +1607,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">53:05</span>
   </div>
   <div class="t">Arrogant Streamer Discovers Women Don’t Like Him: Blames them</div>
-  <div class="meta">138K views · 3 months ago</div>
+  <div class="meta">138K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9_GFCL-ph7M" target="_blank" rel="noopener" data-pub="1783356648000" data-views="49205" data-out="0.65" data-r50="" data-analysed="0">
@@ -1606,7 +1617,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:21:23</span>
   </div>
   <div class="t">This “HORROR” TV show is just Riverdale for adults… a deep dive into the biggest disappointment</div>
-  <div class="meta">49K views · 3 months ago</div>
+  <div class="meta">49K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XOz_Sf2R-hA" target="_blank" rel="noopener" data-pub="1780335032000" data-views="83745" data-out="1.36" data-r50="" data-analysed="0">
@@ -1616,7 +1627,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:30:37</span>
   </div>
   <div class="t">&quot;My Teen Fantasy&quot;: a deep dive into Emerald Fennell&#39;s Wuthering Heights</div>
-  <div class="meta">84K views · 4 months ago</div>
+  <div class="meta">84K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bct-79JLOBA" target="_blank" rel="noopener" data-pub="1775583602000" data-views="54254" data-out="0.71" data-r50="" data-analysed="0">
@@ -1626,7 +1637,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:35:16</span>
   </div>
   <div class="t">“Mother Knows Best”: toxic stage moms and the daughters they destroy</div>
-  <div class="meta">54K views · 6 months ago</div>
+  <div class="meta">54K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=daqJ-95DR5s" target="_blank" rel="noopener" data-pub="1769888679000" data-views="40765" data-out="0.47" data-r50="" data-analysed="0">
@@ -1646,7 +1657,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:53:09</span>
   </div>
   <div class="t">“I’m Engaged to My Chatbot Boyfriend”: The Sad World of AI “Relationships”</div>
-  <div class="meta">69K views · 10 months ago</div>
+  <div class="meta">69K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mg1Ozm3xcUk" target="_blank" rel="noopener" data-pub="1764963490000" data-views="90237" data-out="1.09" data-r50="" data-analysed="0">
@@ -1656,7 +1667,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:09:35</span>
   </div>
   <div class="t">&quot;Get Ready With Me To Breakup With My Boyfriend&quot;: influencer self obsession has gone too far</div>
-  <div class="meta">90K views · 10 months ago</div>
+  <div class="meta">90K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v2Uy6FPuGgI" target="_blank" rel="noopener" data-pub="1764354791000" data-views="199463" data-out="2.51" data-r50="" data-analysed="0">
@@ -1666,7 +1677,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:11:58</span>
   </div>
   <div class="t">When You Become His Mother: Lily Allen’s divorce album</div>
-  <div class="meta">199K views · 11 months ago</div>
+  <div class="meta">199K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SZLf6Q8BMH4" target="_blank" rel="noopener" data-pub="1762797194000" data-views="97288" data-out="1" data-r50="" data-analysed="0">
@@ -1676,7 +1687,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:37:19</span>
   </div>
   <div class="t">Lil Tay, Bonnie Blue &amp; The Lie of &quot;Empowerment&quot;</div>
-  <div class="meta">97K views · 11 months ago</div>
+  <div class="meta">97K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=co1s14OYfXA" target="_blank" rel="noopener" data-pub="1758562038000" data-views="56181" data-out="0.45" data-r50="" data-analysed="0">
@@ -1846,7 +1857,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:04:18</span>
   </div>
   <div class="t">&quot;Conservative&quot; Snow White: Lazy Cash Grab or Reclaiming Original Fairytales?</div>
-  <div class="meta">70K views · 2 years ago</div>
+  <div class="meta">70K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G7ZAYgTd0Z8" target="_blank" rel="noopener" data-pub="1698252566000" data-views="474909" data-out="7.83" data-r50="" data-analysed="0">
@@ -2046,7 +2057,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:52:44</span>
   </div>
   <div class="t">The Most Irrational Man in the Manosphere</div>
-  <div class="meta">148K views · 3 years ago</div>
+  <div class="meta">148K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G9MdxzhAMtc" target="_blank" rel="noopener" data-pub="1667325623000" data-views="39347" data-out="1.23" data-r50="" data-analysed="0">
@@ -2056,7 +2067,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:06</span>
   </div>
   <div class="t">Alpha Males Control Their Emotions</div>
-  <div class="meta">39K views · 3 years ago</div>
+  <div class="meta">39K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w_2QugJElAA" target="_blank" rel="noopener" data-pub="1667235788000" data-views="27533" data-out="0.75" data-r50="" data-analysed="0">
@@ -2066,7 +2077,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:13</span>
   </div>
   <div class="t">This is How Rational Males Win Arguments</div>
-  <div class="meta">28K views · 3 years ago</div>
+  <div class="meta">28K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a5FE-HOUs08" target="_blank" rel="noopener" data-pub="1667155920000" data-views="25479" data-out="0.69" data-r50="" data-analysed="0">
@@ -2076,7 +2087,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:03</span>
   </div>
   <div class="t">Oversensitivity is a Feminine Trait</div>
-  <div class="meta">25K views · 3 years ago</div>
+  <div class="meta">25K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gRINtN6YkAM" target="_blank" rel="noopener" data-pub="1661533146000" data-views="116048" data-out="3.79" data-r50="" data-analysed="0">
@@ -2196,7 +2207,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">43:57</span>
   </div>
   <div class="t">James Corden Must Be Stopped</div>
-  <div class="meta">206K views · 4 years ago</div>
+  <div class="meta">206K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gSlsYCP8eG4" target="_blank" rel="noopener" data-pub="1623167251000" data-views="22487" data-out="0.58" data-r50="" data-analysed="0">
@@ -2276,7 +2287,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:02:44</span>
   </div>
   <div class="t">His Dark Materials is Bad</div>
-  <div class="meta">86K views · 5 years ago</div>
+  <div class="meta">86K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y9lvBaL3DLQ" target="_blank" rel="noopener" data-pub="1605707645000" data-views="70585" data-out="4.31" data-r50="" data-analysed="0">
@@ -2286,7 +2297,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:42</span>
   </div>
   <div class="t">I Read Zoella&#39;s New Book</div>
-  <div class="meta">71K views · 5 years ago</div>
+  <div class="meta">71K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0VOZGneH900" target="_blank" rel="noopener" data-pub="1605102849000" data-views="6567" data-out="0.29" data-r50="" data-analysed="0">
@@ -2296,7 +2307,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:00</span>
   </div>
   <div class="t">getting creative burnout.</div>
-  <div class="meta">7K views · 5 years ago</div>
+  <div class="meta">7K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Cch12tvZDIY" target="_blank" rel="noopener" data-pub="1604188677000" data-views="26710" data-out="1.63" data-r50="" data-analysed="0">
@@ -2306,7 +2317,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:41</span>
   </div>
   <div class="t">The Witches: why mean girls always work in threes</div>
-  <div class="meta">27K views · 5 years ago</div>
+  <div class="meta">27K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j8txMK9UVe8" target="_blank" rel="noopener" data-pub="1598097618000" data-views="14774" data-out="0.64" data-r50="" data-analysed="0">
@@ -2506,7 +2517,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:45</span>
   </div>
   <div class="t">The Attack on Femininity in Fiction: Masculine Women and Disempowered Men</div>
-  <div class="meta">396K views · 8 years ago</div>
+  <div class="meta">396K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fDdIho_UOvU" target="_blank" rel="noopener" data-pub="1508789729000" data-views="7958" data-out="0.28" data-r50="" data-analysed="0">
@@ -2626,7 +2637,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:45</span>
   </div>
   <div class="t">The Attack on Femininity in Fiction: Masculine Women and Disempowered Men</div>
-  <div class="meta">396K views · 8 years ago</div>
+  <div class="meta">396K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AYKiQq7p3G0" target="_blank" rel="noopener" data-pub="1678905785000" data-views="162175" data-out="4.77" data-r50="" data-analysed="0">
@@ -2646,7 +2657,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:03</span>
   </div>
   <div class="t">Oversensitivity is a Feminine Trait</div>
-  <div class="meta">25K views · 3 years ago</div>
+  <div class="meta">25K views · 4 years ago</div>
   
 </a></div>
 </details>
@@ -2668,7 +2679,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:14:00</span>
   </div>
   <div class="t">Toxic Boy Mom Thinks She&#39;s Dating Her Son</div>
-  <div class="meta">52K views · 2 months ago</div>
+  <div class="meta">52K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=O1D3dpMohf4" target="_blank" rel="noopener" data-pub="1785948834000" data-views="96192" data-out="2.48" data-r50="" data-analysed="0">
@@ -2678,7 +2689,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">50:38</span>
   </div>
   <div class="t">&quot;LOOK AT ME&quot;: Influencers who can&#39;t survive without attention</div>
-  <div class="meta">96K views (28d) · 2 months ago</div>
+  <div class="meta">96K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=I7YAf2xDwjo" target="_blank" rel="noopener" data-pub="1784307065000" data-views="137790" data-out="2.24" data-r50="" data-analysed="0">
@@ -2688,7 +2699,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">53:05</span>
   </div>
   <div class="t">Arrogant Streamer Discovers Women Don’t Like Him: Blames them</div>
-  <div class="meta">138K views · 3 months ago</div>
+  <div class="meta">138K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mg1Ozm3xcUk" target="_blank" rel="noopener" data-pub="1764963490000" data-views="90237" data-out="1.09" data-r50="" data-analysed="0">
@@ -2698,7 +2709,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:09:35</span>
   </div>
   <div class="t">&quot;Get Ready With Me To Breakup With My Boyfriend&quot;: influencer self obsession has gone too far</div>
-  <div class="meta">90K views · 10 months ago</div>
+  <div class="meta">90K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Dda9IoTGRsI" target="_blank" rel="noopener" data-pub="1727541992000" data-views="491474" data-out="1.85" data-r50="" data-analysed="0">
@@ -2758,7 +2769,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">43:57</span>
   </div>
   <div class="t">James Corden Must Be Stopped</div>
-  <div class="meta">206K views · 4 years ago</div>
+  <div class="meta">206K views · 5 years ago</div>
   
 </a></div>
 </details>
@@ -2840,7 +2851,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:52:44</span>
   </div>
   <div class="t">The Most Irrational Man in the Manosphere</div>
-  <div class="meta">148K views · 3 years ago</div>
+  <div class="meta">148K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G9MdxzhAMtc" target="_blank" rel="noopener" data-pub="1667325623000" data-views="39347" data-out="1.23" data-r50="" data-analysed="0">
@@ -2850,7 +2861,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:06</span>
   </div>
   <div class="t">Alpha Males Control Their Emotions</div>
-  <div class="meta">39K views · 3 years ago</div>
+  <div class="meta">39K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w_2QugJElAA" target="_blank" rel="noopener" data-pub="1667235788000" data-views="27533" data-out="0.75" data-r50="" data-analysed="0">
@@ -2860,7 +2871,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:13</span>
   </div>
   <div class="t">This is How Rational Males Win Arguments</div>
-  <div class="meta">28K views · 3 years ago</div>
+  <div class="meta">28K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gRINtN6YkAM" target="_blank" rel="noopener" data-pub="1661533146000" data-views="116048" data-out="3.79" data-r50="" data-analysed="0">
@@ -2892,7 +2903,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:21:23</span>
   </div>
   <div class="t">This “HORROR” TV show is just Riverdale for adults… a deep dive into the biggest disappointment</div>
-  <div class="meta">49K views · 3 months ago</div>
+  <div class="meta">49K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XOz_Sf2R-hA" target="_blank" rel="noopener" data-pub="1780335032000" data-views="83745" data-out="1.36" data-r50="" data-analysed="0">
@@ -2902,7 +2913,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:30:37</span>
   </div>
   <div class="t">&quot;My Teen Fantasy&quot;: a deep dive into Emerald Fennell&#39;s Wuthering Heights</div>
-  <div class="meta">84K views · 4 months ago</div>
+  <div class="meta">84K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j-CMzenyhgA" target="_blank" rel="noopener" data-pub="1690560434000" data-views="521533" data-out="10.1" data-r50="" data-analysed="0">
@@ -3088,7 +3099,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:00</span>
   </div>
   <div class="t">getting creative burnout.</div>
-  <div class="meta">7K views · 5 years ago</div>
+  <div class="meta">7K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oFTSSFXHzrg" target="_blank" rel="noopener" data-pub="1538835663000" data-views="28565" data-out="1.22" data-r50="" data-analysed="0">
@@ -3170,7 +3181,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:35:16</span>
   </div>
   <div class="t">“Mother Knows Best”: toxic stage moms and the daughters they destroy</div>
-  <div class="meta">54K views · 6 months ago</div>
+  <div class="meta">54K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=daqJ-95DR5s" target="_blank" rel="noopener" data-pub="1769888679000" data-views="40765" data-out="0.47" data-r50="" data-analysed="0">
@@ -3190,7 +3201,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:53:09</span>
   </div>
   <div class="t">“I’m Engaged to My Chatbot Boyfriend”: The Sad World of AI “Relationships”</div>
-  <div class="meta">69K views · 10 months ago</div>
+  <div class="meta">69K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v2Uy6FPuGgI" target="_blank" rel="noopener" data-pub="1764354791000" data-views="199463" data-out="2.51" data-r50="" data-analysed="0">
@@ -3200,7 +3211,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:11:58</span>
   </div>
   <div class="t">When You Become His Mother: Lily Allen’s divorce album</div>
-  <div class="meta">199K views · 11 months ago</div>
+  <div class="meta">199K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SZLf6Q8BMH4" target="_blank" rel="noopener" data-pub="1762797194000" data-views="97288" data-out="1" data-r50="" data-analysed="0">
@@ -3210,7 +3221,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:37:19</span>
   </div>
   <div class="t">Lil Tay, Bonnie Blue &amp; The Lie of &quot;Empowerment&quot;</div>
-  <div class="meta">97K views · 11 months ago</div>
+  <div class="meta">97K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=co1s14OYfXA" target="_blank" rel="noopener" data-pub="1758562038000" data-views="56181" data-out="0.45" data-r50="" data-analysed="0">
@@ -3300,7 +3311,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:04:18</span>
   </div>
   <div class="t">&quot;Conservative&quot; Snow White: Lazy Cash Grab or Reclaiming Original Fairytales?</div>
-  <div class="meta">70K views · 2 years ago</div>
+  <div class="meta">70K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F9CRq0Dfkk0" target="_blank" rel="noopener" data-pub="1692559871000" data-views="56298" data-out="0.96" data-r50="" data-analysed="0">
@@ -3510,7 +3521,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:02:44</span>
   </div>
   <div class="t">His Dark Materials is Bad</div>
-  <div class="meta">86K views · 5 years ago</div>
+  <div class="meta">86K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y9lvBaL3DLQ" target="_blank" rel="noopener" data-pub="1605707645000" data-views="70585" data-out="4.31" data-r50="" data-analysed="0">
@@ -3520,7 +3531,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:42</span>
   </div>
   <div class="t">I Read Zoella&#39;s New Book</div>
-  <div class="meta">71K views · 5 years ago</div>
+  <div class="meta">71K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Cch12tvZDIY" target="_blank" rel="noopener" data-pub="1604188677000" data-views="26710" data-out="1.63" data-r50="" data-analysed="0">
@@ -3530,7 +3541,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:41</span>
   </div>
   <div class="t">The Witches: why mean girls always work in threes</div>
-  <div class="meta">27K views · 5 years ago</div>
+  <div class="meta">27K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j8txMK9UVe8" target="_blank" rel="noopener" data-pub="1598097618000" data-views="14774" data-out="0.64" data-r50="" data-analysed="0">
@@ -3685,7 +3696,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

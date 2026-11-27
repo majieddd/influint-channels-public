@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1382,7 +1393,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">48:29</span>
   </div>
   <div class="t">It Was Already Gone... But Then I Spotted THIS! Goodwill Thrifting &amp; Vintage Decorate With Me</div>
-  <div class="meta">35K views · 5 days ago</div>
+  <div class="meta">35K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kl_E-fn_qHo" target="_blank" rel="noopener" data-pub="1792186227000" data-views="39130" data-out="0.9" data-r50="" data-analysed="0">
@@ -1392,7 +1403,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">40:47</span>
   </div>
   <div class="t">Goodwill VINTAGE Thrifting ! Thrift With Me &amp; Haul + Decorating </div>
-  <div class="meta">39K views · 12 days ago</div>
+  <div class="meta">39K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=O2fkhb_ZKm4" target="_blank" rel="noopener" data-pub="1791579633000" data-views="41920" data-out="0.98" data-r50="" data-analysed="0">
@@ -1402,7 +1413,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">42:25</span>
   </div>
   <div class="t">Vintage and Antique Thrifting at GOODWILL + Salvation Army • Thrift With Me &amp; Haul</div>
-  <div class="meta">42K views · 19 days ago</div>
+  <div class="meta">42K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4Hh24ADWLTQ" target="_blank" rel="noopener" data-pub="1790974818000" data-views="44774" data-out="1.08" data-r50="" data-analysed="0">
@@ -1412,7 +1423,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">48:02</span>
   </div>
   <div class="t">A $10 FURNITURE STEAL at GOODWILL?! Thrift Shopping Vintage + Antiques &amp; Decorating My Home</div>
-  <div class="meta">45K views (28d) · 26 days ago</div>
+  <div class="meta">45K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MKp5di297pM" target="_blank" rel="noopener" data-pub="1790370011000" data-views="48080" data-out="1.16" data-r50="" data-analysed="0">
@@ -1422,7 +1433,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">46:45</span>
   </div>
   <div class="t">GOODWILL Thrifting + Antique Shopping •  I Found AMAZING Vintage!</div>
-  <div class="meta">48K views (28d) · 1 month ago</div>
+  <div class="meta">48K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Yt6BjqH03_s" target="_blank" rel="noopener" data-pub="1789765228000" data-views="70736" data-out="1.83" data-r50="" data-analysed="0">
@@ -1432,7 +1443,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">43:22</span>
   </div>
   <div class="t">Goodwill Practically GAVE These Away! Vintage Thrifting, Thrift Flip &amp; Decorate With Me for FALL</div>
-  <div class="meta">71K views (28d) · 1 month ago</div>
+  <div class="meta">71K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ImlTEW9rP58" target="_blank" rel="noopener" data-pub="1789160413000" data-views="39399" data-out="1.06" data-r50="" data-analysed="0">
@@ -1442,7 +1453,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">31:07</span>
   </div>
   <div class="t">THRIFTING at GOODWILL &amp; Decorating my Thrift Haul</div>
-  <div class="meta">39K views (28d) · 1 month ago</div>
+  <div class="meta">39K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XqE4BD44wWY" target="_blank" rel="noopener" data-pub="1788555639000" data-views="42656" data-out="1.71" data-r50="" data-analysed="0">
@@ -1452,7 +1463,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">30:02</span>
   </div>
   <div class="t">The VINTAGE I’m Thrifting This Fall • Goodwill Thrift With Me + Haul &amp; Decorating</div>
-  <div class="meta">43K views (28d) · 1 month ago</div>
+  <div class="meta">43K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5e_bhZ7c7n0" target="_blank" rel="noopener" data-pub="1788217325000" data-views="24232" data-out="1.06" data-r50="" data-analysed="0">
@@ -1462,7 +1473,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">18:59</span>
   </div>
   <div class="t">I Bought This Out of a Stranger’s Trunk! Estate Sale Thrifting + a DREAM Find</div>
-  <div class="meta">24K views (28d) · 1 month ago</div>
+  <div class="meta">24K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Qzk8DwRGY_c" target="_blank" rel="noopener" data-pub="1787956125000" data-views="26364" data-out="1.14" data-r50="" data-analysed="0">
@@ -1472,7 +1483,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">10:01</span>
   </div>
   <div class="t">Vintage and Antique Thrifting an Estate Sale • Haul + Styling My Finds</div>
-  <div class="meta">26K views (28d) · 2 months ago</div>
+  <div class="meta">26K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FFMQThuu2LY" target="_blank" rel="noopener" data-pub="1787786592000" data-views="21569" data-out="0.89" data-r50="" data-analysed="0">
@@ -1482,7 +1493,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">17:21</span>
   </div>
   <div class="t">GOODWILL Vintage Home Decor Finds! | Thrift &amp; Decorate With Me</div>
-  <div class="meta">22K views · 2 months ago</div>
+  <div class="meta">22K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aFq7uEBKMQ0" target="_blank" rel="noopener" data-pub="1787608803000" data-views="32042" data-out="1.44" data-r50="" data-analysed="0">
@@ -1492,7 +1503,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">14:23</span>
   </div>
   <div class="t">Everyone Walked RIGHT PAST This! | Goodwill Thrift With Me, Haul &amp; Styling Ideas</div>
-  <div class="meta">32K views · 2 months ago</div>
+  <div class="meta">32K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MkX__zWJtxc" target="_blank" rel="noopener" data-pub="1787268630000" data-views="21235" data-out="0.85" data-r50="" data-analysed="0">
@@ -1502,7 +1513,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">8:01</span>
   </div>
   <div class="t">GOODWILL Thrifting for VINTAGE &amp; ANTIQUE Home Decor! | Thrift Haul + Decorating</div>
-  <div class="meta">21K views · 2 months ago</div>
+  <div class="meta">21K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tFqPmUCzAnU" target="_blank" rel="noopener" data-pub="1787097604000" data-views="21578" data-out="0.87" data-r50="" data-analysed="0">
@@ -1512,7 +1523,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">13:00</span>
   </div>
   <div class="t">Thrifting for Timeless Vintage Pieces I’ll Actually Use in My Home • Thrift Shop &amp; Decorate </div>
-  <div class="meta">22K views · 2 months ago</div>
+  <div class="meta">22K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GGCAKygtRSQ" target="_blank" rel="noopener" data-pub="1786899617000" data-views="18950" data-out="0.75" data-r50="" data-analysed="0">
@@ -1522,7 +1533,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">18:58</span>
   </div>
   <div class="t">NEW Fall Decor 2026 | Shop &amp; Decorate With Me + Michaels Fall Haul</div>
-  <div class="meta">19K views · 2 months ago</div>
+  <div class="meta">19K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Sy_qC2j4AOY" target="_blank" rel="noopener" data-pub="1786741227000" data-views="22987" data-out="1.07" data-r50="" data-analysed="0">
@@ -1532,7 +1543,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">30:56</span>
   </div>
   <div class="t">Thrifted &amp; Styled • Decorating My Secondhand Hutch • Cozy Thrift Store Home Decor </div>
-  <div class="meta">23K views · 2 months ago</div>
+  <div class="meta">23K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=efZOV-4TCVs" target="_blank" rel="noopener" data-pub="1786568439000" data-views="28433" data-out="1.33" data-r50="" data-analysed="0">
@@ -1542,7 +1553,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">32:18</span>
   </div>
   <div class="t">3 Thrift Stores FULL of Amazing VINTAGE  Finds! • Furniture + Home Decor • Goodwill Thrift Haul</div>
-  <div class="meta">28K views · 2 months ago</div>
+  <div class="meta">28K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2AC-_aIIPeA" target="_blank" rel="noopener" data-pub="1786395601000" data-views="27647" data-out="1.24" data-r50="" data-analysed="0">
@@ -1552,7 +1563,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">30:15</span>
   </div>
   <div class="t">So Good! Hobby Lobby Fall 2026 | Shop With Me + Fall Decor Haul</div>
-  <div class="meta">28K views · 2 months ago</div>
+  <div class="meta">28K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_7vr4CcIIvY" target="_blank" rel="noopener" data-pub="1786208415000" data-views="18243" data-out="0.72" data-r50="" data-analysed="0">
@@ -1562,7 +1573,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">17:02</span>
   </div>
   <div class="t">Decorating with Thrifted Finds • Cozy Fall Decorate With Me 2026 </div>
-  <div class="meta">18K views · 2 months ago</div>
+  <div class="meta">18K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kggjYjm4ysQ" target="_blank" rel="noopener" data-pub="1786057208000" data-views="28584" data-out="1.36" data-r50="" data-analysed="0">
@@ -1572,7 +1583,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">17:18</span>
   </div>
   <div class="t">Home Decor Thrift With Me | Thrifting + Decorating | Goodwill Thrift Haul</div>
-  <div class="meta">29K views · 2 months ago</div>
+  <div class="meta">29K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1Hj0juc88VI" target="_blank" rel="noopener" data-pub="1785884406000" data-views="14641" data-out="0.58" data-r50="" data-analysed="0">
@@ -1582,7 +1593,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">20:37</span>
   </div>
   <div class="t">It’s Time! 🍂 Shopping My Fall Decor First + $20 Marketplace Score</div>
-  <div class="meta">15K views · 2 months ago</div>
+  <div class="meta">15K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vQ0EDkPlPBQ" target="_blank" rel="noopener" data-pub="1785700166000" data-views="30028" data-out="1.3" data-r50="" data-analysed="0">
@@ -1592,7 +1603,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">2:13:29</span>
   </div>
   <div class="t">Cottage Style  Fall Decorating Ideas | Thrifted &amp; Styled | Kitchen, Hutch, Bedroom, &amp; Living Room</div>
-  <div class="meta">30K views · 2 months ago</div>
+  <div class="meta">30K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VmQ-YDST42E" target="_blank" rel="noopener" data-pub="1785279316000" data-views="19154" data-out="0.75" data-r50="" data-analysed="0">
@@ -1602,7 +1613,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">12:39</span>
   </div>
   <div class="t">From Goodwill to Gorgeous • Decorating With Thrifted Home Decor Finds</div>
-  <div class="meta">19K views · 3 months ago</div>
+  <div class="meta">19K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YbsI8MonZuc" target="_blank" rel="noopener" data-pub="1784934835000" data-views="23196" data-out="0.95" data-r50="" data-analysed="0">
@@ -1612,7 +1623,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">14:57</span>
   </div>
   <div class="t">Thrifting Early Fall Decor •  I’ve never seen one of these! Thrift With Me  &amp; Decorate </div>
-  <div class="meta">23K views · 3 months ago</div>
+  <div class="meta">23K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xR4q7fuvwRI" target="_blank" rel="noopener" data-pub="1784674838000" data-views="23006" data-out="0.94" data-r50="" data-analysed="0">
@@ -1622,7 +1633,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">34:06</span>
   </div>
   <div class="t">One Of My Biggest Goodwill Bins Hauls Ever! Thrift &amp; Decorate With Me</div>
-  <div class="meta">23K views · 3 months ago</div>
+  <div class="meta">23K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=N7x5xfihD1o" target="_blank" rel="noopener" data-pub="1784329384000" data-views="30521" data-out="1.32" data-r50="" data-analysed="0">
@@ -1632,7 +1643,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">23:43</span>
   </div>
   <div class="t">They Missed It… So I Grabbed It! | Goodwill Thrift With Me • Vintage Home Decor</div>
-  <div class="meta">31K views · 3 months ago</div>
+  <div class="meta">31K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MA6wIOfOOvQ" target="_blank" rel="noopener" data-pub="1784070245000" data-views="25730" data-out="1.16" data-r50="" data-analysed="0">
@@ -1642,7 +1653,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">35:05</span>
   </div>
   <div class="t">I HIT THE JACKPOT• 5 Thrift Stores In 1 day • Home Decor Thrift With Me + D Goodwill Thrift Haul</div>
-  <div class="meta">26K views · 3 months ago</div>
+  <div class="meta">26K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X11CpK5zlTc" target="_blank" rel="noopener" data-pub="1783724433000" data-views="21188" data-out="0.92" data-r50="" data-analysed="0">
@@ -1652,7 +1663,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">56:18</span>
   </div>
   <div class="t">Thrift Haul &amp; Decorating • Spend a Summer Day With Me • Homemaking • Thrifted &amp; Styled </div>
-  <div class="meta">21K views · 3 months ago</div>
+  <div class="meta">21K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Hb3qmQuqLZ8" target="_blank" rel="noopener" data-pub="1783119601000" data-views="19611" data-out="0.83" data-r50="" data-analysed="0">
@@ -1662,7 +1673,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">16:10</span>
   </div>
   <div class="t">JACKPOT!  I Took A Chance On This!  Goodwill Thrift With Me, Vintage Haul &amp; Styling My Finds</div>
-  <div class="meta">20K views · 3 months ago</div>
+  <div class="meta">20K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=x3up-oZLszM" target="_blank" rel="noopener" data-pub="1782860438000" data-views="24412" data-out="1.15" data-r50="" data-analysed="0">
@@ -1682,7 +1693,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">12:58</span>
   </div>
   <div class="t">A Fun Family Thrifting Day • Goodwill Thrift With Me &amp; Haul </div>
-  <div class="meta">19K views · 4 months ago</div>
+  <div class="meta">19K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2qk21lKD6gA" target="_blank" rel="noopener" data-pub="1781902806000" data-views="31058" data-out="1.53" data-r50="" data-analysed="0">
@@ -1692,7 +1703,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">32:10</span>
   </div>
   <div class="t">I Couldn’t Stop Filling My Cart at the Goodwill Bins • Thrift With Me &amp; Haul</div>
-  <div class="meta">31K views · 4 months ago</div>
+  <div class="meta">31K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mrEXHIkYAkQ" target="_blank" rel="noopener" data-pub="1781651710000" data-views="16595" data-out="0.75" data-r50="" data-analysed="0">
@@ -1702,7 +1713,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">14:51</span>
   </div>
   <div class="t">I Only Paid 85¢ for This • Summer Decor Refresh + DIY Decor</div>
-  <div class="meta">17K views · 4 months ago</div>
+  <div class="meta">17K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UocZXUUcmYU" target="_blank" rel="noopener" data-pub="1781305203000" data-views="21117" data-out="1.16" data-r50="" data-analysed="0">
@@ -1712,7 +1723,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">14:24</span>
   </div>
   <div class="t">I Can’t Make This Stuff Up • Goodwill Thrift With Me + Styling Ideas</div>
-  <div class="meta">21K views · 4 months ago</div>
+  <div class="meta">21K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rDHk3x-8hn8" target="_blank" rel="noopener" data-pub="1781046033000" data-views="27819" data-out="1.58" data-r50="" data-analysed="0">
@@ -1722,7 +1733,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">34:19</span>
   </div>
   <div class="t">I Went to One Estate Sale… and Left With a FULL Car!</div>
-  <div class="meta">28K views · 4 months ago</div>
+  <div class="meta">28K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U55Cqla4_Xs" target="_blank" rel="noopener" data-pub="1780700422000" data-views="23082" data-out="1.31" data-r50="" data-analysed="0">
@@ -1732,7 +1743,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">17:32</span>
   </div>
   <div class="t">This $15 Salvation Army Thrift Find Was Too Good to Pass Up</div>
-  <div class="meta">23K views · 4 months ago</div>
+  <div class="meta">23K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1sCF1-UzsRs" target="_blank" rel="noopener" data-pub="1780268471000" data-views="17705" data-out="1.05" data-r50="" data-analysed="0">
@@ -1752,7 +1763,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">16:53</span>
   </div>
   <div class="t">Dollar General Summer Decor Shop With Me• Affordable Finds for a Cozy Home</div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=adeikyHVNW4" target="_blank" rel="noopener" data-pub="1780095977000" data-views="17544" data-out="1.08" data-r50="" data-analysed="0">
@@ -1762,7 +1773,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">17:53</span>
   </div>
   <div class="t">Going Out of Business THRIFT WITH ME &amp; HAUL • So Many Deals, So Little Time!</div>
-  <div class="meta">18K views · 5 months ago</div>
+  <div class="meta">18K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LEYUGpLZbWs" target="_blank" rel="noopener" data-pub="1780009231000" data-views="14216" data-out="0.84" data-r50="" data-analysed="0">
@@ -1772,7 +1783,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">24:25</span>
   </div>
   <div class="t">This Was Coming Home With Me! | Goodwill Thrift  Shopping Haul</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=idvlAhEH5_s" target="_blank" rel="noopener" data-pub="1779924639000" data-views="20432" data-out="1.26" data-r50="" data-analysed="0">
@@ -1782,7 +1793,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">24:39</span>
   </div>
   <div class="t">I Paid ONLY $10 for This OVERFLOWING Cart! | Goodwill Outlet Bins Thrift With Me &amp; Haul</div>
-  <div class="meta">20K views · 5 months ago</div>
+  <div class="meta">20K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NXLvcHi_vYw" target="_blank" rel="noopener" data-pub="1779836410000" data-views="16082" data-out="1.02" data-r50="" data-analysed="0">
@@ -1792,7 +1803,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">15:01</span>
   </div>
   <div class="t">Goodwill Bins Thrift With Me + Haul • My Cart Has NEVER Been This Full! 😳</div>
-  <div class="meta">16K views · 5 months ago</div>
+  <div class="meta">16K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NZOrrP8waw8" target="_blank" rel="noopener" data-pub="1779752497000" data-views="22332" data-out="1.38" data-r50="" data-analysed="0">
@@ -1802,7 +1813,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">14:36</span>
   </div>
   <div class="t">HOBBY LOBBY 75% OFF?! 😳 Home Decor Shop With Me</div>
-  <div class="meta">22K views · 5 months ago</div>
+  <div class="meta">22K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gEouCHhjej4" target="_blank" rel="noopener" data-pub="1779663626000" data-views="16329" data-out="1.04" data-r50="" data-analysed="0">
@@ -1812,7 +1823,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">12:15</span>
   </div>
   <div class="t">Thrifting for Furniture &amp; Home Decor Finds • Thrift With Me &amp; Styled haul</div>
-  <div class="meta">16K views · 5 months ago</div>
+  <div class="meta">16K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Duv3fa6_d7Y" target="_blank" rel="noopener" data-pub="1779577216000" data-views="12500" data-out="0.77" data-r50="" data-analysed="0">
@@ -1822,7 +1833,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">13:20</span>
   </div>
   <div class="t">This Tiny Thrift Flip Turned Out SO GOOD!</div>
-  <div class="meta">13K views · 5 months ago</div>
+  <div class="meta">13K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cnrPRrfO3xY" target="_blank" rel="noopener" data-pub="1779490829000" data-views="15347" data-out="0.95" data-r50="" data-analysed="0">
@@ -1832,7 +1843,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">20:02</span>
   </div>
   <div class="t">I Decorated with Yesterday’s Yard Sale Finds… and I’m Obsessed</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V14CiKs1X60" target="_blank" rel="noopener" data-pub="1779404404000" data-views="19318" data-out="1.28" data-r50="" data-analysed="0">
@@ -1842,7 +1853,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">20:37</span>
   </div>
   <div class="t">Whoa 😳! I Hit the VINTAGE JACKPOT! Thrift With Me &amp; home decor THRIFTING HAUL...</div>
-  <div class="meta">19K views · 5 months ago</div>
+  <div class="meta">19K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Zr_4Wv6qIgA" target="_blank" rel="noopener" data-pub="1779318035000" data-views="14955" data-out="1.01" data-r50="" data-analysed="0">
@@ -1852,7 +1863,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">24:00</span>
   </div>
   <div class="t">The BEFORE &amp; AFTER of My Hallway Makeover 😳</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BO2Bmkg-rDk" target="_blank" rel="noopener" data-pub="1779231618000" data-views="13767" data-out="0.91" data-r50="" data-analysed="0">
@@ -1862,7 +1873,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">16:27</span>
   </div>
   <div class="t">Starting My Hallway Makeover | Painting, Rearranging &amp; Decorating Prep</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kAEmovl55DI" target="_blank" rel="noopener" data-pub="1779145226000" data-views="16118" data-out="1.06" data-r50="" data-analysed="0">
@@ -1872,7 +1883,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">15:26</span>
   </div>
   <div class="t">￼￼ Thrift shopping for vintage and antique decor!</div>
-  <div class="meta">16K views · 5 months ago</div>
+  <div class="meta">16K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1TIMtwfRaDw" target="_blank" rel="noopener" data-pub="1779058815000" data-views="14289" data-out="0.83" data-r50="" data-analysed="0">
@@ -1882,7 +1893,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">12:49</span>
   </div>
   <div class="t">Antique Shopping for the PERFECT Vintage Furniture Piece</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4KK7XrRZsi8" target="_blank" rel="noopener" data-pub="1778974697000" data-views="11979" data-out="0.7" data-r50="" data-analysed="0">
@@ -1892,7 +1903,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">13:43</span>
   </div>
   <div class="t">I’m Starting My Hallway Makeover Using Leftover Renovation Materials + Goals update! </div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Whn7eYAAaYg" target="_blank" rel="noopener" data-pub="1778886033000" data-views="23382" data-out="1.36" data-r50="" data-analysed="0">
@@ -1902,7 +1913,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">18:50</span>
   </div>
   <div class="t">I Couldn’t Believe Someone Gave This Away… | Goodwill Thrift With Me</div>
-  <div class="meta">23K views · 5 months ago</div>
+  <div class="meta">23K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8lJPnrXhEiw" target="_blank" rel="noopener" data-pub="1778799633000" data-views="18234" data-out="1.05" data-r50="" data-analysed="0">
@@ -1912,7 +1923,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">19:40</span>
   </div>
   <div class="t">I Took Your Advice • THRIFTED country kitchen Refresh with Thrift store Decor</div>
-  <div class="meta">18K views · 5 months ago</div>
+  <div class="meta">18K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IDrDYRMIR_4" target="_blank" rel="noopener" data-pub="1778718200000" data-views="26439" data-out="1.57" data-r50="" data-analysed="0">
@@ -1922,7 +1933,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">34:36</span>
   </div>
   <div class="t">I Found a Vintage Gun Cabinet for My Coffee Bar… Let’s Style It</div>
-  <div class="meta">26K views · 5 months ago</div>
+  <div class="meta">26K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bP5VSNJ3UGg" target="_blank" rel="noopener" data-pub="1778626833000" data-views="18566" data-out="1.09" data-r50="" data-analysed="0">
@@ -1932,7 +1943,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">11:29</span>
   </div>
   <div class="t">Thrifting for Coffee Bar Decor &amp; Vintage Finds | Antique Shopping + Cozy Home Decor</div>
-  <div class="meta">19K views · 5 months ago</div>
+  <div class="meta">19K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eiAlta5Ksmw" target="_blank" rel="noopener" data-pub="1778540406000" data-views="19489" data-out="1.06" data-r50="" data-analysed="0">
@@ -1942,7 +1953,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">15:51</span>
   </div>
   <div class="t">I Went Thrifting for a Coffee Bar… But the Piece Found Me</div>
-  <div class="meta">19K views · 5 months ago</div>
+  <div class="meta">19K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L47nH9dSfmQ" target="_blank" rel="noopener" data-pub="1778454019000" data-views="15305" data-out="0.83" data-r50="" data-analysed="0">
@@ -1952,7 +1963,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">16:54</span>
   </div>
   <div class="t">I Thrifted Decor for My Country Kitchen…Let’s Style It</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=n24I-NEjp2o" target="_blank" rel="noopener" data-pub="1778367653000" data-views="15430" data-out="0.85" data-r50="" data-analysed="0">
@@ -1962,7 +1973,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">11:15</span>
   </div>
   <div class="t">I Couldn’t Stop Thinking About It… Antique Store Shopping for Vintage Finds</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OTCIl55dKDk" target="_blank" rel="noopener" data-pub="1778281233000" data-views="15765" data-out="0.95" data-r50="" data-analysed="0">
@@ -1972,7 +1983,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">11:39</span>
   </div>
   <div class="t">I Thought This DIY Project Would Be Easy… It Was a NIGHTMARE</div>
-  <div class="meta">16K views · 5 months ago</div>
+  <div class="meta">16K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Q6ouKbB8_t8" target="_blank" rel="noopener" data-pub="1778194835000" data-views="18554" data-out="1.19" data-r50="" data-analysed="0">
@@ -1982,7 +1993,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">20:01</span>
   </div>
   <div class="t">I Went Yard Sale Thrifting… and Found SO Much Good Stuff!</div>
-  <div class="meta">19K views · 5 months ago</div>
+  <div class="meta">19K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=40X72LxKVSM" target="_blank" rel="noopener" data-pub="1778108403000" data-views="14224" data-out="0.85" data-r50="" data-analysed="0">
@@ -1992,7 +2003,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">18:01</span>
   </div>
   <div class="t">I THRIFTED Decor for My Hutch… Let’s Style It Together </div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GRQrC7maOY8" target="_blank" rel="noopener" data-pub="1778022015000" data-views="17679" data-out="1.05" data-r50="" data-analysed="0">
@@ -2002,7 +2013,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">15:46</span>
   </div>
   <div class="t">Oh What a Find! I Finally Found THE Piece for My Hutch </div>
-  <div class="meta">18K views · 5 months ago</div>
+  <div class="meta">18K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cTcZhoeKAYg" target="_blank" rel="noopener" data-pub="1777935654000" data-views="13719" data-out="0.77" data-r50="" data-analysed="0">
@@ -2012,7 +2023,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">9:01</span>
   </div>
   <div class="t">Under the Kitchen Sink Makeover! I Put This Off WAY Too Long… Clean &amp; Organize</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a1HvQTDkRIM" target="_blank" rel="noopener" data-pub="1777849201000" data-views="19679" data-out="1.18" data-r50="" data-analysed="0">
@@ -2022,7 +2033,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">10:23</span>
   </div>
   <div class="t">I Finally Did This in My Kitchen… Then Decorated for Summer with Thrift Finds</div>
-  <div class="meta">20K views · 5 months ago</div>
+  <div class="meta">20K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sEuzxA_yY3A" target="_blank" rel="noopener" data-pub="1777762854000" data-views="30830" data-out="1.84" data-r50="" data-analysed="0">
@@ -2032,7 +2043,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">11:03</span>
   </div>
   <div class="t">I Almost Walked Past THIS at Goodwill… 👀 • Thrift With Me For Vintage Home Decor</div>
-  <div class="meta">31K views · 5 months ago</div>
+  <div class="meta">31K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wmd2E2i3218" target="_blank" rel="noopener" data-pub="1777676437000" data-views="17881" data-out="0.99" data-r50="" data-analysed="0">
@@ -2052,7 +2063,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">19:21</span>
   </div>
   <div class="t">Thrift Shop Goodwill Bins With Me • I Filled a FULL Bag /  Thrift With Me &amp; Thrift Haul</div>
-  <div class="meta">19K views · 6 months ago</div>
+  <div class="meta">19K views · 7 months ago</div>
   
 </a></div>
 <script>
@@ -2122,7 +2133,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:23</span>
   </div>
   <div class="t">Everyone Walked RIGHT PAST This! | Goodwill Thrift With Me, Haul &amp; Styling Ideas</div>
-  <div class="meta">32K views · 2 months ago</div>
+  <div class="meta">32K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MkX__zWJtxc" target="_blank" rel="noopener" data-pub="1787268630000" data-views="21235" data-out="0.85" data-r50="" data-analysed="0">
@@ -2132,7 +2143,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:01</span>
   </div>
   <div class="t">GOODWILL Thrifting for VINTAGE &amp; ANTIQUE Home Decor! | Thrift Haul + Decorating</div>
-  <div class="meta">21K views · 2 months ago</div>
+  <div class="meta">21K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kggjYjm4ysQ" target="_blank" rel="noopener" data-pub="1786057208000" data-views="28584" data-out="1.36" data-r50="" data-analysed="0">
@@ -2142,7 +2153,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:18</span>
   </div>
   <div class="t">Home Decor Thrift With Me | Thrifting + Decorating | Goodwill Thrift Haul</div>
-  <div class="meta">29K views · 2 months ago</div>
+  <div class="meta">29K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=N7x5xfihD1o" target="_blank" rel="noopener" data-pub="1784329384000" data-views="30521" data-out="1.32" data-r50="" data-analysed="0">
@@ -2152,7 +2163,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:43</span>
   </div>
   <div class="t">They Missed It… So I Grabbed It! | Goodwill Thrift With Me • Vintage Home Decor</div>
-  <div class="meta">31K views · 3 months ago</div>
+  <div class="meta">31K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MA6wIOfOOvQ" target="_blank" rel="noopener" data-pub="1784070245000" data-views="25730" data-out="1.16" data-r50="" data-analysed="0">
@@ -2162,7 +2173,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:05</span>
   </div>
   <div class="t">I HIT THE JACKPOT• 5 Thrift Stores In 1 day • Home Decor Thrift With Me + D Goodwill Thrift Haul</div>
-  <div class="meta">26K views · 3 months ago</div>
+  <div class="meta">26K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Hb3qmQuqLZ8" target="_blank" rel="noopener" data-pub="1783119601000" data-views="19611" data-out="0.83" data-r50="" data-analysed="0">
@@ -2172,7 +2183,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:10</span>
   </div>
   <div class="t">JACKPOT!  I Took A Chance On This!  Goodwill Thrift With Me, Vintage Haul &amp; Styling My Finds</div>
-  <div class="meta">20K views · 3 months ago</div>
+  <div class="meta">20K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=S2Q5GY7Te0E" target="_blank" rel="noopener" data-pub="1782511224000" data-views="18678" data-out="0.82" data-r50="" data-analysed="0">
@@ -2182,7 +2193,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:58</span>
   </div>
   <div class="t">A Fun Family Thrifting Day • Goodwill Thrift With Me &amp; Haul </div>
-  <div class="meta">19K views · 4 months ago</div>
+  <div class="meta">19K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UocZXUUcmYU" target="_blank" rel="noopener" data-pub="1781305203000" data-views="21117" data-out="1.16" data-r50="" data-analysed="0">
@@ -2192,7 +2203,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:24</span>
   </div>
   <div class="t">I Can’t Make This Stuff Up • Goodwill Thrift With Me + Styling Ideas</div>
-  <div class="meta">21K views · 4 months ago</div>
+  <div class="meta">21K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LEYUGpLZbWs" target="_blank" rel="noopener" data-pub="1780009231000" data-views="14216" data-out="0.84" data-r50="" data-analysed="0">
@@ -2202,7 +2213,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:25</span>
   </div>
   <div class="t">This Was Coming Home With Me! | Goodwill Thrift  Shopping Haul</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Whn7eYAAaYg" target="_blank" rel="noopener" data-pub="1778886033000" data-views="23382" data-out="1.36" data-r50="" data-analysed="0">
@@ -2212,7 +2223,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:50</span>
   </div>
   <div class="t">I Couldn’t Believe Someone Gave This Away… | Goodwill Thrift With Me</div>
-  <div class="meta">23K views · 5 months ago</div>
+  <div class="meta">23K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sEuzxA_yY3A" target="_blank" rel="noopener" data-pub="1777762854000" data-views="30830" data-out="1.84" data-r50="" data-analysed="0">
@@ -2222,7 +2233,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:03</span>
   </div>
   <div class="t">I Almost Walked Past THIS at Goodwill… 👀 • Thrift With Me For Vintage Home Decor</div>
-  <div class="meta">31K views · 5 months ago</div>
+  <div class="meta">31K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2244,7 +2255,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:06</span>
   </div>
   <div class="t">One Of My Biggest Goodwill Bins Hauls Ever! Thrift &amp; Decorate With Me</div>
-  <div class="meta">23K views · 3 months ago</div>
+  <div class="meta">23K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2qk21lKD6gA" target="_blank" rel="noopener" data-pub="1781902806000" data-views="31058" data-out="1.53" data-r50="" data-analysed="0">
@@ -2254,7 +2265,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:10</span>
   </div>
   <div class="t">I Couldn’t Stop Filling My Cart at the Goodwill Bins • Thrift With Me &amp; Haul</div>
-  <div class="meta">31K views · 4 months ago</div>
+  <div class="meta">31K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=idvlAhEH5_s" target="_blank" rel="noopener" data-pub="1779924639000" data-views="20432" data-out="1.26" data-r50="" data-analysed="0">
@@ -2264,7 +2275,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:39</span>
   </div>
   <div class="t">I Paid ONLY $10 for This OVERFLOWING Cart! | Goodwill Outlet Bins Thrift With Me &amp; Haul</div>
-  <div class="meta">20K views · 5 months ago</div>
+  <div class="meta">20K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NXLvcHi_vYw" target="_blank" rel="noopener" data-pub="1779836410000" data-views="16082" data-out="1.02" data-r50="" data-analysed="0">
@@ -2274,7 +2285,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:01</span>
   </div>
   <div class="t">Goodwill Bins Thrift With Me + Haul • My Cart Has NEVER Been This Full! 😳</div>
-  <div class="meta">16K views · 5 months ago</div>
+  <div class="meta">16K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lDPd9TGLcpE" target="_blank" rel="noopener" data-pub="1777071654000" data-views="19205" data-out="1.08" data-r50="" data-analysed="0">
@@ -2284,7 +2295,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:21</span>
   </div>
   <div class="t">Thrift Shop Goodwill Bins With Me • I Filled a FULL Bag /  Thrift With Me &amp; Thrift Haul</div>
-  <div class="meta">19K views · 6 months ago</div>
+  <div class="meta">19K views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -2306,7 +2317,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:59</span>
   </div>
   <div class="t">I Bought This Out of a Stranger’s Trunk! Estate Sale Thrifting + a DREAM Find</div>
-  <div class="meta">24K views (28d) · 1 month ago</div>
+  <div class="meta">24K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rDHk3x-8hn8" target="_blank" rel="noopener" data-pub="1781046033000" data-views="27819" data-out="1.58" data-r50="" data-analysed="0">
@@ -2316,7 +2327,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:19</span>
   </div>
   <div class="t">I Went to One Estate Sale… and Left With a FULL Car!</div>
-  <div class="meta">28K views · 4 months ago</div>
+  <div class="meta">28K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cnrPRrfO3xY" target="_blank" rel="noopener" data-pub="1779490829000" data-views="15347" data-out="0.95" data-r50="" data-analysed="0">
@@ -2326,7 +2337,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:02</span>
   </div>
   <div class="t">I Decorated with Yesterday’s Yard Sale Finds… and I’m Obsessed</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Q6ouKbB8_t8" target="_blank" rel="noopener" data-pub="1778194835000" data-views="18554" data-out="1.19" data-r50="" data-analysed="0">
@@ -2336,7 +2347,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:01</span>
   </div>
   <div class="t">I Went Yard Sale Thrifting… and Found SO Much Good Stuff!</div>
-  <div class="meta">19K views · 5 months ago</div>
+  <div class="meta">19K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2358,7 +2369,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:01</span>
   </div>
   <div class="t">Vintage and Antique Thrifting an Estate Sale • Haul + Styling My Finds</div>
-  <div class="meta">26K views (28d) · 2 months ago</div>
+  <div class="meta">26K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tFqPmUCzAnU" target="_blank" rel="noopener" data-pub="1787097604000" data-views="21578" data-out="0.87" data-r50="" data-analysed="0">
@@ -2368,7 +2379,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:00</span>
   </div>
   <div class="t">Thrifting for Timeless Vintage Pieces I’ll Actually Use in My Home • Thrift Shop &amp; Decorate </div>
-  <div class="meta">22K views · 2 months ago</div>
+  <div class="meta">22K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YbsI8MonZuc" target="_blank" rel="noopener" data-pub="1784934835000" data-views="23196" data-out="0.95" data-r50="" data-analysed="0">
@@ -2378,7 +2389,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:57</span>
   </div>
   <div class="t">Thrifting Early Fall Decor •  I’ve never seen one of these! Thrift With Me  &amp; Decorate </div>
-  <div class="meta">23K views · 3 months ago</div>
+  <div class="meta">23K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kAEmovl55DI" target="_blank" rel="noopener" data-pub="1779145226000" data-views="16118" data-out="1.06" data-r50="" data-analysed="0">
@@ -2388,7 +2399,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:26</span>
   </div>
   <div class="t">￼￼ Thrift shopping for vintage and antique decor!</div>
-  <div class="meta">16K views · 5 months ago</div>
+  <div class="meta">16K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bP5VSNJ3UGg" target="_blank" rel="noopener" data-pub="1778626833000" data-views="18566" data-out="1.09" data-r50="" data-analysed="0">
@@ -2398,7 +2409,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:29</span>
   </div>
   <div class="t">Thrifting for Coffee Bar Decor &amp; Vintage Finds | Antique Shopping + Cozy Home Decor</div>
-  <div class="meta">19K views · 5 months ago</div>
+  <div class="meta">19K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eiAlta5Ksmw" target="_blank" rel="noopener" data-pub="1778540406000" data-views="19489" data-out="1.06" data-r50="" data-analysed="0">
@@ -2408,7 +2419,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:51</span>
   </div>
   <div class="t">I Went Thrifting for a Coffee Bar… But the Piece Found Me</div>
-  <div class="meta">19K views · 5 months ago</div>
+  <div class="meta">19K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gEouCHhjej4" target="_blank" rel="noopener" data-pub="1779663626000" data-views="16329" data-out="1.04" data-r50="" data-analysed="0">
@@ -2418,7 +2429,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:15</span>
   </div>
   <div class="t">Thrifting for Furniture &amp; Home Decor Finds • Thrift With Me &amp; Styled haul</div>
-  <div class="meta">16K views · 5 months ago</div>
+  <div class="meta">16K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2440,7 +2451,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:56</span>
   </div>
   <div class="t">Thrifted &amp; Styled • Decorating My Secondhand Hutch • Cozy Thrift Store Home Decor </div>
-  <div class="meta">23K views · 2 months ago</div>
+  <div class="meta">23K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vQ0EDkPlPBQ" target="_blank" rel="noopener" data-pub="1785700166000" data-views="30028" data-out="1.3" data-r50="" data-analysed="0">
@@ -2450,7 +2461,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:13:29</span>
   </div>
   <div class="t">Cottage Style  Fall Decorating Ideas | Thrifted &amp; Styled | Kitchen, Hutch, Bedroom, &amp; Living Room</div>
-  <div class="meta">30K views · 2 months ago</div>
+  <div class="meta">30K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VmQ-YDST42E" target="_blank" rel="noopener" data-pub="1785279316000" data-views="19154" data-out="0.75" data-r50="" data-analysed="0">
@@ -2460,7 +2471,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:39</span>
   </div>
   <div class="t">From Goodwill to Gorgeous • Decorating With Thrifted Home Decor Finds</div>
-  <div class="meta">19K views · 3 months ago</div>
+  <div class="meta">19K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=x3up-oZLszM" target="_blank" rel="noopener" data-pub="1782860438000" data-views="24412" data-out="1.15" data-r50="" data-analysed="0">
@@ -2480,7 +2491,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:40</span>
   </div>
   <div class="t">I Took Your Advice • THRIFTED country kitchen Refresh with Thrift store Decor</div>
-  <div class="meta">18K views · 5 months ago</div>
+  <div class="meta">18K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IDrDYRMIR_4" target="_blank" rel="noopener" data-pub="1778718200000" data-views="26439" data-out="1.57" data-r50="" data-analysed="0">
@@ -2490,7 +2501,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">34:36</span>
   </div>
   <div class="t">I Found a Vintage Gun Cabinet for My Coffee Bar… Let’s Style It</div>
-  <div class="meta">26K views · 5 months ago</div>
+  <div class="meta">26K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L47nH9dSfmQ" target="_blank" rel="noopener" data-pub="1778454019000" data-views="15305" data-out="0.83" data-r50="" data-analysed="0">
@@ -2500,7 +2511,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:54</span>
   </div>
   <div class="t">I Thrifted Decor for My Country Kitchen…Let’s Style It</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=40X72LxKVSM" target="_blank" rel="noopener" data-pub="1778108403000" data-views="14224" data-out="0.85" data-r50="" data-analysed="0">
@@ -2510,7 +2521,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:01</span>
   </div>
   <div class="t">I THRIFTED Decor for My Hutch… Let’s Style It Together </div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a1HvQTDkRIM" target="_blank" rel="noopener" data-pub="1777849201000" data-views="19679" data-out="1.18" data-r50="" data-analysed="0">
@@ -2520,7 +2531,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:23</span>
   </div>
   <div class="t">I Finally Did This in My Kitchen… Then Decorated for Summer with Thrift Finds</div>
-  <div class="meta">20K views · 5 months ago</div>
+  <div class="meta">20K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2542,7 +2553,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:58</span>
   </div>
   <div class="t">NEW Fall Decor 2026 | Shop &amp; Decorate With Me + Michaels Fall Haul</div>
-  <div class="meta">19K views · 2 months ago</div>
+  <div class="meta">19K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2AC-_aIIPeA" target="_blank" rel="noopener" data-pub="1786395601000" data-views="27647" data-out="1.24" data-r50="" data-analysed="0">
@@ -2552,7 +2563,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:15</span>
   </div>
   <div class="t">So Good! Hobby Lobby Fall 2026 | Shop With Me + Fall Decor Haul</div>
-  <div class="meta">28K views · 2 months ago</div>
+  <div class="meta">28K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jvoKQI_BLZ0" target="_blank" rel="noopener" data-pub="1780182038000" data-views="12389" data-out="0.7" data-r50="" data-analysed="0">
@@ -2562,7 +2573,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:53</span>
   </div>
   <div class="t">Dollar General Summer Decor Shop With Me• Affordable Finds for a Cozy Home</div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NZOrrP8waw8" target="_blank" rel="noopener" data-pub="1779752497000" data-views="22332" data-out="1.38" data-r50="" data-analysed="0">
@@ -2572,7 +2583,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:36</span>
   </div>
   <div class="t">HOBBY LOBBY 75% OFF?! 😳 Home Decor Shop With Me</div>
-  <div class="meta">22K views · 5 months ago</div>
+  <div class="meta">22K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2594,7 +2605,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:00</span>
   </div>
   <div class="t">The BEFORE &amp; AFTER of My Hallway Makeover 😳</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BO2Bmkg-rDk" target="_blank" rel="noopener" data-pub="1779231618000" data-views="13767" data-out="0.91" data-r50="" data-analysed="0">
@@ -2604,7 +2615,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:27</span>
   </div>
   <div class="t">Starting My Hallway Makeover | Painting, Rearranging &amp; Decorating Prep</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4KK7XrRZsi8" target="_blank" rel="noopener" data-pub="1778974697000" data-views="11979" data-out="0.7" data-r50="" data-analysed="0">
@@ -2614,7 +2625,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:43</span>
   </div>
   <div class="t">I’m Starting My Hallway Makeover Using Leftover Renovation Materials + Goals update! </div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2636,7 +2647,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:49</span>
   </div>
   <div class="t">Antique Shopping for the PERFECT Vintage Furniture Piece</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=n24I-NEjp2o" target="_blank" rel="noopener" data-pub="1778367653000" data-views="15430" data-out="0.85" data-r50="" data-analysed="0">
@@ -2646,7 +2657,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:15</span>
   </div>
   <div class="t">I Couldn’t Stop Thinking About It… Antique Store Shopping for Vintage Finds</div>
-  <div class="meta">15K views · 5 months ago</div>
+  <div class="meta">15K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GRQrC7maOY8" target="_blank" rel="noopener" data-pub="1778022015000" data-views="17679" data-out="1.05" data-r50="" data-analysed="0">
@@ -2656,7 +2667,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:46</span>
   </div>
   <div class="t">Oh What a Find! I Finally Found THE Piece for My Hutch </div>
-  <div class="meta">18K views · 5 months ago</div>
+  <div class="meta">18K views · 6 months ago</div>
   
 </a></div>
 </details>
@@ -2676,7 +2687,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:21</span>
   </div>
   <div class="t">GOODWILL Vintage Home Decor Finds! | Thrift &amp; Decorate With Me</div>
-  <div class="meta">22K views · 2 months ago</div>
+  <div class="meta">22K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=efZOV-4TCVs" target="_blank" rel="noopener" data-pub="1786568439000" data-views="28433" data-out="1.33" data-r50="" data-analysed="0">
@@ -2686,7 +2697,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:18</span>
   </div>
   <div class="t">3 Thrift Stores FULL of Amazing VINTAGE  Finds! • Furniture + Home Decor • Goodwill Thrift Haul</div>
-  <div class="meta">28K views · 2 months ago</div>
+  <div class="meta">28K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_7vr4CcIIvY" target="_blank" rel="noopener" data-pub="1786208415000" data-views="18243" data-out="0.72" data-r50="" data-analysed="0">
@@ -2696,7 +2707,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:02</span>
   </div>
   <div class="t">Decorating with Thrifted Finds • Cozy Fall Decorate With Me 2026 </div>
-  <div class="meta">18K views · 2 months ago</div>
+  <div class="meta">18K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1Hj0juc88VI" target="_blank" rel="noopener" data-pub="1785884406000" data-views="14641" data-out="0.58" data-r50="" data-analysed="0">
@@ -2706,7 +2717,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:37</span>
   </div>
   <div class="t">It’s Time! 🍂 Shopping My Fall Decor First + $20 Marketplace Score</div>
-  <div class="meta">15K views · 2 months ago</div>
+  <div class="meta">15K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=X11CpK5zlTc" target="_blank" rel="noopener" data-pub="1783724433000" data-views="21188" data-out="0.92" data-r50="" data-analysed="0">
@@ -2716,7 +2727,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">56:18</span>
   </div>
   <div class="t">Thrift Haul &amp; Decorating • Spend a Summer Day With Me • Homemaking • Thrifted &amp; Styled </div>
-  <div class="meta">21K views · 3 months ago</div>
+  <div class="meta">21K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mrEXHIkYAkQ" target="_blank" rel="noopener" data-pub="1781651710000" data-views="16595" data-out="0.75" data-r50="" data-analysed="0">
@@ -2726,7 +2737,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:51</span>
   </div>
   <div class="t">I Only Paid 85¢ for This • Summer Decor Refresh + DIY Decor</div>
-  <div class="meta">17K views · 4 months ago</div>
+  <div class="meta">17K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U55Cqla4_Xs" target="_blank" rel="noopener" data-pub="1780700422000" data-views="23082" data-out="1.31" data-r50="" data-analysed="0">
@@ -2736,7 +2747,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:32</span>
   </div>
   <div class="t">This $15 Salvation Army Thrift Find Was Too Good to Pass Up</div>
-  <div class="meta">23K views · 4 months ago</div>
+  <div class="meta">23K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1sCF1-UzsRs" target="_blank" rel="noopener" data-pub="1780268471000" data-views="17705" data-out="1.05" data-r50="" data-analysed="0">
@@ -2756,7 +2767,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:53</span>
   </div>
   <div class="t">Going Out of Business THRIFT WITH ME &amp; HAUL • So Many Deals, So Little Time!</div>
-  <div class="meta">18K views · 5 months ago</div>
+  <div class="meta">18K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Duv3fa6_d7Y" target="_blank" rel="noopener" data-pub="1779577216000" data-views="12500" data-out="0.77" data-r50="" data-analysed="0">
@@ -2766,7 +2777,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:20</span>
   </div>
   <div class="t">This Tiny Thrift Flip Turned Out SO GOOD!</div>
-  <div class="meta">13K views · 5 months ago</div>
+  <div class="meta">13K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V14CiKs1X60" target="_blank" rel="noopener" data-pub="1779404404000" data-views="19318" data-out="1.28" data-r50="" data-analysed="0">
@@ -2776,7 +2787,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:37</span>
   </div>
   <div class="t">Whoa 😳! I Hit the VINTAGE JACKPOT! Thrift With Me &amp; home decor THRIFTING HAUL...</div>
-  <div class="meta">19K views · 5 months ago</div>
+  <div class="meta">19K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OTCIl55dKDk" target="_blank" rel="noopener" data-pub="1778281233000" data-views="15765" data-out="0.95" data-r50="" data-analysed="0">
@@ -2786,7 +2797,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:39</span>
   </div>
   <div class="t">I Thought This DIY Project Would Be Easy… It Was a NIGHTMARE</div>
-  <div class="meta">16K views · 5 months ago</div>
+  <div class="meta">16K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cTcZhoeKAYg" target="_blank" rel="noopener" data-pub="1777935654000" data-views="13719" data-out="0.77" data-r50="" data-analysed="0">
@@ -2796,7 +2807,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:01</span>
   </div>
   <div class="t">Under the Kitchen Sink Makeover! I Put This Off WAY Too Long… Clean &amp; Organize</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wmd2E2i3218" target="_blank" rel="noopener" data-pub="1777676437000" data-views="17881" data-out="0.99" data-r50="" data-analysed="0">
@@ -2831,7 +2842,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

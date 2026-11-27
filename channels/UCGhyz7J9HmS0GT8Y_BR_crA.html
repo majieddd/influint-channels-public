@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1549,7 +1560,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:29</span>
   </div>
   <div class="t">weird 3D prints I actually use in my workshop</div>
-  <div class="meta">244K views (28d) · 1 month ago</div>
+  <div class="meta">244K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=r5y0wrFSDQQ" target="_blank" rel="noopener" data-pub="1782492340000" data-views="1388340" data-out="4.03" data-r50="" data-analysed="0">
@@ -1559,7 +1570,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:18</span>
   </div>
   <div class="t">The Best 2x4s Nobody Buys</div>
-  <div class="meta">1.4M views · 4 months ago</div>
+  <div class="meta">1.4M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5sFLiaj64XU" target="_blank" rel="noopener" data-pub="1779454800000" data-views="98986" data-out="0.19" data-r50="" data-analysed="0">
@@ -1569,7 +1580,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:30</span>
   </div>
   <div class="t">I Don’t Get Why People Pay This Much</div>
-  <div class="meta">99K views · 5 months ago</div>
+  <div class="meta">99K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=b0v1fB0WJuU" target="_blank" rel="noopener" data-pub="1777035675000" data-views="648929" data-out="1.88" data-r50="" data-analysed="0">
@@ -1579,7 +1590,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">43:40</span>
   </div>
   <div class="t">Stop Building Workbenches With 2x4s</div>
-  <div class="meta">649K views · 6 months ago</div>
+  <div class="meta">649K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qnaiHPaMfL8" target="_blank" rel="noopener" data-pub="1768572086000" data-views="257184" data-out="0.49" data-r50="" data-analysed="0">
@@ -1589,7 +1600,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:53</span>
   </div>
   <div class="t">I don’t know why people still buy these</div>
-  <div class="meta">257K views · 9 months ago</div>
+  <div class="meta">257K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yPJ0_0UJPFU" target="_blank" rel="noopener" data-pub="1765296696000" data-views="221422" data-out="0.34" data-r50="" data-analysed="0">
@@ -1599,7 +1610,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">53:58</span>
   </div>
   <div class="t">the worst way to build a guitar</div>
-  <div class="meta">221K views · 10 months ago</div>
+  <div class="meta">221K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SHzBc72366Q" target="_blank" rel="noopener" data-pub="1759410436000" data-views="975712" data-out="1.91" data-r50="" data-analysed="0">
@@ -1669,7 +1680,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:27</span>
   </div>
   <div class="t">Are cordless track saws a waste of money?</div>
-  <div class="meta">472K views · 1 year ago</div>
+  <div class="meta">472K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GVDhAKxNcJA" target="_blank" rel="noopener" data-pub="1729798332000" data-views="1916540" data-out="3.16" data-r50="" data-analysed="0">
@@ -1849,7 +1860,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:09</span>
   </div>
   <div class="t">The Dark Side of Holiday Woodworking Content</div>
-  <div class="meta">53K views · 3 years ago</div>
+  <div class="meta">53K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0HNOHRxzby0" target="_blank" rel="noopener" data-pub="1668808250000" data-views="188245" data-out="1.37" data-r50="" data-analysed="0">
@@ -1859,7 +1870,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:12</span>
   </div>
   <div class="t">the problem with the &quot;best&quot; sandpaper (&amp; how to fix it cheap)</div>
-  <div class="meta">188K views · 3 years ago</div>
+  <div class="meta">188K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=83RlxvG2sR4" target="_blank" rel="noopener" data-pub="1668459957000" data-views="22908" data-out="0.12" data-r50="" data-analysed="0">
@@ -1869,7 +1880,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:01</span>
   </div>
   <div class="t">You don’t need a huge shop</div>
-  <div class="meta">23K views · 3 years ago</div>
+  <div class="meta">23K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZXNJcxJFq9I" target="_blank" rel="noopener" data-pub="1666368821000" data-views="213880" data-out="1.59" data-r50="" data-analysed="0">
@@ -1969,7 +1980,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:43</span>
   </div>
   <div class="t">Make the Makita Track Saw SUCK MORE. (EASY Dust Extraction Upgrade) 💨</div>
-  <div class="meta">28K views · 4 years ago</div>
+  <div class="meta">28K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=89uAmdqHX6s" target="_blank" rel="noopener" data-pub="1636894260000" data-views="62843" data-out="1.57" data-r50="" data-analysed="0">
@@ -1979,7 +1990,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:18</span>
   </div>
   <div class="t">CHEAP Plastic Saved My Ridgid Table Saw. How to Fix A R4512 Fence.</div>
-  <div class="meta">63K views · 4 years ago</div>
+  <div class="meta">63K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pZ0qBaIdfyY" target="_blank" rel="noopener" data-pub="1634433788000" data-views="17247" data-out="0.31" data-r50="" data-analysed="0">
@@ -2201,7 +2212,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">43:40</span>
   </div>
   <div class="t">Stop Building Workbenches With 2x4s</div>
-  <div class="meta">649K views · 6 months ago</div>
+  <div class="meta">649K views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -2223,7 +2234,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:18</span>
   </div>
   <div class="t">The Best 2x4s Nobody Buys</div>
-  <div class="meta">1.4M views · 4 months ago</div>
+  <div class="meta">1.4M views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5sFLiaj64XU" target="_blank" rel="noopener" data-pub="1779454800000" data-views="98986" data-out="0.19" data-r50="" data-analysed="0">
@@ -2233,7 +2244,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:30</span>
   </div>
   <div class="t">I Don’t Get Why People Pay This Much</div>
-  <div class="meta">99K views · 5 months ago</div>
+  <div class="meta">99K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wWeTmtM2bsU" target="_blank" rel="noopener" data-pub="1711542715000" data-views="1345951" data-out="1.57" data-r50="" data-analysed="0">
@@ -2265,7 +2276,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:53</span>
   </div>
   <div class="t">I don’t know why people still buy these</div>
-  <div class="meta">257K views · 9 months ago</div>
+  <div class="meta">257K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=079QbC29sVQ" target="_blank" rel="noopener" data-pub="1724424625000" data-views="126645" data-out="0.19" data-r50="" data-analysed="0">
@@ -2357,7 +2368,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:18</span>
   </div>
   <div class="t">CHEAP Plastic Saved My Ridgid Table Saw. How to Fix A R4512 Fence.</div>
-  <div class="meta">63K views · 4 years ago</div>
+  <div class="meta">63K views · 5 years ago</div>
   
 </a></div>
 </details>
@@ -2419,7 +2430,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">53:58</span>
   </div>
   <div class="t">the worst way to build a guitar</div>
-  <div class="meta">221K views · 10 months ago</div>
+  <div class="meta">221K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aIXviMahPM0" target="_blank" rel="noopener" data-pub="1752240430000" data-views="664797" data-out="1.24" data-r50="" data-analysed="0">
@@ -2459,7 +2470,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:27</span>
   </div>
   <div class="t">Are cordless track saws a waste of money?</div>
-  <div class="meta">472K views · 1 year ago</div>
+  <div class="meta">472K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A-LrNUZaY6Y" target="_blank" rel="noopener" data-pub="1692366260000" data-views="455434" data-out="1.38" data-r50="" data-analysed="0">
@@ -2529,7 +2540,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:09</span>
   </div>
   <div class="t">The Dark Side of Holiday Woodworking Content</div>
-  <div class="meta">53K views · 3 years ago</div>
+  <div class="meta">53K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0HNOHRxzby0" target="_blank" rel="noopener" data-pub="1668808250000" data-views="188245" data-out="1.37" data-r50="" data-analysed="0">
@@ -2539,7 +2550,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:12</span>
   </div>
   <div class="t">the problem with the &quot;best&quot; sandpaper (&amp; how to fix it cheap)</div>
-  <div class="meta">188K views · 3 years ago</div>
+  <div class="meta">188K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=83RlxvG2sR4" target="_blank" rel="noopener" data-pub="1668459957000" data-views="22908" data-out="0.12" data-r50="" data-analysed="0">
@@ -2549,7 +2560,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:01</span>
   </div>
   <div class="t">You don’t need a huge shop</div>
-  <div class="meta">23K views · 3 years ago</div>
+  <div class="meta">23K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZXNJcxJFq9I" target="_blank" rel="noopener" data-pub="1666368821000" data-views="213880" data-out="1.59" data-r50="" data-analysed="0">
@@ -2619,7 +2630,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:43</span>
   </div>
   <div class="t">Make the Makita Track Saw SUCK MORE. (EASY Dust Extraction Upgrade) 💨</div>
-  <div class="meta">28K views · 4 years ago</div>
+  <div class="meta">28K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vRiuJqxlmFw" target="_blank" rel="noopener" data-pub="1620246039000" data-views="19583" data-out="0.87" data-r50="" data-analysed="0">
@@ -2684,7 +2695,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

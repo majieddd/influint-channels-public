@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1577,7 +1588,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:13</span>
   </div>
   <div class="t">Happening! I Have Been Planning This In My Head For Years</div>
-  <div class="meta">31K views · 4 months ago</div>
+  <div class="meta">31K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qfr4cZoXUaQ" target="_blank" rel="noopener" data-pub="1778052622000" data-views="12173" data-out="0.39" data-r50="" data-analysed="0">
@@ -1587,7 +1598,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:20</span>
   </div>
   <div class="t">Why Every Maker Needs This UV Printer - EufyMake E1</div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-XACBHqUWfE" target="_blank" rel="noopener" data-pub="1775979001000" data-views="31509" data-out="1.11" data-r50="" data-analysed="0">
@@ -1597,7 +1608,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">27:07</span>
   </div>
   <div class="t">The Science Behind Pallet Safety. I Was Shocked</div>
-  <div class="meta">32K views · 6 months ago</div>
+  <div class="meta">32K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wCn4ELgGVtU" target="_blank" rel="noopener" data-pub="1772953248000" data-views="51076" data-out="1.81" data-r50="" data-analysed="0">
@@ -1607,7 +1618,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:26</span>
   </div>
   <div class="t">I Just Stopped Making Videos.. Here’s why</div>
-  <div class="meta">51K views · 7 months ago</div>
+  <div class="meta">51K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wm47v1KiDvQ" target="_blank" rel="noopener" data-pub="1765090836000" data-views="23432" data-out="0.67" data-r50="" data-analysed="0">
@@ -1617,7 +1628,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:00:57</span>
   </div>
   <div class="t">Palletwood changed my life &amp; became a money-making side hustle</div>
-  <div class="meta">23K views · 10 months ago</div>
+  <div class="meta">23K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8WA8OWI8dj0" target="_blank" rel="noopener" data-pub="1763105407000" data-views="15481" data-out="0.43" data-r50="" data-analysed="0">
@@ -1627,7 +1638,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:54</span>
   </div>
   <div class="t">You don&#39;t need all the tools - 8 years of advice</div>
-  <div class="meta">15K views · 11 months ago</div>
+  <div class="meta">15K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ck7lLU68VtY" target="_blank" rel="noopener" data-pub="1762547592000" data-views="25847" data-out="0.72" data-r50="" data-analysed="0">
@@ -1637,7 +1648,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:44</span>
   </div>
   <div class="t">Building something huge from absolute rubbish</div>
-  <div class="meta">26K views · 11 months ago</div>
+  <div class="meta">26K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KMY-nm-HL3M" target="_blank" rel="noopener" data-pub="1760251484000" data-views="38274" data-out="0.92" data-r50="" data-analysed="0">
@@ -1797,7 +1808,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:07</span>
   </div>
   <div class="t">Turning scrap wood into production profits #fiveyearsagochallenge</div>
-  <div class="meta">59K views · 2 years ago</div>
+  <div class="meta">59K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5TN4S4Ayhbc" target="_blank" rel="noopener" data-pub="1698559576000" data-views="157655" data-out="3.21" data-r50="" data-analysed="0">
@@ -1957,7 +1968,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:20</span>
   </div>
   <div class="t">20 Pallets! What it takes! What it can produce (and make $$$)</div>
-  <div class="meta">318K views · 3 years ago</div>
+  <div class="meta">318K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=REd77c6kdyM" target="_blank" rel="noopener" data-pub="1666944012000" data-views="72360" data-out="0.46" data-r50="" data-analysed="0">
@@ -2267,7 +2278,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:19</span>
   </div>
   <div class="t">PALLETWOOD Furniture - Stools and tips</div>
-  <div class="meta">49K views · 4 years ago</div>
+  <div class="meta">49K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FyLjO6p61e8" target="_blank" rel="noopener" data-pub="1635401877000" data-views="14780" data-out="2.86" data-r50="" data-analysed="0">
@@ -2517,7 +2528,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:08</span>
   </div>
   <div class="t">Easy Legs with simple DIY joinery</div>
-  <div class="meta">6K views · 5 years ago</div>
+  <div class="meta">6K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7O5YHpUyRa4" target="_blank" rel="noopener" data-pub="1605163075000" data-views="21505" data-out="3.16" data-r50="" data-analysed="0">
@@ -2527,7 +2538,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:21</span>
   </div>
   <div class="t">BIG Dining Table made from PALLET Wood and Reclaimed Timber</div>
-  <div class="meta">22K views · 5 years ago</div>
+  <div class="meta">22K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0rgR-U0Szvo" target="_blank" rel="noopener" data-pub="1604472655000" data-views="19341" data-out="2.99" data-r50="" data-analysed="0">
@@ -2537,7 +2548,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:55</span>
   </div>
   <div class="t">How to make long pallet slabs with long palletwood</div>
-  <div class="meta">19K views · 5 years ago</div>
+  <div class="meta">19K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SoV-SpfQKAo" target="_blank" rel="noopener" data-pub="1603867676000" data-views="150508" data-out="23.24" data-r50="" data-analysed="0">
@@ -2907,7 +2918,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:53</span>
   </div>
   <div class="t">CHUNKY Pallet Wood Coffee Table BUILD</div>
-  <div class="meta">24K views · 6 years ago</div>
+  <div class="meta">24K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=etMna7dw6zc" target="_blank" rel="noopener" data-pub="1573677435000" data-views="9755" data-out="0.13" data-r50="" data-analysed="0">
@@ -2917,7 +2928,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:21</span>
   </div>
   <div class="t">Side Table - Made from Pallets</div>
-  <div class="meta">10K views · 6 years ago</div>
+  <div class="meta">10K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l25cViN5wZU" target="_blank" rel="noopener" data-pub="1573471157000" data-views="7964" data-out="0.11" data-r50="" data-analysed="0">
@@ -2927,7 +2938,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:36</span>
   </div>
   <div class="t">How to make a Pallet Wood Longboard Skateboard</div>
-  <div class="meta">8K views · 6 years ago</div>
+  <div class="meta">8K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mJ3QnavZGho" target="_blank" rel="noopener" data-pub="1572666244000" data-views="116671" data-out="3.79" data-r50="" data-analysed="0">
@@ -2937,7 +2948,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:04</span>
   </div>
   <div class="t">Crazy Dining Table - Can this actually work?</div>
-  <div class="meta">117K views · 6 years ago</div>
+  <div class="meta">117K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mA0HlGL34kE" target="_blank" rel="noopener" data-pub="1572258534000" data-views="116689" data-out="3.79" data-r50="" data-analysed="0">
@@ -3159,7 +3170,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:36</span>
   </div>
   <div class="t">How to make a Pallet Wood Longboard Skateboard</div>
-  <div class="meta">8K views · 6 years ago</div>
+  <div class="meta">8K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G9HG6CPAh18" target="_blank" rel="noopener" data-pub="1580280773000" data-views="21163" data-out="0.57" data-r50="" data-analysed="0">
@@ -3209,7 +3220,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:55</span>
   </div>
   <div class="t">How to make long pallet slabs with long palletwood</div>
-  <div class="meta">19K views · 5 years ago</div>
+  <div class="meta">19K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2wieXLK7EEQ" target="_blank" rel="noopener" data-pub="1583300755000" data-views="109461" data-out="5.24" data-r50="" data-analysed="0">
@@ -3241,7 +3252,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:21</span>
   </div>
   <div class="t">BIG Dining Table made from PALLET Wood and Reclaimed Timber</div>
-  <div class="meta">22K views · 5 years ago</div>
+  <div class="meta">22K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ciLHtrI_VAY" target="_blank" rel="noopener" data-pub="1599285248000" data-views="16638" data-out="0.26" data-r50="" data-analysed="0">
@@ -3261,7 +3272,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:04</span>
   </div>
   <div class="t">Crazy Dining Table - Can this actually work?</div>
-  <div class="meta">117K views · 6 years ago</div>
+  <div class="meta">117K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ysUK9kaxw5c" target="_blank" rel="noopener" data-pub="1603522227000" data-views="7102" data-out="1.1" data-r50="" data-analysed="0">
@@ -3445,7 +3456,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">27:07</span>
   </div>
   <div class="t">The Science Behind Pallet Safety. I Was Shocked</div>
-  <div class="meta">32K views · 6 months ago</div>
+  <div class="meta">32K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4IblRBJMh-k" target="_blank" rel="noopener" data-pub="1661151602000" data-views="83723" data-out="0.75" data-r50="" data-analysed="0">
@@ -3609,7 +3620,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:00:57</span>
   </div>
   <div class="t">Palletwood changed my life &amp; became a money-making side hustle</div>
-  <div class="meta">23K views · 10 months ago</div>
+  <div class="meta">23K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=REd77c6kdyM" target="_blank" rel="noopener" data-pub="1666944012000" data-views="72360" data-out="0.46" data-r50="" data-analysed="0">
@@ -3853,7 +3864,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:13</span>
   </div>
   <div class="t">Happening! I Have Been Planning This In My Head For Years</div>
-  <div class="meta">31K views · 4 months ago</div>
+  <div class="meta">31K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qfr4cZoXUaQ" target="_blank" rel="noopener" data-pub="1778052622000" data-views="12173" data-out="0.39" data-r50="" data-analysed="0">
@@ -3863,7 +3874,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:20</span>
   </div>
   <div class="t">Why Every Maker Needs This UV Printer - EufyMake E1</div>
-  <div class="meta">12K views · 5 months ago</div>
+  <div class="meta">12K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wCn4ELgGVtU" target="_blank" rel="noopener" data-pub="1772953248000" data-views="51076" data-out="1.81" data-r50="" data-analysed="0">
@@ -3873,7 +3884,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:26</span>
   </div>
   <div class="t">I Just Stopped Making Videos.. Here’s why</div>
-  <div class="meta">51K views · 7 months ago</div>
+  <div class="meta">51K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8WA8OWI8dj0" target="_blank" rel="noopener" data-pub="1763105407000" data-views="15481" data-out="0.43" data-r50="" data-analysed="0">
@@ -3883,7 +3894,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:54</span>
   </div>
   <div class="t">You don&#39;t need all the tools - 8 years of advice</div>
-  <div class="meta">15K views · 11 months ago</div>
+  <div class="meta">15K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ck7lLU68VtY" target="_blank" rel="noopener" data-pub="1762547592000" data-views="25847" data-out="0.72" data-r50="" data-analysed="0">
@@ -3893,7 +3904,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:44</span>
   </div>
   <div class="t">Building something huge from absolute rubbish</div>
-  <div class="meta">26K views · 11 months ago</div>
+  <div class="meta">26K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KMY-nm-HL3M" target="_blank" rel="noopener" data-pub="1760251484000" data-views="38274" data-out="0.92" data-r50="" data-analysed="0">
@@ -4013,7 +4024,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:07</span>
   </div>
   <div class="t">Turning scrap wood into production profits #fiveyearsagochallenge</div>
-  <div class="meta">59K views · 2 years ago</div>
+  <div class="meta">59K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5TN4S4Ayhbc" target="_blank" rel="noopener" data-pub="1698559576000" data-views="157655" data-out="3.21" data-r50="" data-analysed="0">
@@ -4113,7 +4124,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:20</span>
   </div>
   <div class="t">20 Pallets! What it takes! What it can produce (and make $$$)</div>
-  <div class="meta">318K views · 3 years ago</div>
+  <div class="meta">318K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=o9f8MYi7Y4k" target="_blank" rel="noopener" data-pub="1666012914000" data-views="17472" data-out="0.11" data-r50="" data-analysed="0">
@@ -4233,7 +4244,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:19</span>
   </div>
   <div class="t">PALLETWOOD Furniture - Stools and tips</div>
-  <div class="meta">49K views · 4 years ago</div>
+  <div class="meta">49K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FyLjO6p61e8" target="_blank" rel="noopener" data-pub="1635401877000" data-views="14780" data-out="2.86" data-r50="" data-analysed="0">
@@ -4333,7 +4344,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:08</span>
   </div>
   <div class="t">Easy Legs with simple DIY joinery</div>
-  <div class="meta">6K views · 5 years ago</div>
+  <div class="meta">6K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SoV-SpfQKAo" target="_blank" rel="noopener" data-pub="1603867676000" data-views="150508" data-out="23.24" data-r50="" data-analysed="0">
@@ -4543,7 +4554,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:53</span>
   </div>
   <div class="t">CHUNKY Pallet Wood Coffee Table BUILD</div>
-  <div class="meta">24K views · 6 years ago</div>
+  <div class="meta">24K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=etMna7dw6zc" target="_blank" rel="noopener" data-pub="1573677435000" data-views="9755" data-out="0.13" data-r50="" data-analysed="0">
@@ -4553,7 +4564,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:21</span>
   </div>
   <div class="t">Side Table - Made from Pallets</div>
-  <div class="meta">10K views · 6 years ago</div>
+  <div class="meta">10K views · 7 years ago</div>
   
 </a></div>
 </details>
@@ -4578,7 +4589,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

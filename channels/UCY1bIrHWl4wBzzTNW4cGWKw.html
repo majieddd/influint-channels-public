@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1472,7 +1483,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">59:16</span>
   </div>
   <div class="t">I have a problem (Story 137)</div>
-  <div class="meta">224K views · 4 days ago</div>
+  <div class="meta">224K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mGND0aURsqY" target="_blank" rel="noopener" data-pub="1791723627000" data-views="298403" data-out="1.3" data-r50="" data-analysed="0">
@@ -1482,7 +1493,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:02</span>
   </div>
   <div class="t">Making a place to perch for me and my snake (Story 136)</div>
-  <div class="meta">298K views · 18 days ago</div>
+  <div class="meta">298K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BqR7U2vNlKM" target="_blank" rel="noopener" data-pub="1790506112000" data-views="267994" data-out="1.16" data-r50="" data-analysed="0">
@@ -1492,7 +1503,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:54</span>
   </div>
   <div class="t">i&#39;m finally saving my neglected porch (Story 135)</div>
-  <div class="meta">268K views (28d) · 1 month ago</div>
+  <div class="meta">268K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=es3gBkL2gT0" target="_blank" rel="noopener" data-pub="1789297797000" data-views="354290" data-out="1.6" data-r50="" data-analysed="0">
@@ -1502,7 +1513,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">41:09</span>
   </div>
   <div class="t">My cabin no longer looks completely run-down (Story 134)</div>
-  <div class="meta">354K views (28d) · 1 month ago</div>
+  <div class="meta">354K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=h-EbsUDipfY" target="_blank" rel="noopener" data-pub="1787482825000" data-views="236365" data-out="0.96" data-r50="" data-analysed="0">
@@ -1512,7 +1523,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:22</span>
   </div>
   <div class="t">I finally painted the corner of my house I couldn’t reach and I’m giddy (Story 133)</div>
-  <div class="meta">236K views · 2 months ago</div>
+  <div class="meta">236K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EqyK5ERtBdI" target="_blank" rel="noopener" data-pub="1786275855000" data-views="200010" data-out="0.79" data-r50="" data-analysed="0">
@@ -1522,7 +1533,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:16</span>
   </div>
   <div class="t">The flower garden I never planned to make (Story 132)</div>
-  <div class="meta">200K views · 2 months ago</div>
+  <div class="meta">200K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MYYwkb8ZJh4" target="_blank" rel="noopener" data-pub="1785099957000" data-views="449157" data-out="2.06" data-r50="" data-analysed="0">
@@ -1532,7 +1543,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">39:24</span>
   </div>
   <div class="t">Life and Loss</div>
-  <div class="meta">449K views · 3 months ago</div>
+  <div class="meta">449K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=doMFdtqoFcA" target="_blank" rel="noopener" data-pub="1780819755000" data-views="194809" data-out="0.97" data-r50="" data-analysed="0">
@@ -1542,7 +1553,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">37:25</span>
   </div>
   <div class="t">I made planters for my fairytale cottage garden (Story 130)</div>
-  <div class="meta">195K views · 4 months ago</div>
+  <div class="meta">195K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kO01FaBd0io" target="_blank" rel="noopener" data-pub="1779616371000" data-views="199624" data-out="1.01" data-r50="" data-analysed="0">
@@ -1552,7 +1563,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:21</span>
   </div>
   <div class="t">Small projects, lots of weather, old fears… Getting ready for Summer (Story 129)</div>
-  <div class="meta">200K views · 5 months ago</div>
+  <div class="meta">200K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nQk95gdrI1c" target="_blank" rel="noopener" data-pub="1778403886000" data-views="163933" data-out="0.82" data-r50="" data-analysed="0">
@@ -1562,7 +1573,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:49</span>
   </div>
   <div class="t">I made a whimsical balustrade for a dreamy entrance (Story 128)</div>
-  <div class="meta">164K views · 5 months ago</div>
+  <div class="meta">164K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e_DY3dd-Ds0" target="_blank" rel="noopener" data-pub="1777193210000" data-views="198621" data-out="1.01" data-r50="" data-analysed="0">
@@ -1572,7 +1583,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:09</span>
   </div>
   <div class="t">I made my toilet extra cute because I built it badly (Story 127)</div>
-  <div class="meta">199K views · 6 months ago</div>
+  <div class="meta">199K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zcOlov_icTY" target="_blank" rel="noopener" data-pub="1775990371000" data-views="186969" data-out="0.94" data-r50="" data-analysed="0">
@@ -1582,7 +1593,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">49:40</span>
   </div>
   <div class="t">I built a bad room and had to tear it out, oops (Story 126)</div>
-  <div class="meta">187K views · 6 months ago</div>
+  <div class="meta">187K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=D5ghdzrA5hk" target="_blank" rel="noopener" data-pub="1774778816000" data-views="239930" data-out="1.24" data-r50="" data-analysed="0">
@@ -1592,7 +1603,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:18</span>
   </div>
   <div class="t">I built the rural cottage kitchen I didn&#39;t know I needed (Story 125)</div>
-  <div class="meta">240K views · 7 months ago</div>
+  <div class="meta">240K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nnpcmw67ECU" target="_blank" rel="noopener" data-pub="1773567196000" data-views="160556" data-out="0.8" data-r50="" data-analysed="0">
@@ -1602,7 +1613,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:04</span>
   </div>
   <div class="t">Improving my basic DIY kitchen *while all my tools break (Story 124)</div>
-  <div class="meta">161K views · 7 months ago</div>
+  <div class="meta">161K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kuYgKtVBLRE" target="_blank" rel="noopener" data-pub="1772368143000" data-views="202432" data-out="1.05" data-r50="" data-analysed="0">
@@ -1612,7 +1623,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:41</span>
   </div>
   <div class="t">Arguably making it worse before it gets better again (Story 123)</div>
-  <div class="meta">202K views · 8 months ago</div>
+  <div class="meta">202K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fKuMaVAo6UA" target="_blank" rel="noopener" data-pub="1771142426000" data-views="222301" data-out="1.14" data-r50="" data-analysed="0">
@@ -1622,7 +1633,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:27</span>
   </div>
   <div class="t">It&#39;s -20C outside, let&#39;s DIY (Story 122)</div>
-  <div class="meta">222K views · 8 months ago</div>
+  <div class="meta">222K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4Q_2lGC3Iow" target="_blank" rel="noopener" data-pub="1769947650000" data-views="172030" data-out="0.83" data-r50="" data-analysed="0">
@@ -1642,7 +1653,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:43:38</span>
   </div>
   <div class="t">FOUR YEARS I left the city to renovate an old cabin alone</div>
-  <div class="meta">704K views · 9 months ago</div>
+  <div class="meta">704K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IaxVuc75wh8" target="_blank" rel="noopener" data-pub="1766308278000" data-views="211021" data-out="0.93" data-r50="" data-analysed="0">
@@ -1652,7 +1663,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">40:52</span>
   </div>
   <div class="t">Replacing the ugliest firewood shed I ever built 🔨 (Story 120)</div>
-  <div class="meta">211K views · 10 months ago</div>
+  <div class="meta">211K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_HHOb__8lpE" target="_blank" rel="noopener" data-pub="1765107709000" data-views="177590" data-out="0.78" data-r50="" data-analysed="0">
@@ -1662,7 +1673,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:26</span>
   </div>
   <div class="t">I built my front porch little fairytale wings (Story 119)</div>
-  <div class="meta">178K views · 10 months ago</div>
+  <div class="meta">178K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=r-nF1bGPjTw" target="_blank" rel="noopener" data-pub="1763887990000" data-views="210546" data-out="0.92" data-r50="" data-analysed="0">
@@ -1672,7 +1683,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:07</span>
   </div>
   <div class="t">I made DIY stringers in the First Nordic Snow (Story 118)</div>
-  <div class="meta">211K views · 11 months ago</div>
+  <div class="meta">211K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y-yiuro146Q" target="_blank" rel="noopener" data-pub="1762678960000" data-views="247585" data-out="1.13" data-r50="" data-analysed="0">
@@ -1682,7 +1693,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">53:38</span>
   </div>
   <div class="t">Of course I had to make my deck cute again (Story 117)</div>
-  <div class="meta">248K views · 11 months ago</div>
+  <div class="meta">248K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v_1vNGpYozA" target="_blank" rel="noopener" data-pub="1761470966000" data-views="299785" data-out="1.37" data-r50="" data-analysed="0">
@@ -1912,7 +1923,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:27</span>
   </div>
   <div class="t">Oops, my chimney is crumbling (Story 94)</div>
-  <div class="meta">266K views · 1 year ago</div>
+  <div class="meta">266K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=C7CVim8LI20" target="_blank" rel="noopener" data-pub="1731234509000" data-views="415443" data-out="1.65" data-r50="" data-analysed="0">
@@ -1922,7 +1933,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:59</span>
   </div>
   <div class="t">Getting Ready For The Nordic Cold (Story 93)</div>
-  <div class="meta">415K views · 1 year ago</div>
+  <div class="meta">415K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zGHpm2lA3Qw" target="_blank" rel="noopener" data-pub="1730018618000" data-views="253511" data-out="1.02" data-r50="" data-analysed="0">
@@ -2182,7 +2193,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:55</span>
   </div>
   <div class="t">I built myself an invisible bed (Story 68)</div>
-  <div class="meta">297K views · 2 years ago</div>
+  <div class="meta">297K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NFhioNJHoq0" target="_blank" rel="noopener" data-pub="1699211487000" data-views="818157" data-out="2.21" data-r50="" data-analysed="0">
@@ -2192,7 +2203,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:55</span>
   </div>
   <div class="t">First Fire after Two Winters in the Nordic Cold (Story 67)</div>
-  <div class="meta">818K views · 2 years ago</div>
+  <div class="meta">818K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VtLbaSuJn8o" target="_blank" rel="noopener" data-pub="1697994988000" data-views="254744" data-out="0.62" data-r50="" data-analysed="0">
@@ -2502,7 +2513,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:08</span>
   </div>
   <div class="t">Renovating My Rural DIY Kitchen In Winter (Story 36)</div>
-  <div class="meta">115K views · 3 years ago</div>
+  <div class="meta">115K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hRSrnalXP08" target="_blank" rel="noopener" data-pub="1668934742000" data-views="111254" data-out="0.77" data-r50="" data-analysed="0">
@@ -2512,7 +2523,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:45</span>
   </div>
   <div class="t">Starting A DIY Shelving Pantry Unit In My Scandi Kitchen (Story 35)</div>
-  <div class="meta">111K views · 3 years ago</div>
+  <div class="meta">111K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bj0OET2EYU8" target="_blank" rel="noopener" data-pub="1668334165000" data-views="219896" data-out="1.71" data-r50="" data-analysed="0">
@@ -2522,7 +2533,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:02</span>
   </div>
   <div class="t">Making My Stove Beautiful Again | DIY Kitchen Renovations (Story 34)</div>
-  <div class="meta">220K views · 3 years ago</div>
+  <div class="meta">220K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sr69zFIoVjA" target="_blank" rel="noopener" data-pub="1667130400000" data-views="120990" data-out="0.84" data-r50="" data-analysed="0">
@@ -2862,7 +2873,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:54:41</span>
   </div>
   <div class="t">MYOG // this time i made a 20l ultralight daypack</div>
-  <div class="meta">43K views · 4 years ago</div>
+  <div class="meta">43K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=So9pfjPhFfw" target="_blank" rel="noopener" data-pub="1602834495000" data-views="41322" data-out="0.24" data-r50="" data-analysed="0">
@@ -2952,7 +2963,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:43:38</span>
   </div>
   <div class="t">FOUR YEARS I left the city to renovate an old cabin alone</div>
-  <div class="meta">704K views · 9 months ago</div>
+  <div class="meta">704K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qKwF_fXSupY" target="_blank" rel="noopener" data-pub="1736065162000" data-views="2198495" data-out="8.44" data-r50="" data-analysed="0">
@@ -3126,7 +3137,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">39:24</span>
   </div>
   <div class="t">Life and Loss</div>
-  <div class="meta">449K views · 3 months ago</div>
+  <div class="meta">449K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Op5nyJSWNL4" target="_blank" rel="noopener" data-pub="1750493738000" data-views="328562" data-out="1.57" data-r50="" data-analysed="0">
@@ -3156,7 +3167,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:27</span>
   </div>
   <div class="t">Oops, my chimney is crumbling (Story 94)</div>
-  <div class="meta">266K views · 1 year ago</div>
+  <div class="meta">266K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BPmiltAhDlM" target="_blank" rel="noopener" data-pub="1704372058000" data-views="341949" data-out="1.16" data-r50="" data-analysed="0">
@@ -3348,7 +3359,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:21</span>
   </div>
   <div class="t">Small projects, lots of weather, old fears… Getting ready for Summer (Story 129)</div>
-  <div class="meta">200K views · 5 months ago</div>
+  <div class="meta">200K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v_1vNGpYozA" target="_blank" rel="noopener" data-pub="1761470966000" data-views="299785" data-out="1.37" data-r50="" data-analysed="0">
@@ -3378,7 +3389,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:59</span>
   </div>
   <div class="t">Getting Ready For The Nordic Cold (Story 93)</div>
-  <div class="meta">415K views · 1 year ago</div>
+  <div class="meta">415K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=J85cR_T5G7Q" target="_blank" rel="noopener" data-pub="1728812630000" data-views="203886" data-out="0.81" data-r50="" data-analysed="0">
@@ -3438,7 +3449,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">38:55</span>
   </div>
   <div class="t">First Fire after Two Winters in the Nordic Cold (Story 67)</div>
-  <div class="meta">818K views · 2 years ago</div>
+  <div class="meta">818K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ocMmtrKfy04" target="_blank" rel="noopener" data-pub="1644794509000" data-views="136301" data-out="0.98" data-r50="" data-analysed="0">
@@ -3478,7 +3489,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:27</span>
   </div>
   <div class="t">It&#39;s -20C outside, let&#39;s DIY (Story 122)</div>
-  <div class="meta">222K views · 8 months ago</div>
+  <div class="meta">222K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=r-nF1bGPjTw" target="_blank" rel="noopener" data-pub="1763887990000" data-views="210546" data-out="0.92" data-r50="" data-analysed="0">
@@ -3488,7 +3499,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">47:07</span>
   </div>
   <div class="t">I made DIY stringers in the First Nordic Snow (Story 118)</div>
-  <div class="meta">211K views · 11 months ago</div>
+  <div class="meta">211K views · 1 year ago</div>
   
 </a></div>
 </details>
@@ -3662,7 +3673,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">49:40</span>
   </div>
   <div class="t">I built a bad room and had to tear it out, oops (Story 126)</div>
-  <div class="meta">187K views · 6 months ago</div>
+  <div class="meta">187K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=D5ghdzrA5hk" target="_blank" rel="noopener" data-pub="1774778816000" data-views="239930" data-out="1.24" data-r50="" data-analysed="0">
@@ -3672,7 +3683,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:18</span>
   </div>
   <div class="t">I built the rural cottage kitchen I didn&#39;t know I needed (Story 125)</div>
-  <div class="meta">240K views · 7 months ago</div>
+  <div class="meta">240K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_HHOb__8lpE" target="_blank" rel="noopener" data-pub="1765107709000" data-views="177590" data-out="0.78" data-r50="" data-analysed="0">
@@ -3682,7 +3693,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">42:26</span>
   </div>
   <div class="t">I built my front porch little fairytale wings (Story 119)</div>
-  <div class="meta">178K views · 10 months ago</div>
+  <div class="meta">178K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bXRqtLmr8T0" target="_blank" rel="noopener" data-pub="1754210544000" data-views="242501" data-out="1.16" data-r50="" data-analysed="0">
@@ -3772,7 +3783,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:55</span>
   </div>
   <div class="t">I built myself an invisible bed (Story 68)</div>
-  <div class="meta">297K views · 2 years ago</div>
+  <div class="meta">297K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6YhNA6ZfTNw" target="_blank" rel="noopener" data-pub="1660541879000" data-views="122745" data-out="1.16" data-r50="" data-analysed="0">
@@ -3814,7 +3825,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:04</span>
   </div>
   <div class="t">Improving my basic DIY kitchen *while all my tools break (Story 124)</div>
-  <div class="meta">161K views · 7 months ago</div>
+  <div class="meta">161K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kuYgKtVBLRE" target="_blank" rel="noopener" data-pub="1772368143000" data-views="202432" data-out="1.05" data-r50="" data-analysed="0">
@@ -3824,7 +3835,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:41</span>
   </div>
   <div class="t">Arguably making it worse before it gets better again (Story 123)</div>
-  <div class="meta">202K views · 8 months ago</div>
+  <div class="meta">202K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9YWN_PKr0N4" target="_blank" rel="noopener" data-pub="1757849993000" data-views="225706" data-out="0.96" data-r50="" data-analysed="0">
@@ -3914,7 +3925,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:08</span>
   </div>
   <div class="t">Renovating My Rural DIY Kitchen In Winter (Story 36)</div>
-  <div class="meta">115K views · 3 years ago</div>
+  <div class="meta">115K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qXbtohVxyac" target="_blank" rel="noopener" data-pub="1661677750000" data-views="93941" data-out="0.73" data-r50="" data-analysed="0">
@@ -3984,7 +3995,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:45</span>
   </div>
   <div class="t">Starting A DIY Shelving Pantry Unit In My Scandi Kitchen (Story 35)</div>
-  <div class="meta">111K views · 3 years ago</div>
+  <div class="meta">111K views · 4 years ago</div>
   
 </a></div>
 </details>
@@ -4006,7 +4017,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:09</span>
   </div>
   <div class="t">I made my toilet extra cute because I built it badly (Story 127)</div>
-  <div class="meta">199K views · 6 months ago</div>
+  <div class="meta">199K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nQk95gdrI1c" target="_blank" rel="noopener" data-pub="1778403886000" data-views="163933" data-out="0.82" data-r50="" data-analysed="0">
@@ -4016,7 +4027,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:49</span>
   </div>
   <div class="t">I made a whimsical balustrade for a dreamy entrance (Story 128)</div>
-  <div class="meta">164K views · 5 months ago</div>
+  <div class="meta">164K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=doMFdtqoFcA" target="_blank" rel="noopener" data-pub="1780819755000" data-views="194809" data-out="0.97" data-r50="" data-analysed="0">
@@ -4026,7 +4037,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">37:25</span>
   </div>
   <div class="t">I made planters for my fairytale cottage garden (Story 130)</div>
-  <div class="meta">195K views · 4 months ago</div>
+  <div class="meta">195K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wWnWBxlmh5E" target="_blank" rel="noopener" data-pub="1746345663000" data-views="196226" data-out="0.9" data-r50="" data-analysed="0">
@@ -4116,7 +4127,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:02</span>
   </div>
   <div class="t">Making My Stove Beautiful Again | DIY Kitchen Renovations (Story 34)</div>
-  <div class="meta">220K views · 3 years ago</div>
+  <div class="meta">220K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F3PgUmeCJaA" target="_blank" rel="noopener" data-pub="1649570405000" data-views="111556" data-out="0.86" data-r50="" data-analysed="0">
@@ -4218,7 +4229,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">42:22</span>
   </div>
   <div class="t">I finally painted the corner of my house I couldn’t reach and I’m giddy (Story 133)</div>
-  <div class="meta">236K views · 2 months ago</div>
+  <div class="meta">236K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EqyK5ERtBdI" target="_blank" rel="noopener" data-pub="1786275855000" data-views="200010" data-out="0.79" data-r50="" data-analysed="0">
@@ -4228,7 +4239,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">33:16</span>
   </div>
   <div class="t">The flower garden I never planned to make (Story 132)</div>
-  <div class="meta">200K views · 2 months ago</div>
+  <div class="meta">200K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IaxVuc75wh8" target="_blank" rel="noopener" data-pub="1766308278000" data-views="211021" data-out="0.93" data-r50="" data-analysed="0">
@@ -4238,7 +4249,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">40:52</span>
   </div>
   <div class="t">Replacing the ugliest firewood shed I ever built 🔨 (Story 120)</div>
-  <div class="meta">211K views · 10 months ago</div>
+  <div class="meta">211K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y-yiuro146Q" target="_blank" rel="noopener" data-pub="1762678960000" data-views="247585" data-out="1.13" data-r50="" data-analysed="0">
@@ -4248,7 +4259,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">53:38</span>
   </div>
   <div class="t">Of course I had to make my deck cute again (Story 117)</div>
-  <div class="meta">248K views · 11 months ago</div>
+  <div class="meta">248K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9FE_3aFwGGg" target="_blank" rel="noopener" data-pub="1760267789000" data-views="230876" data-out="1.06" data-r50="" data-analysed="0">
@@ -4418,7 +4429,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:54:41</span>
   </div>
   <div class="t">MYOG // this time i made a 20l ultralight daypack</div>
-  <div class="meta">43K views · 4 years ago</div>
+  <div class="meta">43K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BacnpUe2BNM" target="_blank" rel="noopener" data-pub="1598257116000" data-views="70647" data-out="0.42" data-r50="" data-analysed="0">
@@ -4453,7 +4464,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

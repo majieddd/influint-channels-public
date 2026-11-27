@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1446,7 +1457,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:29</span>
   </div>
   <div class="t">JACK DOHERTY BEGS FOR MERCY IN JAIL</div>
-  <div class="meta">70K views · 5 months ago</div>
+  <div class="meta">70K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GWEbZdzMMlA" target="_blank" rel="noopener" data-pub="1778522137000" data-views="26197" data-out="0.69" data-r50="" data-analysed="0">
@@ -1456,7 +1467,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:08</span>
   </div>
   <div class="t">Racist Fairy Nuisance Streamer gets ARRESTED on 3 CHARGES</div>
-  <div class="meta">26K views · 5 months ago</div>
+  <div class="meta">26K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L71BG5cuNF8" target="_blank" rel="noopener" data-pub="1777745214000" data-views="30096" data-out="0.8" data-r50="" data-analysed="0">
@@ -1466,7 +1477,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:33</span>
   </div>
   <div class="t">TikTok Prankster gets RAIDED and ARRESTED at his House</div>
-  <div class="meta">30K views · 5 months ago</div>
+  <div class="meta">30K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UBY2ev3XjzE" target="_blank" rel="noopener" data-pub="1777571040000" data-views="83340" data-out="2.45" data-r50="" data-analysed="0">
@@ -1476,7 +1487,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:51</span>
   </div>
   <div class="t">Jack Doherty Sinks To a New Disgusting Low...</div>
-  <div class="meta">83K views · 6 months ago</div>
+  <div class="meta">83K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=n8lBKUMiqEI" target="_blank" rel="noopener" data-pub="1776953886000" data-views="7564" data-out="0.2" data-r50="" data-analysed="0">
@@ -1486,7 +1497,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:40</span>
   </div>
   <div class="t">MrBeast Just got SUED for MILLIONS by Ex-Employee</div>
-  <div class="meta">8K views · 6 months ago</div>
+  <div class="meta">8K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tHOpgIoFcBQ" target="_blank" rel="noopener" data-pub="1776213463000" data-views="37160" data-out="1.07" data-r50="" data-analysed="0">
@@ -1496,7 +1507,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:09</span>
   </div>
   <div class="t">VITALY JUST GOT SUED FOR MILLIONS AFTER FRAMING INNOCENT MAN</div>
-  <div class="meta">37K views · 6 months ago</div>
+  <div class="meta">37K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a1NHtNsplJI" target="_blank" rel="noopener" data-pub="1775668148000" data-views="30875" data-out="0.82" data-r50="" data-analysed="0">
@@ -1506,7 +1517,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:57</span>
   </div>
   <div class="t">TikToker Posts FELONY Online and gets 25 YEARS IN PRISON</div>
-  <div class="meta">31K views · 6 months ago</div>
+  <div class="meta">31K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PW2fs1Bi14I" target="_blank" rel="noopener" data-pub="1774198368000" data-views="39110" data-out="1.03" data-r50="" data-analysed="0">
@@ -1516,7 +1527,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:34</span>
   </div>
   <div class="t">NUISANCE STREAMER GETS PUNCHED AND ARRESTED</div>
-  <div class="meta">39K views · 7 months ago</div>
+  <div class="meta">39K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=s4LgY_1_ElQ" target="_blank" rel="noopener" data-pub="1772466684000" data-views="38438" data-out="0.83" data-r50="" data-analysed="0">
@@ -1536,7 +1547,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:30</span>
   </div>
   <div class="t">TikTok &quot;Prankster&quot; gets ARRESTED TWICE at Red Lobster</div>
-  <div class="meta">22K views · 8 months ago</div>
+  <div class="meta">22K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=p0Jd-KleODY" target="_blank" rel="noopener" data-pub="1771521412000" data-views="46926" data-out="1.01" data-r50="" data-analysed="0">
@@ -1546,7 +1557,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:24</span>
   </div>
   <div class="t">Injured Nuisance Streamer THREATENS  Larry Wheels After getting SLAPPED</div>
-  <div class="meta">47K views · 8 months ago</div>
+  <div class="meta">47K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YCB17VOM6XM" target="_blank" rel="noopener" data-pub="1771429412000" data-views="260059" data-out="5.59" data-r50="" data-analysed="0">
@@ -1556,7 +1567,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:40</span>
   </div>
   <div class="t">Nuisance Streamer gets SLAPPED &amp; PUNCHED by UFC BODYBUILDERS</div>
-  <div class="meta">260K views · 8 months ago</div>
+  <div class="meta">260K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V_F-5W2MccY" target="_blank" rel="noopener" data-pub="1771257993000" data-views="47190" data-out="1.02" data-r50="" data-analysed="0">
@@ -1566,7 +1577,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:10</span>
   </div>
   <div class="t">NUISANCE KICK STREAMER GETS ARRESTED IN LOUISIANA MALL</div>
-  <div class="meta">47K views · 8 months ago</div>
+  <div class="meta">47K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RrLQ_vVrZ4w" target="_blank" rel="noopener" data-pub="1771093047000" data-views="15859" data-out="0.34" data-r50="" data-analysed="0">
@@ -1576,7 +1587,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:17</span>
   </div>
   <div class="t">Another Streamer Caught in 4K by Microsoft Notepad</div>
-  <div class="meta">16K views · 8 months ago</div>
+  <div class="meta">16K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=38qpcL-3Gaw" target="_blank" rel="noopener" data-pub="1770652279000" data-views="149732" data-out="3.22" data-r50="" data-analysed="0">
@@ -1586,7 +1597,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:12</span>
   </div>
   <div class="t">JACK DOHERTY GETS DETAINED AND TRESPASSED FOR LIFE!!!</div>
-  <div class="meta">150K views · 8 months ago</div>
+  <div class="meta">150K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CVcQCCQoZxY" target="_blank" rel="noopener" data-pub="1769359202000" data-views="46052" data-out="0.89" data-r50="" data-analysed="0">
@@ -1596,7 +1607,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:45</span>
   </div>
   <div class="t">NUISANCE STREAMER VITALY FULL LEAKED PRISON FOOTAGE</div>
-  <div class="meta">46K views · 9 months ago</div>
+  <div class="meta">46K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QspNW1Z-Rgs" target="_blank" rel="noopener" data-pub="1769012984000" data-views="48503" data-out="1.02" data-r50="" data-analysed="0">
@@ -1606,7 +1617,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:10</span>
   </div>
   <div class="t">JACK DOHERTY GETS DESTROYED BY PREACHER</div>
-  <div class="meta">49K views · 9 months ago</div>
+  <div class="meta">49K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZhTD4wk1lbE" target="_blank" rel="noopener" data-pub="1768512164000" data-views="61054" data-out="1.28" data-r50="" data-analysed="0">
@@ -1616,7 +1627,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:05</span>
   </div>
   <div class="t">JACK DOHERTY GETS TERRIBLE NEWS FROM JUDGE + OF &quot;INFLUENCERS&quot; ARRESTED</div>
-  <div class="meta">61K views · 9 months ago</div>
+  <div class="meta">61K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qlAOdvBx-L8" target="_blank" rel="noopener" data-pub="1767464912000" data-views="54665" data-out="1.15" data-r50="" data-analysed="0">
@@ -1626,7 +1637,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:49</span>
   </div>
   <div class="t">ISLAND BOYS JUST GOT ARRESTED ON FELONY CHARGES - NO BAIL</div>
-  <div class="meta">55K views · 9 months ago</div>
+  <div class="meta">55K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gCJCT_OjPCU" target="_blank" rel="noopener" data-pub="1767378819000" data-views="47927" data-out="1" data-r50="" data-analysed="0">
@@ -1636,7 +1647,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:56</span>
   </div>
   <div class="t">Nuisance Streamer gets DESTROYED by Home Depot Employee</div>
-  <div class="meta">48K views · 9 months ago</div>
+  <div class="meta">48K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=T6BKKFFp35k" target="_blank" rel="noopener" data-pub="1766855585000" data-views="47203" data-out="0.98" data-r50="" data-analysed="0">
@@ -1646,7 +1657,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:21</span>
   </div>
   <div class="t">I BRUTALLY DESTROYED JOHNNY SOMALI LIVE ON YOUTUBE</div>
-  <div class="meta">47K views · 10 months ago</div>
+  <div class="meta">47K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6jK0KnNIVMk" target="_blank" rel="noopener" data-pub="1766522135000" data-views="25186" data-out="0.49" data-r50="" data-analysed="0">
@@ -1656,7 +1667,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:40</span>
   </div>
   <div class="t">TIKTOK &quot;PRANKSTER&quot; ARRESTED BY SWAT IN BRAZIL</div>
-  <div class="meta">25K views · 10 months ago</div>
+  <div class="meta">25K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_5Ji_9UXArY" target="_blank" rel="noopener" data-pub="1765813753000" data-views="177053" data-out="3.72" data-r50="" data-analysed="0">
@@ -1666,7 +1677,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:23</span>
   </div>
   <div class="t">DoorDasher Catches 4 FELONIES After Pepper Spraying Food</div>
-  <div class="meta">177K views · 10 months ago</div>
+  <div class="meta">177K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2VK9fCC4sA4" target="_blank" rel="noopener" data-pub="1765217880000" data-views="25663" data-out="0.54" data-r50="" data-analysed="0">
@@ -1676,7 +1687,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:07</span>
   </div>
   <div class="t">Nuisance KICK Streamer QUITS! He&#39;s Too Scared to Stream</div>
-  <div class="meta">26K views · 10 months ago</div>
+  <div class="meta">26K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a4YdjAZ-4kg" target="_blank" rel="noopener" data-pub="1764708982000" data-views="29363" data-out="0.84" data-r50="" data-analysed="0">
@@ -1696,7 +1707,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:16</span>
   </div>
   <div class="t">Hawk Tuah Girl just got SUED for MILLIONS after SNITCHING</div>
-  <div class="meta">56K views · 11 months ago</div>
+  <div class="meta">56K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IW6kv0-PxdE" target="_blank" rel="noopener" data-pub="1763227120000" data-views="347325" data-out="9.09" data-r50="" data-analysed="0">
@@ -1706,7 +1717,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:45</span>
   </div>
   <div class="t">JACK DOHERTY FINALLY ARRESTED ON 3 CHARGES</div>
-  <div class="meta">347K views · 11 months ago</div>
+  <div class="meta">347K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nNDcCl_7vrM" target="_blank" rel="noopener" data-pub="1763156863000" data-views="20931" data-out="0.55" data-r50="" data-analysed="0">
@@ -1716,7 +1727,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:09</span>
   </div>
   <div class="t">Fugitive Tiktoker Arrested after 1 YEAR on the Run</div>
-  <div class="meta">21K views · 11 months ago</div>
+  <div class="meta">21K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EPYxvFO-Uj4" target="_blank" rel="noopener" data-pub="1762970332000" data-views="39620" data-out="1.18" data-r50="" data-analysed="0">
@@ -1726,7 +1737,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:38</span>
   </div>
   <div class="t">Tiktok &quot;Influencer&quot; Catches 3 FELONIES at the Airport</div>
-  <div class="meta">40K views · 11 months ago</div>
+  <div class="meta">40K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HvumblyIp_I" target="_blank" rel="noopener" data-pub="1762798568000" data-views="30303" data-out="0.79" data-r50="" data-analysed="0">
@@ -1736,7 +1747,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:23</span>
   </div>
   <div class="t">Twitch Streamer Lights a House on FIRE for a &quot;Prank&quot;</div>
-  <div class="meta">30K views · 11 months ago</div>
+  <div class="meta">30K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7O5vn6fXIh0" target="_blank" rel="noopener" data-pub="1762544982000" data-views="55348" data-out="1.65" data-r50="" data-analysed="0">
@@ -1746,7 +1757,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:11</span>
   </div>
   <div class="t">Nuisance Streamers Commit FELONIES on Cruise and get KICKED OFF</div>
-  <div class="meta">55K views · 11 months ago</div>
+  <div class="meta">55K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pxRpKrdC5Pg" target="_blank" rel="noopener" data-pub="1762372466000" data-views="20158" data-out="0.57" data-r50="" data-analysed="0">
@@ -1756,7 +1767,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:43</span>
   </div>
   <div class="t">Mizkif Sued Asmongold and Emiru - Full Lawsuit Breakdown</div>
-  <div class="meta">20K views · 11 months ago</div>
+  <div class="meta">20K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5jOfxhZQ2qs" target="_blank" rel="noopener" data-pub="1762296131000" data-views="41873" data-out="1.29" data-r50="" data-analysed="0">
@@ -1766,7 +1777,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:47</span>
   </div>
   <div class="t">Jack Doherty got BACKSTABBED By his Top Money Maker</div>
-  <div class="meta">42K views · 11 months ago</div>
+  <div class="meta">42K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wXZldk1vyeE" target="_blank" rel="noopener" data-pub="1762198023000" data-views="36760" data-out="1.14" data-r50="" data-analysed="0">
@@ -1776,7 +1787,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:36</span>
   </div>
   <div class="t">TikToker Sentenced to 10 YEARS IN PRISON After Posting &quot;Pranks&quot;</div>
-  <div class="meta">37K views · 11 months ago</div>
+  <div class="meta">37K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cgpL9TvVQWQ" target="_blank" rel="noopener" data-pub="1761867637000" data-views="14149" data-out="0.38" data-r50="" data-analysed="0">
@@ -1786,7 +1797,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:44</span>
   </div>
   <div class="t">Entitled Kick Streamer DSP is EXTORTING Money From Viewers</div>
-  <div class="meta">14K views · 0 years ago</div>
+  <div class="meta">14K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vHNxcsAVuMI" target="_blank" rel="noopener" data-pub="1761675419000" data-views="30747" data-out="0.82" data-r50="" data-analysed="0">
@@ -3716,7 +3727,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:44</span>
   </div>
   <div class="t">JOHNNY SOMALI HUGE COURT UPDATES</div>
-  <div class="meta">151K views · 1 year ago</div>
+  <div class="meta">151K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xhKu6wDoEMU" target="_blank" rel="noopener" data-pub="1732574273000" data-views="124809" data-out="1.79" data-r50="" data-analysed="0">
@@ -3726,7 +3737,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:42</span>
   </div>
   <div class="t">JOHNNY SOMALI JUST GOT BANNED</div>
-  <div class="meta">125K views · 1 year ago</div>
+  <div class="meta">125K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cG1hzU41a4Y" target="_blank" rel="noopener" data-pub="1732546344000" data-views="55842" data-out="0.64" data-r50="" data-analysed="0">
@@ -3736,7 +3747,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:27</span>
   </div>
   <div class="t">Jack Doherty Caught Committing CRIME Live on Air</div>
-  <div class="meta">56K views · 1 year ago</div>
+  <div class="meta">56K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1ZKiwROb-as" target="_blank" rel="noopener" data-pub="1732471794000" data-views="89674" data-out="1.03" data-r50="" data-analysed="0">
@@ -3746,7 +3757,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:53</span>
   </div>
   <div class="t">JOHNNY SOMALI IS PLAYING WITH FIRE (NEW CHARGES)</div>
-  <div class="meta">90K views · 1 year ago</div>
+  <div class="meta">90K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9HI5lX3r7SE" target="_blank" rel="noopener" data-pub="1732284041000" data-views="29594" data-out="0.27" data-r50="" data-analysed="0">
@@ -3756,7 +3767,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:38</span>
   </div>
   <div class="t">Braindead Parents Facing 30 Years in Prison After This</div>
-  <div class="meta">30K views · 1 year ago</div>
+  <div class="meta">30K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BO4a9PJdY6E" target="_blank" rel="noopener" data-pub="1732123005000" data-views="170855" data-out="4" data-r50="" data-analysed="0">
@@ -3766,7 +3777,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:40</span>
   </div>
   <div class="t">JOHNNY SOMALI FACES NEW VERY SERIOUS CHARGES</div>
-  <div class="meta">171K views · 1 year ago</div>
+  <div class="meta">171K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=M8EVolyXlFg" target="_blank" rel="noopener" data-pub="1732047287000" data-views="90833" data-out="1.52" data-r50="" data-analysed="0">
@@ -3776,7 +3787,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:35</span>
   </div>
   <div class="t">When Citizens STAND UP Against Nuisance Kick Streamers</div>
-  <div class="meta">91K views · 1 year ago</div>
+  <div class="meta">91K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iolHF9Y6m5Q" target="_blank" rel="noopener" data-pub="1731940594000" data-views="161695" data-out="2.71" data-r50="" data-analysed="0">
@@ -3786,7 +3797,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:48</span>
   </div>
   <div class="t">JOHNNY SOMALI FACES MORE CHARGES AFTER NEW VIDEO EMERGES</div>
-  <div class="meta">162K views · 1 year ago</div>
+  <div class="meta">162K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bq1wE0QiyLU" target="_blank" rel="noopener" data-pub="1731867551000" data-views="18796" data-out="0.15" data-r50="" data-analysed="0">
@@ -3796,7 +3807,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:51</span>
   </div>
   <div class="t">Johnny Somali&#39;s Supporters Are Somehow WORSE Than Him</div>
-  <div class="meta">19K views · 1 year ago</div>
+  <div class="meta">19K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mwoGqySgHrg" target="_blank" rel="noopener" data-pub="1731798527000" data-views="14743" data-out="0.12" data-r50="" data-analysed="0">
@@ -3806,7 +3817,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:36</span>
   </div>
   <div class="t">5 TikTok Pranksters get ARRESTED After Dumb &quot;Prank&quot;</div>
-  <div class="meta">15K views · 1 year ago</div>
+  <div class="meta">15K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XhZVcPrWTdc" target="_blank" rel="noopener" data-pub="1731702394000" data-views="9963" data-out="0.08" data-r50="" data-analysed="0">
@@ -3816,7 +3827,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:32</span>
   </div>
   <div class="t">Kick Streamer gets PEPPER SPRAYED for &quot;Content&quot;</div>
-  <div class="meta">10K views · 1 year ago</div>
+  <div class="meta">10K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jvoHsPHGwBQ" target="_blank" rel="noopener" data-pub="1731594450000" data-views="176197" data-out="1.94" data-r50="" data-analysed="0">
@@ -3826,7 +3837,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:02</span>
   </div>
   <div class="t">JOHNNY SOMALI GOT CAUGHT TALKING TO MIN0RS</div>
-  <div class="meta">176K views · 1 year ago</div>
+  <div class="meta">176K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7s8qsuUDTog" target="_blank" rel="noopener" data-pub="1731346911000" data-views="516187" data-out="4.27" data-r50="" data-analysed="0">
@@ -3836,7 +3847,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:34</span>
   </div>
   <div class="t">JOHNNY SOMALI FORMALLY CHARGED BY KOREAN POLICE</div>
-  <div class="meta">516K views · 1 year ago</div>
+  <div class="meta">516K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e7PwwBilneA" target="_blank" rel="noopener" data-pub="1731278354000" data-views="91153" data-out="0.58" data-r50="" data-analysed="0">
@@ -3846,7 +3857,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:13</span>
   </div>
   <div class="t">JOHNNY SOMALI GOT EXPOSED BY FORMER FRIEND</div>
-  <div class="meta">91K views · 1 year ago</div>
+  <div class="meta">91K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4GvhTKZhy_E" target="_blank" rel="noopener" data-pub="1731016611000" data-views="150484" data-out="0.89" data-r50="" data-analysed="0">
@@ -3856,7 +3867,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:40</span>
   </div>
   <div class="t">JOHNNY SOMALI  FORCED TO APOLIGIZE TO SOUTH KOREA</div>
-  <div class="meta">150K views · 1 year ago</div>
+  <div class="meta">150K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m742rp3uy0c" target="_blank" rel="noopener" data-pub="1730836960000" data-views="163004" data-out="0.93" data-r50="" data-analysed="0">
@@ -3866,7 +3877,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:23</span>
   </div>
   <div class="t">Johnny Somali Clone got HUMBLED in Japan</div>
-  <div class="meta">163K views · 1 year ago</div>
+  <div class="meta">163K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aux5-LwqJew" target="_blank" rel="noopener" data-pub="1730564480000" data-views="431521" data-out="3.57" data-r50="" data-analysed="0">
@@ -3876,7 +3887,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:21</span>
   </div>
   <div class="t">JOHNNY SOMALI FACING 10 YEARS IN PRISON AFTER NEW CHARGE</div>
-  <div class="meta">432K views · 1 year ago</div>
+  <div class="meta">432K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BT2SMYyLE_o" target="_blank" rel="noopener" data-pub="1730410262000" data-views="173518" data-out="1.47" data-r50="" data-analysed="0">
@@ -3886,7 +3897,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:58</span>
   </div>
   <div class="t">JOHNNY SOMALI FINALLY GOT ARRESTED</div>
-  <div class="meta">174K views · 1 year ago</div>
+  <div class="meta">174K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KTiAqI5GXnY" target="_blank" rel="noopener" data-pub="1730379033000" data-views="73923" data-out="0.47" data-r50="" data-analysed="0">
@@ -3896,7 +3907,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:26</span>
   </div>
   <div class="t">When Kick Streamers get HUMILIATED on Stream</div>
-  <div class="meta">74K views · 1 year ago</div>
+  <div class="meta">74K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zfoXYIaPUJY" target="_blank" rel="noopener" data-pub="1730206118000" data-views="206641" data-out="1.75" data-r50="" data-analysed="0">
@@ -4878,7 +4889,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:44</span>
   </div>
   <div class="t">JOHNNY SOMALI HUGE COURT UPDATES</div>
-  <div class="meta">151K views · 1 year ago</div>
+  <div class="meta">151K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xhKu6wDoEMU" target="_blank" rel="noopener" data-pub="1732574273000" data-views="124809" data-out="1.79" data-r50="" data-analysed="0">
@@ -4888,7 +4899,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:42</span>
   </div>
   <div class="t">JOHNNY SOMALI JUST GOT BANNED</div>
-  <div class="meta">125K views · 1 year ago</div>
+  <div class="meta">125K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1ZKiwROb-as" target="_blank" rel="noopener" data-pub="1732471794000" data-views="89674" data-out="1.03" data-r50="" data-analysed="0">
@@ -4898,7 +4909,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:53</span>
   </div>
   <div class="t">JOHNNY SOMALI IS PLAYING WITH FIRE (NEW CHARGES)</div>
-  <div class="meta">90K views · 1 year ago</div>
+  <div class="meta">90K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BO4a9PJdY6E" target="_blank" rel="noopener" data-pub="1732123005000" data-views="170855" data-out="4" data-r50="" data-analysed="0">
@@ -4908,7 +4919,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:40</span>
   </div>
   <div class="t">JOHNNY SOMALI FACES NEW VERY SERIOUS CHARGES</div>
-  <div class="meta">171K views · 1 year ago</div>
+  <div class="meta">171K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iolHF9Y6m5Q" target="_blank" rel="noopener" data-pub="1731940594000" data-views="161695" data-out="2.71" data-r50="" data-analysed="0">
@@ -4918,7 +4929,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:48</span>
   </div>
   <div class="t">JOHNNY SOMALI FACES MORE CHARGES AFTER NEW VIDEO EMERGES</div>
-  <div class="meta">162K views · 1 year ago</div>
+  <div class="meta">162K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jvoHsPHGwBQ" target="_blank" rel="noopener" data-pub="1731594450000" data-views="176197" data-out="1.94" data-r50="" data-analysed="0">
@@ -4928,7 +4939,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:02</span>
   </div>
   <div class="t">JOHNNY SOMALI GOT CAUGHT TALKING TO MIN0RS</div>
-  <div class="meta">176K views · 1 year ago</div>
+  <div class="meta">176K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7s8qsuUDTog" target="_blank" rel="noopener" data-pub="1731346911000" data-views="516187" data-out="4.27" data-r50="" data-analysed="0">
@@ -4938,7 +4949,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:34</span>
   </div>
   <div class="t">JOHNNY SOMALI FORMALLY CHARGED BY KOREAN POLICE</div>
-  <div class="meta">516K views · 1 year ago</div>
+  <div class="meta">516K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e7PwwBilneA" target="_blank" rel="noopener" data-pub="1731278354000" data-views="91153" data-out="0.58" data-r50="" data-analysed="0">
@@ -4948,7 +4959,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:13</span>
   </div>
   <div class="t">JOHNNY SOMALI GOT EXPOSED BY FORMER FRIEND</div>
-  <div class="meta">91K views · 1 year ago</div>
+  <div class="meta">91K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4GvhTKZhy_E" target="_blank" rel="noopener" data-pub="1731016611000" data-views="150484" data-out="0.89" data-r50="" data-analysed="0">
@@ -4958,7 +4969,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:40</span>
   </div>
   <div class="t">JOHNNY SOMALI  FORCED TO APOLIGIZE TO SOUTH KOREA</div>
-  <div class="meta">150K views · 1 year ago</div>
+  <div class="meta">150K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=aux5-LwqJew" target="_blank" rel="noopener" data-pub="1730564480000" data-views="431521" data-out="3.57" data-r50="" data-analysed="0">
@@ -4968,7 +4979,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:21</span>
   </div>
   <div class="t">JOHNNY SOMALI FACING 10 YEARS IN PRISON AFTER NEW CHARGE</div>
-  <div class="meta">432K views · 1 year ago</div>
+  <div class="meta">432K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BT2SMYyLE_o" target="_blank" rel="noopener" data-pub="1730410262000" data-views="173518" data-out="1.47" data-r50="" data-analysed="0">
@@ -4978,7 +4989,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:58</span>
   </div>
   <div class="t">JOHNNY SOMALI FINALLY GOT ARRESTED</div>
-  <div class="meta">174K views · 1 year ago</div>
+  <div class="meta">174K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zfoXYIaPUJY" target="_blank" rel="noopener" data-pub="1730206118000" data-views="206641" data-out="1.75" data-r50="" data-analysed="0">
@@ -5008,7 +5019,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:21</span>
   </div>
   <div class="t">I BRUTALLY DESTROYED JOHNNY SOMALI LIVE ON YOUTUBE</div>
-  <div class="meta">47K views · 10 months ago</div>
+  <div class="meta">47K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GH-XmCllbQI" target="_blank" rel="noopener" data-pub="1736448276000" data-views="37213" data-out="0.28" data-r50="" data-analysed="0">
@@ -5038,7 +5049,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:23</span>
   </div>
   <div class="t">Johnny Somali Clone got HUMBLED in Japan</div>
-  <div class="meta">163K views · 1 year ago</div>
+  <div class="meta">163K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6HDOZAin1jA" target="_blank" rel="noopener" data-pub="1744063947000" data-views="46600" data-out="0.38" data-r50="" data-analysed="0">
@@ -5080,7 +5091,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:29</span>
   </div>
   <div class="t">JACK DOHERTY BEGS FOR MERCY IN JAIL</div>
-  <div class="meta">70K views · 5 months ago</div>
+  <div class="meta">70K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UBY2ev3XjzE" target="_blank" rel="noopener" data-pub="1777571040000" data-views="83340" data-out="2.45" data-r50="" data-analysed="0">
@@ -5090,7 +5101,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:51</span>
   </div>
   <div class="t">Jack Doherty Sinks To a New Disgusting Low...</div>
-  <div class="meta">83K views · 6 months ago</div>
+  <div class="meta">83K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=s4LgY_1_ElQ" target="_blank" rel="noopener" data-pub="1772466684000" data-views="38438" data-out="0.83" data-r50="" data-analysed="0">
@@ -5110,7 +5121,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:12</span>
   </div>
   <div class="t">JACK DOHERTY GETS DETAINED AND TRESPASSED FOR LIFE!!!</div>
-  <div class="meta">150K views · 8 months ago</div>
+  <div class="meta">150K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QspNW1Z-Rgs" target="_blank" rel="noopener" data-pub="1769012984000" data-views="48503" data-out="1.02" data-r50="" data-analysed="0">
@@ -5120,7 +5131,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:10</span>
   </div>
   <div class="t">JACK DOHERTY GETS DESTROYED BY PREACHER</div>
-  <div class="meta">49K views · 9 months ago</div>
+  <div class="meta">49K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZhTD4wk1lbE" target="_blank" rel="noopener" data-pub="1768512164000" data-views="61054" data-out="1.28" data-r50="" data-analysed="0">
@@ -5130,7 +5141,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:05</span>
   </div>
   <div class="t">JACK DOHERTY GETS TERRIBLE NEWS FROM JUDGE + OF &quot;INFLUENCERS&quot; ARRESTED</div>
-  <div class="meta">61K views · 9 months ago</div>
+  <div class="meta">61K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5jOfxhZQ2qs" target="_blank" rel="noopener" data-pub="1762296131000" data-views="41873" data-out="1.29" data-r50="" data-analysed="0">
@@ -5140,7 +5151,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:47</span>
   </div>
   <div class="t">Jack Doherty got BACKSTABBED By his Top Money Maker</div>
-  <div class="meta">42K views · 11 months ago</div>
+  <div class="meta">42K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vHNxcsAVuMI" target="_blank" rel="noopener" data-pub="1761675419000" data-views="30747" data-out="0.82" data-r50="" data-analysed="0">
@@ -5160,7 +5171,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:45</span>
   </div>
   <div class="t">JACK DOHERTY FINALLY ARRESTED ON 3 CHARGES</div>
-  <div class="meta">347K views · 11 months ago</div>
+  <div class="meta">347K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PfzhjIbQiWc" target="_blank" rel="noopener" data-pub="1760727604000" data-views="39374" data-out="0.92" data-r50="" data-analysed="0">
@@ -5370,7 +5381,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:27</span>
   </div>
   <div class="t">Jack Doherty Caught Committing CRIME Live on Air</div>
-  <div class="meta">56K views · 1 year ago</div>
+  <div class="meta">56K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bSzjfwkkdJY" target="_blank" rel="noopener" data-pub="1729038944000" data-views="137043" data-out="1.72" data-r50="" data-analysed="0">
@@ -5474,7 +5485,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:08</span>
   </div>
   <div class="t">Racist Fairy Nuisance Streamer gets ARRESTED on 3 CHARGES</div>
-  <div class="meta">26K views · 5 months ago</div>
+  <div class="meta">26K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PW2fs1Bi14I" target="_blank" rel="noopener" data-pub="1774198368000" data-views="39110" data-out="1.03" data-r50="" data-analysed="0">
@@ -5484,7 +5495,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:34</span>
   </div>
   <div class="t">NUISANCE STREAMER GETS PUNCHED AND ARRESTED</div>
-  <div class="meta">39K views · 7 months ago</div>
+  <div class="meta">39K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=p0Jd-KleODY" target="_blank" rel="noopener" data-pub="1771521412000" data-views="46926" data-out="1.01" data-r50="" data-analysed="0">
@@ -5494,7 +5505,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:24</span>
   </div>
   <div class="t">Injured Nuisance Streamer THREATENS  Larry Wheels After getting SLAPPED</div>
-  <div class="meta">47K views · 8 months ago</div>
+  <div class="meta">47K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YCB17VOM6XM" target="_blank" rel="noopener" data-pub="1771429412000" data-views="260059" data-out="5.59" data-r50="" data-analysed="0">
@@ -5504,7 +5515,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:40</span>
   </div>
   <div class="t">Nuisance Streamer gets SLAPPED &amp; PUNCHED by UFC BODYBUILDERS</div>
-  <div class="meta">260K views · 8 months ago</div>
+  <div class="meta">260K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V_F-5W2MccY" target="_blank" rel="noopener" data-pub="1771257993000" data-views="47190" data-out="1.02" data-r50="" data-analysed="0">
@@ -5514,7 +5525,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:10</span>
   </div>
   <div class="t">NUISANCE KICK STREAMER GETS ARRESTED IN LOUISIANA MALL</div>
-  <div class="meta">47K views · 8 months ago</div>
+  <div class="meta">47K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CVcQCCQoZxY" target="_blank" rel="noopener" data-pub="1769359202000" data-views="46052" data-out="0.89" data-r50="" data-analysed="0">
@@ -5524,7 +5535,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:45</span>
   </div>
   <div class="t">NUISANCE STREAMER VITALY FULL LEAKED PRISON FOOTAGE</div>
-  <div class="meta">46K views · 9 months ago</div>
+  <div class="meta">46K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gCJCT_OjPCU" target="_blank" rel="noopener" data-pub="1767378819000" data-views="47927" data-out="1" data-r50="" data-analysed="0">
@@ -5534,7 +5545,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:56</span>
   </div>
   <div class="t">Nuisance Streamer gets DESTROYED by Home Depot Employee</div>
-  <div class="meta">48K views · 9 months ago</div>
+  <div class="meta">48K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2VK9fCC4sA4" target="_blank" rel="noopener" data-pub="1765217880000" data-views="25663" data-out="0.54" data-r50="" data-analysed="0">
@@ -5544,7 +5555,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:07</span>
   </div>
   <div class="t">Nuisance KICK Streamer QUITS! He&#39;s Too Scared to Stream</div>
-  <div class="meta">26K views · 10 months ago</div>
+  <div class="meta">26K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a4YdjAZ-4kg" target="_blank" rel="noopener" data-pub="1764708982000" data-views="29363" data-out="0.84" data-r50="" data-analysed="0">
@@ -5564,7 +5575,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:11</span>
   </div>
   <div class="t">Nuisance Streamers Commit FELONIES on Cruise and get KICKED OFF</div>
-  <div class="meta">55K views · 11 months ago</div>
+  <div class="meta">55K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ISrMk5klRKg" target="_blank" rel="noopener" data-pub="1761071275000" data-views="50482" data-out="1.4" data-r50="" data-analysed="0">
@@ -5844,7 +5855,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:35</span>
   </div>
   <div class="t">When Citizens STAND UP Against Nuisance Kick Streamers</div>
-  <div class="meta">91K views · 1 year ago</div>
+  <div class="meta">91K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XhZVcPrWTdc" target="_blank" rel="noopener" data-pub="1731702394000" data-views="9963" data-out="0.08" data-r50="" data-analysed="0">
@@ -5854,7 +5865,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:32</span>
   </div>
   <div class="t">Kick Streamer gets PEPPER SPRAYED for &quot;Content&quot;</div>
-  <div class="meta">10K views · 1 year ago</div>
+  <div class="meta">10K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R_YBDmmWcUs" target="_blank" rel="noopener" data-pub="1736706845000" data-views="35884" data-out="0.33" data-r50="" data-analysed="0">
@@ -5874,7 +5885,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:26</span>
   </div>
   <div class="t">When Kick Streamers get HUMILIATED on Stream</div>
-  <div class="meta">74K views · 1 year ago</div>
+  <div class="meta">74K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jDNXvNgQiV0" target="_blank" rel="noopener" data-pub="1734023763000" data-views="20280" data-out="0.34" data-r50="" data-analysed="0">
@@ -5934,7 +5945,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:44</span>
   </div>
   <div class="t">Entitled Kick Streamer DSP is EXTORTING Money From Viewers</div>
-  <div class="meta">14K views · 0 years ago</div>
+  <div class="meta">14K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RjXlPb_HScQ" target="_blank" rel="noopener" data-pub="1757429752000" data-views="14428" data-out="0.31" data-r50="" data-analysed="0">
@@ -5964,7 +5975,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:23</span>
   </div>
   <div class="t">Twitch Streamer Lights a House on FIRE for a &quot;Prank&quot;</div>
-  <div class="meta">30K views · 11 months ago</div>
+  <div class="meta">30K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RrLQ_vVrZ4w" target="_blank" rel="noopener" data-pub="1771093047000" data-views="15859" data-out="0.34" data-r50="" data-analysed="0">
@@ -5974,7 +5985,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:17</span>
   </div>
   <div class="t">Another Streamer Caught in 4K by Microsoft Notepad</div>
-  <div class="meta">16K views · 8 months ago</div>
+  <div class="meta">16K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PfCr9-atEOY" target="_blank" rel="noopener" data-pub="1745690976000" data-views="60390" data-out="0.46" data-r50="" data-analysed="0">
@@ -6026,7 +6037,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:33</span>
   </div>
   <div class="t">TikTok Prankster gets RAIDED and ARRESTED at his House</div>
-  <div class="meta">30K views · 5 months ago</div>
+  <div class="meta">30K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vH6XvJxdg7U" target="_blank" rel="noopener" data-pub="1772392662000" data-views="21625" data-out="0.47" data-r50="" data-analysed="0">
@@ -6036,7 +6047,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:30</span>
   </div>
   <div class="t">TikTok &quot;Prankster&quot; gets ARRESTED TWICE at Red Lobster</div>
-  <div class="meta">22K views · 8 months ago</div>
+  <div class="meta">22K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6jK0KnNIVMk" target="_blank" rel="noopener" data-pub="1766522135000" data-views="25186" data-out="0.49" data-r50="" data-analysed="0">
@@ -6046,7 +6057,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:40</span>
   </div>
   <div class="t">TIKTOK &quot;PRANKSTER&quot; ARRESTED BY SWAT IN BRAZIL</div>
-  <div class="meta">25K views · 10 months ago</div>
+  <div class="meta">25K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Es7N72WvgR8" target="_blank" rel="noopener" data-pub="1753485136000" data-views="48333" data-out="0.86" data-r50="" data-analysed="0">
@@ -6136,7 +6147,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:36</span>
   </div>
   <div class="t">5 TikTok Pranksters get ARRESTED After Dumb &quot;Prank&quot;</div>
-  <div class="meta">15K views · 1 year ago</div>
+  <div class="meta">15K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Lf9ZfKNPQlo" target="_blank" rel="noopener" data-pub="1729556384000" data-views="51385" data-out="0.33" data-r50="" data-analysed="0">
@@ -6228,7 +6239,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:57</span>
   </div>
   <div class="t">TikToker Posts FELONY Online and gets 25 YEARS IN PRISON</div>
-  <div class="meta">31K views · 6 months ago</div>
+  <div class="meta">31K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wXZldk1vyeE" target="_blank" rel="noopener" data-pub="1762198023000" data-views="36760" data-out="1.14" data-r50="" data-analysed="0">
@@ -6238,7 +6249,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:36</span>
   </div>
   <div class="t">TikToker Sentenced to 10 YEARS IN PRISON After Posting &quot;Pranks&quot;</div>
-  <div class="meta">37K views · 11 months ago</div>
+  <div class="meta">37K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EPYxvFO-Uj4" target="_blank" rel="noopener" data-pub="1762970332000" data-views="39620" data-out="1.18" data-r50="" data-analysed="0">
@@ -6248,7 +6259,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:38</span>
   </div>
   <div class="t">Tiktok &quot;Influencer&quot; Catches 3 FELONIES at the Airport</div>
-  <div class="meta">40K views · 11 months ago</div>
+  <div class="meta">40K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nUNeHqTwrVk" target="_blank" rel="noopener" data-pub="1753136932000" data-views="24530" data-out="0.42" data-r50="" data-analysed="0">
@@ -6388,7 +6399,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:23</span>
   </div>
   <div class="t">DoorDasher Catches 4 FELONIES After Pepper Spraying Food</div>
-  <div class="meta">177K views · 10 months ago</div>
+  <div class="meta">177K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nNDcCl_7vrM" target="_blank" rel="noopener" data-pub="1763156863000" data-views="20931" data-out="0.55" data-r50="" data-analysed="0">
@@ -6398,7 +6409,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:09</span>
   </div>
   <div class="t">Fugitive Tiktoker Arrested after 1 YEAR on the Run</div>
-  <div class="meta">21K views · 11 months ago</div>
+  <div class="meta">21K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WZK-oSqbBRE" target="_blank" rel="noopener" data-pub="1738959788000" data-views="25812" data-out="0.39" data-r50="" data-analysed="0">
@@ -6438,7 +6449,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:38</span>
   </div>
   <div class="t">Braindead Parents Facing 30 Years in Prison After This</div>
-  <div class="meta">30K views · 1 year ago</div>
+  <div class="meta">30K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zRF0zDvJv-k" target="_blank" rel="noopener" data-pub="1744994688000" data-views="50586" data-out="0.39" data-r50="" data-analysed="0">
@@ -6470,7 +6481,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:40</span>
   </div>
   <div class="t">MrBeast Just got SUED for MILLIONS by Ex-Employee</div>
-  <div class="meta">8K views · 6 months ago</div>
+  <div class="meta">8K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tHOpgIoFcBQ" target="_blank" rel="noopener" data-pub="1776213463000" data-views="37160" data-out="1.07" data-r50="" data-analysed="0">
@@ -6480,7 +6491,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:09</span>
   </div>
   <div class="t">VITALY JUST GOT SUED FOR MILLIONS AFTER FRAMING INNOCENT MAN</div>
-  <div class="meta">37K views · 6 months ago</div>
+  <div class="meta">37K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HjtcDaC7siU" target="_blank" rel="noopener" data-pub="1764534604000" data-views="56427" data-out="1.89" data-r50="" data-analysed="0">
@@ -6490,7 +6501,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:16</span>
   </div>
   <div class="t">Hawk Tuah Girl just got SUED for MILLIONS after SNITCHING</div>
-  <div class="meta">56K views · 11 months ago</div>
+  <div class="meta">56K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pxRpKrdC5Pg" target="_blank" rel="noopener" data-pub="1762372466000" data-views="20158" data-out="0.57" data-r50="" data-analysed="0">
@@ -6500,7 +6511,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:43</span>
   </div>
   <div class="t">Mizkif Sued Asmongold and Emiru - Full Lawsuit Breakdown</div>
-  <div class="meta">20K views · 11 months ago</div>
+  <div class="meta">20K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5t9VH-OVKew" target="_blank" rel="noopener" data-pub="1759794685000" data-views="15282" data-out="0.38" data-r50="" data-analysed="0">
@@ -6602,7 +6613,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:51</span>
   </div>
   <div class="t">Johnny Somali&#39;s Supporters Are Somehow WORSE Than Him</div>
-  <div class="meta">19K views · 1 year ago</div>
+  <div class="meta">19K views · 2 years ago</div>
   
 </a></div>
 </details>
@@ -6622,7 +6633,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:49</span>
   </div>
   <div class="t">ISLAND BOYS JUST GOT ARRESTED ON FELONY CHARGES - NO BAIL</div>
-  <div class="meta">55K views · 9 months ago</div>
+  <div class="meta">55K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8iPSPHHBc7E" target="_blank" rel="noopener" data-pub="1760809679000" data-views="63230" data-out="1.63" data-r50="" data-analysed="0">
@@ -6757,7 +6768,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

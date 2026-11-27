@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1552,7 +1563,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:16</span>
   </div>
   <div class="t">10,000 Star Coin Shopping Spree on Star Stable! 🛍️🐴 NEW HORSES, CLOTHES &amp; TACK</div>
-  <div class="meta">51K views · 19 days ago</div>
+  <div class="meta">51K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=C8sdaRAKNco" target="_blank" rel="noopener" data-pub="1790528408000" data-views="57884" data-out="1.02" data-r50="" data-analysed="0">
@@ -1562,7 +1573,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:03</span>
   </div>
   <div class="t">After School Routine at the Barn!🐴📚 | Star Stable Realistic Roleplay</div>
-  <div class="meta">58K views (28d) · 1 month ago</div>
+  <div class="meta">58K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=61rlPJMnSnc" target="_blank" rel="noopener" data-pub="1789822902000" data-views="57238" data-out="1.14" data-r50="" data-analysed="0">
@@ -1572,7 +1583,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:58</span>
   </div>
   <div class="t">TORNADO Horse Rescue!🌪️🐎 | Minecraft SWEM RRP</div>
-  <div class="meta">57K views (28d) · 1 month ago</div>
+  <div class="meta">57K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yM4F3onsfeg" target="_blank" rel="noopener" data-pub="1789225234000" data-views="55962" data-out="1.14" data-r50="" data-analysed="0">
@@ -1582,7 +1593,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:47</span>
   </div>
   <div class="t">My Horse Riding Story || Star Stable Realistic Roleplay</div>
-  <div class="meta">56K views (28d) · 1 month ago</div>
+  <div class="meta">56K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6M_tyZ0KPUk" target="_blank" rel="noopener" data-pub="1787504429000" data-views="79351" data-out="1.45" data-r50="" data-analysed="0">
@@ -1592,7 +1603,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:16</span>
   </div>
   <div class="t">Catching a WILD Foal! | Minecraft SWEM Roleplay</div>
-  <div class="meta">79K views · 2 months ago</div>
+  <div class="meta">79K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tfTsw9Tuka0" target="_blank" rel="noopener" data-pub="1786802424000" data-views="36249" data-out="0.61" data-r50="" data-analysed="0">
@@ -1602,7 +1613,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:23</span>
   </div>
   <div class="t">Breeding My Horses: 4 NEW FOALS! | Sims 4 Realistic Roleplay</div>
-  <div class="meta">36K views · 2 months ago</div>
+  <div class="meta">36K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4t8zunLCTCI" target="_blank" rel="noopener" data-pub="1786197604000" data-views="23822" data-out="0.54" data-r50="" data-analysed="0">
@@ -1612,7 +1623,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:49</span>
   </div>
   <div class="t">Instagram Controls My Equestrian Life for 24 Hours! | Minecraft SWEM RRP</div>
-  <div class="meta">24K views (28d) · 2 months ago</div>
+  <div class="meta">24K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mMdODv3rwps" target="_blank" rel="noopener" data-pub="1785592830000" data-views="40828" data-out="1.14" data-r50="" data-analysed="0">
@@ -1622,7 +1633,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:58</span>
   </div>
   <div class="t">PONY CLUB SUMMER CAMP! || Star Stable Realistic Roleplay</div>
-  <div class="meta">41K views (28d) · 2 months ago</div>
+  <div class="meta">41K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=g-NiHafr_c0" target="_blank" rel="noopener" data-pub="1783776615000" data-views="51771" data-out="1.08" data-r50="" data-analysed="0">
@@ -1632,7 +1643,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:51</span>
   </div>
   <div class="t">My Horse Got Hurt... VET EMERGENCY! | Minecraft SWEM RRP</div>
-  <div class="meta">52K views · 3 months ago</div>
+  <div class="meta">52K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=orIGuIzJAFc" target="_blank" rel="noopener" data-pub="1783173608000" data-views="25779" data-out="0.44" data-r50="" data-analysed="0">
@@ -1642,7 +1653,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:51</span>
   </div>
   <div class="t">My Rescue Mare Was Hiding a HUGE Secret… NEW FOAL?! | Sims 4 RRP</div>
-  <div class="meta">26K views · 3 months ago</div>
+  <div class="meta">26K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7iMjjwS48U8" target="_blank" rel="noopener" data-pub="1782568828000" data-views="105883" data-out="1.81" data-r50="" data-analysed="0">
@@ -1652,7 +1663,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:08</span>
   </div>
   <div class="t">My Dog is MISSING &amp; PREGNANT! 6 NEW Puppies! | Minecraft RRP</div>
-  <div class="meta">106K views · 4 months ago</div>
+  <div class="meta">106K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j-ZXjAtDb6A" target="_blank" rel="noopener" data-pub="1781964006000" data-views="56040" data-out="0.89" data-r50="" data-analysed="0">
@@ -1662,7 +1673,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:05</span>
   </div>
   <div class="t">FULL DAY ROUTINE! Horse Care and Riding – Morning to Night | Star Stable RRP</div>
-  <div class="meta">56K views · 4 months ago</div>
+  <div class="meta">56K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KCGKt9Fs-9s" target="_blank" rel="noopener" data-pub="1781359228000" data-views="39744" data-out="0.66" data-r50="" data-analysed="0">
@@ -1672,7 +1683,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:33</span>
   </div>
   <div class="t">My Mare Found Her LOST FOAL After Years Apart…💔| Star Stable Movie</div>
-  <div class="meta">40K views · 4 months ago</div>
+  <div class="meta">40K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KiBikkCTxvw" target="_blank" rel="noopener" data-pub="1780754406000" data-views="64922" data-out="1.2" data-r50="" data-analysed="0">
@@ -1682,7 +1693,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:30</span>
   </div>
   <div class="t">My Horse Riding Story || Sims 4 Realistic Roleplay</div>
-  <div class="meta">65K views · 4 months ago</div>
+  <div class="meta">65K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=n32hsNxjPCM" target="_blank" rel="noopener" data-pub="1780149628000" data-views="72965" data-out="1.21" data-r50="" data-analysed="0">
@@ -1692,7 +1703,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:46</span>
   </div>
   <div class="t">ABANDONED Orphan Foal Rescue! | Minecraft SWEM RRP</div>
-  <div class="meta">73K views · 5 months ago</div>
+  <div class="meta">73K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XMmZLzvh86Y" target="_blank" rel="noopener" data-pub="1778950950000" data-views="67063" data-out="1.11" data-r50="" data-analysed="0">
@@ -1702,7 +1713,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:56</span>
   </div>
   <div class="t">TWO HORSE EVENTING at the JORVIGAN HORSE TRIALS! | Star Stable RRP</div>
-  <div class="meta">67K views · 5 months ago</div>
+  <div class="meta">67K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UOVrrggJe-g" target="_blank" rel="noopener" data-pub="1777816850000" data-views="45322" data-out="0.69" data-r50="" data-analysed="0">
@@ -1712,7 +1723,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:57</span>
   </div>
   <div class="t">I LOST My Horse in a Storm… | Minecraft SWEM RRP</div>
-  <div class="meta">45K views · 5 months ago</div>
+  <div class="meta">45K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tFT5jSUwF3U" target="_blank" rel="noopener" data-pub="1777212077000" data-views="64879" data-out="0.98" data-r50="" data-analysed="0">
@@ -1722,7 +1733,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:20</span>
   </div>
   <div class="t">Spring Morning Barn Routine ~ Jumping Lesson, Foals &amp; More | Star Stable RRP</div>
-  <div class="meta">65K views · 6 months ago</div>
+  <div class="meta">65K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ckCtEI3zF4U" target="_blank" rel="noopener" data-pub="1774706453000" data-views="249628" data-out="3.85" data-r50="" data-analysed="0">
@@ -1732,7 +1743,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:35:11</span>
   </div>
   <div class="t">300 Days in a Minecraft Horse Survival World | THE MOVIE</div>
-  <div class="meta">250K views · 7 months ago</div>
+  <div class="meta">250K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=slXuVRTDXls" target="_blank" rel="noopener" data-pub="1769961676000" data-views="125374" data-out="1.93" data-r50="" data-analysed="0">
@@ -1752,7 +1763,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:01</span>
   </div>
   <div class="t">A Week in the Life of My New Eventer! | Star Stable Roleplay</div>
-  <div class="meta">51K views · 9 months ago</div>
+  <div class="meta">51K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KLWD9ldoj9g" target="_blank" rel="noopener" data-pub="1765818036000" data-views="63417" data-out="0.91" data-r50="" data-analysed="0">
@@ -1762,7 +1773,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:50</span>
   </div>
   <div class="t">Horse Riding Dares! *IN MINECRAFT*</div>
-  <div class="meta">63K views · 10 months ago</div>
+  <div class="meta">63K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CSO3SswEh44" target="_blank" rel="noopener" data-pub="1752426026000" data-views="75649" data-out="1.15" data-r50="" data-analysed="0">
@@ -1942,7 +1953,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:35</span>
   </div>
   <div class="t">The Updated Hollow Woods is Not what I was Expecting..</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iVEPi1XoZjA" target="_blank" rel="noopener" data-pub="1699894834000" data-views="15754" data-out="1.14" data-r50="" data-analysed="0">
@@ -1952,7 +1963,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:13</span>
   </div>
   <div class="t">Buying the New Dutch Warmblood… The Start of Gen 4 Horses?!</div>
-  <div class="meta">16K views · 2 years ago</div>
+  <div class="meta">16K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=k666ERrSX_c" target="_blank" rel="noopener" data-pub="1693666826000" data-views="7910" data-out="0.58" data-r50="" data-analysed="0">
@@ -2212,7 +2223,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:17</span>
   </div>
   <div class="t">Buying the American Paint Horse! II Star Stable</div>
-  <div class="meta">3K views · 4 years ago</div>
+  <div class="meta">3K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jpYJK2Q1vDE" target="_blank" rel="noopener" data-pub="1636905632000" data-views="2121" data-out="0.4" data-r50="" data-analysed="0">
@@ -2222,7 +2233,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:04</span>
   </div>
   <div class="t">BREYERS FIRST DAY OF SCHOOL!✏️📚</div>
-  <div class="meta">2K views · 4 years ago</div>
+  <div class="meta">2K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eFTnw-SMCI0" target="_blank" rel="noopener" data-pub="1635703262000" data-views="1112" data-out="0.21" data-r50="" data-analysed="0">
@@ -2232,7 +2243,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:10</span>
   </div>
   <div class="t">2021 BREYER HORSE COLLECTION TOUR!</div>
-  <div class="meta">1K views · 4 years ago</div>
+  <div class="meta">1K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=piendUnPK0w" target="_blank" rel="noopener" data-pub="1629028822000" data-views="5246" data-out="2.82" data-r50="" data-analysed="0">
@@ -2382,7 +2393,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:34</span>
   </div>
   <div class="t">AMONG US.. but with breyer horses</div>
-  <div class="meta">42K views · 5 years ago</div>
+  <div class="meta">42K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TUUoe0M2-LA" target="_blank" rel="noopener" data-pub="1602700714000" data-views="3298" data-out="0.84" data-r50="" data-analysed="0">
@@ -2764,7 +2775,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:34</span>
   </div>
   <div class="t">AMONG US.. but with breyer horses</div>
-  <div class="meta">42K views · 5 years ago</div>
+  <div class="meta">42K views · 6 years ago</div>
   
 </a></div>
 </details>
@@ -2786,7 +2797,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:20</span>
   </div>
   <div class="t">Spring Morning Barn Routine ~ Jumping Lesson, Foals &amp; More | Star Stable RRP</div>
-  <div class="meta">65K views · 6 months ago</div>
+  <div class="meta">65K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CSO3SswEh44" target="_blank" rel="noopener" data-pub="1752426026000" data-views="75649" data-out="1.15" data-r50="" data-analysed="0">
@@ -2856,7 +2867,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:05</span>
   </div>
   <div class="t">FULL DAY ROUTINE! Horse Care and Riding – Morning to Night | Star Stable RRP</div>
-  <div class="meta">56K views · 4 months ago</div>
+  <div class="meta">56K views · 5 months ago</div>
   
 </a></div>
 </details>
@@ -2930,7 +2941,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:56</span>
   </div>
   <div class="t">TWO HORSE EVENTING at the JORVIGAN HORSE TRIALS! | Star Stable RRP</div>
-  <div class="meta">67K views · 5 months ago</div>
+  <div class="meta">67K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kG4TZJmU2Pc" target="_blank" rel="noopener" data-pub="1688313626000" data-views="23039" data-out="1.88" data-r50="" data-analysed="0">
@@ -3054,7 +3065,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:16</span>
   </div>
   <div class="t">Catching a WILD Foal! | Minecraft SWEM Roleplay</div>
-  <div class="meta">79K views · 2 months ago</div>
+  <div class="meta">79K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4t8zunLCTCI" target="_blank" rel="noopener" data-pub="1786197604000" data-views="23822" data-out="0.54" data-r50="" data-analysed="0">
@@ -3064,7 +3075,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:49</span>
   </div>
   <div class="t">Instagram Controls My Equestrian Life for 24 Hours! | Minecraft SWEM RRP</div>
-  <div class="meta">24K views (28d) · 2 months ago</div>
+  <div class="meta">24K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=g-NiHafr_c0" target="_blank" rel="noopener" data-pub="1783776615000" data-views="51771" data-out="1.08" data-r50="" data-analysed="0">
@@ -3074,7 +3085,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:51</span>
   </div>
   <div class="t">My Horse Got Hurt... VET EMERGENCY! | Minecraft SWEM RRP</div>
-  <div class="meta">52K views · 3 months ago</div>
+  <div class="meta">52K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7iMjjwS48U8" target="_blank" rel="noopener" data-pub="1782568828000" data-views="105883" data-out="1.81" data-r50="" data-analysed="0">
@@ -3084,7 +3095,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:08</span>
   </div>
   <div class="t">My Dog is MISSING &amp; PREGNANT! 6 NEW Puppies! | Minecraft RRP</div>
-  <div class="meta">106K views · 4 months ago</div>
+  <div class="meta">106K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=n32hsNxjPCM" target="_blank" rel="noopener" data-pub="1780149628000" data-views="72965" data-out="1.21" data-r50="" data-analysed="0">
@@ -3094,7 +3105,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:46</span>
   </div>
   <div class="t">ABANDONED Orphan Foal Rescue! | Minecraft SWEM RRP</div>
-  <div class="meta">73K views · 5 months ago</div>
+  <div class="meta">73K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UOVrrggJe-g" target="_blank" rel="noopener" data-pub="1777816850000" data-views="45322" data-out="0.69" data-r50="" data-analysed="0">
@@ -3104,7 +3115,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:57</span>
   </div>
   <div class="t">I LOST My Horse in a Storm… | Minecraft SWEM RRP</div>
-  <div class="meta">45K views · 5 months ago</div>
+  <div class="meta">45K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=slXuVRTDXls" target="_blank" rel="noopener" data-pub="1769961676000" data-views="125374" data-out="1.93" data-r50="" data-analysed="0">
@@ -3136,7 +3147,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:13</span>
   </div>
   <div class="t">Buying the New Dutch Warmblood… The Start of Gen 4 Horses?!</div>
-  <div class="meta">16K views · 2 years ago</div>
+  <div class="meta">16K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zSeJKxe1GtA" target="_blank" rel="noopener" data-pub="1692025256000" data-views="10012" data-out="0.74" data-r50="" data-analysed="0">
@@ -3176,7 +3187,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:17</span>
   </div>
   <div class="t">Buying the American Paint Horse! II Star Stable</div>
-  <div class="meta">3K views · 4 years ago</div>
+  <div class="meta">3K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cTUCTYc7bYI" target="_blank" rel="noopener" data-pub="1726934439000" data-views="85484" data-out="1.21" data-r50="" data-analysed="0">
@@ -3218,7 +3229,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:10</span>
   </div>
   <div class="t">2021 BREYER HORSE COLLECTION TOUR!</div>
-  <div class="meta">1K views · 4 years ago</div>
+  <div class="meta">1K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BLdDPVUXPlw" target="_blank" rel="noopener" data-pub="1558273974000" data-views="594" data-out="0.47" data-r50="" data-analysed="0">
@@ -3372,7 +3383,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:04</span>
   </div>
   <div class="t">BREYERS FIRST DAY OF SCHOOL!✏️📚</div>
-  <div class="meta">2K views · 4 years ago</div>
+  <div class="meta">2K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sRMqu_RmsSI" target="_blank" rel="noopener" data-pub="1619968283000" data-views="3044" data-out="1.97" data-r50="" data-analysed="0">
@@ -3524,7 +3535,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:23</span>
   </div>
   <div class="t">Breeding My Horses: 4 NEW FOALS! | Sims 4 Realistic Roleplay</div>
-  <div class="meta">36K views · 2 months ago</div>
+  <div class="meta">36K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mMdODv3rwps" target="_blank" rel="noopener" data-pub="1785592830000" data-views="40828" data-out="1.14" data-r50="" data-analysed="0">
@@ -3534,7 +3545,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:58</span>
   </div>
   <div class="t">PONY CLUB SUMMER CAMP! || Star Stable Realistic Roleplay</div>
-  <div class="meta">41K views (28d) · 2 months ago</div>
+  <div class="meta">41K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=orIGuIzJAFc" target="_blank" rel="noopener" data-pub="1783173608000" data-views="25779" data-out="0.44" data-r50="" data-analysed="0">
@@ -3544,7 +3555,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:51</span>
   </div>
   <div class="t">My Rescue Mare Was Hiding a HUGE Secret… NEW FOAL?! | Sims 4 RRP</div>
-  <div class="meta">26K views · 3 months ago</div>
+  <div class="meta">26K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KCGKt9Fs-9s" target="_blank" rel="noopener" data-pub="1781359228000" data-views="39744" data-out="0.66" data-r50="" data-analysed="0">
@@ -3554,7 +3565,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:33</span>
   </div>
   <div class="t">My Mare Found Her LOST FOAL After Years Apart…💔| Star Stable Movie</div>
-  <div class="meta">40K views · 4 months ago</div>
+  <div class="meta">40K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KiBikkCTxvw" target="_blank" rel="noopener" data-pub="1780754406000" data-views="64922" data-out="1.2" data-r50="" data-analysed="0">
@@ -3564,7 +3575,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:30</span>
   </div>
   <div class="t">My Horse Riding Story || Sims 4 Realistic Roleplay</div>
-  <div class="meta">65K views · 4 months ago</div>
+  <div class="meta">65K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ckCtEI3zF4U" target="_blank" rel="noopener" data-pub="1774706453000" data-views="249628" data-out="3.85" data-r50="" data-analysed="0">
@@ -3574,7 +3585,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:35:11</span>
   </div>
   <div class="t">300 Days in a Minecraft Horse Survival World | THE MOVIE</div>
-  <div class="meta">250K views · 7 months ago</div>
+  <div class="meta">250K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=21tusvfzups" target="_blank" rel="noopener" data-pub="1768665605000" data-views="50764" data-out="0.77" data-r50="" data-analysed="0">
@@ -3584,7 +3595,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:01</span>
   </div>
   <div class="t">A Week in the Life of My New Eventer! | Star Stable Roleplay</div>
-  <div class="meta">51K views · 9 months ago</div>
+  <div class="meta">51K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KLWD9ldoj9g" target="_blank" rel="noopener" data-pub="1765818036000" data-views="63417" data-out="0.91" data-r50="" data-analysed="0">
@@ -3594,7 +3605,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:50</span>
   </div>
   <div class="t">Horse Riding Dares! *IN MINECRAFT*</div>
-  <div class="meta">63K views · 10 months ago</div>
+  <div class="meta">63K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=z841gmiwVns" target="_blank" rel="noopener" data-pub="1708786851000" data-views="68583" data-out="1.49" data-r50="" data-analysed="0">
@@ -3664,7 +3675,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:35</span>
   </div>
   <div class="t">The Updated Hollow Woods is Not what I was Expecting..</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=k666ERrSX_c" target="_blank" rel="noopener" data-pub="1693666826000" data-views="7910" data-out="0.58" data-r50="" data-analysed="0">
@@ -3899,7 +3910,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

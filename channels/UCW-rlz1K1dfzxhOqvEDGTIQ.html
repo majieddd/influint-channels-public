@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1500,7 +1511,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:18</span>
   </div>
   <div class="t">I Played Funnel Runners with ZERO Teamwork</div>
-  <div class="meta">715 views (28d) · 1 month ago</div>
+  <div class="meta">715 views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5wYJmW-fQ2I" target="_blank" rel="noopener" data-pub="1789747443000" data-views="3425" data-out="1.29" data-r50="" data-analysed="0">
@@ -1510,7 +1521,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:44</span>
   </div>
   <div class="t">I took photos of Sims dying and opened a store</div>
-  <div class="meta">3K views (28d) · 1 month ago</div>
+  <div class="meta">3K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jx1r_fztehs" target="_blank" rel="noopener" data-pub="1779680097000" data-views="2897" data-out="1.06" data-r50="" data-analysed="0">
@@ -1520,7 +1531,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:20:02</span>
   </div>
   <div class="t">First Look at Paralives! Character Customization &amp; Build Mode | Livestream VOD</div>
-  <div class="meta">3K views · 5 months ago</div>
+  <div class="meta">3K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QMJ698tnYHc" target="_blank" rel="noopener" data-pub="1778008673000" data-views="2548" data-out="0.88" data-r50="" data-analysed="0">
@@ -1530,7 +1541,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:53</span>
   </div>
   <div class="t">How to Exploit Tenants in The Sims 4</div>
-  <div class="meta">3K views · 5 months ago</div>
+  <div class="meta">3K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-QUc7e20-PY" target="_blank" rel="noopener" data-pub="1770235200000" data-views="11170" data-out="4.1" data-r50="" data-analysed="0">
@@ -1540,7 +1551,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:10</span>
   </div>
   <div class="t">I Turned The Sims 4 Royalty &amp; Legacy into a True Crime Simulator</div>
-  <div class="meta">11K views · 8 months ago</div>
+  <div class="meta">11K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=u7iVMLDg57g" target="_blank" rel="noopener" data-pub="1758906083000" data-views="3227" data-out="2.38" data-r50="" data-analysed="0">
@@ -1730,7 +1741,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:00:49</span>
   </div>
   <div class="t">Gaming at 40: A Content Creator&#39;s Story</div>
-  <div class="meta">3K views · 1 year ago</div>
+  <div class="meta">3K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9OJU9KljGHE" target="_blank" rel="noopener" data-pub="1731001367000" data-views="13440" data-out="4.82" data-r50="" data-analysed="0">
@@ -1740,7 +1751,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:26</span>
   </div>
   <div class="t">DON&#39;T BUY The Sims 4 Life &amp; Death WITHOUT Watching This</div>
-  <div class="meta">13K views · 1 year ago</div>
+  <div class="meta">13K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UNmkglqypjU" target="_blank" rel="noopener" data-pub="1730316290000" data-views="2549" data-out="0.93" data-r50="" data-analysed="0">
@@ -1750,7 +1761,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:16</span>
   </div>
   <div class="t">The Sims 4: Reaper&#39;s Rewards Week 6 - Spooky Party &amp; Surprise Baby!</div>
-  <div class="meta">3K views · 1 year ago</div>
+  <div class="meta">3K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pSA2vVNtJus" target="_blank" rel="noopener" data-pub="1729871025000" data-views="981" data-out="0.39" data-r50="" data-analysed="0">
@@ -2430,7 +2441,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:50</span>
   </div>
   <div class="t">10 MINUTE  NO MISTAKES BUILD CHALLENGE in Sims 4 [PS4 edition]</div>
-  <div class="meta">269 views · 3 years ago</div>
+  <div class="meta">269 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zMAi938jbwI" target="_blank" rel="noopener" data-pub="1667851430000" data-views="359" data-out="0.52" data-r50="" data-analysed="0">
@@ -2440,7 +2451,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:05</span>
   </div>
   <div class="t">Can I Build A Home In Under 10 Minutes in the Sims 4 but on PS4?</div>
-  <div class="meta">359 views · 3 years ago</div>
+  <div class="meta">359 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-bAKLKqYBDc" target="_blank" rel="noopener" data-pub="1666533600000" data-views="290" data-out="0.38" data-r50="" data-analysed="0">
@@ -2760,7 +2771,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:55</span>
   </div>
   <div class="t">Attempting an ONE Hour Build Challenge in the SIMS 4</div>
-  <div class="meta">113 views · 4 years ago</div>
+  <div class="meta">113 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hg4NNg2kVb0" target="_blank" rel="noopener" data-pub="1635014510000" data-views="367" data-out="3.16" data-r50="" data-analysed="0">
@@ -3894,7 +3905,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:26</span>
   </div>
   <div class="t">DON&#39;T BUY The Sims 4 Life &amp; Death WITHOUT Watching This</div>
-  <div class="meta">13K views · 1 year ago</div>
+  <div class="meta">13K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_1GnBqRG3cc" target="_blank" rel="noopener" data-pub="1688925897000" data-views="25347" data-out="7.89" data-r50="" data-analysed="0">
@@ -4432,7 +4443,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:16</span>
   </div>
   <div class="t">The Sims 4: Reaper&#39;s Rewards Week 6 - Spooky Party &amp; Surprise Baby!</div>
-  <div class="meta">3K views · 1 year ago</div>
+  <div class="meta">3K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eFVoFkDZSoM" target="_blank" rel="noopener" data-pub="1729722233000" data-views="1756" data-out="0.7" data-r50="" data-analysed="0">
@@ -4654,7 +4665,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:50</span>
   </div>
   <div class="t">10 MINUTE  NO MISTAKES BUILD CHALLENGE in Sims 4 [PS4 edition]</div>
-  <div class="meta">269 views · 3 years ago</div>
+  <div class="meta">269 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zMAi938jbwI" target="_blank" rel="noopener" data-pub="1667851430000" data-views="359" data-out="0.52" data-r50="" data-analysed="0">
@@ -4664,7 +4675,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:05</span>
   </div>
   <div class="t">Can I Build A Home In Under 10 Minutes in the Sims 4 but on PS4?</div>
-  <div class="meta">359 views · 3 years ago</div>
+  <div class="meta">359 views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-bAKLKqYBDc" target="_blank" rel="noopener" data-pub="1666533600000" data-views="290" data-out="0.38" data-r50="" data-analysed="0">
@@ -4954,7 +4965,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:20:02</span>
   </div>
   <div class="t">First Look at Paralives! Character Customization &amp; Build Mode | Livestream VOD</div>
-  <div class="meta">3K views · 5 months ago</div>
+  <div class="meta">3K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QMJ698tnYHc" target="_blank" rel="noopener" data-pub="1778008673000" data-views="2548" data-out="0.88" data-r50="" data-analysed="0">
@@ -4964,7 +4975,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:53</span>
   </div>
   <div class="t">How to Exploit Tenants in The Sims 4</div>
-  <div class="meta">3K views · 5 months ago</div>
+  <div class="meta">3K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-QUc7e20-PY" target="_blank" rel="noopener" data-pub="1770235200000" data-views="11170" data-out="4.1" data-r50="" data-analysed="0">
@@ -4974,7 +4985,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:10</span>
   </div>
   <div class="t">I Turned The Sims 4 Royalty &amp; Legacy into a True Crime Simulator</div>
-  <div class="meta">11K views · 8 months ago</div>
+  <div class="meta">11K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=u7iVMLDg57g" target="_blank" rel="noopener" data-pub="1758906083000" data-views="3227" data-out="2.38" data-r50="" data-analysed="0">
@@ -5074,7 +5085,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:00:49</span>
   </div>
   <div class="t">Gaming at 40: A Content Creator&#39;s Story</div>
-  <div class="meta">3K views · 1 year ago</div>
+  <div class="meta">3K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pSA2vVNtJus" target="_blank" rel="noopener" data-pub="1729871025000" data-views="981" data-out="0.39" data-r50="" data-analysed="0">
@@ -5494,7 +5505,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:55</span>
   </div>
   <div class="t">Attempting an ONE Hour Build Challenge in the SIMS 4</div>
-  <div class="meta">113 views · 4 years ago</div>
+  <div class="meta">113 views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hg4NNg2kVb0" target="_blank" rel="noopener" data-pub="1635014510000" data-views="367" data-out="3.16" data-r50="" data-analysed="0">
@@ -5909,7 +5920,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

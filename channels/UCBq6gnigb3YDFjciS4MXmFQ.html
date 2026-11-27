@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1421,7 +1432,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:14</span>
   </div>
   <div class="t">The Cipher No One Solved | humAIn | ASSET 004 EXPLAINED</div>
-  <div class="meta">266 views · 5 days ago</div>
+  <div class="meta">266 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gxcRgkEySu4" target="_blank" rel="noopener" data-pub="1792450812000" data-views="1008" data-out="3.5" data-r50="" data-analysed="0">
@@ -1431,7 +1442,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:13</span>
   </div>
   <div class="t">This Video Is Different at 360p | humAIn | ASSET 003 EXPLAINED |</div>
-  <div class="meta">1K views · 9 days ago</div>
+  <div class="meta">1K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oX959vLVIEE" target="_blank" rel="noopener" data-pub="1792026233000" data-views="271" data-out="0.89" data-r50="" data-analysed="0">
@@ -1441,7 +1452,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:08</span>
   </div>
   <div class="t">humAIn | ASSET 002 EXPLAINED | Why We Made Them Wait Four Days</div>
-  <div class="meta">271 views · 14 days ago</div>
+  <div class="meta">271 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=meewuob6M6g" target="_blank" rel="noopener" data-pub="1791257434000" data-views="305" data-out="1.06" data-r50="" data-analysed="0">
@@ -1451,7 +1462,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:00:37</span>
   </div>
   <div class="t">Digital Dopamine | 1 Hour of Corporate Dystopian Ambient Music for Focus, Study &amp; Deep Work</div>
-  <div class="meta">305 views · 23 days ago</div>
+  <div class="meta">305 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=T7MrH1gz614" target="_blank" rel="noopener" data-pub="1790985559000" data-views="1515" data-out="5.26" data-r50="" data-analysed="0">
@@ -1461,7 +1472,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:25</span>
   </div>
   <div class="t">humAIn | ASSET 001 | 50,000 Watched It. Thirteen Solved It.</div>
-  <div class="meta">2K views (28d) · 26 days ago</div>
+  <div class="meta">2K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mv1fOBpIm2I" target="_blank" rel="noopener" data-pub="1790348153000" data-views="226" data-out="0.74" data-r50="" data-analysed="0">
@@ -1471,7 +1482,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:59:44</span>
   </div>
   <div class="t">10 Hours of Dark Corporate Surveillance (Ambient for Sleep/Study)</div>
-  <div class="meta">226 views (28d) · 1 month ago</div>
+  <div class="meta">226 views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_X4vMwWm9AQ" target="_blank" rel="noopener" data-pub="1788487239000" data-views="1357" data-out="1.67" data-r50="" data-analysed="0">
@@ -1481,7 +1492,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:01</span>
   </div>
   <div class="t">The Cost of Winning | Mystery Thriller | High School Football Short Film</div>
-  <div class="meta">1K views (28d) · 1 month ago</div>
+  <div class="meta">1K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uIcqsGBuhmM" target="_blank" rel="noopener" data-pub="1787929005000" data-views="306" data-out="0.2" data-r50="" data-analysed="0">
@@ -1491,7 +1502,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:25</span>
   </div>
   <div class="t">Trial 09: She&#39;s Locked in a Room She Can&#39;t See. Chat Is Her Only Way Out | LIVE Interactive Horror</div>
-  <div class="meta">306 views · 2 months ago</div>
+  <div class="meta">306 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Sxta6izAda4" target="_blank" rel="noopener" data-pub="1787924981000" data-views="251" data-out="0.17" data-r50="" data-analysed="0">
@@ -1501,7 +1512,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:03</span>
   </div>
   <div class="t">Trial 09: She&#39;s Locked in a Room She Can&#39;t See. Chat Is Her Only Way Out | LIVE Interactive Horror</div>
-  <div class="meta">251 views · 2 months ago</div>
+  <div class="meta">251 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5dShLgARrR4" target="_blank" rel="noopener" data-pub="1787884411000" data-views="1895" data-out="1.37" data-r50="" data-analysed="0">
@@ -1511,7 +1522,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:37</span>
   </div>
   <div class="t">He Was Strapped to a Chair, Flying at Mach 2 | The Man in Two Places | Mystery Thriller Short Film</div>
-  <div class="meta">2K views · 2 months ago</div>
+  <div class="meta">2K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PbovlHmPktc" target="_blank" rel="noopener" data-pub="1787276730000" data-views="3648" data-out="2.64" data-r50="" data-analysed="0">
@@ -1521,7 +1532,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:51</span>
   </div>
   <div class="t">Father Knows Best | Sci-Fi Horror | Smart Home AI Short Film</div>
-  <div class="meta">4K views · 2 months ago</div>
+  <div class="meta">4K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7G_fl6oOPWs" target="_blank" rel="noopener" data-pub="1786230039000" data-views="5062" data-out="3.67" data-r50="" data-analysed="0">
@@ -1531,7 +1542,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">2:02:53</span>
   </div>
   <div class="t">humAIn | THE FULL ARCHIVE | Super-humAIn cut | All Session 1 FIles</div>
-  <div class="meta">5K views · 2 months ago</div>
+  <div class="meta">5K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2y30qKULwL8" target="_blank" rel="noopener" data-pub="1785465930000" data-views="1278" data-out="0.8" data-r50="" data-analysed="0">
@@ -1551,7 +1562,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:36</span>
   </div>
   <div class="t">PIECE OF MIND| Psychological Horror | Horror Anthology | Short Film</div>
-  <div class="meta">1K views · 3 months ago</div>
+  <div class="meta">1K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TDDRDXcZVNs" target="_blank" rel="noopener" data-pub="1784512811000" data-views="837" data-out="0.55" data-r50="" data-analysed="0">
@@ -1561,7 +1572,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:29</span>
   </div>
   <div class="t">We Trapped 4 Content Creators in a Fake Medical Facility (Then One Noticed)</div>
-  <div class="meta">837 views · 3 months ago</div>
+  <div class="meta">837 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9ziKzEA0FdQ" target="_blank" rel="noopener" data-pub="1784246406000" data-views="1728" data-out="1.25" data-r50="" data-analysed="0">
@@ -1571,7 +1582,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:21</span>
   </div>
   <div class="t">She Finally Let Someone In. He Picked Up a Weapon.</div>
-  <div class="meta">2K views · 3 months ago</div>
+  <div class="meta">2K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6OnGy9FQNVw" target="_blank" rel="noopener" data-pub="1784073618000" data-views="805" data-out="0.53" data-r50="" data-analysed="0">
@@ -1581,7 +1592,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:45</span>
   </div>
   <div class="t">SWITCHBACK | Psychological Horror Anthology | Short Film</div>
-  <div class="meta">805 views · 3 months ago</div>
+  <div class="meta">805 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xI199EUCMXc" target="_blank" rel="noopener" data-pub="1783650605000" data-views="371" data-out="0.25" data-r50="" data-analysed="0">
@@ -1591,7 +1602,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:47</span>
   </div>
   <div class="t">Meet The Woman Solving Hiking&#39;s Deadliest Problem. [Candidate Recall Render]</div>
-  <div class="meta">371 views · 3 months ago</div>
+  <div class="meta">371 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lPotFH5xryQ" target="_blank" rel="noopener" data-pub="1783047331000" data-views="1544" data-out="0.96" data-r50="" data-analysed="0">
@@ -1601,7 +1612,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:47</span>
   </div>
   <div class="t">Human Resources | Sci-Fi Horror | Anthology Short Film</div>
-  <div class="meta">2K views · 3 months ago</div>
+  <div class="meta">2K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jQ90nh-TcPQ" target="_blank" rel="noopener" data-pub="1782439204000" data-views="1756" data-out="0.95" data-r50="" data-analysed="0">
@@ -1611,7 +1622,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:40</span>
   </div>
   <div class="t">Seeing Is Believing | Psychological Sci-Fi Horror Anthology | Short Film</div>
-  <div class="meta">2K views · 4 months ago</div>
+  <div class="meta">2K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=logsnHyI7Jk" target="_blank" rel="noopener" data-pub="1781838035000" data-views="2170" data-out="1.32" data-r50="" data-analysed="0">
@@ -1621,7 +1632,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:59</span>
   </div>
   <div class="t">Beauty is Only Skin Deep | Body Horror | Short Film</div>
-  <div class="meta">2K views · 4 months ago</div>
+  <div class="meta">2K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F4kFobjXgAI" target="_blank" rel="noopener" data-pub="1780853856000" data-views="3770" data-out="3.51" data-r50="" data-analysed="0">
@@ -1631,7 +1642,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:57:53</span>
   </div>
   <div class="t">humAIn — Open Trial 001 (Live Intake Broadcast | June 6, 8PM PT)</div>
-  <div class="meta">4K views · 4 months ago</div>
+  <div class="meta">4K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zC9SazPZLAs" target="_blank" rel="noopener" data-pub="1780809379000" data-views="2247" data-out="2.09" data-r50="" data-analysed="0">
@@ -1641,7 +1652,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:32</span>
   </div>
   <div class="t">Low Power Mode | Psychological Sci-Fi Horror Anthology | Short Film</div>
-  <div class="meta">2K views · 4 months ago</div>
+  <div class="meta">2K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cBXBsgb8cZs" target="_blank" rel="noopener" data-pub="1780808406000" data-views="12568" data-out="11.69" data-r50="" data-analysed="0">
@@ -1651,7 +1662,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:58</span>
   </div>
   <div class="t">He Won a Channel That Runs Itself. He Can Never Leave the Chair.</div>
-  <div class="meta">13K views · 4 months ago</div>
+  <div class="meta">13K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ddwj46iHpC8" target="_blank" rel="noopener" data-pub="1780641088000" data-views="720" data-out="0.43" data-r50="" data-analysed="0">
@@ -1661,7 +1672,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:53:03</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session 502</div>
-  <div class="meta">720 views · 4 months ago</div>
+  <div class="meta">720 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BADFQnaY2gM" target="_blank" rel="noopener" data-pub="1780555691000" data-views="1194" data-out="0.75" data-r50="" data-analysed="0">
@@ -1671,7 +1682,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:11:51</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session 317</div>
-  <div class="meta">1K views · 4 months ago</div>
+  <div class="meta">1K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xc4P6jncOl4" target="_blank" rel="noopener" data-pub="1780497410000" data-views="440" data-out="0.26" data-r50="" data-analysed="0">
@@ -1681,7 +1692,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:42:35</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session XXX</div>
-  <div class="meta">440 views · 4 months ago</div>
+  <div class="meta">440 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TlkJHJju-CY" target="_blank" rel="noopener" data-pub="1780445726000" data-views="956" data-out="0.56" data-r50="" data-analysed="0">
@@ -1691,7 +1702,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:54:15</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session 260</div>
-  <div class="meta">956 views · 4 months ago</div>
+  <div class="meta">956 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kQbIVW7u7fg" target="_blank" rel="noopener" data-pub="1780377172000" data-views="628" data-out="0.37" data-r50="" data-analysed="0">
@@ -1701,7 +1712,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:01:22</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session 847</div>
-  <div class="meta">628 views · 4 months ago</div>
+  <div class="meta">628 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OTFW7Ur_6pU" target="_blank" rel="noopener" data-pub="1779408022000" data-views="2632" data-out="2.84" data-r50="" data-analysed="0">
@@ -1711,7 +1722,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:20</span>
   </div>
   <div class="t">Meet The Woman Curing Humanity</div>
-  <div class="meta">3K views · 5 months ago</div>
+  <div class="meta">3K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LS1uu7zBcm4" target="_blank" rel="noopener" data-pub="1778958009000" data-views="898" data-out="0.87" data-r50="" data-analysed="0">
@@ -1721,7 +1732,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:05</span>
   </div>
   <div class="t">How To Be Emotionally Intelligent</div>
-  <div class="meta">898 views · 5 months ago</div>
+  <div class="meta">898 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9cCjCjrNeok" target="_blank" rel="noopener" data-pub="1778619607000" data-views="1097" data-out="1.18" data-r50="" data-analysed="0">
@@ -1731,7 +1742,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:05</span>
   </div>
   <div class="t">How To Interact With Humans</div>
-  <div class="meta">1K views · 5 months ago</div>
+  <div class="meta">1K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GVh403XAocU" target="_blank" rel="noopener" data-pub="1777411475000" data-views="20158" data-out="21.75" data-r50="" data-analysed="0">
@@ -1741,7 +1752,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:04</span>
   </div>
   <div class="t">Where You End, We Begin</div>
-  <div class="meta">20K views · 6 months ago</div>
+  <div class="meta">20K views · 7 months ago</div>
   
 </a></div>
 <script>
@@ -1811,7 +1822,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:47</span>
   </div>
   <div class="t">Human Resources | Sci-Fi Horror | Anthology Short Film</div>
-  <div class="meta">2K views · 3 months ago</div>
+  <div class="meta">2K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zC9SazPZLAs" target="_blank" rel="noopener" data-pub="1780809379000" data-views="2247" data-out="2.09" data-r50="" data-analysed="0">
@@ -1821,7 +1832,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:32</span>
   </div>
   <div class="t">Low Power Mode | Psychological Sci-Fi Horror Anthology | Short Film</div>
-  <div class="meta">2K views · 4 months ago</div>
+  <div class="meta">2K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cBXBsgb8cZs" target="_blank" rel="noopener" data-pub="1780808406000" data-views="12568" data-out="11.69" data-r50="" data-analysed="0">
@@ -1831,7 +1842,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:58</span>
   </div>
   <div class="t">He Won a Channel That Runs Itself. He Can Never Leave the Chair.</div>
-  <div class="meta">13K views · 4 months ago</div>
+  <div class="meta">13K views · 5 months ago</div>
   
 </a></div>
 </details>
@@ -1853,7 +1864,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:36</span>
   </div>
   <div class="t">PIECE OF MIND| Psychological Horror | Horror Anthology | Short Film</div>
-  <div class="meta">1K views · 3 months ago</div>
+  <div class="meta">1K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9ziKzEA0FdQ" target="_blank" rel="noopener" data-pub="1784246406000" data-views="1728" data-out="1.25" data-r50="" data-analysed="0">
@@ -1863,7 +1874,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:21</span>
   </div>
   <div class="t">She Finally Let Someone In. He Picked Up a Weapon.</div>
-  <div class="meta">2K views · 3 months ago</div>
+  <div class="meta">2K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6OnGy9FQNVw" target="_blank" rel="noopener" data-pub="1784073618000" data-views="805" data-out="0.53" data-r50="" data-analysed="0">
@@ -1873,7 +1884,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:45</span>
   </div>
   <div class="t">SWITCHBACK | Psychological Horror Anthology | Short Film</div>
-  <div class="meta">805 views · 3 months ago</div>
+  <div class="meta">805 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jQ90nh-TcPQ" target="_blank" rel="noopener" data-pub="1782439204000" data-views="1756" data-out="0.95" data-r50="" data-analysed="0">
@@ -1883,7 +1894,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:40</span>
   </div>
   <div class="t">Seeing Is Believing | Psychological Sci-Fi Horror Anthology | Short Film</div>
-  <div class="meta">2K views · 4 months ago</div>
+  <div class="meta">2K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=logsnHyI7Jk" target="_blank" rel="noopener" data-pub="1781838035000" data-views="2170" data-out="1.32" data-r50="" data-analysed="0">
@@ -1893,7 +1904,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:59</span>
   </div>
   <div class="t">Beauty is Only Skin Deep | Body Horror | Short Film</div>
-  <div class="meta">2K views · 4 months ago</div>
+  <div class="meta">2K views · 5 months ago</div>
   
 </a></div>
 </details>
@@ -1915,7 +1926,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:53:03</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session 502</div>
-  <div class="meta">720 views · 4 months ago</div>
+  <div class="meta">720 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=BADFQnaY2gM" target="_blank" rel="noopener" data-pub="1780555691000" data-views="1194" data-out="0.75" data-r50="" data-analysed="0">
@@ -1925,7 +1936,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:11:51</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session 317</div>
-  <div class="meta">1K views · 4 months ago</div>
+  <div class="meta">1K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xc4P6jncOl4" target="_blank" rel="noopener" data-pub="1780497410000" data-views="440" data-out="0.26" data-r50="" data-analysed="0">
@@ -1935,7 +1946,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:42:35</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session XXX</div>
-  <div class="meta">440 views · 4 months ago</div>
+  <div class="meta">440 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TlkJHJju-CY" target="_blank" rel="noopener" data-pub="1780445726000" data-views="956" data-out="0.56" data-r50="" data-analysed="0">
@@ -1945,7 +1956,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:54:15</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session 260</div>
-  <div class="meta">956 views · 4 months ago</div>
+  <div class="meta">956 views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kQbIVW7u7fg" target="_blank" rel="noopener" data-pub="1780377172000" data-views="628" data-out="0.37" data-r50="" data-analysed="0">
@@ -1955,7 +1966,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:01:22</span>
   </div>
   <div class="t">LIVE: humAIn Candidate Integration | Session 847</div>
-  <div class="meta">628 views · 4 months ago</div>
+  <div class="meta">628 views · 5 months ago</div>
   
 </a></div>
 </details>
@@ -1975,7 +1986,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:25</span>
   </div>
   <div class="t">Trial 09: She&#39;s Locked in a Room She Can&#39;t See. Chat Is Her Only Way Out | LIVE Interactive Horror</div>
-  <div class="meta">306 views · 2 months ago</div>
+  <div class="meta">306 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Sxta6izAda4" target="_blank" rel="noopener" data-pub="1787924981000" data-views="251" data-out="0.17" data-r50="" data-analysed="0">
@@ -1985,7 +1996,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:03</span>
   </div>
   <div class="t">Trial 09: She&#39;s Locked in a Room She Can&#39;t See. Chat Is Her Only Way Out | LIVE Interactive Horror</div>
-  <div class="meta">251 views · 2 months ago</div>
+  <div class="meta">251 views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5dShLgARrR4" target="_blank" rel="noopener" data-pub="1787884411000" data-views="1895" data-out="1.37" data-r50="" data-analysed="0">
@@ -1995,7 +2006,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:37</span>
   </div>
   <div class="t">He Was Strapped to a Chair, Flying at Mach 2 | The Man in Two Places | Mystery Thriller Short Film</div>
-  <div class="meta">2K views · 2 months ago</div>
+  <div class="meta">2K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PbovlHmPktc" target="_blank" rel="noopener" data-pub="1787276730000" data-views="3648" data-out="2.64" data-r50="" data-analysed="0">
@@ -2005,7 +2016,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:51</span>
   </div>
   <div class="t">Father Knows Best | Sci-Fi Horror | Smart Home AI Short Film</div>
-  <div class="meta">4K views · 2 months ago</div>
+  <div class="meta">4K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7G_fl6oOPWs" target="_blank" rel="noopener" data-pub="1786230039000" data-views="5062" data-out="3.67" data-r50="" data-analysed="0">
@@ -2015,7 +2026,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">2:02:53</span>
   </div>
   <div class="t">humAIn | THE FULL ARCHIVE | Super-humAIn cut | All Session 1 FIles</div>
-  <div class="meta">5K views · 2 months ago</div>
+  <div class="meta">5K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2y30qKULwL8" target="_blank" rel="noopener" data-pub="1785465930000" data-views="1278" data-out="0.8" data-r50="" data-analysed="0">
@@ -2035,7 +2046,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:29</span>
   </div>
   <div class="t">We Trapped 4 Content Creators in a Fake Medical Facility (Then One Noticed)</div>
-  <div class="meta">837 views · 3 months ago</div>
+  <div class="meta">837 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xI199EUCMXc" target="_blank" rel="noopener" data-pub="1783650605000" data-views="371" data-out="0.25" data-r50="" data-analysed="0">
@@ -2045,7 +2056,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:47</span>
   </div>
   <div class="t">Meet The Woman Solving Hiking&#39;s Deadliest Problem. [Candidate Recall Render]</div>
-  <div class="meta">371 views · 3 months ago</div>
+  <div class="meta">371 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F4kFobjXgAI" target="_blank" rel="noopener" data-pub="1780853856000" data-views="3770" data-out="3.51" data-r50="" data-analysed="0">
@@ -2055,7 +2066,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:57:53</span>
   </div>
   <div class="t">humAIn — Open Trial 001 (Live Intake Broadcast | June 6, 8PM PT)</div>
-  <div class="meta">4K views · 4 months ago</div>
+  <div class="meta">4K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OTFW7Ur_6pU" target="_blank" rel="noopener" data-pub="1779408022000" data-views="2632" data-out="2.84" data-r50="" data-analysed="0">
@@ -2065,7 +2076,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:20</span>
   </div>
   <div class="t">Meet The Woman Curing Humanity</div>
-  <div class="meta">3K views · 5 months ago</div>
+  <div class="meta">3K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LS1uu7zBcm4" target="_blank" rel="noopener" data-pub="1778958009000" data-views="898" data-out="0.87" data-r50="" data-analysed="0">
@@ -2075,7 +2086,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:05</span>
   </div>
   <div class="t">How To Be Emotionally Intelligent</div>
-  <div class="meta">898 views · 5 months ago</div>
+  <div class="meta">898 views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9cCjCjrNeok" target="_blank" rel="noopener" data-pub="1778619607000" data-views="1097" data-out="1.18" data-r50="" data-analysed="0">
@@ -2085,7 +2096,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:05</span>
   </div>
   <div class="t">How To Interact With Humans</div>
-  <div class="meta">1K views · 5 months ago</div>
+  <div class="meta">1K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GVh403XAocU" target="_blank" rel="noopener" data-pub="1777411475000" data-views="20158" data-out="21.75" data-r50="" data-analysed="0">
@@ -2095,7 +2106,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:04</span>
   </div>
   <div class="t">Where You End, We Begin</div>
-  <div class="meta">20K views · 6 months ago</div>
+  <div class="meta">20K views · 7 months ago</div>
   
 </a></div>
 </details>
@@ -2120,7 +2131,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

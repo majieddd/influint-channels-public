@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1497,7 +1508,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:31</span>
   </div>
   <div class="t">Forth Of July Bichanga Style | USA | 250th Birthday America | Vlog | Fireworks | The Bichanga Family</div>
-  <div class="meta">16K views · 3 months ago</div>
+  <div class="meta">16K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Unm4c6-cuUk" target="_blank" rel="noopener" data-pub="1779311250000" data-views="28003" data-out="1.28" data-r50="" data-analysed="0">
@@ -1507,7 +1518,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:37</span>
   </div>
   <div class="t">New Mattress! | Are We Sleeping On The Second Floor? | Home Improvements | DITL |The Bichanga Family</div>
-  <div class="meta">28K views · 5 months ago</div>
+  <div class="meta">28K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=clof4-ODXZY" target="_blank" rel="noopener" data-pub="1777747339000" data-views="21766" data-out="0.91" data-r50="" data-analysed="0">
@@ -1517,7 +1528,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:27</span>
   </div>
   <div class="t">Re-Painting The Kitchen | Remodeling On A Budget | DIY | Vlog | Home Projects | The Bichanga Family|</div>
-  <div class="meta">22K views · 5 months ago</div>
+  <div class="meta">22K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gxyGxzrDLjQ" target="_blank" rel="noopener" data-pub="1777690480000" data-views="17142" data-out="0.72" data-r50="" data-analysed="0">
@@ -1537,7 +1548,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:22</span>
   </div>
   <div class="t">A Day In Our Life As Full Time YouTubers | How We Make Our Money | Homemaking | The Bichanga Family|</div>
-  <div class="meta">53K views · 6 months ago</div>
+  <div class="meta">53K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tu27e3KeCpA" target="_blank" rel="noopener" data-pub="1777521528000" data-views="25957" data-out="1.19" data-r50="" data-analysed="0">
@@ -1547,7 +1558,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">54:58</span>
   </div>
   <div class="t">Our 5 Year Anniversary! | Live Sports Event | Cincinnati Reds | Baseball | Vlog |The Bichanga Family</div>
-  <div class="meta">26K views · 6 months ago</div>
+  <div class="meta">26K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GojTOOyOijc" target="_blank" rel="noopener" data-pub="1774931403000" data-views="16958" data-out="0.71" data-r50="" data-analysed="0">
@@ -1557,7 +1568,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:32</span>
   </div>
   <div class="t">Taavi Goes To The Playground And This Happened! | Family | Love | Vlog | DITL | The Bichanga Family|</div>
-  <div class="meta">17K views · 7 months ago</div>
+  <div class="meta">17K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OSJjqAPT2mk" target="_blank" rel="noopener" data-pub="1774388571000" data-views="21912" data-out="0.92" data-r50="" data-analysed="0">
@@ -1567,7 +1578,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:51</span>
   </div>
   <div class="t">Koree Wrote A Song! | Our Life Journey | Love Story | Africa To America | DIY | The Bichanga Family|</div>
-  <div class="meta">22K views · 7 months ago</div>
+  <div class="meta">22K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4HwfWYbx6l0" target="_blank" rel="noopener" data-pub="1756418035000" data-views="29889" data-out="0.94" data-r50="" data-analysed="0">
@@ -1877,7 +1888,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:55</span>
   </div>
   <div class="t">Is Our Vacation Ruined?!😰| Health Scare | Family Vacation| Vlog | DITL |Nairobi |The Bichanga Family</div>
-  <div class="meta">33K views · 1 year ago</div>
+  <div class="meta">33K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cL9FLkZjZsA" target="_blank" rel="noopener" data-pub="1732393992000" data-views="45621" data-out="1.4" data-r50="" data-analysed="0">
@@ -1887,7 +1898,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:43</span>
   </div>
   <div class="t">Our Apartment In Nairobi | Vacation | Air-Bnb | Travel | Kenya | Vlog | DITL | The Bichanga Family</div>
-  <div class="meta">46K views · 1 year ago</div>
+  <div class="meta">46K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Cmk-vquI6mg" target="_blank" rel="noopener" data-pub="1732210202000" data-views="86864" data-out="2.62" data-r50="" data-analysed="0">
@@ -1897,7 +1908,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:12</span>
   </div>
   <div class="t">Taavi’s First Ever FLIGHT!😲 | Travel | Vacation | Family | Vlog | DITL | Baby | The Bichanga Family</div>
-  <div class="meta">87K views · 1 year ago</div>
+  <div class="meta">87K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Zyk5KjSZ1mY" target="_blank" rel="noopener" data-pub="1732046622000" data-views="33675" data-out="0.86" data-r50="" data-analysed="0">
@@ -1907,7 +1918,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:53</span>
   </div>
   <div class="t">Liz &amp; Andrew’s Wedding! | A Village Wedding | Music |Drums |Traditional Wedding |The Bichanga Family</div>
-  <div class="meta">34K views · 1 year ago</div>
+  <div class="meta">34K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bTOXaWsm3fI" target="_blank" rel="noopener" data-pub="1731965610000" data-views="26298" data-out="0.67" data-r50="" data-analysed="0">
@@ -1917,7 +1928,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:31</span>
   </div>
   <div class="t">😱 2000 New Subscribers In 2 Days?! | What’s Happening? |Welcome |Sit Down Video |The Bichanga Family</div>
-  <div class="meta">26K views · 1 year ago</div>
+  <div class="meta">26K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UP6VHhTIr-I" target="_blank" rel="noopener" data-pub="1731875686000" data-views="52295" data-out="1.74" data-r50="" data-analysed="0">
@@ -1927,7 +1938,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">29:17</span>
   </div>
   <div class="t">Eve Shows Us Her Home And Family | American Life |USA |Vlog| DITL |Thanksgiving |The Bichanga Family</div>
-  <div class="meta">52K views · 1 year ago</div>
+  <div class="meta">52K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JYufi_AzFs4" target="_blank" rel="noopener" data-pub="1731699225000" data-views="45260" data-out="1.86" data-r50="" data-analysed="0">
@@ -1937,7 +1948,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:54</span>
   </div>
   <div class="t">Eve Flys From Kenya To America | Travel | Friends | Vlog | DITL |World Traveler |The Bichanga Family</div>
-  <div class="meta">45K views · 1 year ago</div>
+  <div class="meta">45K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sgrsBOV8qhs" target="_blank" rel="noopener" data-pub="1731515412000" data-views="19131" data-out="0.64" data-r50="" data-analysed="0">
@@ -1947,7 +1958,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:42</span>
   </div>
   <div class="t">Buying Gifts For Eve’s Family In The USA 🇺🇸| Friends |Travel |Kenya |Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">19K views · 1 year ago</div>
+  <div class="meta">19K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WHEMNJyouSc" target="_blank" rel="noopener" data-pub="1731448143000" data-views="22467" data-out="0.99" data-r50="" data-analysed="0">
@@ -1957,7 +1968,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:29</span>
   </div>
   <div class="t">Taavi’s 4th Month Photo Shoot |Infant | Photography |Vlog | Clothing Haul |Sylvia And Koree Bichanga</div>
-  <div class="meta">22K views · 1 year ago</div>
+  <div class="meta">22K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3ldGfzWQkik" target="_blank" rel="noopener" data-pub="1731355673000" data-views="17687" data-out="0.73" data-r50="" data-analysed="0">
@@ -1967,7 +1978,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:43</span>
   </div>
   <div class="t">Eve And I Have One Last Adventure! | Friends | Travel | Kenya | Africa | Sylvia And Koree Bichanga |</div>
-  <div class="meta">18K views · 1 year ago</div>
+  <div class="meta">18K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DtOIWlfse5E" target="_blank" rel="noopener" data-pub="1731247609000" data-views="13177" data-out="0.54" data-r50="" data-analysed="0">
@@ -1977,7 +1988,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:00:35</span>
   </div>
   <div class="t">🥹Eve Helped Change This Street Vendors Life | Street Food | Friends |Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">13K views · 1 year ago</div>
+  <div class="meta">13K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QlDTzr-tfhU" target="_blank" rel="noopener" data-pub="1730738727000" data-views="9859" data-out="0.53" data-r50="" data-analysed="0">
@@ -1987,7 +1998,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:11</span>
   </div>
   <div class="t">😂Comedian Mayuguno Tries Pizza For The First Time | Food | Funny | Vlog | Sylvia And Koree Bichanga</div>
-  <div class="meta">10K views · 1 year ago</div>
+  <div class="meta">10K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L3CL8xQSbT4" target="_blank" rel="noopener" data-pub="1730387527000" data-views="58797" data-out="3.46" data-r50="" data-analysed="0">
@@ -1997,7 +2008,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">48:31</span>
   </div>
   <div class="t">Taavi’s Journey To Kisii For An Ancient Blessing | Family | Great Grandpa |Sylvia And Koree Bichanga</div>
-  <div class="meta">59K views · 1 year ago</div>
+  <div class="meta">59K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WWtKqIkf3Fg" target="_blank" rel="noopener" data-pub="1730300186000" data-views="20652" data-out="1.09" data-r50="" data-analysed="0">
@@ -2007,7 +2018,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:49</span>
   </div>
   <div class="t">Dinner And Breakfast At Kamel Park | Kisii Kenya | Vacation | DITL | Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">21K views · 1 year ago</div>
+  <div class="meta">21K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qv9jwJzaCKc" target="_blank" rel="noopener" data-pub="1730227719000" data-views="13671" data-out="0.68" data-r50="" data-analysed="0">
@@ -2017,7 +2028,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:52</span>
   </div>
   <div class="t">Kamel Park Room Tour | Vacation | Travel | Kisii | Kenya | Vlog | Tourist |Sylvia And Koree Bichanga</div>
-  <div class="meta">14K views · 1 year ago</div>
+  <div class="meta">14K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xFMYqHMmUhY" target="_blank" rel="noopener" data-pub="1730049996000" data-views="18219" data-out="0.91" data-r50="" data-analysed="0">
@@ -2907,7 +2918,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:09</span>
   </div>
   <div class="t">A Saturday To Remember! | Family Time | Kenya | Lifestyle | DITL | Vlog | Sylvia And Koree Bichanga</div>
-  <div class="meta">11K views · 2 years ago</div>
+  <div class="meta">11K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=p2E6h_TFSmw" target="_blank" rel="noopener" data-pub="1699652013000" data-views="3938" data-out="0.33" data-r50="" data-analysed="0">
@@ -2917,7 +2928,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:00</span>
   </div>
   <div class="t">Pt. 2. Easy YouTube Banner Tutorial | Editing | Beginner | Vlog | DITL | Sylvia And Koree Bichanga</div>
-  <div class="meta">4K views · 2 years ago</div>
+  <div class="meta">4K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-YS6PoRw82o" target="_blank" rel="noopener" data-pub="1699392291000" data-views="23802" data-out="2.24" data-r50="" data-analysed="0">
@@ -2927,7 +2938,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:20</span>
   </div>
   <div class="t">More Visitors From America! 🥰 | Cross-Cultural Marriages | Travel | Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">24K views · 2 years ago</div>
+  <div class="meta">24K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GaX5CHSais8" target="_blank" rel="noopener" data-pub="1699300494000" data-views="15887" data-out="1.5" data-r50="" data-analysed="0">
@@ -2937,7 +2948,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:30</span>
   </div>
   <div class="t">Visitors From The USA 🇺🇸 | Guests | International Travel | Gifts | Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">16K views · 2 years ago</div>
+  <div class="meta">16K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nOuLllLI6FA" target="_blank" rel="noopener" data-pub="1699040624000" data-views="10658" data-out="0.98" data-r50="" data-analysed="0">
@@ -2947,7 +2958,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:05</span>
   </div>
   <div class="t">Big Surprise! | Making Veggie Pizza With My African Husband | Food Vlog | Sylvia And Koree Bichanga|</div>
-  <div class="meta">11K views · 2 years ago</div>
+  <div class="meta">11K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Uk8pyhqB78U" target="_blank" rel="noopener" data-pub="1698866704000" data-views="11259" data-out="1.06" data-r50="" data-analysed="0">
@@ -2957,7 +2968,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:33</span>
   </div>
   <div class="t">A Day In Our Life | Vlog | DITL | Cross-Cultural-Marriage | Lifestyle | Sylvia And Koree Bichanga</div>
-  <div class="meta">11K views · 2 years ago</div>
+  <div class="meta">11K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NLI8XVwd-XQ" target="_blank" rel="noopener" data-pub="1698780917000" data-views="12723" data-out="1.16" data-r50="" data-analysed="0">
@@ -2967,7 +2978,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:46</span>
   </div>
   <div class="t">COVID! Is That You!? 😰 |DITL Being Sick | Health Tips | Wellness | Vlog | Sylvia And Koree Bichanga</div>
-  <div class="meta">13K views · 2 years ago</div>
+  <div class="meta">13K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gvUcnPuhsqI" target="_blank" rel="noopener" data-pub="1697916113000" data-views="10566" data-out="0.78" data-r50="" data-analysed="0">
@@ -3887,7 +3898,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:10</span>
   </div>
   <div class="t">Let’s Clean Our Apartment | Chatty Vlog | DITL | House Cleaning | Sylvia And Koree Bichanga |</div>
-  <div class="meta">34K views · 3 years ago</div>
+  <div class="meta">34K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0olqNw3ERxU" target="_blank" rel="noopener" data-pub="1668084625000" data-views="132269" data-out="3" data-r50="" data-analysed="0">
@@ -3897,7 +3908,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:31</span>
   </div>
   <div class="t">How Has Life Been Since Our Fairytale Wedding? | Interracial Marriage | Cross-Cultural Couple |</div>
-  <div class="meta">132K views · 3 years ago</div>
+  <div class="meta">132K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=R2muTgKO8t4" target="_blank" rel="noopener" data-pub="1667825006000" data-views="25950" data-out="0.43" data-r50="" data-analysed="0">
@@ -3907,7 +3918,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:54</span>
   </div>
   <div class="t">A Saturday In Our Life | Kisumu Resort | Vlog | Sylvia And Koree Bichanga |</div>
-  <div class="meta">26K views · 3 years ago</div>
+  <div class="meta">26K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TYFT4CQw0dQ" target="_blank" rel="noopener" data-pub="1667552809000" data-views="28628" data-out="0.48" data-r50="" data-analysed="0">
@@ -3917,7 +3928,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:05</span>
   </div>
   <div class="t">Sunday/Going To The Lake | DITL | Vlog | Sylvia And Koree Bichanga |</div>
-  <div class="meta">29K views · 3 years ago</div>
+  <div class="meta">29K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UD1a5sopHcs" target="_blank" rel="noopener" data-pub="1667306896000" data-views="18720" data-out="0.31" data-r50="" data-analysed="0">
@@ -3927,7 +3938,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:09</span>
   </div>
   <div class="t">What Are The Amish/Mennonites Doing In Kenya? | Chatty Sit-Down With Me | Sylvia And Koree Bichanga</div>
-  <div class="meta">19K views · 3 years ago</div>
+  <div class="meta">19K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=g_NZhiCnZVM" target="_blank" rel="noopener" data-pub="1666960204000" data-views="65744" data-out="1.49" data-r50="" data-analysed="0">
@@ -4327,7 +4338,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:47</span>
   </div>
   <div class="t">Our Business Went Viral!! | Mzungu Pretzels | Kelvin And Sylvia Bichanga | Entrepreneurship\Kenya |</div>
-  <div class="meta">221K views · 4 years ago</div>
+  <div class="meta">221K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AWAOEUx3p1s" target="_blank" rel="noopener" data-pub="1634559113000" data-views="8326" data-out="0.41" data-r50="" data-analysed="0">
@@ -4951,7 +4962,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">54:58</span>
   </div>
   <div class="t">Our 5 Year Anniversary! | Live Sports Event | Cincinnati Reds | Baseball | Vlog |The Bichanga Family</div>
-  <div class="meta">26K views · 6 months ago</div>
+  <div class="meta">26K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ou-eg4ipzmk" target="_blank" rel="noopener" data-pub="1714071649000" data-views="29258" data-out="1.21" data-r50="" data-analysed="0">
@@ -5031,7 +5042,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:31</span>
   </div>
   <div class="t">How Has Life Been Since Our Fairytale Wedding? | Interracial Marriage | Cross-Cultural Couple |</div>
-  <div class="meta">132K views · 3 years ago</div>
+  <div class="meta">132K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=liCoW5MlUyU" target="_blank" rel="noopener" data-pub="1622284555000" data-views="294056" data-out="10.08" data-r50="" data-analysed="0">
@@ -5073,7 +5084,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:32</span>
   </div>
   <div class="t">Taavi Goes To The Playground And This Happened! | Family | Love | Vlog | DITL | The Bichanga Family|</div>
-  <div class="meta">17K views · 7 months ago</div>
+  <div class="meta">17K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V6STf1CmHKA" target="_blank" rel="noopener" data-pub="1752977728000" data-views="26595" data-out="0.78" data-r50="" data-analysed="0">
@@ -5123,7 +5134,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:29</span>
   </div>
   <div class="t">Taavi’s 4th Month Photo Shoot |Infant | Photography |Vlog | Clothing Haul |Sylvia And Koree Bichanga</div>
-  <div class="meta">22K views · 1 year ago</div>
+  <div class="meta">22K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=L3CL8xQSbT4" target="_blank" rel="noopener" data-pub="1730387527000" data-views="58797" data-out="3.46" data-r50="" data-analysed="0">
@@ -5133,7 +5144,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">48:31</span>
   </div>
   <div class="t">Taavi’s Journey To Kisii For An Ancient Blessing | Family | Great Grandpa |Sylvia And Koree Bichanga</div>
-  <div class="meta">59K views · 1 year ago</div>
+  <div class="meta">59K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xFMYqHMmUhY" target="_blank" rel="noopener" data-pub="1730049996000" data-views="18219" data-out="0.91" data-r50="" data-analysed="0">
@@ -5193,7 +5204,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:12</span>
   </div>
   <div class="t">Taavi’s First Ever FLIGHT!😲 | Travel | Vacation | Family | Vlog | DITL | Baby | The Bichanga Family</div>
-  <div class="meta">87K views · 1 year ago</div>
+  <div class="meta">87K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=y35PPUsohws" target="_blank" rel="noopener" data-pub="1729025930000" data-views="31829" data-out="1.26" data-r50="" data-analysed="0">
@@ -5245,7 +5256,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:22</span>
   </div>
   <div class="t">A Day In Our Life As Full Time YouTubers | How We Make Our Money | Homemaking | The Bichanga Family|</div>
-  <div class="meta">53K views · 6 months ago</div>
+  <div class="meta">53K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Uk8pyhqB78U" target="_blank" rel="noopener" data-pub="1698866704000" data-views="11259" data-out="1.06" data-r50="" data-analysed="0">
@@ -5255,7 +5266,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:33</span>
   </div>
   <div class="t">A Day In Our Life | Vlog | DITL | Cross-Cultural-Marriage | Lifestyle | Sylvia And Koree Bichanga</div>
-  <div class="meta">11K views · 2 years ago</div>
+  <div class="meta">11K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=oU3wb-TfJvU" target="_blank" rel="noopener" data-pub="1694193530000" data-views="19696" data-out="1.57" data-r50="" data-analysed="0">
@@ -5285,7 +5296,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:54</span>
   </div>
   <div class="t">A Saturday In Our Life | Kisumu Resort | Vlog | Sylvia And Koree Bichanga |</div>
-  <div class="meta">26K views · 3 years ago</div>
+  <div class="meta">26K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TYFT4CQw0dQ" target="_blank" rel="noopener" data-pub="1667552809000" data-views="28628" data-out="0.48" data-r50="" data-analysed="0">
@@ -5295,7 +5306,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:05</span>
   </div>
   <div class="t">Sunday/Going To The Lake | DITL | Vlog | Sylvia And Koree Bichanga |</div>
-  <div class="meta">29K views · 3 years ago</div>
+  <div class="meta">29K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FJrIf_gv-WU" target="_blank" rel="noopener" data-pub="1666093916000" data-views="658896" data-out="15.94" data-r50="" data-analysed="0">
@@ -5355,7 +5366,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:09</span>
   </div>
   <div class="t">A Saturday To Remember! | Family Time | Kenya | Lifestyle | DITL | Vlog | Sylvia And Koree Bichanga</div>
-  <div class="meta">11K views · 2 years ago</div>
+  <div class="meta">11K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=o4CFkyqaxWY" target="_blank" rel="noopener" data-pub="1696007937000" data-views="20445" data-out="1.38" data-r50="" data-analysed="0">
@@ -5427,7 +5438,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:27</span>
   </div>
   <div class="t">Re-Painting The Kitchen | Remodeling On A Budget | DIY | Vlog | Home Projects | The Bichanga Family|</div>
-  <div class="meta">22K views · 5 months ago</div>
+  <div class="meta">22K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HoxIcoZenZA" target="_blank" rel="noopener" data-pub="1744745835000" data-views="81462" data-out="2.52" data-r50="" data-analysed="0">
@@ -5659,7 +5670,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:17</span>
   </div>
   <div class="t">Eve Shows Us Her Home And Family | American Life |USA |Vlog| DITL |Thanksgiving |The Bichanga Family</div>
-  <div class="meta">52K views · 1 year ago</div>
+  <div class="meta">52K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JYufi_AzFs4" target="_blank" rel="noopener" data-pub="1731699225000" data-views="45260" data-out="1.86" data-r50="" data-analysed="0">
@@ -5669,7 +5680,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:54</span>
   </div>
   <div class="t">Eve Flys From Kenya To America | Travel | Friends | Vlog | DITL |World Traveler |The Bichanga Family</div>
-  <div class="meta">45K views · 1 year ago</div>
+  <div class="meta">45K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sgrsBOV8qhs" target="_blank" rel="noopener" data-pub="1731515412000" data-views="19131" data-out="0.64" data-r50="" data-analysed="0">
@@ -5679,7 +5690,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:42</span>
   </div>
   <div class="t">Buying Gifts For Eve’s Family In The USA 🇺🇸| Friends |Travel |Kenya |Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">19K views · 1 year ago</div>
+  <div class="meta">19K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3ldGfzWQkik" target="_blank" rel="noopener" data-pub="1731355673000" data-views="17687" data-out="0.73" data-r50="" data-analysed="0">
@@ -5689,7 +5700,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:43</span>
   </div>
   <div class="t">Eve And I Have One Last Adventure! | Friends | Travel | Kenya | Africa | Sylvia And Koree Bichanga |</div>
-  <div class="meta">18K views · 1 year ago</div>
+  <div class="meta">18K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DtOIWlfse5E" target="_blank" rel="noopener" data-pub="1731247609000" data-views="13177" data-out="0.54" data-r50="" data-analysed="0">
@@ -5699,7 +5710,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:00:35</span>
   </div>
   <div class="t">🥹Eve Helped Change This Street Vendors Life | Street Food | Friends |Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">13K views · 1 year ago</div>
+  <div class="meta">13K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QlDTzr-tfhU" target="_blank" rel="noopener" data-pub="1730738727000" data-views="9859" data-out="0.53" data-r50="" data-analysed="0">
@@ -5709,7 +5720,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:11</span>
   </div>
   <div class="t">😂Comedian Mayuguno Tries Pizza For The First Time | Food | Funny | Vlog | Sylvia And Koree Bichanga</div>
-  <div class="meta">10K views · 1 year ago</div>
+  <div class="meta">10K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mtd9WG07XV4" target="_blank" rel="noopener" data-pub="1729364160000" data-views="22943" data-out="0.79" data-r50="" data-analysed="0">
@@ -5769,7 +5780,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:20</span>
   </div>
   <div class="t">More Visitors From America! 🥰 | Cross-Cultural Marriages | Travel | Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">24K views · 2 years ago</div>
+  <div class="meta">24K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GaX5CHSais8" target="_blank" rel="noopener" data-pub="1699300494000" data-views="15887" data-out="1.5" data-r50="" data-analysed="0">
@@ -5779,7 +5790,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:30</span>
   </div>
   <div class="t">Visitors From The USA 🇺🇸 | Guests | International Travel | Gifts | Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">16K views · 2 years ago</div>
+  <div class="meta">16K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DMu1Tu4c994" target="_blank" rel="noopener" data-pub="1692894759000" data-views="13357" data-out="0.97" data-r50="" data-analysed="0">
@@ -6213,7 +6224,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:05</span>
   </div>
   <div class="t">Big Surprise! | Making Veggie Pizza With My African Husband | Food Vlog | Sylvia And Koree Bichanga|</div>
-  <div class="meta">11K views · 2 years ago</div>
+  <div class="meta">11K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QSoqbFi4uTY" target="_blank" rel="noopener" data-pub="1696354870000" data-views="12444" data-out="0.71" data-r50="" data-analysed="0">
@@ -6373,7 +6384,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:31</span>
   </div>
   <div class="t">Forth Of July Bichanga Style | USA | 250th Birthday America | Vlog | Fireworks | The Bichanga Family</div>
-  <div class="meta">16K views · 3 months ago</div>
+  <div class="meta">16K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Unm4c6-cuUk" target="_blank" rel="noopener" data-pub="1779311250000" data-views="28003" data-out="1.28" data-r50="" data-analysed="0">
@@ -6383,7 +6394,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:37</span>
   </div>
   <div class="t">New Mattress! | Are We Sleeping On The Second Floor? | Home Improvements | DITL |The Bichanga Family</div>
-  <div class="meta">28K views · 5 months ago</div>
+  <div class="meta">28K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OSJjqAPT2mk" target="_blank" rel="noopener" data-pub="1774388571000" data-views="21912" data-out="0.92" data-r50="" data-analysed="0">
@@ -6393,7 +6404,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:51</span>
   </div>
   <div class="t">Koree Wrote A Song! | Our Life Journey | Love Story | Africa To America | DIY | The Bichanga Family|</div>
-  <div class="meta">22K views · 7 months ago</div>
+  <div class="meta">22K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4HwfWYbx6l0" target="_blank" rel="noopener" data-pub="1756418035000" data-views="29889" data-out="0.94" data-r50="" data-analysed="0">
@@ -6563,7 +6574,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:55</span>
   </div>
   <div class="t">Is Our Vacation Ruined?!😰| Health Scare | Family Vacation| Vlog | DITL |Nairobi |The Bichanga Family</div>
-  <div class="meta">33K views · 1 year ago</div>
+  <div class="meta">33K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cL9FLkZjZsA" target="_blank" rel="noopener" data-pub="1732393992000" data-views="45621" data-out="1.4" data-r50="" data-analysed="0">
@@ -6573,7 +6584,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:43</span>
   </div>
   <div class="t">Our Apartment In Nairobi | Vacation | Air-Bnb | Travel | Kenya | Vlog | DITL | The Bichanga Family</div>
-  <div class="meta">46K views · 1 year ago</div>
+  <div class="meta">46K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Zyk5KjSZ1mY" target="_blank" rel="noopener" data-pub="1732046622000" data-views="33675" data-out="0.86" data-r50="" data-analysed="0">
@@ -6583,7 +6594,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">29:53</span>
   </div>
   <div class="t">Liz &amp; Andrew’s Wedding! | A Village Wedding | Music |Drums |Traditional Wedding |The Bichanga Family</div>
-  <div class="meta">34K views · 1 year ago</div>
+  <div class="meta">34K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bTOXaWsm3fI" target="_blank" rel="noopener" data-pub="1731965610000" data-views="26298" data-out="0.67" data-r50="" data-analysed="0">
@@ -6593,7 +6604,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:31</span>
   </div>
   <div class="t">😱 2000 New Subscribers In 2 Days?! | What’s Happening? |Welcome |Sit Down Video |The Bichanga Family</div>
-  <div class="meta">26K views · 1 year ago</div>
+  <div class="meta">26K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WWtKqIkf3Fg" target="_blank" rel="noopener" data-pub="1730300186000" data-views="20652" data-out="1.09" data-r50="" data-analysed="0">
@@ -6603,7 +6614,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:49</span>
   </div>
   <div class="t">Dinner And Breakfast At Kamel Park | Kisii Kenya | Vacation | DITL | Vlog |Sylvia And Koree Bichanga</div>
-  <div class="meta">21K views · 1 year ago</div>
+  <div class="meta">21K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qv9jwJzaCKc" target="_blank" rel="noopener" data-pub="1730227719000" data-views="13671" data-out="0.68" data-r50="" data-analysed="0">
@@ -6613,7 +6624,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:52</span>
   </div>
   <div class="t">Kamel Park Room Tour | Vacation | Travel | Kisii | Kenya | Vlog | Tourist |Sylvia And Koree Bichanga</div>
-  <div class="meta">14K views · 1 year ago</div>
+  <div class="meta">14K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MqeI46H_MMs" target="_blank" rel="noopener" data-pub="1729805466000" data-views="19538" data-out="1.01" data-r50="" data-analysed="0">
@@ -6893,7 +6904,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:00</span>
   </div>
   <div class="t">Pt. 2. Easy YouTube Banner Tutorial | Editing | Beginner | Vlog | DITL | Sylvia And Koree Bichanga</div>
-  <div class="meta">4K views · 2 years ago</div>
+  <div class="meta">4K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NLI8XVwd-XQ" target="_blank" rel="noopener" data-pub="1698780917000" data-views="12723" data-out="1.16" data-r50="" data-analysed="0">
@@ -6903,7 +6914,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:46</span>
   </div>
   <div class="t">COVID! Is That You!? 😰 |DITL Being Sick | Health Tips | Wellness | Vlog | Sylvia And Koree Bichanga</div>
-  <div class="meta">13K views · 2 years ago</div>
+  <div class="meta">13K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gvUcnPuhsqI" target="_blank" rel="noopener" data-pub="1697916113000" data-views="10566" data-out="0.78" data-r50="" data-analysed="0">
@@ -7333,7 +7344,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:10</span>
   </div>
   <div class="t">Let’s Clean Our Apartment | Chatty Vlog | DITL | House Cleaning | Sylvia And Koree Bichanga |</div>
-  <div class="meta">34K views · 3 years ago</div>
+  <div class="meta">34K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UD1a5sopHcs" target="_blank" rel="noopener" data-pub="1667306896000" data-views="18720" data-out="0.31" data-r50="" data-analysed="0">
@@ -7343,7 +7354,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:09</span>
   </div>
   <div class="t">What Are The Amish/Mennonites Doing In Kenya? | Chatty Sit-Down With Me | Sylvia And Koree Bichanga</div>
-  <div class="meta">19K views · 3 years ago</div>
+  <div class="meta">19K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=g_NZhiCnZVM" target="_blank" rel="noopener" data-pub="1666960204000" data-views="65744" data-out="1.49" data-r50="" data-analysed="0">
@@ -7623,7 +7634,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:47</span>
   </div>
   <div class="t">Our Business Went Viral!! | Mzungu Pretzels | Kelvin And Sylvia Bichanga | Entrepreneurship\Kenya |</div>
-  <div class="meta">221K views · 4 years ago</div>
+  <div class="meta">221K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AWAOEUx3p1s" target="_blank" rel="noopener" data-pub="1634559113000" data-views="8326" data-out="0.41" data-r50="" data-analysed="0">
@@ -7798,7 +7809,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

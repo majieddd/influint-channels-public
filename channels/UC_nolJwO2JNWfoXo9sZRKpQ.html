@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1447,7 +1458,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:37</span>
   </div>
   <div class="t">The client never called back, so I took it</div>
-  <div class="meta">848K views · 11 days ago</div>
+  <div class="meta">848K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JyJaHJ78ZRQ" target="_blank" rel="noopener" data-pub="1787533794000" data-views="42460" data-out="0.27" data-r50="" data-analysed="0">
@@ -1457,7 +1468,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:30</span>
   </div>
   <div class="t">We had 6 hours to restore this thrift store piano</div>
-  <div class="meta">42K views · 2 months ago</div>
+  <div class="meta">42K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FetvmQpvu70" target="_blank" rel="noopener" data-pub="1785641508000" data-views="902201" data-out="12.86" data-r50="" data-analysed="0">
@@ -1467,7 +1478,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">44:50</span>
   </div>
   <div class="t">He said if I could fix it I could have it</div>
-  <div class="meta">902K views · 2 months ago</div>
+  <div class="meta">902K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nga80rzjm6Y" target="_blank" rel="noopener" data-pub="1782185402000" data-views="229343" data-out="3.27" data-r50="" data-analysed="0">
@@ -1477,7 +1488,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:42</span>
   </div>
   <div class="t">Why This Instrument Could Never Be Made Again </div>
-  <div class="meta">229K views · 4 months ago</div>
+  <div class="meta">229K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QAOuay-M6zA" target="_blank" rel="noopener" data-pub="1777554375000" data-views="47416" data-out="0.3" data-r50="" data-analysed="0">
@@ -1487,7 +1498,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:29</span>
   </div>
   <div class="t">He Waited 25 Years To Get His Piano Restored--Was It Worth It?</div>
-  <div class="meta">47K views · 6 months ago</div>
+  <div class="meta">47K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=H-esy1RfsW0" target="_blank" rel="noopener" data-pub="1775048400000" data-views="12862" data-out="0.08" data-r50="" data-analysed="0">
@@ -1507,7 +1518,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">50:45</span>
   </div>
   <div class="t">No One&#39;s Ever Done This, So I Made It Myself</div>
-  <div class="meta">90K views · 8 months ago</div>
+  <div class="meta">90K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=25naKiSSd38" target="_blank" rel="noopener" data-pub="1769528646000" data-views="50779" data-out="0.32" data-r50="" data-analysed="0">
@@ -1517,7 +1528,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">46:38</span>
   </div>
   <div class="t">This Build Had Me In Tears</div>
-  <div class="meta">51K views · 9 months ago</div>
+  <div class="meta">51K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PDrjsQ9u6aA" target="_blank" rel="noopener" data-pub="1767314395000" data-views="353331" data-out="6.23" data-r50="" data-analysed="0">
@@ -1537,7 +1548,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">26:44</span>
   </div>
   <div class="t">Restoring an Instrument You&#39;ve Never Heard (only 3 left)</div>
-  <div class="meta">710K views · 11 months ago</div>
+  <div class="meta">710K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cemRbgXYQ2c" target="_blank" rel="noopener" data-pub="1759898944000" data-views="229513" data-out="3.1" data-r50="" data-analysed="0">
@@ -1657,7 +1668,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:58</span>
   </div>
   <div class="t">Was This A Prototype Wurlitzer Model?</div>
-  <div class="meta">4K views · 1 year ago</div>
+  <div class="meta">4K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vTs8UsMWSNs" target="_blank" rel="noopener" data-pub="1724462329000" data-views="6396" data-out="0.37" data-r50="" data-analysed="0">
@@ -1747,7 +1758,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:01</span>
   </div>
   <div class="t">Your Guide to: A Pre-1970 Rhodes Piano Bass</div>
-  <div class="meta">6K views · 2 years ago</div>
+  <div class="meta">6K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ek6KM3-sUjI" target="_blank" rel="noopener" data-pub="1698374557000" data-views="5155" data-out="0.42" data-r50="" data-analysed="0">
@@ -1937,7 +1948,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:30</span>
   </div>
   <div class="t">We had 6 hours to restore this thrift store piano</div>
-  <div class="meta">42K views · 2 months ago</div>
+  <div class="meta">42K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FetvmQpvu70" target="_blank" rel="noopener" data-pub="1785641508000" data-views="902201" data-out="12.86" data-r50="" data-analysed="0">
@@ -1947,7 +1958,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">44:50</span>
   </div>
   <div class="t">He said if I could fix it I could have it</div>
-  <div class="meta">902K views · 2 months ago</div>
+  <div class="meta">902K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QAOuay-M6zA" target="_blank" rel="noopener" data-pub="1777554375000" data-views="47416" data-out="0.3" data-r50="" data-analysed="0">
@@ -1957,7 +1968,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:29</span>
   </div>
   <div class="t">He Waited 25 Years To Get His Piano Restored--Was It Worth It?</div>
-  <div class="meta">47K views · 6 months ago</div>
+  <div class="meta">47K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cEG7hD28dW4" target="_blank" rel="noopener" data-pub="1764442610000" data-views="710162" data-out="9.59" data-r50="" data-analysed="0">
@@ -1967,7 +1978,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">26:44</span>
   </div>
   <div class="t">Restoring an Instrument You&#39;ve Never Heard (only 3 left)</div>
-  <div class="meta">710K views · 11 months ago</div>
+  <div class="meta">710K views · 0 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PDrjsQ9u6aA" target="_blank" rel="noopener" data-pub="1767314395000" data-views="353331" data-out="6.23" data-r50="" data-analysed="0">
@@ -1999,7 +2010,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:42</span>
   </div>
   <div class="t">Why This Instrument Could Never Be Made Again </div>
-  <div class="meta">229K views · 4 months ago</div>
+  <div class="meta">229K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LjjhWmsbuuo" target="_blank" rel="noopener" data-pub="1747368741000" data-views="31435" data-out="0.55" data-r50="" data-analysed="0">
@@ -2173,7 +2184,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:01</span>
   </div>
   <div class="t">Your Guide to: A Pre-1970 Rhodes Piano Bass</div>
-  <div class="meta">6K views · 2 years ago</div>
+  <div class="meta">6K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ek6KM3-sUjI" target="_blank" rel="noopener" data-pub="1698374557000" data-views="5155" data-out="0.42" data-r50="" data-analysed="0">
@@ -2263,7 +2274,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">50:45</span>
   </div>
   <div class="t">No One&#39;s Ever Done This, So I Made It Myself</div>
-  <div class="meta">90K views · 8 months ago</div>
+  <div class="meta">90K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=25naKiSSd38" target="_blank" rel="noopener" data-pub="1769528646000" data-views="50779" data-out="0.32" data-r50="" data-analysed="0">
@@ -2273,7 +2284,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">46:38</span>
   </div>
   <div class="t">This Build Had Me In Tears</div>
-  <div class="meta">51K views · 9 months ago</div>
+  <div class="meta">51K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cemRbgXYQ2c" target="_blank" rel="noopener" data-pub="1759898944000" data-views="229513" data-out="3.1" data-r50="" data-analysed="0">
@@ -2343,7 +2354,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:58</span>
   </div>
   <div class="t">Was This A Prototype Wurlitzer Model?</div>
-  <div class="meta">4K views · 1 year ago</div>
+  <div class="meta">4K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ba3E3ojXxak" target="_blank" rel="noopener" data-pub="1707707666000" data-views="1416" data-out="0.13" data-r50="" data-analysed="0">
@@ -2418,7 +2429,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

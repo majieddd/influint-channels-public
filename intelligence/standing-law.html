@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1367,7 +1378,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: idea-engine research dossier</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This is correct but 3 tends to be enough. a better way to word this is &quot;The More examples you find sharing the same angle of expectation with different creators, the more likely its a repeatable format&quot;. Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This is correct but 3 tends to be enough. a better way to word this is &quot;The More examples you find sharing the same angle of expectation with different creators, the more likely its a repeatable format&quot;.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="9e642184ef76">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1411,7 +1422,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: idea-engine research dossier</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>the first half is correct and i&#39;d keep that. Everything after the word package saying &quot;so the fomat claim requires 20 viable...&quot; is honestly egregious and hard to pull off. IIts correct in the assertion that the more repetitions with the similar result will prove it being a format Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>the first half is correct and i&#39;d keep that. Everything after the word package saying &quot;so the fomat claim requires 20 viable...&quot; is honestly egregious and hard to pull off. IIts correct in the assertion that the more repetitions with the similar result will prove it being a format</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="0cf8b8fc71fe">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1455,7 +1466,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: internal strategy session</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>this is a great take Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>this is a great take</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="df126d83e8ed">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1545,7 +1556,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: Ryan Trahan</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes. This is a matter of a symptom of the system itself i think. Youtube will recommend videos to people it thinks will click on that video, so a video might end up being SO niche that it is barely pushed to anyone. Decomposed into 4 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes. This is a matter of a symptom of the system itself i think. Youtube will recommend videos to people it thinks will click on that video, so a video might end up being SO niche that it is barely pushed to anyone.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 4 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="63223d2e9878">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1588,14 +1599,14 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
     <span class="grade g-weak">weak</span>
     <span class="rung" title="The same relationship showed up on independent channels. Much harder to explain as coincidence — still not a demonstrated cause.">Reproduced</span>
     <span class="vh">The same relationship showed up on independent channels. Much harder to explain as coincidence — still not a demonstrated cause.</span>
-    <span class="num">held 100% of 544 measurements</span>
+    <span class="num">held 100% of 674 measurements</span>
     <span class="num">13 channels</span>
   </div>
   <div class="txt">Titles of 3 to 9 words (roughly 10 to 49 characters) do not cost click-through, and on this store they sit a little above the channel&#39;s own median CTR: 11 of 12 Studio channels read the band above their longer titles, median +7%, with the lift under 20% on all but two maker-build channels (+26% and +28%). The best single buckets are 3 words (1.11x own-channel CTR over 344 titles on 96 channels) and 10-19 characters (1.11x over 399 on 106). By marketplace: maker-build reads highest (4 words 1.24x over 309 titles on 50 channels; the band above its rest on 5 of 5), vlog-lifestyle 1.07x on 3 of 3, gaming and motorcycle-travel about 1.04-1.09x on one channel each, and homemaking is the one marketplace where the band reads below (0.93x on its one channel; its best bucket is 100-109 characters at 1.11x). No title length in the store moves click-through by 20% or more on a typical channel, so the range is a safe default rather than a lever.</div>
   <div class="src">Source: the operator, adjudicating 3be8c553a763 from the title-length tables</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Signed as Law 2026-09-06 while adjudicating 3be8c553a763: the title-length tables and chart (docs/title-length-tables.md, docs/title-length-chart.png) replaced the two opposed slope claims with one band per metric. The ranges are where the store sits, not a lever to pull; the per-niche figures are pooled bucket medians and say so.</p></div><div class="opnote binding"><b>How it was bound</b><p>Bound by hand to title-band-words-vs-ctr by our strategist (2026-09-06).</p></div><div class="opnote partial"><b>The sentence and the measurement disagree on how many channels</b><p>the sentence above says 50 channels; the measurement below read 13. The sentence claims more support than the evidence on this card.</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Signed as Law 2026-09-06 while adjudicating 3be8c553a763: the title-length tables and chart (docs/title-length-tables.md, docs/title-length-chart.png) replaced the two opposed slope claims with one band per metric. The ranges are where the store sits, not a lever to pull; the per-niche figures are pooled bucket medians and say so.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Bound by hand to title-band-words-vs-ctr by our strategist (2026-09-06).</p></div><div class="opnote partial"><b>The sentence and the measurement disagree on how many channels</b><p>the sentence above says 50 channels; the measurement below read 13. The sentence claims more support than the evidence on this card.</p></div>
   <div class="review" data-id="ae5af522bc95">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1689,98 +1700,98 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
     hollow red did not. The dashed line is the threshold &mdash; an effect smaller than that is real in
     direction but too small to build a decision on.
     Signed toward the claim, so positive always means the claim&rsquo;s own prediction showed up.
-    One dot per channel &mdash; 531 earlier readings were superseded by a later re-measurement of the same channel and are not drawn.</p>
+    One dot per channel &mdash; 661 earlier readings were superseded by a later re-measurement of the same channel and are not drawn.</p>
 </div>
     <div class="obswrap" tabindex="0" role="region" aria-label="Per-channel measurement readings (scrolls sideways)">
       <table class="obs">
         <thead><tr><th>Channel</th><th>Result</th><th>Effect</th><th>Videos</th><th>Measured</th></tr></thead>
         <tbody><tr>
-        <td>Channel D</td>
+        <td>Channel I</td>
         <td class="ok">held</td>
-        <td>+0.09</td>
-        <td>528 <span class="dim">(smaller side 248)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Isabella Demarko</td>
-        <td class="ok">held</td>
-        <td>+0.07</td>
-        <td>196 <span class="dim">(smaller side 75)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Channel A</td>
-        <td class="ok">held</td>
-        <td>+0.04</td>
-        <td>475 <span class="dim">(smaller side 22)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>The Carpenters Daughter</td>
-        <td class="ok">held</td>
-        <td>+0.07</td>
-        <td>296 <span class="dim">(smaller side 74)</span></td>
-        <td>2026-10-29</td>
+        <td>+0.12</td>
+        <td>581 <span class="dim">(smaller side 184)</span></td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
         <td>Tropical Russian</td>
         <td class="ok">held</td>
         <td>+0.01</td>
         <td>60 <span class="dim">(smaller side 16)</span></td>
-        <td>2026-10-29</td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
         <td>The Mountain Maker</td>
         <td class="ok">held</td>
         <td>+0.04</td>
         <td>149 <span class="dim">(smaller side 57)</span></td>
-        <td>2026-10-29</td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
-        <td>Channel C</td>
+        <td>The Carpenters Daughter</td>
         <td class="ok">held</td>
-        <td>+0.18</td>
-        <td>112 <span class="dim">(smaller side 44)</span></td>
-        <td>2026-10-29</td>
+        <td>+0.07</td>
+        <td>296 <span class="dim">(smaller side 74)</span></td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
-        <td>Channel I</td>
+        <td>Phoebe Taylor</td>
         <td class="ok">held</td>
-        <td>+0.12</td>
-        <td>581 <span class="dim">(smaller side 184)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Cabin in the Woods</td>
-        <td class="ok">held</td>
-        <td>+0.14</td>
-        <td>129 <span class="dim">(smaller side 59)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Channel H</td>
-        <td class="ok">held</td>
-        <td>+0.28</td>
-        <td>133 <span class="dim">(smaller side 61)</span></td>
-        <td>2026-10-29</td>
+        <td>+0.06</td>
+        <td>148 <span class="dim">(smaller side 73)</span></td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
         <td>Channel F</td>
         <td class="ok">held</td>
         <td>+0.27</td>
         <td>230 <span class="dim">(smaller side 78)</span></td>
-        <td>2026-10-29</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel A</td>
+        <td class="ok">held</td>
+        <td>+0.04</td>
+        <td>475 <span class="dim">(smaller side 22)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel H</td>
+        <td class="ok">held</td>
+        <td>+0.28</td>
+        <td>133 <span class="dim">(smaller side 61)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Isabella Demarko</td>
+        <td class="ok">held</td>
+        <td>+0.07</td>
+        <td>196 <span class="dim">(smaller side 75)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel D</td>
+        <td class="ok">held</td>
+        <td>+0.09</td>
+        <td>528 <span class="dim">(smaller side 248)</span></td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
         <td>Hannah&#39;s Happy Home</td>
         <td class="ok">held</td>
         <td>-0.07</td>
         <td>595 <span class="dim">(smaller side 20)</span></td>
-        <td>2026-10-29</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel C</td>
+        <td class="ok">held</td>
+        <td>+0.18</td>
+        <td>112 <span class="dim">(smaller side 44)</span></td>
+        <td>2026-11-26</td>
       </tr></tbody>
       </table>
     </div>
-    <p class="capnote">Showing the 12 most recent of 544 readings on the record. 544 of them feed the figures above; the rest are tagged in the table with why they do not.</p>
+    <p class="capnote">Showing the 12 most recent of 674 readings on the record. 674 of them feed the figures above; the rest are tagged in the table with why they do not.</p>
     <p class="signnote">Effect is signed <b>toward the claim</b>: a positive number means the claim's own
       prediction showed up, whichever way the raw statistic pointed.
       Figures are differences of medians, scaled by the pooled median.</p>
@@ -1798,11 +1809,11 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
 <tr class="sbelow"><td>By niche</td><td>gaming</td><td>1</td><td><i>below floor — no figure</i></td></tr>
 <tr class="sbelow"><td>By niche</td><td>motorcycle-travel</td><td>1</td><td><i>below floor — no figure</i></td></tr>
 <tr class="sbelow"><td>By niche</td><td>cryptozoology</td><td>1</td><td><i>below floor — no figure</i></td></tr>
-<tr class=""><td>By channel size</td><td>50k-250k</td><td>5</td><td>|effect| 0.08 · held 100%</td></tr>
+<tr class=""><td>By channel size</td><td>50k-250k</td><td>5</td><td>|effect| 0.09 · held 100%</td></tr>
 <tr class=""><td>By channel size</td><td>250k-1m</td><td>5</td><td>|effect| 0.07 · held 100%</td></tr>
 <tr class="sbelow"><td>By channel size</td><td>under-50k</td><td>2</td><td><i>below floor — no figure</i></td></tr>
 <tr class="sbelow"><td>By channel size</td><td>over-1m</td><td>1</td><td><i>below floor — no figure</i></td></tr>
-<tr class=""><td>By audience mix</td><td>mixed</td><td>7</td><td>|effect| 0.07 · held 100%</td></tr>
+<tr class=""><td>By audience mix</td><td>mixed</td><td>7</td><td>|effect| 0.08 · held 100%</td></tr>
 <tr class=""><td>By audience mix</td><td>discovery-driven</td><td>6</td><td>|effect| 0.07 · held 100%</td></tr></tbody>
       </table></div>
       <p class="snote">A group needs 3 channels before it gets a figure. Fewer is not "untested there" — it is measured and under-sampled, so the row stays and the number does not. These splits never move a claim's standing; they only say who the evidence came from.</p>
@@ -1827,14 +1838,14 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
     <span class="grade g-weak">weak</span>
     <span class="rung" title="The same relationship showed up on independent channels. Much harder to explain as coincidence — still not a demonstrated cause.">Reproduced</span>
     <span class="vh">The same relationship showed up on independent channels. Much harder to explain as coincidence — still not a demonstrated cause.</span>
-    <span class="num">held 94% of 576 measurements</span>
+    <span class="num">held 94% of 716 measurements</span>
     <span class="num">15 channels</span>
   </div>
   <div class="txt">Titles of 3 to 9 words (roughly 10 to 49 characters) earn the same first-28-day views as a channel&#39;s longer titles: on all 12 windowed Studio channels the band sits within 20% of the rest, median 1% below. If anything, the tilt is the other way. On lifetime counts, age-adjusted, the band reads below the rest on 79 of 119 channels (median 0.95x), and the buckets with the highest median score are the long ones: 15-16 words at 1.03-1.04x over 1,784 titles on up to 137 channels, and 80-99 characters at 1.03-1.04x over 3,169 titles on up to 154. The tilt differs by marketplace, and these are pooled bucket medians rather than per-channel reproduced effects: maker-build 16 words 1.31x (100 titles, 24 channels) and 80-89 characters 1.16x (245, 32), the short band above its rest on only 12 of 33 channels; vanlife-travel 16 words 1.15x and 80-89 characters 1.19x (105, 12), band above on 1 of 14; outdoors-homestead 15 words 1.19x (27, 7); commentary 11 words 1.14x (61, 9); vlog-lifestyle 12 words 1.09x (149, 10); motorcycle-travel 12 words 1.12x with the short band at 0.76x on 0 of 3; restoration 90-99 characters 1.96x on 20 titles across 5 channels, too few to lean on. Gaming is the exception: 8-9 words read 1.08x over 606 titles on 13 channels and the short band beats the rest on 5 of 6. Beauty-fashion&#39;s best bucket is 7 words at 1.31x, on 29 titles. The reproduced finding is that title length does not move first-28-day views by 20% either way; where a long title is above, it is a niche&#39;s pooled median, not a law.</div>
   <div class="src">Source: the operator, adjudicating 3be8c553a763 from the title-length tables</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Signed as Law 2026-09-06 while adjudicating 3be8c553a763: the title-length tables and chart (docs/title-length-tables.md, docs/title-length-chart.png) replaced the two opposed slope claims with one band per metric. The ranges are where the store sits, not a lever to pull; the per-niche figures are pooled bucket medians and say so.</p></div><div class="opnote binding"><b>How it was bound</b><p>Bound by hand to title-band-words-vs-views by our strategist (2026-09-06).</p></div><div class="opnote partial"><b>The sentence and the measurement disagree on how many channels</b><p>the sentence above says 13 channels; the measurement below read 15. The sentence records the count from when the claim was written and has not moved since.</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Signed as Law 2026-09-06 while adjudicating 3be8c553a763: the title-length tables and chart (docs/title-length-tables.md, docs/title-length-chart.png) replaced the two opposed slope claims with one band per metric. The ranges are where the store sits, not a lever to pull; the per-niche figures are pooled bucket medians and say so.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Bound by hand to title-band-words-vs-views by our strategist (2026-09-06).</p></div><div class="opnote partial"><b>The sentence and the measurement disagree on how many channels</b><p>the sentence above says 13 channels; the measurement below read 15. The sentence records the count from when the claim was written and has not moved since.</p></div>
   <div class="review" data-id="ee66537ecd72">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1869,54 +1880,54 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <title>Channel F: +0.16 over 232 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="70" x2="602" y2="70"/>
-<text class="elabel" x="108" y="73.5" text-anchor="end">Isabella Demarko</text>
-<circle class="edot eheld" cx="372.8" cy="70" r="5">
-  <title>Isabella Demarko: +0.06 over 205 videos — held</title>
+<text class="elabel" x="108" y="73.5" text-anchor="end">Cabin in the Woods</text>
+<circle class="edot eheld" cx="387.4" cy="70" r="5">
+  <title>Cabin in the Woods: +0.12 over 130 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="90" x2="602" y2="90"/>
-<text class="elabel" x="108" y="93.5" text-anchor="end">Channel A</text>
-<circle class="edot eheld" cx="363.3" cy="90" r="5">
-  <title>Channel A: +0.02 over 475 videos — held</title>
+<text class="elabel" x="108" y="93.5" text-anchor="end">Isabella Demarko</text>
+<circle class="edot eheld" cx="371.9" cy="90" r="5">
+  <title>Isabella Demarko: +0.05 over 206 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="110" x2="602" y2="110"/>
-<text class="elabel" x="108" y="113.5" text-anchor="end">Channel E</text>
-<circle class="edot eheld" cx="362.3" cy="110" r="5">
-  <title>Channel E: +0.01 over 177 videos — held</title>
+<text class="elabel" x="108" y="113.5" text-anchor="end">Channel A</text>
+<circle class="edot eheld" cx="363.3" cy="110" r="5">
+  <title>Channel A: +0.02 over 475 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="130" x2="602" y2="130"/>
-<text class="elabel" x="108" y="133.5" text-anchor="end">Cabin in the Woods</text>
-<circle class="edot eheld" cx="359.2" cy="130" r="5">
-  <title>Cabin in the Woods: +0.00 over 127 videos — held</title>
+<text class="elabel" x="108" y="133.5" text-anchor="end">Channel E</text>
+<circle class="edot eheld" cx="362.3" cy="130" r="5">
+  <title>Channel E: +0.01 over 177 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="150" x2="602" y2="150"/>
 <text class="elabel" x="108" y="153.5" text-anchor="end">Channel I</text>
-<circle class="edot eheld" cx="358.4" cy="150" r="5">
-  <title>Channel I: -0.00 over 586 videos — held</title>
+<circle class="edot eheld" cx="358.2" cy="150" r="5">
+  <title>Channel I: -0.00 over 587 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="170" x2="602" y2="170"/>
-<text class="elabel" x="108" y="173.5" text-anchor="end">Phoebe Taylor</text>
-<circle class="edot eheld" cx="357.7" cy="170" r="5">
-  <title>Phoebe Taylor: -0.01 over 148 videos — held</title>
+<text class="elabel" x="108" y="173.5" text-anchor="end">The Carpenters Dau</text>
+<circle class="edot eheld" cx="356.3" cy="170" r="5">
+  <title>The Carpenters Daughter: -0.01 over 395 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="190" x2="602" y2="190"/>
 <text class="elabel" x="108" y="193.5" text-anchor="end">Channel C</text>
-<circle class="edot eheld" cx="356.8" cy="190" r="5">
-  <title>Channel C: -0.01 over 175 videos — held</title>
+<circle class="edot eheld" cx="356.1" cy="190" r="5">
+  <title>Channel C: -0.01 over 177 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="210" x2="602" y2="210"/>
-<text class="elabel" x="108" y="213.5" text-anchor="end">The Carpenters Dau</text>
-<circle class="edot eheld" cx="356.6" cy="210" r="5">
-  <title>The Carpenters Daughter: -0.01 over 394 videos — held</title>
+<text class="elabel" x="108" y="213.5" text-anchor="end">Channel D</text>
+<circle class="edot eheld" cx="354.9" cy="210" r="5">
+  <title>Channel D: -0.02 over 532 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="230" x2="602" y2="230"/>
-<text class="elabel" x="108" y="233.5" text-anchor="end">Channel D</text>
-<circle class="edot eheld" cx="355.2" cy="230" r="5">
-  <title>Channel D: -0.02 over 531 videos — held</title>
+<text class="elabel" x="108" y="233.5" text-anchor="end">Tropical Russian</text>
+<circle class="edot eheld" cx="345.9" cy="230" r="5">
+  <title>Tropical Russian: -0.05 over 60 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="250" x2="602" y2="250"/>
-<text class="elabel" x="108" y="253.5" text-anchor="end">Tropical Russian</text>
-<circle class="edot eheld" cx="345.9" cy="250" r="5">
-  <title>Tropical Russian: -0.05 over 60 videos — held</title>
+<text class="elabel" x="108" y="253.5" text-anchor="end">Phoebe Taylor</text>
+<circle class="edot eheld" cx="337.6" cy="250" r="5">
+  <title>Phoebe Taylor: -0.09 over 150 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="270" x2="602" y2="270"/>
 <text class="elabel" x="108" y="273.5" text-anchor="end">The Mountain Maker</text>
@@ -1938,113 +1949,113 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
     hollow red did not. The dashed line is the threshold &mdash; an effect smaller than that is real in
     direction but too small to build a decision on.
     Signed toward the claim, so positive always means the claim&rsquo;s own prediction showed up.
-    One dot per channel &mdash; 561 earlier readings were superseded by a later re-measurement of the same channel and are not drawn.</p>
+    One dot per channel &mdash; 701 earlier readings were superseded by a later re-measurement of the same channel and are not drawn.</p>
 </div>
     <div class="obswrap" tabindex="0" role="region" aria-label="Per-channel measurement readings (scrolls sideways)">
       <table class="obs">
         <thead><tr><th>Channel</th><th>Result</th><th>Effect</th><th>Videos</th><th>Measured</th></tr></thead>
-        <tbody><tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>Taylor White <span class="basis-tag">lifetime views &middot; not in figures</span></td>
+        <tbody><tr>
+        <td>Channel I</td>
         <td class="ok">held</td>
-        <td>-0.12</td>
-        <td>60 <span class="dim">(smaller side 26)</span></td>
-        <td>2026-10-29</td>
+        <td>-0.00</td>
+        <td>587 <span class="dim">(smaller side 188)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel G</td>
+        <td class="no">did not hold</td>
+        <td>+0.64</td>
+        <td>118 <span class="dim">(smaller side 31)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Tropical Russian</td>
+        <td class="ok">held</td>
+        <td>-0.05</td>
+        <td>60 <span class="dim">(smaller side 16)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>The Mountain Maker</td>
+        <td class="ok">held</td>
+        <td>-0.09</td>
+        <td>149 <span class="dim">(smaller side 57)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>The Carpenters Daughter</td>
+        <td class="ok">held</td>
+        <td>-0.01</td>
+        <td>395 <span class="dim">(smaller side 104)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Phoebe Taylor</td>
+        <td class="ok">held</td>
+        <td>-0.09</td>
+        <td>150 <span class="dim">(smaller side 74)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel F</td>
+        <td class="ok">held</td>
+        <td>+0.16</td>
+        <td>232 <span class="dim">(smaller side 78)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel A</td>
+        <td class="ok">held</td>
+        <td>+0.02</td>
+        <td>475 <span class="dim">(smaller side 22)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
+        <td>Mercanthony <span class="basis-tag">lifetime views &middot; not in figures</span></td>
+        <td class="ok">held</td>
+        <td>+0.08</td>
+        <td>423 <span class="dim">(smaller side 88)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel H</td>
+        <td class="ok">held</td>
+        <td>-0.16</td>
+        <td>140 <span class="dim">(smaller side 65)</span></td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Isabella Demarko</td>
+        <td class="ok">held</td>
+        <td>+0.05</td>
+        <td>206 <span class="dim">(smaller side 78)</span></td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
         <td>Channel D</td>
         <td class="ok">held</td>
         <td>-0.02</td>
-        <td>531 <span class="dim">(smaller side 248)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>Set To Hike <span class="basis-tag">lifetime views &middot; not in figures</span></td>
-        <td class="ok">held</td>
-        <td>+0.01</td>
-        <td>100 <span class="dim">(smaller side 47)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>Kendall and Glenn <span class="basis-tag">lifetime views &middot; not in figures</span></td>
-        <td class="ok">held</td>
-        <td>+0.03</td>
-        <td>151 <span class="dim">(smaller side 48)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>Maya Feliz <span class="basis-tag">lifetime views &middot; not in figures</span></td>
-        <td class="ok">held</td>
-        <td>-0.08</td>
-        <td>171 <span class="dim">(smaller side 58)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>The Swedish Maker <span class="basis-tag">lifetime views &middot; not in figures</span></td>
-        <td class="no">did not hold</td>
-        <td>-0.79</td>
-        <td>188 <span class="dim">(smaller side 30)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>madilynn <span class="basis-tag">lifetime views &middot; not in figures</span></td>
-        <td class="ok">held</td>
-        <td>+0.12</td>
-        <td>61 <span class="dim">(smaller side 17)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>Waterjet Channel - Daniel Adair <span class="basis-tag">lifetime views &middot; not in figures</span></td>
-        <td class="ok">held</td>
-        <td>-0.20</td>
-        <td>384 <span class="dim">(smaller side 133)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>Roaming Wild Rosie <span class="basis-tag">lifetime views &middot; not in figures</span></td>
-        <td class="ok">held</td>
-        <td>-0.05</td>
-        <td>142 <span class="dim">(smaller side 48)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>Brianna <span class="basis-tag">lifetime views &middot; not in figures</span></td>
-        <td class="no">did not hold</td>
-        <td>+0.30</td>
-        <td>629 <span class="dim">(smaller side 129)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Isabella Demarko</td>
-        <td class="ok">held</td>
-        <td>+0.06</td>
-        <td>205 <span class="dim">(smaller side 78)</span></td>
-        <td>2026-10-29</td>
-      </tr>
-<tr class="obs-lifetime" title="Not counted in the figures above: a superseded arithmetic, a channel outside the claim's marketplace, a different views basis, or a different segment population">
-        <td>Evans MTB Saga <span class="basis-tag">lifetime views &middot; not in figures</span></td>
-        <td class="no">did not hold</td>
-        <td>+0.23</td>
-        <td>140 <span class="dim">(smaller side 49)</span></td>
-        <td>2026-10-29</td>
+        <td>532 <span class="dim">(smaller side 248)</span></td>
+        <td>2026-11-26</td>
       </tr></tbody>
       </table>
     </div>
-    <p class="capnote">Showing the 12 most recent of 3501 readings on the record. 576 of them feed the figures above; the rest are tagged in the table with why they do not.</p>
+    <p class="capnote">Showing the 12 most recent of 3712 readings on the record. 716 of them feed the figures above; the rest are tagged in the table with why they do not.</p>
     <p class="signnote">Effect is signed <b>toward the claim</b>: a positive number means the claim's own
       prediction showed up, whichever way the raw statistic pointed.
       Figures are differences of medians, scaled by the pooled median.</p>
     <p class="rungnote"><b>Reproduced.</b> The same relationship showed up on independent channels. Much harder to explain as coincidence — still not a demonstrated cause.</p>
-    <div class="caveats"><b>What this does not tell you</b><ul><li>2925 readings from public-seeded channels (lifetime views, no analytics grant) are shown in the table but excluded from every figure here — swapping views bases flipped 1 in 5 verdicts when tested, so the two are not pooled.</li>
+    <div class="caveats"><b>What this does not tell you</b><ul><li>2996 readings from public-seeded channels (lifetime views, no analytics grant) are shown in the table but excluded from every figure here — swapping views bases flipped 1 in 5 verdicts when tested, so the two are not pooled.</li>
 <li>The effect is real in direction but small. It is not wrong, it is just not big enough to be worth building a decision on by itself.</li>
-<li>It did NOT hold on Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel F, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel F, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G. Those channels are the interesting ones: whatever they do differently is the missing context.</li></ul></div>
-  </div><div class="basis b-agree"><b>Both views bases</b><p>Both views bases agree: held 94% on 15 windowed channels and 69% on 127 lifetime ones. Two independent measurements landing together is the strongest corroboration short of an intervention.</p></div><div class="scoped">
+<li>It did NOT hold on Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel F, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel F, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G, Channel G. Those channels are the interesting ones: whatever they do differently is the missing context.</li></ul></div>
+  </div><div class="basis b-agree"><b>Both views bases</b><p>Both views bases agree: held 94% on 15 windowed channels and 70% on 127 lifetime ones. Two independent measurements landing together is the strongest corroboration short of an intervention.</p></div><div class="scoped">
     <p class="scomp"><b>Evidence composition:</b> 141 channels — 37 maker-build, 17 outdoors-homestead, 16 vanlife-travel, 10 vlog-lifestyle, 9 gaming, 8 commentary, 6 restoration, 6 home-renovation, 5 beauty-fashion, 4 homemaking, 3 product-review, 3 cycling, 3 motorcycle-travel, 2 small-business, 2 fishing, 2 true-crime, 2 challenge-entertainment, 1 reselling, 1 cryptozoology, 1 thrift-flip, 1 hiking-backpacking, 1 motorcycle-review, 1 food.</p>
     <div class="obswrap" tabindex="0" role="region" aria-label="Strength within each stratum (scrolls sideways)">
       <table class="obs sstrata">
         <thead><tr><th>Split</th><th>Group</th><th>Channels</th><th>Effect</th></tr></thead>
         <tbody><tr class="sbelow"><td>By niche</td><td>outdoors-homestead</td><td>17</td><td><i>lifetime views only — excluded from figures</i></td></tr>
 <tr class="sbelow"><td>By niche</td><td>commentary</td><td>8</td><td><i>lifetime views only — excluded from figures</i></td></tr>
-<tr class=""><td>By niche</td><td>maker-build</td><td>7</td><td>|effect| 0.09 · held 87%</td></tr>
+<tr class=""><td>By niche</td><td>maker-build</td><td>7</td><td>|effect| 0.09 · held 86%</td></tr>
 <tr class="sbelow"><td>By niche</td><td>restoration</td><td>6</td><td><i>lifetime views only — excluded from figures</i></td></tr>
 <tr class="sbelow"><td>By niche</td><td>home-renovation</td><td>6</td><td><i>lifetime views only — excluded from figures</i></td></tr>
 <tr class="sbelow"><td>By niche</td><td>beauty-fashion</td><td>5</td><td><i>lifetime views only — excluded from figures</i></td></tr>
@@ -2065,11 +2076,11 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
 <tr class="sbelow"><td>By niche</td><td>hiking-backpacking</td><td>1</td><td><i>lifetime views only — excluded from figures</i></td></tr>
 <tr class="sbelow"><td>By niche</td><td>motorcycle-review</td><td>1</td><td><i>lifetime views only — excluded from figures</i></td></tr>
 <tr class="sbelow"><td>By niche</td><td>food</td><td>1</td><td><i>lifetime views only — excluded from figures</i></td></tr>
-<tr class=""><td>By channel size</td><td>250k-1m</td><td>6</td><td>|effect| 0.06 · held 88%</td></tr>
+<tr class=""><td>By channel size</td><td>250k-1m</td><td>6</td><td>|effect| 0.06 · held 87%</td></tr>
 <tr class=""><td>By channel size</td><td>50k-250k</td><td>5</td><td>|effect| 0.01 · held 100%</td></tr>
 <tr class="sbelow"><td>By channel size</td><td>under-50k</td><td>2</td><td><i>below floor — no figure</i></td></tr>
 <tr class="sbelow"><td>By channel size</td><td>over-1m</td><td>2</td><td><i>below floor — no figure</i></td></tr>
-<tr class=""><td>By audience mix</td><td>discovery-driven</td><td>8</td><td>|effect| 0.09 · held 89%</td></tr>
+<tr class=""><td>By audience mix</td><td>discovery-driven</td><td>8</td><td>|effect| 0.09 · held 88%</td></tr>
 <tr class=""><td>By audience mix</td><td>mixed</td><td>7</td><td>|effect| 0.01 · held 100%</td></tr></tbody>
       </table></div>
       <p class="snote">A group needs 3 channels before it gets a figure. Fewer is not "untested there" — it is measured and under-sampled, so the row stays and the number does not. These splits never move a claim's standing; they only say who the evidence came from. 136 of the underlying stamps are backfill reconstructions — the channel's conditions as of the backfill date, not measurement time.</p>
@@ -2096,14 +2107,14 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
     <span class="grade g-weak">weak</span>
     <span class="rung" title="The same relationship showed up on independent channels. Much harder to explain as coincidence — still not a demonstrated cause.">Reproduced</span>
     <span class="vh">The same relationship showed up on independent channels. Much harder to explain as coincidence — still not a demonstrated cause.</span>
-    <span class="num">held 86% of 959 measurements</span>
+    <span class="num">held 86% of 1169 measurements</span>
     <span class="num">21 channels</span>
   </div>
   <div class="txt">The first 30 seconds is the most important stretch of a long-form video: across our measured channels a median 35.1% of viewers are gone by 0:30 (middle half of channels 29.3-37.5%) and 44.7% by 1:00, so a fixed diagnostic pass belongs on the 0-60s window of every video.</div>
   <div class="src">Source: Derrel Eves</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>First 0-30s is the most important, but true that on average the first 30% of viewers tend to drop Re-signed with measured figures (directed in chat 2026-09-01). Figures computed by the refinement registry over 18 channels&#39; stored curves, not asserted. The previous 7%-held record measured a different question (intro-hold vs views correlation) and was removed as a mis-binding with its observations backed up. Decomposed into 4 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div><div class="opnote binding"><b>How it was bound</b><p>Bound by hand to gone-by-30s-vs-asserted by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>First 0-30s is the most important, but true that on average the first 30% of viewers tend to drop Re-signed with measured figures (directed in chat 2026-09-01). Figures computed by the refinement registry over 18 channels&#39; stored curves, not asserted. The previous 7%-held record measured a different question (intro-hold vs views correlation) and was removed as a mis-binding with its observations backed up.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Bound by hand to gone-by-30s-vs-asserted by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02). Decomposed into 4 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="c045919f3c7a">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2134,13 +2145,13 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
 </circle>
 <line class="ebase" x1="116" y1="50" x2="602" y2="50"/>
 <text class="elabel" x="108" y="53.5" text-anchor="end">Isabella Demarko</text>
-<circle class="edot eheld" cx="399.8" cy="50" r="5">
-  <title>Isabella Demarko: +0.17 over 204 videos — held</title>
+<circle class="edot eheld" cx="399.7" cy="50" r="5">
+  <title>Isabella Demarko: +0.17 over 207 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="70" x2="602" y2="70"/>
 <text class="elabel" x="108" y="73.5" text-anchor="end">Studio NOHA</text>
-<circle class="edot eheld" cx="391.1" cy="70" r="5">
-  <title>Studio NOHA: +0.13 over 14 videos — held</title>
+<circle class="edot eheld" cx="390.6" cy="70" r="5">
+  <title>Studio NOHA: +0.13 over 15 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="90" x2="602" y2="90"/>
 <text class="elabel" x="108" y="93.5" text-anchor="end">Visual Thinker</text>
@@ -2149,8 +2160,8 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
 </circle>
 <line class="ebase" x1="116" y1="110" x2="602" y2="110"/>
 <text class="elabel" x="108" y="113.5" text-anchor="end">The Carpenters Dau</text>
-<circle class="edot eheld" cx="376.8" cy="110" r="5">
-  <title>The Carpenters Daughter: +0.07 over 399 videos — held</title>
+<circle class="edot eheld" cx="376.6" cy="110" r="5">
+  <title>The Carpenters Daughter: +0.07 over 401 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="130" x2="602" y2="130"/>
 <text class="elabel" x="108" y="133.5" text-anchor="end">Coffey Custom Buil</text>
@@ -2175,42 +2186,42 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
 <line class="ebase" x1="116" y1="210" x2="602" y2="210"/>
 <text class="elabel" x="108" y="213.5" text-anchor="end">Hannah&#39;s Happy Hom</text>
 <circle class="edot eheld" cx="363.8" cy="210" r="5">
-  <title>Hannah&#39;s Happy Home: +0.02 over 666 videos — held</title>
+  <title>Hannah&#39;s Happy Home: +0.02 over 669 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="230" x2="602" y2="230"/>
 <text class="elabel" x="108" y="233.5" text-anchor="end">Phoebe Taylor</text>
-<circle class="edot eheld" cx="359.8" cy="230" r="5">
-  <title>Phoebe Taylor: +0.00 over 150 videos — held</title>
+<circle class="edot eheld" cx="359.5" cy="230" r="5">
+  <title>Phoebe Taylor: +0.00 over 153 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="250" x2="602" y2="250"/>
 <text class="elabel" x="108" y="253.5" text-anchor="end">Channel H</text>
-<circle class="edot eheld" cx="353.1" cy="250" r="5">
-  <title>Channel H: -0.02 over 140 videos — held</title>
+<circle class="edot eheld" cx="352.1" cy="250" r="5">
+  <title>Channel H: -0.03 over 141 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="270" x2="602" y2="270"/>
 <text class="elabel" x="108" y="273.5" text-anchor="end">Channel G</text>
 <circle class="edot eheld" cx="349.3" cy="270" r="5">
-  <title>Channel G: -0.04 over 130 videos — held</title>
+  <title>Channel G: -0.04 over 131 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="290" x2="602" y2="290"/>
 <text class="elabel" x="108" y="293.5" text-anchor="end">The BlackVeil File</text>
-<circle class="edot eheld" cx="348.3" cy="290" r="5">
-  <title>The BlackVeil Files: -0.04 over 29 videos — held</title>
+<circle class="edot eheld" cx="347.3" cy="290" r="5">
+  <title>The BlackVeil Files: -0.05 over 34 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="310" x2="602" y2="310"/>
 <text class="elabel" x="108" y="313.5" text-anchor="end">Channel C</text>
-<circle class="edot eheld" cx="343.1" cy="310" r="5">
-  <title>Channel C: -0.07 over 172 videos — held</title>
+<circle class="edot eheld" cx="342.4" cy="310" r="5">
+  <title>Channel C: -0.07 over 174 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="330" x2="602" y2="330"/>
 <text class="elabel" x="108" y="333.5" text-anchor="end">Cabin in the Woods</text>
 <circle class="edot eheld" cx="336.8" cy="330" r="5">
-  <title>Cabin in the Woods: -0.09 over 129 videos — held</title>
+  <title>Cabin in the Woods: -0.09 over 130 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="350" x2="602" y2="350"/>
 <text class="elabel" x="108" y="353.5" text-anchor="end">Channel D</text>
-<circle class="edot eheld" cx="318.1" cy="350" r="5">
-  <title>Channel D: -0.17 over 540 videos — held</title>
+<circle class="edot eheld" cx="317.7" cy="350" r="5">
+  <title>Channel D: -0.17 over 544 videos — held</title>
 </circle>
 <line class="ebase" x1="116" y1="370" x2="602" y2="370"/>
 <text class="elabel" x="108" y="373.5" text-anchor="end">Mind Of A Criminal</text>
@@ -2224,118 +2235,118 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
 </circle>
 <line class="ebase" x1="116" y1="410" x2="602" y2="410"/>
 <text class="elabel" x="108" y="413.5" text-anchor="end">Channel I</text>
-<circle class="edot efail" cx="293.2" cy="410" r="5">
-  <title>Channel I: -0.27 over 589 videos — did not hold</title>
+<circle class="edot efail" cx="293.1" cy="410" r="5">
+  <title>Channel I: -0.27 over 593 videos — did not hold</title>
 </circle>
 <line class="ebase" x1="116" y1="430" x2="602" y2="430"/>
 <text class="elabel" x="108" y="433.5" text-anchor="end">Channel E</text>
-<circle class="edot efail" cx="197.3" cy="430" r="5">
-  <title>Channel E: -0.67 over 10 videos — did not hold</title>
+<circle class="edot efail" cx="208.8" cy="430" r="5">
+  <title>Channel E: -0.62 over 11 videos — did not hold</title>
 </circle>
   </svg>
   <p class="echartcap">Each dot is one channel. Filled green held in the direction the claim predicts;
     hollow red did not. The dashed line is the threshold &mdash; an effect smaller than that is real in
     direction but too small to build a decision on.
     Signed toward the claim, so positive always means the claim&rsquo;s own prediction showed up.
-    One dot per channel &mdash; 938 earlier readings were superseded by a later re-measurement of the same channel and are not drawn.</p>
+    One dot per channel &mdash; 1148 earlier readings were superseded by a later re-measurement of the same channel and are not drawn.</p>
 </div>
     <div class="obswrap" tabindex="0" role="region" aria-label="Per-channel measurement readings (scrolls sideways)">
       <table class="obs">
         <thead><tr><th>Channel</th><th>Result</th><th>Effect</th><th>Videos</th><th>Measured</th></tr></thead>
         <tbody><tr>
-        <td>Channel D</td>
+        <td>Channel I</td>
+        <td class="no">did not hold</td>
+        <td>-0.27</td>
+        <td>593</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>The BlackVeil Files</td>
         <td class="ok">held</td>
-        <td>-0.17</td>
-        <td>540</td>
-        <td>2026-10-29</td>
+        <td>-0.05</td>
+        <td>34</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel G</td>
+        <td class="ok">held</td>
+        <td>-0.04</td>
+        <td>131</td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
         <td>Visual Thinker</td>
         <td class="ok">held</td>
         <td>+0.11</td>
         <td>15</td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Isabella Demarko</td>
-        <td class="ok">held</td>
-        <td>+0.17</td>
-        <td>204</td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Channel A</td>
-        <td class="ok">held</td>
-        <td>-0.24</td>
-        <td>475</td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Coffey Custom Builds</td>
-        <td class="ok">held</td>
-        <td>+0.07</td>
-        <td>33</td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>The Carpenters Daughter</td>
-        <td class="ok">held</td>
-        <td>+0.07</td>
-        <td>399</td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Mercanthony</td>
-        <td class="no">did not hold</td>
-        <td>+0.36</td>
-        <td>67</td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Channel E</td>
-        <td class="no">did not hold</td>
-        <td>-0.67</td>
-        <td>10</td>
-        <td>2026-10-29</td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
         <td>Tropical Russian</td>
         <td class="ok">held</td>
         <td>+0.07</td>
         <td>60</td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Studio NOHA</td>
-        <td class="ok">held</td>
-        <td>+0.13</td>
-        <td>14</td>
-        <td>2026-10-29</td>
-      </tr>
-<tr>
-        <td>Channel G</td>
-        <td class="ok">held</td>
-        <td>-0.04</td>
-        <td>130</td>
-        <td>2026-10-29</td>
+        <td>2026-11-26</td>
       </tr>
 <tr>
         <td>The Mountain Maker</td>
         <td class="ok">held</td>
         <td>+0.06</td>
         <td>149</td>
-        <td>2026-10-29</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>The Carpenters Daughter</td>
+        <td class="ok">held</td>
+        <td>+0.07</td>
+        <td>401</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Studio NOHA</td>
+        <td class="ok">held</td>
+        <td>+0.13</td>
+        <td>15</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Phoebe Taylor</td>
+        <td class="ok">held</td>
+        <td>+0.00</td>
+        <td>153</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel F</td>
+        <td class="ok">held</td>
+        <td>+0.05</td>
+        <td>232</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Channel A</td>
+        <td class="ok">held</td>
+        <td>-0.24</td>
+        <td>475</td>
+        <td>2026-11-26</td>
+      </tr>
+<tr>
+        <td>Mind Of A Criminal</td>
+        <td class="ok">held</td>
+        <td>-0.19</td>
+        <td>32</td>
+        <td>2026-11-26</td>
       </tr></tbody>
       </table>
     </div>
-    <p class="capnote">Showing the 12 most recent of 959 readings on the record. 959 of them feed the figures above; the rest are tagged in the table with why they do not.</p>
+    <p class="capnote">Showing the 12 most recent of 1169 readings on the record. 1169 of them feed the figures above; the rest are tagged in the table with why they do not.</p>
     <p class="signnote">Effect is signed <b>toward the claim</b>: a positive number means the claim's own
       prediction showed up, whichever way the raw statistic pointed.
       Figures are calibration.</p>
     <p class="rungnote"><b>Reproduced.</b> The same relationship showed up on independent channels. Much harder to explain as coincidence — still not a demonstrated cause.</p>
     <div class="caveats"><b>What this does not tell you</b><ul><li>The smallest group behind this is 10 videos. At that size a couple of unusual uploads can carry the whole result.</li>
 <li>The effect is real in direction but small. It is not wrong, it is just not big enough to be worth building a decision on by itself.</li>
-<li>It did NOT hold on Channel I, Channel E, Channel I, Channel E, Channel I, Channel E, Channel E, Channel I, Channel I, Channel E, Channel I, Channel E, Channel I, Channel E, Channel I, Channel E, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Mercanthony, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony. Those channels are the interesting ones: whatever they do differently is the missing context.</li></ul></div>
+<li>It did NOT hold on Channel I, Channel E, Channel I, Channel E, Channel I, Channel E, Channel E, Channel I, Channel I, Channel E, Channel I, Channel E, Channel I, Channel E, Channel I, Channel E, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Mercanthony, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony, Channel I, Channel E, Mercanthony. Those channels are the interesting ones: whatever they do differently is the missing context.</li></ul></div>
   </div><div class="basis b-agree"><b>Both views bases</b><p>Both views bases agree: held 86% on 21 windowed channels and 86% on 21 lifetime ones. Two independent measurements landing together is the strongest corroboration short of an intervention.</p></div><div class="scoped">
     <p class="scomp"><b>Evidence composition:</b> 21 channels — 9 maker-build, 3 vlog-lifestyle, 2 true-crime, 2 gaming, 1 vanlife-travel, 1 education, 1 motorcycle-travel, 1 homemaking, 1 cryptozoology.</p>
     <div class="obswrap" tabindex="0" role="region" aria-label="Strength within each stratum (scrolls sideways)">
@@ -2355,7 +2366,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
 <tr class=""><td>By channel size</td><td>under-50k</td><td>4</td><td>|effect| 0.07 · held 100%</td></tr>
 <tr class="sbelow"><td>By channel size</td><td>over-1m</td><td>2</td><td><i>below floor — no figure</i></td></tr>
 <tr class=""><td>By audience mix</td><td>discovery-driven</td><td>13</td><td>|effect| 0.07 · held 92%</td></tr>
-<tr class=""><td>By audience mix</td><td>mixed</td><td>7</td><td>|effect| 0.16 · held 84%</td></tr></tbody>
+<tr class=""><td>By audience mix</td><td>mixed</td><td>7</td><td>|effect| 0.13 · held 84%</td></tr></tbody>
       </table></div>
       <p class="snote">A group needs 3 channels before it gets a figure. Fewer is not "untested there" — it is measured and under-sampled, so the row stays and the number does not. These splits never move a claim's standing; they only say who the evidence came from.</p>
   </div>
@@ -2367,7 +2378,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
       <text x="398.2" y="22" class="q-dsmedlabel">data: 35.2%</text>
       <line x1="343.8" y1="28" x2="343.8" y2="64" class="q-dsclaim"/>
       <text x="343.8" y="12" class="q-dsclaimlabel">the claim says ~30% by 0:30-1:00</text>
-      <circle cx="153.4" cy="46" r="4.5" class="q-dsdot"><title>Man Made: 11.8%</title></circle><circle cx="297.8" cy="46" r="4.5" class="q-dsdot"><title>Kelly Hays: 25.6%</title></circle><circle cx="309.3" cy="46" r="4.5" class="q-dsdot"><title>MoreNizarisaqt: 26.7%</title></circle><circle cx="328.1" cy="46" r="4.5" class="q-dsdot"><title>Mind Of A Criminal: 28.5%</title></circle><circle cx="335.4" cy="46" r="4.5" class="q-dsdot"><title>Her Two Wheels: 29.2%</title></circle><circle cx="363.7" cy="46" r="4.5" class="q-dsdot"><title>Cabin in the Woods: 31.9%</title></circle><circle cx="373.1" cy="46" r="4.5" class="q-dsdot"><title>Emma Shaye: 32.8%</title></circle><circle cx="381.5" cy="46" r="4.5" class="q-dsdot"><title>The BlackVeil Files: 33.6%</title></circle><circle cx="382.5" cy="46" r="4.5" class="q-dsdot"><title>Zac Builds: 33.7%</title></circle><circle cx="388.8" cy="46" r="4.5" class="q-dsdot"><title>Jonny Builds: 34.3%</title></circle><circle cx="398.2" cy="46" r="4.5" class="q-dsdot"><title>Phoebe Taylor: 35.2%</title></circle><circle cx="404.5" cy="46" r="4.5" class="q-dsdot"><title>Hannah&#39;s Happy Home: 35.8%</title></circle><circle cx="414.9" cy="46" r="4.5" class="q-dsdot"><title>Morley Kert: 36.8%</title></circle><circle cx="420.2" cy="46" r="4.5" class="q-dsdot"><title>The Mountain Maker: 37.3%</title></circle><circle cx="422.3" cy="46" r="4.5" class="q-dsdot"><title>Coffey Custom Builds: 37.5%</title></circle><circle cx="422.3" cy="46" r="4.5" class="q-dsdot"><title>Tropical Russian: 37.5%</title></circle><circle cx="424.4" cy="46" r="4.5" class="q-dsdot"><title>The Carpenters Daughter: 37.7%</title></circle><circle cx="435.9" cy="46" r="4.5" class="q-dsdot"><title>Visual Thinker: 38.8%</title></circle><circle cx="445.3" cy="46" r="4.5" class="q-dsdot"><title>Studio NOHA: 39.7%</title></circle><circle cx="458.9" cy="46" r="4.5" class="q-dsdot"><title>Isabella Demarko: 41%</title></circle><circle cx="530.0" cy="46" r="4.5" class="q-dsdot"><title>Mercanthony: 47.8%</title></circle>
+      <circle cx="170.2" cy="46" r="4.5" class="q-dsdot"><title>Man Made: 13.4%</title></circle><circle cx="297.8" cy="46" r="4.5" class="q-dsdot"><title>Kelly Hays: 25.6%</title></circle><circle cx="309.3" cy="46" r="4.5" class="q-dsdot"><title>MoreNizarisaqt: 26.7%</title></circle><circle cx="328.1" cy="46" r="4.5" class="q-dsdot"><title>Mind Of A Criminal: 28.5%</title></circle><circle cx="334.4" cy="46" r="4.5" class="q-dsdot"><title>Her Two Wheels: 29.1%</title></circle><circle cx="363.7" cy="46" r="4.5" class="q-dsdot"><title>Cabin in the Woods: 31.9%</title></circle><circle cx="372.1" cy="46" r="4.5" class="q-dsdot"><title>Emma Shaye: 32.7%</title></circle><circle cx="379.4" cy="46" r="4.5" class="q-dsdot"><title>The BlackVeil Files: 33.4%</title></circle><circle cx="382.5" cy="46" r="4.5" class="q-dsdot"><title>Zac Builds: 33.7%</title></circle><circle cx="386.7" cy="46" r="4.5" class="q-dsdot"><title>Jonny Builds: 34.1%</title></circle><circle cx="398.2" cy="46" r="4.5" class="q-dsdot"><title>Phoebe Taylor: 35.2%</title></circle><circle cx="404.5" cy="46" r="4.5" class="q-dsdot"><title>Hannah&#39;s Happy Home: 35.8%</title></circle><circle cx="414.9" cy="46" r="4.5" class="q-dsdot"><title>Morley Kert: 36.8%</title></circle><circle cx="420.2" cy="46" r="4.5" class="q-dsdot"><title>The Mountain Maker: 37.3%</title></circle><circle cx="422.3" cy="46" r="4.5" class="q-dsdot"><title>Coffey Custom Builds: 37.5%</title></circle><circle cx="422.3" cy="46" r="4.5" class="q-dsdot"><title>Tropical Russian: 37.5%</title></circle><circle cx="423.3" cy="46" r="4.5" class="q-dsdot"><title>The Carpenters Daughter: 37.6%</title></circle><circle cx="435.9" cy="46" r="4.5" class="q-dsdot"><title>Visual Thinker: 38.8%</title></circle><circle cx="445.3" cy="46" r="4.5" class="q-dsdot"><title>Studio NOHA: 39.7%</title></circle><circle cx="458.9" cy="46" r="4.5" class="q-dsdot"><title>Isabella Demarko: 41%</title></circle><circle cx="530.0" cy="46" r="4.5" class="q-dsdot"><title>Mercanthony: 47.8%</title></circle>
       <line x1="30" y1="58" x2="570" y2="58" class="q-dsaxis"/>
       <line x1="30.0" y1="56" x2="30.0" y2="60" class="q-dstick"/><text x="30.0" y="72" class="q-dslabel">0%</text><line x1="207.8" y1="56" x2="207.8" y2="60" class="q-dstick"/><text x="207.8" y="72" class="q-dslabel">17%</text><line x1="385.6" y1="56" x2="385.6" y2="60" class="q-dstick"/><text x="385.6" y="72" class="q-dslabel">34%</text><line x1="573.9" y1="56" x2="573.9" y2="60" class="q-dstick"/><text x="573.9" y="72" class="q-dslabel">52%</text>
     </svg>
@@ -2403,7 +2414,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply to different kinds of channel. The question that separates them:</p>
     <p class="q">Is the surface LOOP-SCORED (short-form, where completion and rewatch drive redistribution and the final second gates the loop) or watch-time-scored long-form? And is the trim removing a specifically DEAD trailing second, or removing runtime generally? Restated: (a) on short-form, trimming dead trailing frames is a direct lever on the loop metric; (b) on long-form, runtime is not the constraint — our own data has the longer half of the catalogue beating the shorter half on median first-28d views for 6 of 7 channels.</p></div>
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes, this tends to be true. Story elements that grip the viewer to keep watching in order to find out more is extremely important Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes, this tends to be true. Story elements that grip the viewer to keep watching in order to find out more is extremely important</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="78c39cd4325b">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2447,7 +2458,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: idea-engine research dossier</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Correct, context is highly important in any matter Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Correct, context is highly important in any matter</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="7604cadca891">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2491,7 +2502,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: idea-engine research dossier</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Similar to previous law, but yet. Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Similar to previous law, but yet.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="f581b7301e4d">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2538,7 +2549,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply at different channel sizes. The question that separates them:</p>
     <p class="q">What is the video&#39;s RUNTIME and format, and is the 60% figure a distribution gate or a descriptive correlate of a specific challenge-entertainment format at ~10-15 minutes? A 60% APV on a 12-minute challenge video and on a 52-minute build video are entirely different demands on the viewer. Restated: (a) within one channel at one roughly fixed length and format, a rising APV is a real improvement signal; (b) no APV number is a cross-channel or cross-length gate on distribution.</p></div>
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Correct. This is keeping context into mind. For example, APV and AVD tends to correlate inversely, in so that when one goes up, the other tends to go down. A good marker of growth is when BOTH APV and AVD is up whilst Views are also up. Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Correct. This is keeping context into mind. For example, APV and AVD tends to correlate inversely, in so that when one goes up, the other tends to go down. A good marker of growth is when BOTH APV and AVD is up whilst Views are also up.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="d559fa89a10e">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2582,7 +2593,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: CreatorNow</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes. If they left then they&#39;re no longer watching the video. Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes. If they left then they&#39;re no longer watching the video.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="3bbd57437810">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2626,7 +2637,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: our own channel audits</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes. Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="212c8f43726b">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2676,7 +2687,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: internal strategy session</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Correct Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Correct</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="19e8d0f92898">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2893,7 +2904,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: our own channel audits</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Build videos lose a visible chunk of the audience in the FINAL 10%, after the product is tested. Adding a &#39;good problem&#39; or mini-arc after the test — a new stretch goal introduced once the thing works — holds that tail.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes, similar to previous law, i&#39;d just merge them Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes, similar to previous law, i&#39;d just merge them</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="4da98b83767d">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2940,7 +2951,7 @@ Like you have a main payoff, and then the experimental of something that may or 
   <div class="src">Source: internal strategy session</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;The relevance window for retention/repackaging analysis is the last 12 months of uploads, not the last N videos — for a monthly-cadence channel the last 30 videos spans three years and mixes in stale audience data.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This is good in reference for channels with a really low upload time and is more a way of viewing with context. Merged 1 duplicate (2026-09-04): both use the monthly-uploader-30-videos-is-three-years example to make the identical point</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This is good in reference for channels with a really low upload time and is more a way of viewing with context.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-04): both use the monthly-uploader-30-videos-is-three-years example to make the identical point</p></div>
   <div class="review" data-id="1e02ab9bdbff">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2984,7 +2995,7 @@ Like you have a main payoff, and then the experimental of something that may or 
   <div class="src">Source: Sean Cannell</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes, this is correct Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes, this is correct</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="72184fe7ce69">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3031,7 +3042,7 @@ Like you have a main payoff, and then the experimental of something that may or 
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply to different kinds of channel. The question that separates them:</p>
     <p class="q">What NICHE, video length and traffic mix produced the 50-70% peer band — and is the benchmark being used to set a target or to trigger a diagnostic look? A benchmark can be legitimate inside a tight niche+length+traffic band and illegitimate across the platform. Restated: (a) a within-niche barometer is a valid trigger for investigation; (b) the number itself must be re-derived per niche, never imported.</p></div>
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>They&#39;re not AS comparable across channels/niches, but still useful if you align the proper variables and context for proper comparison Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>They&#39;re not AS comparable across channels/niches, but still useful if you align the proper variables and context for proper comparison</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 2 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="90ab4955b236">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3119,7 +3130,7 @@ Like you have a main payoff, and then the experimental of something that may or 
   <div class="src">Source: our own channel audits</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="4524d4e423bd">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3163,7 +3174,7 @@ Like you have a main payoff, and then the experimental of something that may or 
   <div class="src">Source: Mario Joos (retention courses)</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Not impossible, more so just need to use this as context when analyzing Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Not impossible, more so just need to use this as context when analyzing</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="d8c71efd81a4">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3207,7 +3218,7 @@ Like you have a main payoff, and then the experimental of something that may or 
   <div class="src">Source: Mario Joos (retention courses)</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes this is quite accurate and important to understand Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes this is quite accurate and important to understand</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="7f250a432f57">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3251,7 +3262,7 @@ Like you have a main payoff, and then the experimental of something that may or 
   <div class="src">Source: Mario Joos (retention courses)</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>For the most part true, which is why we&#39;re making our own retention analyzer. Decomposed into 4 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>For the most part true, which is why we&#39;re making our own retention analyzer.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 4 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="3df6e3c02c98">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3339,7 +3350,7 @@ Like you have a main payoff, and then the experimental of something that may or 
   <div class="src">Source: internal strategy session</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Because longer videos on average carry higher AVD than shorter ones, a SHORTER video beating a longer one on AVD is genuine evidence of better retention, not a length artefact.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Yes</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="d08914b51d07">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3386,7 +3397,7 @@ Like you have a main payoff, and then the experimental of something that may or 
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply to different kinds of channel. The question that separates them:</p>
     <p class="q">Is the comparison WITHIN one video (same audience composition, before-vs-after an edit) or ACROSS videos in a catalogue (audience width varying)? Eves is asserting a counterfactual on a fixed audience; Joos is describing a cross-sectional correlation in which audience breadth is the confounder and dominates. Restated conditionally: (a) holding reach constant, later 50%-departure raises AVD and is worth editing for; (b) across a channel&#39;s catalogue, retention-at-50% is a proxy for audience narrowness and predicts FEWER views, so it must never be used as a cross-video ranking of quality.</p></div>
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This is true only if impressions or views on the same video is low, and its not ALWAYS evidence of narrow appeal as some videos can legitimately be high retention and wide appeal. You need other stats to contextualize whether or not this is true Merged 1 duplicate (2026-09-02): The duplicate was filed as a WARNING: the failure mode is reading a high flat curve as broad appeal. The Law keeps the rule; the warning framing is worth remembering when advising. Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This is true only if impressions or views on the same video is low, and its not ALWAYS evidence of narrow appeal as some videos can legitimately be high retention and wide appeal. You need other stats to contextualize whether or not this is true</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): The duplicate was filed as a WARNING: the failure mode is reading a high flat curve as broad appeal. The Law keeps the rule; the warning framing is worth remembering when advising. Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="eb9447a562fd">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3435,7 +3446,7 @@ Like you have a main payoff, and then the experimental of something that may or 
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply at different channel sizes. The question that separates them:</p>
     <p class="q">Is the channel already being SERVED impressions it is failing to convert, or is it not being served at all? Retention work can only compound if distribution already exists to be amplified — Joos&#39;s channel was at 17M monthly views when he started, i.e. YouTube was already handing it audience. The audits&#39; channels are at 54k-988k median first-28d views, where the gap is upstream. Our own data settles the video-level half of this: rank correlation between retention-at-50% and first-28d views is NEGATIVE on five of six channels (Channel C -0.45, Channel D -0.51, Channel E -0.85, Channel A -0.47, Channel F -0.89; Channel G 0.07). Within a channel, the videos that reached furthest retained WORSE — because reach recruits non-core viewers who leave earlier. So &#39;improve retention&#39; is not a lever on views at the video level; it is at best a channel-level lever operating through a distribution regime our data does not cover. The discriminating question is the traffic-source mix, which we do not hold.</p></div>
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This is mostly true, because if someone doesn&#39;t click, then they cant watch to begin with. Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This is mostly true, because if someone doesn&#39;t click, then they cant watch to begin with.</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="7563e845b615">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3484,7 +3495,7 @@ Priority:  Moderate.</blockquote></div>
   <div class="src">Source: Mario Joos (retention courses)</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This just needs more evidence to verify through data, but logic makes sense. re-verify for sure please Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
+  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>This just needs more evidence to verify through data, but logic makes sense. re-verify for sure please</p></div><div class="opnote binding"><b>What has been done to this claim</b><p>Decomposed into 3 atomic claims by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02).</p></div>
   <div class="review" data-id="6622c60c167d">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>

@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1558,7 +1569,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">5:17</span>
   </div>
   <div class="t">TRANSFORMING A HIKING MEMORY INTO ART WITH MINWAX</div>
-  <div class="meta">742 views · 2 years ago</div>
+  <div class="meta">742 views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9QWtLVYTPIg" target="_blank" rel="noopener" data-pub="1671130182000" data-views="378" data-out="0.24" data-r50="" data-analysed="0">
@@ -1598,7 +1609,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:27</span>
   </div>
   <div class="t">Do It Yourself Potters Bench With Only 3 Tools</div>
-  <div class="meta">2K views · 4 years ago</div>
+  <div class="meta">2K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=idF2zliPPKo" target="_blank" rel="noopener" data-pub="1631808709000" data-views="8257" data-out="5.84" data-r50="" data-analysed="0">
@@ -1748,7 +1759,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:04</span>
   </div>
   <div class="t">Hands on Tool Test of the Bora Router Dado Jig</div>
-  <div class="meta">17K views · 5 years ago</div>
+  <div class="meta">17K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uw5q5o5TaxY" target="_blank" rel="noopener" data-pub="1604168128000" data-views="414" data-out="0.03" data-r50="" data-analysed="0">
@@ -1758,7 +1769,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:03</span>
   </div>
   <div class="t">Minecraft Enderman Halloween Candy Dispenser</div>
-  <div class="meta">414 views · 5 years ago</div>
+  <div class="meta">414 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sdC-ZjX7Vr0" target="_blank" rel="noopener" data-pub="1603830535000" data-views="12512" data-out="1.39" data-r50="" data-analysed="0">
@@ -2108,7 +2119,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:11</span>
   </div>
   <div class="t">Diablo Tools SandNet Sanding Disc Showdown</div>
-  <div class="meta">26K views · 8 years ago</div>
+  <div class="meta">26K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2gnljo6p8lM" target="_blank" rel="noopener" data-pub="1505112664000" data-views="64786" data-out="19.08" data-r50="" data-analysed="0">
@@ -2198,7 +2209,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:00</span>
   </div>
   <div class="t">Lazy Guy DIY Presents: Leonard Media Console Build</div>
-  <div class="meta">40K views · 9 years ago</div>
+  <div class="meta">40K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RhWAQn4aJd0" target="_blank" rel="noopener" data-pub="1477066430000" data-views="2752" data-out="0.97" data-r50="" data-analysed="0">
@@ -2358,7 +2369,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:04</span>
   </div>
   <div class="t">Hands on Tool Test of the Bora Router Dado Jig</div>
-  <div class="meta">17K views · 5 years ago</div>
+  <div class="meta">17K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AEHm-Ur8eGU" target="_blank" rel="noopener" data-pub="1584354978000" data-views="34516" data-out="1.71" data-r50="" data-analysed="0">
@@ -2530,7 +2541,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:11</span>
   </div>
   <div class="t">Diablo Tools SandNet Sanding Disc Showdown</div>
-  <div class="meta">26K views · 8 years ago</div>
+  <div class="meta">26K views · 9 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=f9sBFvk7xuQ" target="_blank" rel="noopener" data-pub="1533654470000" data-views="47216" data-out="5.13" data-r50="" data-analysed="0">
@@ -2582,7 +2593,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:27</span>
   </div>
   <div class="t">Do It Yourself Potters Bench With Only 3 Tools</div>
-  <div class="meta">2K views · 4 years ago</div>
+  <div class="meta">2K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3ZczODwk7is" target="_blank" rel="noopener" data-pub="1601550000000" data-views="475" data-out="0.03" data-r50="" data-analysed="0">
@@ -2788,7 +2799,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:00</span>
   </div>
   <div class="t">Lazy Guy DIY Presents: Leonard Media Console Build</div>
-  <div class="meta">40K views · 9 years ago</div>
+  <div class="meta">40K views · 10 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tyS7Va-T-GM" target="_blank" rel="noopener" data-pub="1485276083000" data-views="573" data-out="0.15" data-r50="" data-analysed="0">
@@ -2860,7 +2871,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">5:17</span>
   </div>
   <div class="t">TRANSFORMING A HIKING MEMORY INTO ART WITH MINWAX</div>
-  <div class="meta">742 views · 2 years ago</div>
+  <div class="meta">742 views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9QWtLVYTPIg" target="_blank" rel="noopener" data-pub="1671130182000" data-views="378" data-out="0.24" data-r50="" data-analysed="0">
@@ -2940,7 +2951,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:03</span>
   </div>
   <div class="t">Minecraft Enderman Halloween Candy Dispenser</div>
-  <div class="meta">414 views · 5 years ago</div>
+  <div class="meta">414 views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sdC-ZjX7Vr0" target="_blank" rel="noopener" data-pub="1603830535000" data-views="12512" data-out="1.39" data-r50="" data-analysed="0">
@@ -3125,7 +3136,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

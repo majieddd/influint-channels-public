@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1499,7 +1510,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:57</span>
   </div>
   <div class="t">This will organize your workshop</div>
-  <div class="meta">13K views (28d) · 1 month ago</div>
+  <div class="meta">13K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a7c8DuSl254" target="_blank" rel="noopener" data-pub="1786723206000" data-views="10008" data-out="0.91" data-r50="" data-analysed="0">
@@ -1509,7 +1520,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:07</span>
   </div>
   <div class="t">Your Workshop Is Not Too Small</div>
-  <div class="meta">10K views · 2 months ago</div>
+  <div class="meta">10K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IAbbzzLKZvU" target="_blank" rel="noopener" data-pub="1784736007000" data-views="8313" data-out="0.73" data-r50="" data-analysed="0">
@@ -1519,7 +1530,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:05</span>
   </div>
   <div class="t">Rethink Everything You Know About French Cleats</div>
-  <div class="meta">8K views · 3 months ago</div>
+  <div class="meta">8K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zoxERO7T0rI" target="_blank" rel="noopener" data-pub="1782918006000" data-views="26761" data-out="2.78" data-r50="" data-analysed="0">
@@ -1539,7 +1550,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:21:14</span>
   </div>
   <div class="t">Stop Buying Shop Furniture. Build THESE Instead</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2qQg2xMu1S8" target="_blank" rel="noopener" data-pub="1779382832000" data-views="12860" data-out="1.07" data-r50="" data-analysed="0">
@@ -1549,7 +1560,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:47</span>
   </div>
   <div class="t">I wish I made these circular saw jigs sooner</div>
-  <div class="meta">13K views · 5 months ago</div>
+  <div class="meta">13K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EtyoAlRZeH4" target="_blank" rel="noopener" data-pub="1778774400000" data-views="9228" data-out="0.71" data-r50="" data-analysed="0">
@@ -1559,7 +1570,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:20</span>
   </div>
   <div class="t">The Only 3 Router Bits You&#39;ll Ever Need</div>
-  <div class="meta">9K views · 5 months ago</div>
+  <div class="meta">9K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WE1RVpCaRKM" target="_blank" rel="noopener" data-pub="1778169600000" data-views="6028" data-out="0.46" data-r50="" data-analysed="0">
@@ -1569,7 +1580,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:38</span>
   </div>
   <div class="t">The 5 Woodworking Joints That Solve Every Beginner’s Biggest Problem</div>
-  <div class="meta">6K views · 5 months ago</div>
+  <div class="meta">6K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A0T8rjfitXs" target="_blank" rel="noopener" data-pub="1777651200000" data-views="5653" data-out="0.44" data-r50="" data-analysed="0">
@@ -1589,7 +1600,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:46</span>
   </div>
   <div class="t">I Solved Lumber Storage in My Small Workshop (Plywood, Scraps &amp; Long Boards)</div>
-  <div class="meta">15K views · 6 months ago</div>
+  <div class="meta">15K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cXIrOAuu6Co" target="_blank" rel="noopener" data-pub="1775664000000" data-views="13085" data-out="1.1" data-r50="" data-analysed="0">
@@ -1599,7 +1610,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:20</span>
   </div>
   <div class="t">THESE Jigsaw Blades Change Everything</div>
-  <div class="meta">13K views · 6 months ago</div>
+  <div class="meta">13K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=d67tILaX3Mc" target="_blank" rel="noopener" data-pub="1774278000000" data-views="10923" data-out="0.99" data-r50="" data-analysed="0">
@@ -1609,7 +1620,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:58</span>
   </div>
   <div class="t">This Workbench Has 1 Fatal Flaw</div>
-  <div class="meta">11K views · 7 months ago</div>
+  <div class="meta">11K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bTirSGXSq2s" target="_blank" rel="noopener" data-pub="1771520400000" data-views="16100" data-out="1.14" data-r50="" data-analysed="0">
@@ -1619,7 +1630,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:42</span>
   </div>
   <div class="t">Your Wood Drawers Have 1 Flaw</div>
-  <div class="meta">16K views · 8 months ago</div>
+  <div class="meta">16K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bunX11a5OCk" target="_blank" rel="noopener" data-pub="1768665600000" data-views="5377" data-out="0.21" data-r50="" data-analysed="0">
@@ -1629,7 +1640,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:19</span>
   </div>
   <div class="t">Don&#39;t Make These 10 Table Saw Mistakes</div>
-  <div class="meta">5K views · 9 months ago</div>
+  <div class="meta">5K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SOrL0S5J3h4" target="_blank" rel="noopener" data-pub="1768064452000" data-views="56518" data-out="2.19" data-r50="" data-analysed="0">
@@ -1639,7 +1650,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:34</span>
   </div>
   <div class="t">Don’t Build a Giant Lumber Cart</div>
-  <div class="meta">57K views · 9 months ago</div>
+  <div class="meta">57K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m0Y0rAy29sc" target="_blank" rel="noopener" data-pub="1767718892000" data-views="37205" data-out="1.44" data-r50="" data-analysed="0">
@@ -1649,7 +1660,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:24</span>
   </div>
   <div class="t">These Hinges Will Transform Your Workshop</div>
-  <div class="meta">37K views · 9 months ago</div>
+  <div class="meta">37K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wut29fQ9TTU" target="_blank" rel="noopener" data-pub="1767200466000" data-views="10403" data-out="0.31" data-r50="" data-analysed="0">
@@ -1659,7 +1670,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:09</span>
   </div>
   <div class="t">You&#39;re Using the Wrong Router Bits</div>
-  <div class="meta">10K views · 10 months ago</div>
+  <div class="meta">10K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-qIWgn3MGx4" target="_blank" rel="noopener" data-pub="1765904400000" data-views="19464" data-out="0.54" data-r50="" data-analysed="0">
@@ -1669,7 +1680,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:45</span>
   </div>
   <div class="t">The Tape Measure Killer - MILESEEY XTAPE1</div>
-  <div class="meta">19K views · 10 months ago</div>
+  <div class="meta">19K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a9o0KqW7GqU" target="_blank" rel="noopener" data-pub="1764867601000" data-views="32145" data-out="0.89" data-r50="" data-analysed="0">
@@ -1679,7 +1690,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:05:46</span>
   </div>
   <div class="t">Why Don&#39;t People Build Workbenches Like This?</div>
-  <div class="meta">32K views · 10 months ago</div>
+  <div class="meta">32K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JtXmtcdkypE" target="_blank" rel="noopener" data-pub="1762880427000" data-views="35372" data-out="1.02" data-r50="" data-analysed="0">
@@ -1689,7 +1700,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">46:00</span>
   </div>
   <div class="t">Rethink Everything You Know About Drawers</div>
-  <div class="meta">35K views · 11 months ago</div>
+  <div class="meta">35K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=D0yFmVTROgs" target="_blank" rel="noopener" data-pub="1762362019000" data-views="66519" data-out="1.97" data-r50="" data-analysed="0">
@@ -1699,7 +1710,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">47:00</span>
   </div>
   <div class="t">Stop Using These 5 Tools Until You Watch This</div>
-  <div class="meta">67K views · 11 months ago</div>
+  <div class="meta">67K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=60CCRkWvXMI" target="_blank" rel="noopener" data-pub="1761148810000" data-views="186741" data-out="5.53" data-r50="" data-analysed="0">
@@ -2039,7 +2050,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:41</span>
   </div>
   <div class="t">Become A Better Maker With These 7 Tips</div>
-  <div class="meta">13K views · 2 years ago</div>
+  <div class="meta">13K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zW6Ra3q0jF0" target="_blank" rel="noopener" data-pub="1698692961000" data-views="5400" data-out="0.56" data-r50="" data-analysed="0">
@@ -2049,7 +2060,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:57</span>
   </div>
   <div class="t">You Are NOT A Real Woodworker Unless You Have Expensive Tools</div>
-  <div class="meta">5K views · 2 years ago</div>
+  <div class="meta">5K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7Y1vHKUJlPA" target="_blank" rel="noopener" data-pub="1695659401000" data-views="3524" data-out="0.28" data-r50="" data-analysed="0">
@@ -2439,7 +2450,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">47:00</span>
   </div>
   <div class="t">Stop Using These 5 Tools Until You Watch This</div>
-  <div class="meta">67K views · 11 months ago</div>
+  <div class="meta">67K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2Y8sORekSz0" target="_blank" rel="noopener" data-pub="1740675605000" data-views="12931" data-out="0.57" data-r50="" data-analysed="0">
@@ -2553,7 +2564,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:07</span>
   </div>
   <div class="t">Your Workshop Is Not Too Small</div>
-  <div class="meta">10K views · 2 months ago</div>
+  <div class="meta">10K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m0Y0rAy29sc" target="_blank" rel="noopener" data-pub="1767718892000" data-views="37205" data-out="1.44" data-r50="" data-analysed="0">
@@ -2563,7 +2574,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:24</span>
   </div>
   <div class="t">These Hinges Will Transform Your Workshop</div>
-  <div class="meta">37K views · 9 months ago</div>
+  <div class="meta">37K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G15RkrJrCSE" target="_blank" rel="noopener" data-pub="1756483234000" data-views="57991" data-out="1.72" data-r50="" data-analysed="0">
@@ -2615,7 +2626,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:21:14</span>
   </div>
   <div class="t">Stop Buying Shop Furniture. Build THESE Instead</div>
-  <div class="meta">14K views · 5 months ago</div>
+  <div class="meta">14K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZCXwmKdgpnQ" target="_blank" rel="noopener" data-pub="1759161659000" data-views="4031" data-out="0.09" data-r50="" data-analysed="0">
@@ -2677,7 +2688,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:46</span>
   </div>
   <div class="t">I Solved Lumber Storage in My Small Workshop (Plywood, Scraps &amp; Long Boards)</div>
-  <div class="meta">15K views · 6 months ago</div>
+  <div class="meta">15K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=a9o0KqW7GqU" target="_blank" rel="noopener" data-pub="1764867601000" data-views="32145" data-out="0.89" data-r50="" data-analysed="0">
@@ -2687,7 +2698,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:05:46</span>
   </div>
   <div class="t">Why Don&#39;t People Build Workbenches Like This?</div>
-  <div class="meta">32K views · 10 months ago</div>
+  <div class="meta">32K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AejmCIA4Yh8" target="_blank" rel="noopener" data-pub="1674529854000" data-views="173216" data-out="17.25" data-r50="" data-analysed="0">
@@ -2749,7 +2760,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:58</span>
   </div>
   <div class="t">This Workbench Has 1 Fatal Flaw</div>
-  <div class="meta">11K views · 7 months ago</div>
+  <div class="meta">11K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bTirSGXSq2s" target="_blank" rel="noopener" data-pub="1771520400000" data-views="16100" data-out="1.14" data-r50="" data-analysed="0">
@@ -2759,7 +2770,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:42</span>
   </div>
   <div class="t">Your Wood Drawers Have 1 Flaw</div>
-  <div class="meta">16K views · 8 months ago</div>
+  <div class="meta">16K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WDpTjJr_zNs" target="_blank" rel="noopener" data-pub="1694361632000" data-views="202604" data-out="21.25" data-r50="" data-analysed="0">
@@ -2801,7 +2812,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:05</span>
   </div>
   <div class="t">Rethink Everything You Know About French Cleats</div>
-  <div class="meta">8K views · 3 months ago</div>
+  <div class="meta">8K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JtXmtcdkypE" target="_blank" rel="noopener" data-pub="1762880427000" data-views="35372" data-out="1.02" data-r50="" data-analysed="0">
@@ -2811,7 +2822,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">46:00</span>
   </div>
   <div class="t">Rethink Everything You Know About Drawers</div>
-  <div class="meta">35K views · 11 months ago</div>
+  <div class="meta">35K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3CoNfsMI31w" target="_blank" rel="noopener" data-pub="1702573205000" data-views="460808" data-out="52.54" data-r50="" data-analysed="0">
@@ -2843,7 +2854,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:47</span>
   </div>
   <div class="t">I wish I made these circular saw jigs sooner</div>
-  <div class="meta">13K views · 5 months ago</div>
+  <div class="meta">13K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7hk9TlBQBi4" target="_blank" rel="noopener" data-pub="1738688407000" data-views="21607" data-out="0.97" data-r50="" data-analysed="0">
@@ -2895,7 +2906,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:20</span>
   </div>
   <div class="t">The Only 3 Router Bits You&#39;ll Ever Need</div>
-  <div class="meta">9K views · 5 months ago</div>
+  <div class="meta">9K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Wut29fQ9TTU" target="_blank" rel="noopener" data-pub="1767200466000" data-views="10403" data-out="0.31" data-r50="" data-analysed="0">
@@ -2905,7 +2916,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:09</span>
   </div>
   <div class="t">You&#39;re Using the Wrong Router Bits</div>
-  <div class="meta">10K views · 10 months ago</div>
+  <div class="meta">10K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7vvjcDJlYSI" target="_blank" rel="noopener" data-pub="1742058009000" data-views="20723" data-out="0.98" data-r50="" data-analysed="0">
@@ -2945,7 +2956,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:38</span>
   </div>
   <div class="t">The 5 Woodworking Joints That Solve Every Beginner’s Biggest Problem</div>
-  <div class="meta">6K views · 5 months ago</div>
+  <div class="meta">6K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A0T8rjfitXs" target="_blank" rel="noopener" data-pub="1777651200000" data-views="5653" data-out="0.44" data-r50="" data-analysed="0">
@@ -2965,7 +2976,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:20</span>
   </div>
   <div class="t">THESE Jigsaw Blades Change Everything</div>
-  <div class="meta">13K views · 6 months ago</div>
+  <div class="meta">13K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bunX11a5OCk" target="_blank" rel="noopener" data-pub="1768665600000" data-views="5377" data-out="0.21" data-r50="" data-analysed="0">
@@ -2975,7 +2986,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:19</span>
   </div>
   <div class="t">Don&#39;t Make These 10 Table Saw Mistakes</div>
-  <div class="meta">5K views · 9 months ago</div>
+  <div class="meta">5K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SOrL0S5J3h4" target="_blank" rel="noopener" data-pub="1768064452000" data-views="56518" data-out="2.19" data-r50="" data-analysed="0">
@@ -2985,7 +2996,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:34</span>
   </div>
   <div class="t">Don’t Build a Giant Lumber Cart</div>
-  <div class="meta">57K views · 9 months ago</div>
+  <div class="meta">57K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-qIWgn3MGx4" target="_blank" rel="noopener" data-pub="1765904400000" data-views="19464" data-out="0.54" data-r50="" data-analysed="0">
@@ -2995,7 +3006,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:45</span>
   </div>
   <div class="t">The Tape Measure Killer - MILESEEY XTAPE1</div>
-  <div class="meta">19K views · 10 months ago</div>
+  <div class="meta">19K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=60CCRkWvXMI" target="_blank" rel="noopener" data-pub="1761148810000" data-views="186741" data-out="5.53" data-r50="" data-analysed="0">
@@ -3175,7 +3186,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:41</span>
   </div>
   <div class="t">Become A Better Maker With These 7 Tips</div>
-  <div class="meta">13K views · 2 years ago</div>
+  <div class="meta">13K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zW6Ra3q0jF0" target="_blank" rel="noopener" data-pub="1698692961000" data-views="5400" data-out="0.56" data-r50="" data-analysed="0">
@@ -3185,7 +3196,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:57</span>
   </div>
   <div class="t">You Are NOT A Real Woodworker Unless You Have Expensive Tools</div>
-  <div class="meta">5K views · 2 years ago</div>
+  <div class="meta">5K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7Y1vHKUJlPA" target="_blank" rel="noopener" data-pub="1695659401000" data-views="3524" data-out="0.28" data-r50="" data-analysed="0">
@@ -3430,7 +3441,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

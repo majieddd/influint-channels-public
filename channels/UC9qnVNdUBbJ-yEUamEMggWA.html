@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1523,7 +1534,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:15</span>
   </div>
   <div class="t">Miniature Chair Build | Why Small Is Harder Than Big</div>
-  <div class="meta">612 views · 3 months ago</div>
+  <div class="meta">612 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y2dbZU7CwdM" target="_blank" rel="noopener" data-pub="1769988727000" data-views="2023" data-out="0.5" data-r50="" data-analysed="0">
@@ -1533,7 +1544,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:21</span>
   </div>
   <div class="t">Can You 3D Print a Ship in a Bottle?</div>
-  <div class="meta">2K views · 8 months ago</div>
+  <div class="meta">2K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2Pw-KtfsDoA" target="_blank" rel="noopener" data-pub="1764973153000" data-views="3071" data-out="0.76" data-r50="" data-analysed="0">
@@ -1543,7 +1554,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:26</span>
   </div>
   <div class="t">DIY Multi-Board Rack Build | Paddleboards, Surfboards, Kayaks, &amp; More</div>
-  <div class="meta">3K views · 10 months ago</div>
+  <div class="meta">3K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZJaGDUYELPY" target="_blank" rel="noopener" data-pub="1748714730000" data-views="4028" data-out="0.8" data-r50="" data-analysed="0">
@@ -1593,7 +1604,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:19</span>
   </div>
   <div class="t">How to Build a Hot Tub Surround</div>
-  <div class="meta">44K views · 1 year ago</div>
+  <div class="meta">44K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w2vCJDkN2Ck" target="_blank" rel="noopener" data-pub="1727460153000" data-views="7076" data-out="1.67" data-r50="" data-analysed="0">
@@ -1673,7 +1684,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:00</span>
   </div>
   <div class="t">How to DIY a Jaw-Dropping Succulent Wall Garden</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JzLmD4WA-YE" target="_blank" rel="noopener" data-pub="1698950759000" data-views="3285" data-out="1.31" data-r50="" data-analysed="0">
@@ -1683,7 +1694,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:42</span>
   </div>
   <div class="t">Unlock Your Home&#39;s Full Potential with a Gorgeous Fence</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3LgmCS6pj5M" target="_blank" rel="noopener" data-pub="1697818928000" data-views="2971" data-out="1.19" data-r50="" data-analysed="0">
@@ -1873,7 +1884,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:29</span>
   </div>
   <div class="t">How to make Vinyl Shirt Designs</div>
-  <div class="meta">29K views · 4 years ago</div>
+  <div class="meta">29K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2tu2UaitFd4" target="_blank" rel="noopener" data-pub="1635351167000" data-views="7227" data-out="0.26" data-r50="" data-analysed="0">
@@ -2379,7 +2390,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:42</span>
   </div>
   <div class="t">Unlock Your Home&#39;s Full Potential with a Gorgeous Fence</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1LqJ_tKRJUA" target="_blank" rel="noopener" data-pub="1673897475000" data-views="2759" data-out="1.03" data-r50="" data-analysed="0">
@@ -2481,7 +2492,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:21</span>
   </div>
   <div class="t">Can You 3D Print a Ship in a Bottle?</div>
-  <div class="meta">2K views · 8 months ago</div>
+  <div class="meta">2K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=c5VkR78SRM0" target="_blank" rel="noopener" data-pub="1650483981000" data-views="46955" data-out="7.97" data-r50="" data-analysed="0">
@@ -2593,7 +2604,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:15</span>
   </div>
   <div class="t">Miniature Chair Build | Why Small Is Harder Than Big</div>
-  <div class="meta">612 views · 3 months ago</div>
+  <div class="meta">612 views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2Pw-KtfsDoA" target="_blank" rel="noopener" data-pub="1764973153000" data-views="3071" data-out="0.76" data-r50="" data-analysed="0">
@@ -2603,7 +2614,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:26</span>
   </div>
   <div class="t">DIY Multi-Board Rack Build | Paddleboards, Surfboards, Kayaks, &amp; More</div>
-  <div class="meta">3K views · 10 months ago</div>
+  <div class="meta">3K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=veQ9fyw7tXM" target="_blank" rel="noopener" data-pub="1746316061000" data-views="3327" data-out="0.66" data-r50="" data-analysed="0">
@@ -2633,7 +2644,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:19</span>
   </div>
   <div class="t">How to Build a Hot Tub Surround</div>
-  <div class="meta">44K views · 1 year ago</div>
+  <div class="meta">44K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=F9Vuok3TECo" target="_blank" rel="noopener" data-pub="1726685330000" data-views="27752" data-out="6.53" data-r50="" data-analysed="0">
@@ -2663,7 +2674,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:00</span>
   </div>
   <div class="t">How to DIY a Jaw-Dropping Succulent Wall Garden</div>
-  <div class="meta">3K views · 2 years ago</div>
+  <div class="meta">3K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HuwiNRgRFeA" target="_blank" rel="noopener" data-pub="1695832310000" data-views="1788" data-out="0.64" data-r50="" data-analysed="0">
@@ -2713,7 +2724,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:29</span>
   </div>
   <div class="t">How to make Vinyl Shirt Designs</div>
-  <div class="meta">29K views · 4 years ago</div>
+  <div class="meta">29K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vkGkaMd9HR0" target="_blank" rel="noopener" data-pub="1633386969000" data-views="3673" data-out="0.13" data-r50="" data-analysed="0">
@@ -2808,7 +2819,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1498,7 +1509,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:45</span>
   </div>
   <div class="t">Painting Furniture &amp; Refreshing My Southern Home | French Country Decorating | Monica Rose</div>
-  <div class="meta">10K views · 10 days ago</div>
+  <div class="meta">10K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mddEFuOI0nk" target="_blank" rel="noopener" data-pub="1791136815000" data-views="11363" data-out="1.31" data-r50="" data-analysed="0">
@@ -1508,7 +1519,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:16</span>
   </div>
   <div class="t">ANTIQUE SHOP WITH ME | VINTAGE FINDS FOR MY 1900s SOUTHERN HOME | Monica Rose</div>
-  <div class="meta">11K views · 24 days ago</div>
+  <div class="meta">11K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8oCWIeWXiQA" target="_blank" rel="noopener" data-pub="1789927651000" data-views="10980" data-out="1.34" data-r50="" data-analysed="0">
@@ -1518,7 +1529,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:20</span>
   </div>
   <div class="t">🍂 FALL HOME TOUR | French Country Style | Cozy Vintage Fall Decor + NEW Room Makeovers | Monica Rose</div>
-  <div class="meta">11K views (28d) · 1 month ago</div>
+  <div class="meta">11K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tdh9aMphg-g" target="_blank" rel="noopener" data-pub="1789322418000" data-views="6928" data-out="0.67" data-r50="" data-analysed="0">
@@ -1528,7 +1539,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:41</span>
   </div>
   <div class="t">🎬 EMPTY ROOM TO COZY MOVIE ROOM MAKEOVER! | HOME THEATER TRANSFORMATION | Sikaic sofa review</div>
-  <div class="meta">7K views (28d) · 1 month ago</div>
+  <div class="meta">7K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bvSeGffa8zY" target="_blank" rel="noopener" data-pub="1788804019000" data-views="33863" data-out="3.93" data-r50="" data-analysed="0">
@@ -1538,7 +1549,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:46</span>
   </div>
   <div class="t">🍂 FALL DECORATE WITH ME | FRENCH COUNTRY STYLE | DECORATE WITH ME🍂 Monica Rose</div>
-  <div class="meta">34K views (28d) · 1 month ago</div>
+  <div class="meta">34K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0eSzDUq-nao" target="_blank" rel="noopener" data-pub="1788192915000" data-views="6606" data-out="0.59" data-r50="" data-analysed="0">
@@ -1548,7 +1559,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:09</span>
   </div>
   <div class="t">DECORATE WITH ME | BEDROOM REFRESH | Refurbishing second hand furniture | Monica Rose</div>
-  <div class="meta">7K views (28d) · 1 month ago</div>
+  <div class="meta">7K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=u3tT2UFzMbA" target="_blank" rel="noopener" data-pub="1787508022000" data-views="14821" data-out="1.59" data-r50="" data-analysed="0">
@@ -1558,7 +1569,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:48</span>
   </div>
   <div class="t">🍂 DECORATING MY KITCHEN FOR FALL | Cozy Vintage &amp; Romantic Fall Decor 🍂 FALL DECOR | Monica Rose</div>
-  <div class="meta">15K views · 2 months ago</div>
+  <div class="meta">15K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=P6dAqq6kQ8A" target="_blank" rel="noopener" data-pub="1785693638000" data-views="5165" data-out="0.45" data-r50="" data-analysed="0">
@@ -1568,7 +1579,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:35</span>
   </div>
   <div class="t">BEDROOM MAKEOVER | COZY BEDROOM | DECORATE WITH ME | FRENCH COUNTRY STYLE | Monica Rose</div>
-  <div class="meta">5K views (28d) · 2 months ago</div>
+  <div class="meta">5K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9-IY_zcqdfk" target="_blank" rel="noopener" data-pub="1785088818000" data-views="5619" data-out="0.43" data-r50="" data-analysed="0">
@@ -1578,7 +1589,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:22</span>
   </div>
   <div class="t">3 Budget-Friendly DIY Kitchen Upgrades | Marble Countertops, Fridge Makeover &amp; Bar Stools</div>
-  <div class="meta">6K views · 3 months ago</div>
+  <div class="meta">6K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MfIMduMNjj4" target="_blank" rel="noopener" data-pub="1784480636000" data-views="14518" data-out="1.31" data-r50="" data-analysed="0">
@@ -1588,7 +1599,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:29</span>
   </div>
   <div class="t">COMPLETE KITCHEN MAKEOVER | VINTAGE FRENCH COUNTRY STYLE | BEFORE &amp; AFTER | Monica Rose</div>
-  <div class="meta">15K views · 3 months ago</div>
+  <div class="meta">15K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JHf5hPonLkA" target="_blank" rel="noopener" data-pub="1783274404000" data-views="10350" data-out="0.73" data-r50="" data-analysed="0">
@@ -1598,7 +1609,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:00</span>
   </div>
   <div class="t">NEW HOME BEFORE AND AFTER | EMPTY TO COZY | FRENCH COUNTRY STYLE | Monica Rose</div>
-  <div class="meta">10K views · 3 months ago</div>
+  <div class="meta">10K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lwoWdBgCXqw" target="_blank" rel="noopener" data-pub="1782062184000" data-views="16512" data-out="1.28" data-r50="" data-analysed="0">
@@ -1608,7 +1619,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:36</span>
   </div>
   <div class="t">BEDROOM DECORATE WITH ME | FRENCH COUNTRY STYLE DECORATING IDEAS | HOME DECOR | Monica Rose</div>
-  <div class="meta">17K views · 4 months ago</div>
+  <div class="meta">17K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JpZuovgGJzE" target="_blank" rel="noopener" data-pub="1781456434000" data-views="11787" data-out="0.83" data-r50="" data-analysed="0">
@@ -1618,7 +1629,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:13</span>
   </div>
   <div class="t">BATHROOM MAKEOVER | MOODY VINTAGE ROMANCTIC STYLE | DECORATING | Monica Rose</div>
-  <div class="meta">12K views · 4 months ago</div>
+  <div class="meta">12K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UQC3V6e2x4g" target="_blank" rel="noopener" data-pub="1780840827000" data-views="18145" data-out="1.41" data-r50="" data-analysed="0">
@@ -1628,7 +1639,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:03</span>
   </div>
   <div class="t">🌿 SUMMER FRONT PORCH DECORATE WITH ME 🇺🇸 | Cozy Porch Decorating Ideas | Monica Rose</div>
-  <div class="meta">18K views · 4 months ago</div>
+  <div class="meta">18K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mtQ4MafxxFs" target="_blank" rel="noopener" data-pub="1780243229000" data-views="13982" data-out="1.06" data-r50="" data-analysed="0">
@@ -1648,7 +1659,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:00</span>
   </div>
   <div class="t">EMPTY HOME TOUR | HISTORICAL HOME | HOME TOUR 2026</div>
-  <div class="meta">23K views · 5 months ago</div>
+  <div class="meta">23K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=edkdhnqsuco" target="_blank" rel="noopener" data-pub="1766325667000" data-views="12858" data-out="0.9" data-r50="" data-analysed="0">
@@ -1658,7 +1669,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:08</span>
   </div>
   <div class="t">French Country Christmas Home Tour | Cozy, Elegant &amp; Timeless Holiday Decor | Monica Rose</div>
-  <div class="meta">13K views · 10 months ago</div>
+  <div class="meta">13K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=c3ssvJLShw0" target="_blank" rel="noopener" data-pub="1761937499000" data-views="7585" data-out="0.5" data-r50="" data-analysed="0">
@@ -1668,7 +1679,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:45</span>
   </div>
   <div class="t">FALL HOME YOUR 2025 | ELEGANT + COZY FRENCH VINTAGE HOME TOUR | Monica Rose | HOME DECORATING</div>
-  <div class="meta">8K views · 0 years ago</div>
+  <div class="meta">8K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XM4-9B0NwFw" target="_blank" rel="noopener" data-pub="1743948039000" data-views="38406" data-out="3.34" data-r50="" data-analysed="0">
@@ -1688,7 +1699,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:59</span>
   </div>
   <div class="t">CHRISTMAS 2024 ~ CHRISTMAS DECORATE WITH ME ~ FRENCH COUNTRY STYLE ~ CHRISTMAS DECOR IDEAS</div>
-  <div class="meta">8K views · 1 year ago</div>
+  <div class="meta">8K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=sVR0l4vfco0" target="_blank" rel="noopener" data-pub="1724176827000" data-views="11853" data-out="1.17" data-r50="" data-analysed="0">
@@ -1918,7 +1929,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:32</span>
   </div>
   <div class="t">🎄CHRISTMAS DECORATING IDEAS / CHRISTMAS DECORATIONS / FRENCH COUNTRY STYLE DECOR / CHRISTMAS DECOR</div>
-  <div class="meta">17K views · 2 years ago</div>
+  <div class="meta">17K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_0t4Yd8dNnA" target="_blank" rel="noopener" data-pub="1699808426000" data-views="15854" data-out="1.37" data-r50="" data-analysed="0">
@@ -1928,7 +1939,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:38</span>
   </div>
   <div class="t">CHRISTMAS DECORATING ~ CHRISTMAS KITCHEN DECOR ~ FRENCH COUNTRY STYLE ~ CHRISTMAS DECOR IDEAS</div>
-  <div class="meta">16K views · 2 years ago</div>
+  <div class="meta">16K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e6hsq0fqfvg" target="_blank" rel="noopener" data-pub="1699203634000" data-views="129682" data-out="11.53" data-r50="" data-analysed="0">
@@ -1938,7 +1949,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">19:09</span>
   </div>
   <div class="t">CHRISTMAS 2023 ~ CHRISTMAS DECORATE WITH ME ~ FRENCH COUNTRY STYLE ~ CHRISTMAS DECOR IDEAS</div>
-  <div class="meta">130K views · 2 years ago</div>
+  <div class="meta">130K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=jw7Aosrl9VU" target="_blank" rel="noopener" data-pub="1698940828000" data-views="18335" data-out="1.88" data-r50="" data-analysed="0">
@@ -1948,7 +1959,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">1:00:39</span>
   </div>
   <div class="t">CHRISTMAS DECORATING MARATHON ~ FRENCH COUNTRY STYLE DECOR ~ Monica Rose</div>
-  <div class="meta">18K views · 2 years ago</div>
+  <div class="meta">18K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=j2FxKbdHM_A" target="_blank" rel="noopener" data-pub="1697990430000" data-views="6334" data-out="0.44" data-r50="" data-analysed="0">
@@ -2328,7 +2339,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">28:04</span>
   </div>
   <div class="t">CHRISTMAS 2022 ~ KITCHEN CHRISTMAS DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">53K views · 3 years ago</div>
+  <div class="meta">53K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=koRL2xVzrc8" target="_blank" rel="noopener" data-pub="1668358835000" data-views="193258" data-out="15.23" data-r50="" data-analysed="0">
@@ -2338,7 +2349,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">39:32</span>
   </div>
   <div class="t">CHRISTMAS 2022 ~ FRENCH COUNTRY CHRISTMAS DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">193K views · 3 years ago</div>
+  <div class="meta">193K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VRJUIQ8kUGc" target="_blank" rel="noopener" data-pub="1667754016000" data-views="9647" data-out="0.63" data-r50="" data-analysed="0">
@@ -2348,7 +2359,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:54</span>
   </div>
   <div class="t">DOLLAR TREE CHRISTMAS DIY 2022 / CHRISTMAS DECORATIONS / DOLLAR TREE / CHRISTMAS 2022</div>
-  <div class="meta">10K views · 3 years ago</div>
+  <div class="meta">10K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XCX70SnpLNI" target="_blank" rel="noopener" data-pub="1667145630000" data-views="12696" data-out="0.99" data-r50="" data-analysed="0">
@@ -2708,7 +2719,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:42</span>
   </div>
   <div class="t">CHRISTMAS 2021 ~ FRENCH COUNTRY CHRISTMAS DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">72K views · 4 years ago</div>
+  <div class="meta">72K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=z-U2hJoZngc" target="_blank" rel="noopener" data-pub="1636909228000" data-views="42459" data-out="0.84" data-r50="" data-analysed="0">
@@ -2718,7 +2729,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:37</span>
   </div>
   <div class="t">🌟NEW! CHRISTMAS 2021 ~ CHRISTMAS KITCHEN DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">42K views · 4 years ago</div>
+  <div class="meta">42K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bHTpb0Yonow" target="_blank" rel="noopener" data-pub="1635789608000" data-views="307903" data-out="9.48" data-r50="" data-analysed="0">
@@ -2728,7 +2739,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:14</span>
   </div>
   <div class="t">CHRISTMAS 2021 ~ FRENCH COUNTRY CHRISTMAS DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">308K views · 4 years ago</div>
+  <div class="meta">308K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PccfTk6Awmo" target="_blank" rel="noopener" data-pub="1634486418000" data-views="22765" data-out="1.04" data-r50="" data-analysed="0">
@@ -3228,7 +3239,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:06</span>
   </div>
   <div class="t">CHRISTMAS CLEAN + DECORATE 2020 | CHRISTMAS DECOR | FARMHOUSE KITCHEN DECORATING IDEAS | Monica Rose</div>
-  <div class="meta">51K views · 5 years ago</div>
+  <div class="meta">51K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ocesx7zS1S8" target="_blank" rel="noopener" data-pub="1605448809000" data-views="52601" data-out="1.83" data-r50="" data-analysed="0">
@@ -3238,7 +3249,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:35</span>
   </div>
   <div class="t">✨NEW✨CHRISTMAS CLEAN + DECORATE 2020 | NEUTRAL CHRISTMAS DECOR | COZY DECORATING IDEAS | Monica Rose</div>
-  <div class="meta">53K views · 5 years ago</div>
+  <div class="meta">53K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZK4ttc1LSP8" target="_blank" rel="noopener" data-pub="1605189606000" data-views="7772" data-out="0.27" data-r50="" data-analysed="0">
@@ -3248,7 +3259,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:25</span>
   </div>
   <div class="t">🎄CHRISTMAS SHOP WITH ME &amp; HAUL 2020| FARMHOUSE CHRISTMAS DECORATIONS | Monica Rose</div>
-  <div class="meta">8K views · 5 years ago</div>
+  <div class="meta">8K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XF5ywIY9kGk" target="_blank" rel="noopener" data-pub="1604844011000" data-views="9617" data-out="0.33" data-r50="" data-analysed="0">
@@ -3258,7 +3269,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:26</span>
   </div>
   <div class="t">🌟NEW! CLEAN + DECORATE WITH ME | NEUTRAL DECORATING IDEAS | CLEANING MOTIVATION | Monica Rose</div>
-  <div class="meta">10K views · 5 years ago</div>
+  <div class="meta">10K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HFJmQHzRSfI" target="_blank" rel="noopener" data-pub="1604592006000" data-views="6616" data-out="0.19" data-r50="" data-analysed="0">
@@ -3268,7 +3279,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:42</span>
   </div>
   <div class="t">DECORATE WITH ME | 2 SEASONAL TABLESCAPE IDEAS | FARMHOUSE SEASONAL  DECOR | Monica Rose</div>
-  <div class="meta">7K views · 5 years ago</div>
+  <div class="meta">7K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=D_Xl4i96I3w" target="_blank" rel="noopener" data-pub="1603630805000" data-views="58434" data-out="6.72" data-r50="" data-analysed="0">
@@ -4048,7 +4059,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:17</span>
   </div>
   <div class="t">CHRISTMAS 2019 | CLEAN AND DECORATE WITH ME | ULTIMATE CLEANING MOTIVATION | DECORATING IDEAS</div>
-  <div class="meta">11K views · 6 years ago</div>
+  <div class="meta">11K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=o8GJcch817g" target="_blank" rel="noopener" data-pub="1574362803000" data-views="15123" data-out="0.83" data-r50="" data-analysed="0">
@@ -4058,7 +4069,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:07</span>
   </div>
   <div class="t">FARMHOUSE CHRISTMAS 2019 | CLEAN + DECORATE WITH ME | CLEANING MOTIVATION | FARMHOUSE KITCHEN IDEAS</div>
-  <div class="meta">15K views · 6 years ago</div>
+  <div class="meta">15K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w6fqRID1hfg" target="_blank" rel="noopener" data-pub="1574190005000" data-views="16714" data-out="0.95" data-r50="" data-analysed="0">
@@ -4068,7 +4079,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:01</span>
   </div>
   <div class="t">CHRISTMAS 2019 CLEAN + DECORATE WITH ME | FARMHOUSE ENTRYWAY IDEAS | CLEANING MOTIVATION</div>
-  <div class="meta">17K views · 6 years ago</div>
+  <div class="meta">17K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yczTkkPMrxI" target="_blank" rel="noopener" data-pub="1574002809000" data-views="21431" data-out="1.66" data-r50="" data-analysed="0">
@@ -4078,7 +4089,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:51</span>
   </div>
   <div class="t">CHRISTMAS 2019 CLEAN + DECORATE WITH ME | FARMHOUSE CHRISTMAS DECOR IDEAS | CLEANING MOTIVATION</div>
-  <div class="meta">21K views · 6 years ago</div>
+  <div class="meta">21K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9Ql2i7N5MrI" target="_blank" rel="noopener" data-pub="1573762456000" data-views="19897" data-out="1.54" data-r50="" data-analysed="0">
@@ -4088,7 +4099,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:06</span>
   </div>
   <div class="t">CHRISTMAS 2019 | FARMHOUSE KITCHEN | CLEAN WITH ME | CLEANING MOTIVATION &amp; DECORATING IDEAS</div>
-  <div class="meta">20K views · 6 years ago</div>
+  <div class="meta">20K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m_7mOjtVW2A" target="_blank" rel="noopener" data-pub="1573599592000" data-views="29819" data-out="2.3" data-r50="" data-analysed="0">
@@ -4098,7 +4109,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:04</span>
   </div>
   <div class="t">CHRISTMAS 2019 | CLEAN WITH ME | FARMHOUSE CHRISTMAS DECORATING IDEAS | MONICA ROSE</div>
-  <div class="meta">30K views · 6 years ago</div>
+  <div class="meta">30K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=akRtDPA4IM8" target="_blank" rel="noopener" data-pub="1573394401000" data-views="3857" data-out="0.23" data-r50="" data-analysed="0">
@@ -4108,7 +4119,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:57</span>
   </div>
   <div class="t">CLEAN WITH ME | TAKING FALL DECOR DOWN 2019 | CLEANING MOTIVATION | MONICA ROSE</div>
-  <div class="meta">4K views · 6 years ago</div>
+  <div class="meta">4K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7dMXq1cqUbc" target="_blank" rel="noopener" data-pub="1573153200000" data-views="5645" data-out="0.34" data-r50="" data-analysed="0">
@@ -4118,7 +4129,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:55</span>
   </div>
   <div class="t">CHRISTMAS 2019 SHOP WITH ME &amp; HAUL | FARMHOUSE CHRISTMAS DECOR</div>
-  <div class="meta">6K views · 6 years ago</div>
+  <div class="meta">6K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=td-RFZ0lOls" target="_blank" rel="noopener" data-pub="1572808155000" data-views="8028" data-out="0.44" data-r50="" data-analysed="0">
@@ -4128,7 +4139,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:38</span>
   </div>
   <div class="t">COMPLETE DISASTER | KITCHEN CLEAN WITH ME | CLEANING MOTIVATION 2019 | MONICA ROSE</div>
-  <div class="meta">8K views · 6 years ago</div>
+  <div class="meta">8K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UZidrAXBnDQ" target="_blank" rel="noopener" data-pub="1572380153000" data-views="16249" data-out="2.84" data-r50="" data-analysed="0">
@@ -5268,7 +5279,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:50</span>
   </div>
   <div class="t">Decorate With Me // Christmas at my Mom&#39;s</div>
-  <div class="meta">5K views · 7 years ago</div>
+  <div class="meta">5K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vY0pOnKDt-0" target="_blank" rel="noopener" data-pub="1542549609000" data-views="1800" data-out="0.32" data-r50="" data-analysed="0">
@@ -5278,7 +5289,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:00</span>
   </div>
   <div class="t">Bake and Clean With Me // Pumpkin Bread</div>
-  <div class="meta">2K views · 7 years ago</div>
+  <div class="meta">2K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ppkm8Ay9scg" target="_blank" rel="noopener" data-pub="1541340004000" data-views="5581" data-out="1.71" data-r50="" data-analysed="0">
@@ -5288,7 +5299,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:56</span>
   </div>
   <div class="t">Clean With Me // Taking Down Fall Decor // Weighted Blanket</div>
-  <div class="meta">6K views · 7 years ago</div>
+  <div class="meta">6K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=r1TUTUgf_NU" target="_blank" rel="noopener" data-pub="1540594166000" data-views="6874" data-out="2.57" data-r50="" data-analysed="0">
@@ -5548,7 +5559,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:00</span>
   </div>
   <div class="t">EMPTY HOME TOUR | HISTORICAL HOME | HOME TOUR 2026</div>
-  <div class="meta">23K views · 5 months ago</div>
+  <div class="meta">23K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=edkdhnqsuco" target="_blank" rel="noopener" data-pub="1766325667000" data-views="12858" data-out="0.9" data-r50="" data-analysed="0">
@@ -5558,7 +5569,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:08</span>
   </div>
   <div class="t">French Country Christmas Home Tour | Cozy, Elegant &amp; Timeless Holiday Decor | Monica Rose</div>
-  <div class="meta">13K views · 10 months ago</div>
+  <div class="meta">13K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=c3ssvJLShw0" target="_blank" rel="noopener" data-pub="1761937499000" data-views="7585" data-out="0.5" data-r50="" data-analysed="0">
@@ -5568,7 +5579,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:45</span>
   </div>
   <div class="t">FALL HOME YOUR 2025 | ELEGANT + COZY FRENCH VINTAGE HOME TOUR | Monica Rose | HOME DECORATING</div>
-  <div class="meta">8K views · 0 years ago</div>
+  <div class="meta">8K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xk_i32ARtmI" target="_blank" rel="noopener" data-pub="1705525213000" data-views="7682" data-out="0.32" data-r50="" data-analysed="0">
@@ -5898,7 +5909,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:00</span>
   </div>
   <div class="t">NEW HOME BEFORE AND AFTER | EMPTY TO COZY | FRENCH COUNTRY STYLE | Monica Rose</div>
-  <div class="meta">10K views · 3 months ago</div>
+  <div class="meta">10K views · 4 months ago</div>
   
 </a></div>
 </details>
@@ -5920,7 +5931,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:03</span>
   </div>
   <div class="t">🌿 SUMMER FRONT PORCH DECORATE WITH ME 🇺🇸 | Cozy Porch Decorating Ideas | Monica Rose</div>
-  <div class="meta">18K views · 4 months ago</div>
+  <div class="meta">18K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zzVokJZq_qQ" target="_blank" rel="noopener" data-pub="1722969051000" data-views="17960" data-out="1.56" data-r50="" data-analysed="0">
@@ -6282,7 +6293,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:26</span>
   </div>
   <div class="t">🌟NEW! CLEAN + DECORATE WITH ME | NEUTRAL DECORATING IDEAS | CLEANING MOTIVATION | Monica Rose</div>
-  <div class="meta">10K views · 5 years ago</div>
+  <div class="meta">10K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=D_Xl4i96I3w" target="_blank" rel="noopener" data-pub="1603630805000" data-views="58434" data-out="6.72" data-r50="" data-analysed="0">
@@ -6612,7 +6623,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:17</span>
   </div>
   <div class="t">CHRISTMAS 2019 | CLEAN AND DECORATE WITH ME | ULTIMATE CLEANING MOTIVATION | DECORATING IDEAS</div>
-  <div class="meta">11K views · 6 years ago</div>
+  <div class="meta">11K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=o8GJcch817g" target="_blank" rel="noopener" data-pub="1574362803000" data-views="15123" data-out="0.83" data-r50="" data-analysed="0">
@@ -6622,7 +6633,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:07</span>
   </div>
   <div class="t">FARMHOUSE CHRISTMAS 2019 | CLEAN + DECORATE WITH ME | CLEANING MOTIVATION | FARMHOUSE KITCHEN IDEAS</div>
-  <div class="meta">15K views · 6 years ago</div>
+  <div class="meta">15K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=w6fqRID1hfg" target="_blank" rel="noopener" data-pub="1574190005000" data-views="16714" data-out="0.95" data-r50="" data-analysed="0">
@@ -6632,7 +6643,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:01</span>
   </div>
   <div class="t">CHRISTMAS 2019 CLEAN + DECORATE WITH ME | FARMHOUSE ENTRYWAY IDEAS | CLEANING MOTIVATION</div>
-  <div class="meta">17K views · 6 years ago</div>
+  <div class="meta">17K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=yczTkkPMrxI" target="_blank" rel="noopener" data-pub="1574002809000" data-views="21431" data-out="1.66" data-r50="" data-analysed="0">
@@ -6642,7 +6653,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:51</span>
   </div>
   <div class="t">CHRISTMAS 2019 CLEAN + DECORATE WITH ME | FARMHOUSE CHRISTMAS DECOR IDEAS | CLEANING MOTIVATION</div>
-  <div class="meta">21K views · 6 years ago</div>
+  <div class="meta">21K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=x2npsipNRJg" target="_blank" rel="noopener" data-pub="1570366818000" data-views="6772" data-out="0.93" data-r50="" data-analysed="0">
@@ -6824,7 +6835,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:32</span>
   </div>
   <div class="t">🎄CHRISTMAS DECORATING IDEAS / CHRISTMAS DECORATIONS / FRENCH COUNTRY STYLE DECOR / CHRISTMAS DECOR</div>
-  <div class="meta">17K views · 2 years ago</div>
+  <div class="meta">17K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_0t4Yd8dNnA" target="_blank" rel="noopener" data-pub="1699808426000" data-views="15854" data-out="1.37" data-r50="" data-analysed="0">
@@ -6834,7 +6845,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:38</span>
   </div>
   <div class="t">CHRISTMAS DECORATING ~ CHRISTMAS KITCHEN DECOR ~ FRENCH COUNTRY STYLE ~ CHRISTMAS DECOR IDEAS</div>
-  <div class="meta">16K views · 2 years ago</div>
+  <div class="meta">16K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iNUjfLX3Tes" target="_blank" rel="noopener" data-pub="1688313621000" data-views="47181" data-out="4.35" data-r50="" data-analysed="0">
@@ -7296,7 +7307,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:57</span>
   </div>
   <div class="t">CLEAN WITH ME | TAKING FALL DECOR DOWN 2019 | CLEANING MOTIVATION | MONICA ROSE</div>
-  <div class="meta">4K views · 6 years ago</div>
+  <div class="meta">4K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=td-RFZ0lOls" target="_blank" rel="noopener" data-pub="1572808155000" data-views="8028" data-out="0.44" data-r50="" data-analysed="0">
@@ -7306,7 +7317,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:38</span>
   </div>
   <div class="t">COMPLETE DISASTER | KITCHEN CLEAN WITH ME | CLEANING MOTIVATION 2019 | MONICA ROSE</div>
-  <div class="meta">8K views · 6 years ago</div>
+  <div class="meta">8K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UZidrAXBnDQ" target="_blank" rel="noopener" data-pub="1572380153000" data-views="16249" data-out="2.84" data-r50="" data-analysed="0">
@@ -7758,7 +7769,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:09</span>
   </div>
   <div class="t">DECORATE WITH ME | BEDROOM REFRESH | Refurbishing second hand furniture | Monica Rose</div>
-  <div class="meta">7K views (28d) · 1 month ago</div>
+  <div class="meta">7K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=P6dAqq6kQ8A" target="_blank" rel="noopener" data-pub="1785693638000" data-views="5165" data-out="0.45" data-r50="" data-analysed="0">
@@ -7768,7 +7779,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:35</span>
   </div>
   <div class="t">BEDROOM MAKEOVER | COZY BEDROOM | DECORATE WITH ME | FRENCH COUNTRY STYLE | Monica Rose</div>
-  <div class="meta">5K views (28d) · 2 months ago</div>
+  <div class="meta">5K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lwoWdBgCXqw" target="_blank" rel="noopener" data-pub="1782062184000" data-views="16512" data-out="1.28" data-r50="" data-analysed="0">
@@ -7778,7 +7789,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:36</span>
   </div>
   <div class="t">BEDROOM DECORATE WITH ME | FRENCH COUNTRY STYLE DECORATING IDEAS | HOME DECOR | Monica Rose</div>
-  <div class="meta">17K views · 4 months ago</div>
+  <div class="meta">17K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mtQ4MafxxFs" target="_blank" rel="noopener" data-pub="1780243229000" data-views="13982" data-out="1.06" data-r50="" data-analysed="0">
@@ -7798,7 +7809,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:59</span>
   </div>
   <div class="t">CHRISTMAS 2024 ~ CHRISTMAS DECORATE WITH ME ~ FRENCH COUNTRY STYLE ~ CHRISTMAS DECOR IDEAS</div>
-  <div class="meta">8K views · 1 year ago</div>
+  <div class="meta">8K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=e6hsq0fqfvg" target="_blank" rel="noopener" data-pub="1699203634000" data-views="129682" data-out="11.53" data-r50="" data-analysed="0">
@@ -7808,7 +7819,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">19:09</span>
   </div>
   <div class="t">CHRISTMAS 2023 ~ CHRISTMAS DECORATE WITH ME ~ FRENCH COUNTRY STYLE ~ CHRISTMAS DECOR IDEAS</div>
-  <div class="meta">130K views · 2 years ago</div>
+  <div class="meta">130K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=azwJVfWt5Z0" target="_blank" rel="noopener" data-pub="1696708768000" data-views="2980" data-out="0.21" data-r50="" data-analysed="0">
@@ -8000,7 +8011,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:54</span>
   </div>
   <div class="t">DOLLAR TREE CHRISTMAS DIY 2022 / CHRISTMAS DECORATIONS / DOLLAR TREE / CHRISTMAS 2022</div>
-  <div class="meta">10K views · 3 years ago</div>
+  <div class="meta">10K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OETfIEPqKS4" target="_blank" rel="noopener" data-pub="1712246418000" data-views="6198" data-out="0.41" data-r50="" data-analysed="0">
@@ -8230,7 +8241,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:22</span>
   </div>
   <div class="t">3 Budget-Friendly DIY Kitchen Upgrades | Marble Countertops, Fridge Makeover &amp; Bar Stools</div>
-  <div class="meta">6K views · 3 months ago</div>
+  <div class="meta">6K views · 4 months ago</div>
   
 </a></div>
 </details>
@@ -8302,7 +8313,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:25</span>
   </div>
   <div class="t">🎄CHRISTMAS SHOP WITH ME &amp; HAUL 2020| FARMHOUSE CHRISTMAS DECORATIONS | Monica Rose</div>
-  <div class="meta">8K views · 5 years ago</div>
+  <div class="meta">8K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FlpFdC2txL4" target="_blank" rel="noopener" data-pub="1601816406000" data-views="5908" data-out="0.19" data-r50="" data-analysed="0">
@@ -8322,7 +8333,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:55</span>
   </div>
   <div class="t">CHRISTMAS 2019 SHOP WITH ME &amp; HAUL | FARMHOUSE CHRISTMAS DECOR</div>
-  <div class="meta">6K views · 6 years ago</div>
+  <div class="meta">6K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WKJIyaXtpv8" target="_blank" rel="noopener" data-pub="1584045000000" data-views="15990" data-out="1.08" data-r50="" data-analysed="0">
@@ -8574,7 +8585,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:00</span>
   </div>
   <div class="t">Bake and Clean With Me // Pumpkin Bread</div>
-  <div class="meta">2K views · 7 years ago</div>
+  <div class="meta">2K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lJxw53cJaik" target="_blank" rel="noopener" data-pub="1538312406000" data-views="3842" data-out="1.34" data-r50="" data-analysed="0">
@@ -8634,7 +8645,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:48</span>
   </div>
   <div class="t">🍂 DECORATING MY KITCHEN FOR FALL | Cozy Vintage &amp; Romantic Fall Decor 🍂 FALL DECOR | Monica Rose</div>
-  <div class="meta">15K views · 2 months ago</div>
+  <div class="meta">15K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MfIMduMNjj4" target="_blank" rel="noopener" data-pub="1784480636000" data-views="14518" data-out="1.31" data-r50="" data-analysed="0">
@@ -8644,7 +8655,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:29</span>
   </div>
   <div class="t">COMPLETE KITCHEN MAKEOVER | VINTAGE FRENCH COUNTRY STYLE | BEFORE &amp; AFTER | Monica Rose</div>
-  <div class="meta">15K views · 3 months ago</div>
+  <div class="meta">15K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JpZuovgGJzE" target="_blank" rel="noopener" data-pub="1781456434000" data-views="11787" data-out="0.83" data-r50="" data-analysed="0">
@@ -8654,7 +8665,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:13</span>
   </div>
   <div class="t">BATHROOM MAKEOVER | MOODY VINTAGE ROMANCTIC STYLE | DECORATING | Monica Rose</div>
-  <div class="meta">12K views · 4 months ago</div>
+  <div class="meta">12K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EjcfLlKAzts" target="_blank" rel="noopener" data-pub="1719684006000" data-views="14042" data-out="1.22" data-r50="" data-analysed="0">
@@ -8684,7 +8695,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">1:00:39</span>
   </div>
   <div class="t">CHRISTMAS DECORATING MARATHON ~ FRENCH COUNTRY STYLE DECOR ~ Monica Rose</div>
-  <div class="meta">18K views · 2 years ago</div>
+  <div class="meta">18K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SP7gTNmqOfI" target="_blank" rel="noopener" data-pub="1697562283000" data-views="3964" data-out="0.28" data-r50="" data-analysed="0">
@@ -8794,7 +8805,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">28:04</span>
   </div>
   <div class="t">CHRISTMAS 2022 ~ KITCHEN CHRISTMAS DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">53K views · 3 years ago</div>
+  <div class="meta">53K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=koRL2xVzrc8" target="_blank" rel="noopener" data-pub="1668358835000" data-views="193258" data-out="15.23" data-r50="" data-analysed="0">
@@ -8804,7 +8815,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">39:32</span>
   </div>
   <div class="t">CHRISTMAS 2022 ~ FRENCH COUNTRY CHRISTMAS DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">193K views · 3 years ago</div>
+  <div class="meta">193K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XCX70SnpLNI" target="_blank" rel="noopener" data-pub="1667145630000" data-views="12696" data-out="0.99" data-r50="" data-analysed="0">
@@ -8944,7 +8955,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:42</span>
   </div>
   <div class="t">CHRISTMAS 2021 ~ FRENCH COUNTRY CHRISTMAS DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">72K views · 4 years ago</div>
+  <div class="meta">72K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=z-U2hJoZngc" target="_blank" rel="noopener" data-pub="1636909228000" data-views="42459" data-out="0.84" data-r50="" data-analysed="0">
@@ -8954,7 +8965,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:37</span>
   </div>
   <div class="t">🌟NEW! CHRISTMAS 2021 ~ CHRISTMAS KITCHEN DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">42K views · 4 years ago</div>
+  <div class="meta">42K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bHTpb0Yonow" target="_blank" rel="noopener" data-pub="1635789608000" data-views="307903" data-out="9.48" data-r50="" data-analysed="0">
@@ -8964,7 +8975,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:14</span>
   </div>
   <div class="t">CHRISTMAS 2021 ~ FRENCH COUNTRY CHRISTMAS DECOR ~ DECORATING IDEAS FOR CHRISTMAS ~ Monica Rose</div>
-  <div class="meta">308K views · 4 years ago</div>
+  <div class="meta">308K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PccfTk6Awmo" target="_blank" rel="noopener" data-pub="1634486418000" data-views="22765" data-out="1.04" data-r50="" data-analysed="0">
@@ -9104,7 +9115,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:06</span>
   </div>
   <div class="t">CHRISTMAS CLEAN + DECORATE 2020 | CHRISTMAS DECOR | FARMHOUSE KITCHEN DECORATING IDEAS | Monica Rose</div>
-  <div class="meta">51K views · 5 years ago</div>
+  <div class="meta">51K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ocesx7zS1S8" target="_blank" rel="noopener" data-pub="1605448809000" data-views="52601" data-out="1.83" data-r50="" data-analysed="0">
@@ -9114,7 +9125,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:35</span>
   </div>
   <div class="t">✨NEW✨CHRISTMAS CLEAN + DECORATE 2020 | NEUTRAL CHRISTMAS DECOR | COZY DECORATING IDEAS | Monica Rose</div>
-  <div class="meta">53K views · 5 years ago</div>
+  <div class="meta">53K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HFJmQHzRSfI" target="_blank" rel="noopener" data-pub="1604592006000" data-views="6616" data-out="0.19" data-r50="" data-analysed="0">
@@ -9124,7 +9135,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:42</span>
   </div>
   <div class="t">DECORATE WITH ME | 2 SEASONAL TABLESCAPE IDEAS | FARMHOUSE SEASONAL  DECOR | Monica Rose</div>
-  <div class="meta">7K views · 5 years ago</div>
+  <div class="meta">7K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PFZ0zMO4hzg" target="_blank" rel="noopener" data-pub="1603026009000" data-views="21082" data-out="1.03" data-r50="" data-analysed="0">
@@ -9234,7 +9245,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:06</span>
   </div>
   <div class="t">CHRISTMAS 2019 | FARMHOUSE KITCHEN | CLEAN WITH ME | CLEANING MOTIVATION &amp; DECORATING IDEAS</div>
-  <div class="meta">20K views · 6 years ago</div>
+  <div class="meta">20K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=m_7mOjtVW2A" target="_blank" rel="noopener" data-pub="1573599592000" data-views="29819" data-out="2.3" data-r50="" data-analysed="0">
@@ -9244,7 +9255,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:04</span>
   </div>
   <div class="t">CHRISTMAS 2019 | CLEAN WITH ME | FARMHOUSE CHRISTMAS DECORATING IDEAS | MONICA ROSE</div>
-  <div class="meta">30K views · 6 years ago</div>
+  <div class="meta">30K views · 7 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AfoUlxl6_ic" target="_blank" rel="noopener" data-pub="1571940001000" data-views="20887" data-out="3.8" data-r50="" data-analysed="0">
@@ -9534,7 +9545,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:50</span>
   </div>
   <div class="t">Decorate With Me // Christmas at my Mom&#39;s</div>
-  <div class="meta">5K views · 7 years ago</div>
+  <div class="meta">5K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ppkm8Ay9scg" target="_blank" rel="noopener" data-pub="1541340004000" data-views="5581" data-out="1.71" data-r50="" data-analysed="0">
@@ -9544,7 +9555,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:56</span>
   </div>
   <div class="t">Clean With Me // Taking Down Fall Decor // Weighted Blanket</div>
-  <div class="meta">6K views · 7 years ago</div>
+  <div class="meta">6K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ajhXTqrVWZ8" target="_blank" rel="noopener" data-pub="1538658002000" data-views="1130" data-out="0.34" data-r50="" data-analysed="0">
@@ -9609,7 +9620,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

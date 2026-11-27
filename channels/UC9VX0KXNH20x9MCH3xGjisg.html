@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1420,7 +1431,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:35</span>
   </div>
   <div class="t">I Bought Ai-Ad Products To See If I Get Scammed!</div>
-  <div class="meta">2.0M views (28d) · 1 month ago</div>
+  <div class="meta">2.0M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=89CFJIZcQq0" target="_blank" rel="noopener" data-pub="1777511929000" data-views="390703" data-out="0.59" data-r50="" data-analysed="0">
@@ -1430,7 +1441,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">42:11</span>
   </div>
   <div class="t">Trusting These 10 Products With Your Life Might Be A BIG Mistake</div>
-  <div class="meta">391K views · 6 months ago</div>
+  <div class="meta">391K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=I5dYdvhMGdQ" target="_blank" rel="noopener" data-pub="1774897244000" data-views="334997" data-out="0.51" data-r50="" data-analysed="0">
@@ -1440,7 +1451,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">32:26</span>
   </div>
   <div class="t">30 Rings That Your Girlfriend Will Beg You Not To Wear</div>
-  <div class="meta">335K views · 7 months ago</div>
+  <div class="meta">335K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bQ1LG_hD9yQ" target="_blank" rel="noopener" data-pub="1757721490000" data-views="839512" data-out="1.92" data-r50="" data-analysed="0">
@@ -1620,7 +1631,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:48</span>
   </div>
   <div class="t">Buying Whatever My Audience Said Would Make Me More Attractive</div>
-  <div class="meta">500K views · 3 years ago</div>
+  <div class="meta">500K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xlnyVLrnuR8" target="_blank" rel="noopener" data-pub="1669230039000" data-views="701252" data-out="0.85" data-r50="" data-analysed="0">
@@ -1630,7 +1641,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:38</span>
   </div>
   <div class="t">Can You Tell The Difference? | Cheap Vs Expensive Products</div>
-  <div class="meta">701K views · 3 years ago</div>
+  <div class="meta">701K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=82gYn_QdhpU" target="_blank" rel="noopener" data-pub="1668798004000" data-views="1213710" data-out="1.51" data-r50="" data-analysed="0">
@@ -1640,7 +1651,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:56</span>
   </div>
   <div class="t">Tanners Last Video 😢 | Buying Whatever The Magic 8ball Tells Me To!</div>
-  <div class="meta">1.2M views · 3 years ago</div>
+  <div class="meta">1.2M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xh_66oM_QlU" target="_blank" rel="noopener" data-pub="1668455027000" data-views="852092" data-out="1.06" data-r50="" data-analysed="0">
@@ -1650,7 +1661,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:53</span>
   </div>
   <div class="t">Buying 10 As Seen On TV Products From the 2000&#39;s You Probably Forgot About</div>
-  <div class="meta">852K views · 3 years ago</div>
+  <div class="meta">852K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PffsvwzWENk" target="_blank" rel="noopener" data-pub="1668020417000" data-views="804795" data-out="0.98" data-r50="" data-analysed="0">
@@ -1660,7 +1671,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">31:10</span>
   </div>
   <div class="t">Testing 10 Products That Will *Definitely* Prove Your Masculinity</div>
-  <div class="meta">805K views · 3 years ago</div>
+  <div class="meta">805K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=09CDwXcepJk" target="_blank" rel="noopener" data-pub="1667593459000" data-views="845240" data-out="1.02" data-r50="" data-analysed="0">
@@ -1670,7 +1681,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:10</span>
   </div>
   <div class="t">9 Products That Would Have Prevented Iconic Movie Deaths!</div>
-  <div class="meta">845K views · 3 years ago</div>
+  <div class="meta">845K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=u6aavLTQGrQ" target="_blank" rel="noopener" data-pub="1667325631000" data-views="803717" data-out="0.78" data-r50="" data-analysed="0">
@@ -1680,7 +1691,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:56</span>
   </div>
   <div class="t">Buying The Most Customizable Products On the Internet!</div>
-  <div class="meta">804K views · 3 years ago</div>
+  <div class="meta">804K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tkJ8stMkxYY" target="_blank" rel="noopener" data-pub="1666807221000" data-views="1618517" data-out="1.91" data-r50="" data-analysed="0">
@@ -2140,7 +2151,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:48</span>
   </div>
   <div class="t">Buying Whatever My Audience Said Would Make Me More Attractive</div>
-  <div class="meta">500K views · 3 years ago</div>
+  <div class="meta">500K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=82gYn_QdhpU" target="_blank" rel="noopener" data-pub="1668798004000" data-views="1213710" data-out="1.51" data-r50="" data-analysed="0">
@@ -2150,7 +2161,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:56</span>
   </div>
   <div class="t">Tanners Last Video 😢 | Buying Whatever The Magic 8ball Tells Me To!</div>
-  <div class="meta">1.2M views · 3 years ago</div>
+  <div class="meta">1.2M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=bUwDVjfAytY" target="_blank" rel="noopener" data-pub="1664042412000" data-views="2274915" data-out="1.88" data-r50="" data-analysed="0">
@@ -2296,7 +2307,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">32:26</span>
   </div>
   <div class="t">30 Rings That Your Girlfriend Will Beg You Not To Wear</div>
-  <div class="meta">335K views · 7 months ago</div>
+  <div class="meta">335K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qICnobRe-_8" target="_blank" rel="noopener" data-pub="1670612430000" data-views="586138" data-out="0.87" data-r50="" data-analysed="0">
@@ -2316,7 +2327,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:10</span>
   </div>
   <div class="t">9 Products That Would Have Prevented Iconic Movie Deaths!</div>
-  <div class="meta">845K views · 3 years ago</div>
+  <div class="meta">845K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gQ6xAeYW1H8" target="_blank" rel="noopener" data-pub="1665165625000" data-views="1196767" data-out="0.98" data-r50="" data-analysed="0">
@@ -2398,7 +2409,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:10</span>
   </div>
   <div class="t">Testing 10 Products That Will *Definitely* Prove Your Masculinity</div>
-  <div class="meta">805K views · 3 years ago</div>
+  <div class="meta">805K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wi6g9nulXNA" target="_blank" rel="noopener" data-pub="1664570043000" data-views="919098" data-out="0.72" data-r50="" data-analysed="0">
@@ -2518,7 +2529,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">42:11</span>
   </div>
   <div class="t">Trusting These 10 Products With Your Life Might Be A BIG Mistake</div>
-  <div class="meta">391K views · 6 months ago</div>
+  <div class="meta">391K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0-XcjaqwfgY" target="_blank" rel="noopener" data-pub="1673463600000" data-views="515071" data-out="0.83" data-r50="" data-analysed="0">
@@ -2580,7 +2591,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:56</span>
   </div>
   <div class="t">Buying The Most Customizable Products On the Internet!</div>
-  <div class="meta">804K views · 3 years ago</div>
+  <div class="meta">804K views · 4 years ago</div>
   
 </a></div>
 </details>
@@ -2660,7 +2671,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:38</span>
   </div>
   <div class="t">Can You Tell The Difference? | Cheap Vs Expensive Products</div>
-  <div class="meta">701K views · 3 years ago</div>
+  <div class="meta">701K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Xh_66oM_QlU" target="_blank" rel="noopener" data-pub="1668455027000" data-views="852092" data-out="1.06" data-r50="" data-analysed="0">
@@ -2670,7 +2681,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">31:53</span>
   </div>
   <div class="t">Buying 10 As Seen On TV Products From the 2000&#39;s You Probably Forgot About</div>
-  <div class="meta">852K views · 3 years ago</div>
+  <div class="meta">852K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tkJ8stMkxYY" target="_blank" rel="noopener" data-pub="1666807221000" data-views="1618517" data-out="1.91" data-r50="" data-analysed="0">
@@ -2795,7 +2806,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

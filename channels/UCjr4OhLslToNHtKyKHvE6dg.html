@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1523,7 +1534,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">33:55</span>
   </div>
   <div class="t">This Old Dresser Deserves a Second Chance</div>
-  <div class="meta">72K views · 12 days ago</div>
+  <div class="meta">72K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rfRn3flyXUQ" target="_blank" rel="noopener" data-pub="1786781253000" data-views="1576135" data-out="7.53" data-r50="" data-analysed="0">
@@ -1533,7 +1544,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">38:47</span>
   </div>
   <div class="t">I Restored a 1950&#39;s Bush Radio TUG-59 TV</div>
-  <div class="meta">1.6M views · 2 months ago</div>
+  <div class="meta">1.6M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=2alfY4jxDFs" target="_blank" rel="noopener" data-pub="1781944104000" data-views="41314" data-out="0.1" data-r50="" data-analysed="0">
@@ -1543,7 +1554,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:25</span>
   </div>
   <div class="t">HUGE Transformation | MOVIE Prop Restoration</div>
-  <div class="meta">41K views · 4 months ago</div>
+  <div class="meta">41K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tLKXl0tHAGM" target="_blank" rel="noopener" data-pub="1775208570000" data-views="210145" data-out="0.52" data-r50="" data-analysed="0">
@@ -1553,7 +1564,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:20</span>
   </div>
   <div class="t">Can You Restore a Table Ruined by Engine Oil?</div>
-  <div class="meta">210K views · 6 months ago</div>
+  <div class="meta">210K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HTwoTP-6qRI" target="_blank" rel="noopener" data-pub="1774086198000" data-views="1037906" data-out="4.96" data-r50="" data-analysed="0">
@@ -1563,7 +1574,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:35</span>
   </div>
   <div class="t">Drop Leaf Table Restoration | BEAUTIFUL Transformation</div>
-  <div class="meta">1.0M views · 7 months ago</div>
+  <div class="meta">1.0M views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ev_9oIzP9XQ" target="_blank" rel="noopener" data-pub="1771146120000" data-views="51712" data-out="0.11" data-r50="" data-analysed="0">
@@ -1573,7 +1584,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">36:07</span>
   </div>
   <div class="t">AMAZING Transformation Of Old BROKEN Antique</div>
-  <div class="meta">52K views · 8 months ago</div>
+  <div class="meta">52K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YMO6PuedFc4" target="_blank" rel="noopener" data-pub="1766741220000" data-views="601655" data-out="2.87" data-r50="" data-analysed="0">
@@ -1583,7 +1594,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:56</span>
   </div>
   <div class="t">AMAZING Restoration of 150 year old ANTIQUE</div>
-  <div class="meta">602K views · 10 months ago</div>
+  <div class="meta">602K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Q2L-PFg0eVg" target="_blank" rel="noopener" data-pub="1760781568000" data-views="208627" data-out="0.44" data-r50="" data-analysed="0">
@@ -1693,7 +1704,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:29</span>
   </div>
   <div class="t">1940s Restoration- A woodworkers nightmare</div>
-  <div class="meta">545K views · 1 year ago</div>
+  <div class="meta">545K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IZm5cj8_2ak" target="_blank" rel="noopener" data-pub="1727607565000" data-views="17797" data-out="0.06" data-r50="" data-analysed="0">
@@ -1803,7 +1814,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">36:07</span>
   </div>
   <div class="t">AMAZING Transformation Of Old BROKEN Antique</div>
-  <div class="meta">52K views · 8 months ago</div>
+  <div class="meta">52K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YMO6PuedFc4" target="_blank" rel="noopener" data-pub="1766741220000" data-views="601655" data-out="2.87" data-r50="" data-analysed="0">
@@ -1813,7 +1824,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">30:56</span>
   </div>
   <div class="t">AMAZING Restoration of 150 year old ANTIQUE</div>
-  <div class="meta">602K views · 10 months ago</div>
+  <div class="meta">602K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=YFkqPNdrE44" target="_blank" rel="noopener" data-pub="1740825433000" data-views="881359" data-out="1.97" data-r50="" data-analysed="0">
@@ -1833,7 +1844,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:29</span>
   </div>
   <div class="t">1940s Restoration- A woodworkers nightmare</div>
-  <div class="meta">545K views · 1 year ago</div>
+  <div class="meta">545K views · 2 years ago</div>
   
 </a></div>
 </details>
@@ -1855,7 +1866,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:20</span>
   </div>
   <div class="t">Can You Restore a Table Ruined by Engine Oil?</div>
-  <div class="meta">210K views · 6 months ago</div>
+  <div class="meta">210K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HTwoTP-6qRI" target="_blank" rel="noopener" data-pub="1774086198000" data-views="1037906" data-out="4.96" data-r50="" data-analysed="0">
@@ -1865,7 +1876,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:35</span>
   </div>
   <div class="t">Drop Leaf Table Restoration | BEAUTIFUL Transformation</div>
-  <div class="meta">1.0M views · 7 months ago</div>
+  <div class="meta">1.0M views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=89Oa-ITdr9o" target="_blank" rel="noopener" data-pub="1753519200000" data-views="348168" data-out="0.47" data-r50="" data-analysed="0">
@@ -1937,7 +1948,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">38:47</span>
   </div>
   <div class="t">I Restored a 1950&#39;s Bush Radio TUG-59 TV</div>
-  <div class="meta">1.6M views · 2 months ago</div>
+  <div class="meta">1.6M views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Q2L-PFg0eVg" target="_blank" rel="noopener" data-pub="1760781568000" data-views="208627" data-out="0.44" data-r50="" data-analysed="0">
@@ -2021,7 +2032,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:25</span>
   </div>
   <div class="t">HUGE Transformation | MOVIE Prop Restoration</div>
-  <div class="meta">41K views · 4 months ago</div>
+  <div class="meta">41K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ysv3sEn1kfk" target="_blank" rel="noopener" data-pub="1734294016000" data-views="70598" data-out="0.1" data-r50="" data-analysed="0">
@@ -2086,7 +2097,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1382,7 +1393,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">10:12</span>
   </div>
   <div class="t">4 BEST EXERCISES TO START GROWING YOUR BOOTY 🍑 | 10 MIN Beginner Workout at Home</div>
-  <div class="meta">227 views · 1 day ago</div>
+  <div class="meta">227 views · 29 days ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=t3V1w7oxkCQ" target="_blank" rel="noopener" data-pub="1792332029000" data-views="381" data-out="0.61" data-r50="" data-analysed="0">
@@ -1392,7 +1403,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">6:18</span>
   </div>
   <div class="t">6 MIN Glute Workout Before Bed | Round Your Booty &amp; Target Hip Dips </div>
-  <div class="meta">381 views · 11 days ago</div>
+  <div class="meta">381 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=l_6c_LXDosQ" target="_blank" rel="noopener" data-pub="1792076407000" data-views="884" data-out="1.86" data-r50="" data-analysed="0">
@@ -1402,7 +1413,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">6:54</span>
   </div>
   <div class="t">7 MIN Glute Workout at Home | Seated Resistance Band Booty Workout</div>
-  <div class="meta">884 views · 14 days ago</div>
+  <div class="meta">884 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eOGBmAsUZac" target="_blank" rel="noopener" data-pub="1791907219000" data-views="253" data-out="0.41" data-r50="" data-analysed="0">
@@ -1412,7 +1423,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">6:29</span>
   </div>
   <div class="t">What’s in My Mom Bag? | Toddler Mom Essentials 2026</div>
-  <div class="meta">253 views · 16 days ago</div>
+  <div class="meta">253 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PAOt9bOBA9M" target="_blank" rel="noopener" data-pub="1791842429000" data-views="570" data-out="1.08" data-r50="" data-analysed="0">
@@ -1422,7 +1433,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">3:25</span>
   </div>
   <div class="t">3 Minute No Makeup Makeup Routine for Busy Moms | No Foundation</div>
-  <div class="meta">570 views · 16 days ago</div>
+  <div class="meta">570 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FLt5iAlEcRs" target="_blank" rel="noopener" data-pub="1791730806000" data-views="671" data-out="1.41" data-r50="" data-analysed="0">
@@ -1432,7 +1443,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">6:30</span>
   </div>
   <div class="t">At Home Bob Wig Install for Busy Moms | Salon Results Without the Salon</div>
-  <div class="meta">671 views · 18 days ago</div>
+  <div class="meta">671 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=owZnMVul_xI" target="_blank" rel="noopener" data-pub="1791411503000" data-views="338" data-out="0.54" data-r50="" data-analysed="0">
@@ -1442,7 +1453,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">30:53</span>
   </div>
   <div class="t">VLOG | Life Lately After 2 Years Away… Redecorating, Mom Life + Amazon Haul</div>
-  <div class="meta">338 views · 21 days ago</div>
+  <div class="meta">338 views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NWadw1CLzcA" target="_blank" rel="noopener" data-pub="1702054394000" data-views="3009" data-out="4.85" data-r50="" data-analysed="0">
@@ -1472,7 +1483,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
     <span class="len">13:38</span>
   </div>
   <div class="t">Intro Vlog | First Vlog, Grocery Shopping, Sleep Deprived, Nights Alone with 2 Month Old</div>
-  <div class="meta">4K views · 2 years ago</div>
+  <div class="meta">4K views · 3 years ago</div>
   
 </a></div>
 <script>
@@ -1531,7 +1542,7 @@ table.ce th{color:var(--grey); font-weight:500; font-size:12px; text-transform:u
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

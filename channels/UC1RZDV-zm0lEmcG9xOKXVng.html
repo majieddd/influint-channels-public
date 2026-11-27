@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1525,7 +1536,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:47</span>
   </div>
   <div class="t">I Converted a KTM Dirt Bike to ELECTRIC! (Full Build)</div>
-  <div class="meta">8K views · 4 days ago</div>
+  <div class="meta">8K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tFe664XEVsw" target="_blank" rel="noopener" data-pub="1782654763000" data-views="10995" data-out="0.4" data-r50="" data-analysed="0">
@@ -1535,7 +1546,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:20</span>
   </div>
   <div class="t">A Self-Built Modular Electric Motorcycle Gets an Upgrade</div>
-  <div class="meta">11K views · 4 months ago</div>
+  <div class="meta">11K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RsbXGCdB6lE" target="_blank" rel="noopener" data-pub="1775401601000" data-views="11988" data-out="0.44" data-r50="" data-analysed="0">
@@ -1545,7 +1556,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:25</span>
   </div>
   <div class="t">Solving the Storage PROBLEM with my Electric Motorcycle!</div>
-  <div class="meta">12K views · 6 months ago</div>
+  <div class="meta">12K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OPZzgUA5E5E" target="_blank" rel="noopener" data-pub="1772982863000" data-views="5319" data-out="0.2" data-r50="" data-analysed="0">
@@ -1555,7 +1566,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:27</span>
   </div>
   <div class="t">I Made a Custom Knife in 90 MINUTES.</div>
-  <div class="meta">5K views · 7 months ago</div>
+  <div class="meta">5K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IhVrsi--HIw" target="_blank" rel="noopener" data-pub="1756648835000" data-views="29238" data-out="0.78" data-r50="" data-analysed="0">
@@ -1665,7 +1676,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:04</span>
   </div>
   <div class="t">This eBike Start-Up is GROWING 👀 (winter update)</div>
-  <div class="meta">36K views · 2 years ago</div>
+  <div class="meta">36K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GKw3_nrjL9U" target="_blank" rel="noopener" data-pub="1700409610000" data-views="5028072" data-out="57.61" data-r50="" data-analysed="0">
@@ -1675,7 +1686,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">35:24</span>
   </div>
   <div class="t">Inside the Most FUTURISTIC Campervan / DIY Van Tour</div>
-  <div class="meta">5.0M views · 2 years ago</div>
+  <div class="meta">5.0M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KjonNLDEf-A" target="_blank" rel="noopener" data-pub="1698593544000" data-views="264563" data-out="2.6" data-r50="" data-analysed="0">
@@ -1865,7 +1876,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:03</span>
   </div>
   <div class="t">Hiding 2 Laptops in our Van Home</div>
-  <div class="meta">42K views · 3 years ago</div>
+  <div class="meta">42K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=E_VCjzQzHDA" target="_blank" rel="noopener" data-pub="1667746662000" data-views="179785" data-out="2.39" data-r50="" data-analysed="0">
@@ -1875,7 +1886,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:12</span>
   </div>
   <div class="t">TIMELAPSE: Converting 2 Shipping Containers into Tiny Home by River</div>
-  <div class="meta">180K views · 3 years ago</div>
+  <div class="meta">180K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OTeaQQPljpU" target="_blank" rel="noopener" data-pub="1667149207000" data-views="80015" data-out="0.94" data-r50="" data-analysed="0">
@@ -1885,7 +1896,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:49</span>
   </div>
   <div class="t">Best Van Office Ever Built for FULLTIME VANLIFE!</div>
-  <div class="meta">80K views · 3 years ago</div>
+  <div class="meta">80K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=t-rgHK93-EY" target="_blank" rel="noopener" data-pub="1666533634000" data-views="50285" data-out="0.56" data-r50="" data-analysed="0">
@@ -2245,7 +2256,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:44</span>
   </div>
   <div class="t">IMPOSSIBLE TO BREAK IN 🔐 12 Layers of Security for Vanlife  / Van Build Breakdown</div>
-  <div class="meta">432K views · 4 years ago</div>
+  <div class="meta">432K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mSmghC-vMjg" target="_blank" rel="noopener" data-pub="1634652030000" data-views="19404" data-out="0.32" data-r50="" data-analysed="0">
@@ -2545,7 +2556,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:38</span>
   </div>
   <div class="t">Our Water Tanks Won&#39;t Freeze + Q&amp;A w/ Vanlifers (Ep. 8)</div>
-  <div class="meta">62K views · 5 years ago</div>
+  <div class="meta">62K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=0uj8V9ZyoFA" target="_blank" rel="noopener" data-pub="1605718341000" data-views="110449" data-out="0.82" data-r50="" data-analysed="0">
@@ -2555,7 +2566,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:12</span>
   </div>
   <div class="t">NEW EPIC DESIGN / Virtual Van Tour! Conversion Layout, 3D Modeling, &amp; Thoughtful Plans</div>
-  <div class="meta">110K views · 5 years ago</div>
+  <div class="meta">110K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XFxgKDJE9xE" target="_blank" rel="noopener" data-pub="1605109039000" data-views="112287" data-out="0.68" data-r50="" data-analysed="0">
@@ -2565,7 +2576,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:39</span>
   </div>
   <div class="t">Roof Design: 1kW Solar &amp; Unique 4 Roof Window Layout (Ep. 6)</div>
-  <div class="meta">112K views · 5 years ago</div>
+  <div class="meta">112K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cdjg88G6uH0" target="_blank" rel="noopener" data-pub="1604499984000" data-views="171251" data-out="0.89" data-r50="" data-analysed="0">
@@ -2575,7 +2586,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:59</span>
   </div>
   <div class="t">Cab Insulation &amp; Upgrades / NEW Curtain + Couch Ideas for Van Conversion! (Ep. 5)</div>
-  <div class="meta">171K views · 5 years ago</div>
+  <div class="meta">171K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y8_FUK0YDfc" target="_blank" rel="noopener" data-pub="1603900444000" data-views="267028" data-out="1.88" data-r50="" data-analysed="0">
@@ -3245,7 +3256,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">7:51</span>
   </div>
   <div class="t">Trénink s odporovými gumami</div>
-  <div class="meta">92K views · 12 years ago</div>
+  <div class="meta">92K views · 13 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lVzbKGXiB6A" target="_blank" rel="noopener" data-pub="1374345343000" data-views="18534" data-out="0.34" data-r50="" data-analysed="0">
@@ -3405,7 +3416,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">35:24</span>
   </div>
   <div class="t">Inside the Most FUTURISTIC Campervan / DIY Van Tour</div>
-  <div class="meta">5.0M views · 2 years ago</div>
+  <div class="meta">5.0M views · 3 years ago</div>
   
 </a></div>
 </details>
@@ -3427,7 +3438,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:20</span>
   </div>
   <div class="t">A Self-Built Modular Electric Motorcycle Gets an Upgrade</div>
-  <div class="meta">11K views · 4 months ago</div>
+  <div class="meta">11K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tfbZ1KmTUnw" target="_blank" rel="noopener" data-pub="1740322712000" data-views="103524" data-out="1.93" data-r50="" data-analysed="0">
@@ -3921,7 +3932,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:38</span>
   </div>
   <div class="t">Our Water Tanks Won&#39;t Freeze + Q&amp;A w/ Vanlifers (Ep. 8)</div>
-  <div class="meta">62K views · 5 years ago</div>
+  <div class="meta">62K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XFxgKDJE9xE" target="_blank" rel="noopener" data-pub="1605109039000" data-views="112287" data-out="0.68" data-r50="" data-analysed="0">
@@ -3931,7 +3942,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:39</span>
   </div>
   <div class="t">Roof Design: 1kW Solar &amp; Unique 4 Roof Window Layout (Ep. 6)</div>
-  <div class="meta">112K views · 5 years ago</div>
+  <div class="meta">112K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cdjg88G6uH0" target="_blank" rel="noopener" data-pub="1604499984000" data-views="171251" data-out="0.89" data-r50="" data-analysed="0">
@@ -3941,7 +3952,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:59</span>
   </div>
   <div class="t">Cab Insulation &amp; Upgrades / NEW Curtain + Couch Ideas for Van Conversion! (Ep. 5)</div>
-  <div class="meta">171K views · 5 years ago</div>
+  <div class="meta">171K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Y8_FUK0YDfc" target="_blank" rel="noopener" data-pub="1603900444000" data-views="267028" data-out="1.88" data-r50="" data-analysed="0">
@@ -4215,7 +4226,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:12</span>
   </div>
   <div class="t">TIMELAPSE: Converting 2 Shipping Containers into Tiny Home by River</div>
-  <div class="meta">180K views · 3 years ago</div>
+  <div class="meta">180K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=M3Xunx9eRXM" target="_blank" rel="noopener" data-pub="1647183611000" data-views="35291" data-out="0.82" data-r50="" data-analysed="0">
@@ -4407,7 +4418,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:25</span>
   </div>
   <div class="t">Solving the Storage PROBLEM with my Electric Motorcycle!</div>
-  <div class="meta">12K views · 6 months ago</div>
+  <div class="meta">12K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=IHgt5xlPSEs" target="_blank" rel="noopener" data-pub="1618749519000" data-views="460917" data-out="8.13" data-r50="" data-analysed="0">
@@ -4691,7 +4702,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:04</span>
   </div>
   <div class="t">This eBike Start-Up is GROWING 👀 (winter update)</div>
-  <div class="meta">36K views · 2 years ago</div>
+  <div class="meta">36K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mSmghC-vMjg" target="_blank" rel="noopener" data-pub="1634652030000" data-views="19404" data-out="0.32" data-r50="" data-analysed="0">
@@ -4841,7 +4852,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:27</span>
   </div>
   <div class="t">I Made a Custom Knife in 90 MINUTES.</div>
-  <div class="meta">5K views · 7 months ago</div>
+  <div class="meta">5K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=W1FH7FGyePw" target="_blank" rel="noopener" data-pub="1689516015000" data-views="109388" data-out="0.6" data-r50="" data-analysed="0">
@@ -4911,7 +4922,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:03</span>
   </div>
   <div class="t">Hiding 2 Laptops in our Van Home</div>
-  <div class="meta">42K views · 3 years ago</div>
+  <div class="meta">42K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OTeaQQPljpU" target="_blank" rel="noopener" data-pub="1667149207000" data-views="80015" data-out="0.94" data-r50="" data-analysed="0">
@@ -4921,7 +4932,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:49</span>
   </div>
   <div class="t">Best Van Office Ever Built for FULLTIME VANLIFE!</div>
-  <div class="meta">80K views · 3 years ago</div>
+  <div class="meta">80K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=t-rgHK93-EY" target="_blank" rel="noopener" data-pub="1666533634000" data-views="50285" data-out="0.56" data-r50="" data-analysed="0">
@@ -5001,7 +5012,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:44</span>
   </div>
   <div class="t">IMPOSSIBLE TO BREAK IN 🔐 12 Layers of Security for Vanlife  / Van Build Breakdown</div>
-  <div class="meta">432K views · 4 years ago</div>
+  <div class="meta">432K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=p4lR7rjLXr0" target="_blank" rel="noopener" data-pub="1624808615000" data-views="52439" data-out="0.44" data-r50="" data-analysed="0">
@@ -5031,7 +5042,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:12</span>
   </div>
   <div class="t">NEW EPIC DESIGN / Virtual Van Tour! Conversion Layout, 3D Modeling, &amp; Thoughtful Plans</div>
-  <div class="meta">110K views · 5 years ago</div>
+  <div class="meta">110K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xfXCB4bLT9A" target="_blank" rel="noopener" data-pub="1571236628000" data-views="31292" data-out="0.84" data-r50="" data-analysed="0">
@@ -5161,7 +5172,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">7:51</span>
   </div>
   <div class="t">Trénink s odporovými gumami</div>
-  <div class="meta">92K views · 12 years ago</div>
+  <div class="meta">92K views · 13 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=lVzbKGXiB6A" target="_blank" rel="noopener" data-pub="1374345343000" data-views="18534" data-out="0.34" data-r50="" data-analysed="0">
@@ -5216,7 +5227,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

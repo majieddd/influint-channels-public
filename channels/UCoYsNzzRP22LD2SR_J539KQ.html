@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1497,7 +1508,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:08</span>
   </div>
   <div class="t">I Tested Every YouTuber Product!</div>
-  <div class="meta">1.2M views · 4 days ago</div>
+  <div class="meta">1.2M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=x4lPO0sHLAE" target="_blank" rel="noopener" data-pub="1791569908000" data-views="2176733" data-out="0.73" data-r50="" data-analysed="0">
@@ -1507,7 +1518,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:02</span>
   </div>
   <div class="t">Surviving On JAPANESE VENDING MACHINES For 24 HOURS!</div>
-  <div class="meta">2.2M views · 19 days ago</div>
+  <div class="meta">2.2M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gYbYFtB7Dcc" target="_blank" rel="noopener" data-pub="1790786401000" data-views="2429806" data-out="0.81" data-r50="" data-analysed="0">
@@ -1517,7 +1528,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:51</span>
   </div>
   <div class="t">I Ate ONLY Convenience Store Food In Japan For 24 HOURS!</div>
-  <div class="meta">2.4M views (28d) · 29 days ago</div>
+  <div class="meta">2.4M views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fA9WKbpj_fM" target="_blank" rel="noopener" data-pub="1789722754000" data-views="2487481" data-out="1.03" data-r50="" data-analysed="0">
@@ -1527,7 +1538,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:25</span>
   </div>
   <div class="t">Testing Every Zack D. Films Video! (Again)</div>
-  <div class="meta">2.5M views (28d) · 1 month ago</div>
+  <div class="meta">2.5M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4_QI7Nct8b8" target="_blank" rel="noopener" data-pub="1788460491000" data-views="4713887" data-out="2.13" data-r50="" data-analysed="0">
@@ -1537,7 +1548,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:58</span>
   </div>
   <div class="t">Flying First Class To Japan!</div>
-  <div class="meta">4.7M views (28d) · 1 month ago</div>
+  <div class="meta">4.7M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uYEqvCYjy8M" target="_blank" rel="noopener" data-pub="1787597309000" data-views="2586419" data-out="1.2" data-r50="" data-analysed="0">
@@ -1547,7 +1558,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:01</span>
   </div>
   <div class="t">Flying First Class To Our Dream Vacation!</div>
-  <div class="meta">2.6M views (28d) · 2 months ago</div>
+  <div class="meta">2.6M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=beDPvx9H2h8" target="_blank" rel="noopener" data-pub="1785361089000" data-views="8762100" data-out="3.31" data-r50="" data-analysed="0">
@@ -1557,7 +1568,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:58</span>
   </div>
   <div class="t">I Tested Every Zack D. Films Video!</div>
-  <div class="meta">8.8M views · 3 months ago</div>
+  <div class="meta">8.8M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iz2PYWscbfA" target="_blank" rel="noopener" data-pub="1784489383000" data-views="3131085" data-out="1.18" data-r50="" data-analysed="0">
@@ -1567,7 +1578,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">25:47</span>
   </div>
   <div class="t">I Ate At EVERY Gordon Ramsay Restaraunt!</div>
-  <div class="meta">3.1M views · 3 months ago</div>
+  <div class="meta">3.1M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=O2Ntbylhdjg" target="_blank" rel="noopener" data-pub="1783394620000" data-views="1826334" data-out="0.58" data-r50="" data-analysed="0">
@@ -1577,7 +1588,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:14</span>
   </div>
   <div class="t">I Tried Facebook Marketplace Food For 24 Hours..</div>
-  <div class="meta">1.8M views · 3 months ago</div>
+  <div class="meta">1.8M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VwwTKDbNCf4" target="_blank" rel="noopener" data-pub="1780118494000" data-views="1630337" data-out="0.52" data-r50="" data-analysed="0">
@@ -1587,7 +1598,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:59</span>
   </div>
   <div class="t">Eating Only COSTCO Food For 24 HOURS!!</div>
-  <div class="meta">1.6M views · 5 months ago</div>
+  <div class="meta">1.6M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4rBwlQKaks8" target="_blank" rel="noopener" data-pub="1777494898000" data-views="1856820" data-out="0.75" data-r50="" data-analysed="0">
@@ -1597,7 +1608,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:51</span>
   </div>
   <div class="t">Flying First Class To Our Dream Vacation!</div>
-  <div class="meta">1.9M views · 6 months ago</div>
+  <div class="meta">1.9M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9roML5pNYM0" target="_blank" rel="noopener" data-pub="1776855843000" data-views="5075979" data-out="2.76" data-r50="" data-analysed="0">
@@ -1607,7 +1618,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:24</span>
   </div>
   <div class="t">We Survived OVERNIGHT in a Trampoline Park!</div>
-  <div class="meta">5.1M views · 6 months ago</div>
+  <div class="meta">5.1M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=hyweg3KZEMQ" target="_blank" rel="noopener" data-pub="1775022809000" data-views="3341284" data-out="1.81" data-r50="" data-analysed="0">
@@ -1617,7 +1628,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:52</span>
   </div>
   <div class="t">I Asked Every Drive Thru For Their &quot;Worst Item&quot;</div>
-  <div class="meta">3.3M views · 7 months ago</div>
+  <div class="meta">3.3M views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TzIYMof330s" target="_blank" rel="noopener" data-pub="1773693507000" data-views="1585156" data-out="0.47" data-r50="" data-analysed="0">
@@ -1627,7 +1638,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:34</span>
   </div>
   <div class="t">Giving My Sister My Credit Card For 24 HOURS!</div>
-  <div class="meta">1.6M views · 7 months ago</div>
+  <div class="meta">1.6M views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=G78lAIXh_ak" target="_blank" rel="noopener" data-pub="1771456639000" data-views="1235013" data-out="0.33" data-r50="" data-analysed="0">
@@ -1637,7 +1648,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:40</span>
   </div>
   <div class="t">I Went To The World&#39;s Most Expensive Grocery Store!</div>
-  <div class="meta">1.2M views · 8 months ago</div>
+  <div class="meta">1.2M views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zsBhVIdoAP8" target="_blank" rel="noopener" data-pub="1770277128000" data-views="3467906" data-out="0.93" data-r50="" data-analysed="0">
@@ -1647,7 +1658,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:34</span>
   </div>
   <div class="t">Blind, Deaf, And Mute Baking Challenge!</div>
-  <div class="meta">3.5M views · 8 months ago</div>
+  <div class="meta">3.5M views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FKiQBYR5x8c" target="_blank" rel="noopener" data-pub="1768581341000" data-views="10313784" data-out="3.03" data-r50="" data-analysed="0">
@@ -1657,7 +1668,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:57</span>
   </div>
   <div class="t">Eating YouTubers LAST MEALS!</div>
-  <div class="meta">10M views · 9 months ago</div>
+  <div class="meta">10M views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3IMB4qKqH88" target="_blank" rel="noopener" data-pub="1765602320000" data-views="4640170" data-out="1.07" data-r50="" data-analysed="0">
@@ -1667,7 +1678,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:38</span>
   </div>
   <div class="t">I Spent $50,000 On My Brothers Credit Card!</div>
-  <div class="meta">4.6M views · 10 months ago</div>
+  <div class="meta">4.6M views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=owbrNQqBQRo" target="_blank" rel="noopener" data-pub="1763655828000" data-views="4111643" data-out="0.69" data-r50="" data-analysed="0">
@@ -1677,7 +1688,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:46</span>
   </div>
   <div class="t">Eating Only DISNEYLAND Food for 24 Hours!</div>
-  <div class="meta">4.1M views · 11 months ago</div>
+  <div class="meta">4.1M views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=o3svdgxH8rM" target="_blank" rel="noopener" data-pub="1758935167000" data-views="4555618" data-out="0.7" data-r50="" data-analysed="0">
@@ -1917,7 +1928,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:40</span>
   </div>
   <div class="t">$1 VS $1,000 Steak</div>
-  <div class="meta">5.8M views · 1 year ago</div>
+  <div class="meta">5.8M views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Bj9ivNQHUw0" target="_blank" rel="noopener" data-pub="1728123724000" data-views="5538872" data-out="1.07" data-r50="" data-analysed="0">
@@ -2177,7 +2188,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:41</span>
   </div>
   <div class="t">Letting The Person In Front Of Me DECIDE What I Eat For 24 HOURS!!</div>
-  <div class="meta">3.9M views · 2 years ago</div>
+  <div class="meta">3.9M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=nHxgvVI7u50" target="_blank" rel="noopener" data-pub="1699332705000" data-views="7236766" data-out="1.74" data-r50="" data-analysed="0">
@@ -2187,7 +2198,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:43</span>
   </div>
   <div class="t">I Bought The WEIRDEST Amazon Items!!</div>
-  <div class="meta">7.2M views · 2 years ago</div>
+  <div class="meta">7.2M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RGYhfI6pr0g" target="_blank" rel="noopener" data-pub="1696300634000" data-views="4410010" data-out="0.96" data-r50="" data-analysed="0">
@@ -2477,7 +2488,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:47</span>
   </div>
   <div class="t">$50 VS $500 SURVIVAL CAMPING CHALLENGE</div>
-  <div class="meta">2.4M views · 3 years ago</div>
+  <div class="meta">2.4M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=kDnYbDMNxGw" target="_blank" rel="noopener" data-pub="1668925530000" data-views="1154887" data-out="0.53" data-r50="" data-analysed="0">
@@ -2487,7 +2498,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:51</span>
   </div>
   <div class="t">Trying EXOTIC SNACKS For The FIRST TIME!!</div>
-  <div class="meta">1.2M views · 3 years ago</div>
+  <div class="meta">1.2M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V7yAh4nRxCw" target="_blank" rel="noopener" data-pub="1668397437000" data-views="1545982" data-out="0.63" data-r50="" data-analysed="0">
@@ -2497,7 +2508,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:34</span>
   </div>
   <div class="t">BUSTING 24 MYTHS IN 24 HOURS!!</div>
-  <div class="meta">1.5M views · 3 years ago</div>
+  <div class="meta">1.5M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HpWrAN_T61w" target="_blank" rel="noopener" data-pub="1668030313000" data-views="1927220" data-out="0.69" data-r50="" data-analysed="0">
@@ -2507,7 +2518,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:44</span>
   </div>
   <div class="t">MAGIC 8 BALL CONTROLS MY LIFE FOR 24 HOURS!</div>
-  <div class="meta">1.9M views · 3 years ago</div>
+  <div class="meta">1.9M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=7Qh-YW87qUM" target="_blank" rel="noopener" data-pub="1667532602000" data-views="4311074" data-out="1.81" data-r50="" data-analysed="0">
@@ -2517,7 +2528,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:55</span>
   </div>
   <div class="t">$10 HOTEL VS $5,000 HOTEL!!</div>
-  <div class="meta">4.3M views · 3 years ago</div>
+  <div class="meta">4.3M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6Ctj9mtbdQY" target="_blank" rel="noopener" data-pub="1667194200000" data-views="2458332" data-out="1.03" data-r50="" data-analysed="0">
@@ -2527,7 +2538,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:26</span>
   </div>
   <div class="t">I Said YES To My LITTLE SISTER For 24 Hours..</div>
-  <div class="meta">2.5M views · 3 years ago</div>
+  <div class="meta">2.5M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JdsbCpHeP8U" target="_blank" rel="noopener" data-pub="1666847829000" data-views="3093341" data-out="1.3" data-r50="" data-analysed="0">
@@ -2807,7 +2818,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:58</span>
   </div>
   <div class="t">Flying First Class To Japan!</div>
-  <div class="meta">4.7M views (28d) · 1 month ago</div>
+  <div class="meta">4.7M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uYEqvCYjy8M" target="_blank" rel="noopener" data-pub="1787597309000" data-views="2586419" data-out="1.2" data-r50="" data-analysed="0">
@@ -2817,7 +2828,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:01</span>
   </div>
   <div class="t">Flying First Class To Our Dream Vacation!</div>
-  <div class="meta">2.6M views (28d) · 2 months ago</div>
+  <div class="meta">2.6M views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4rBwlQKaks8" target="_blank" rel="noopener" data-pub="1777494898000" data-views="1856820" data-out="0.75" data-r50="" data-analysed="0">
@@ -2827,7 +2838,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:51</span>
   </div>
   <div class="t">Flying First Class To Our Dream Vacation!</div>
-  <div class="meta">1.9M views · 6 months ago</div>
+  <div class="meta">1.9M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ioYLF8dBPtI" target="_blank" rel="noopener" data-pub="1756966751000" data-views="7341071" data-out="0.91" data-r50="" data-analysed="0">
@@ -2869,7 +2880,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:52</span>
   </div>
   <div class="t">I Asked Every Drive Thru For Their &quot;Worst Item&quot;</div>
-  <div class="meta">3.3M views · 7 months ago</div>
+  <div class="meta">3.3M views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iz2PYWscbfA" target="_blank" rel="noopener" data-pub="1784489383000" data-views="3131085" data-out="1.18" data-r50="" data-analysed="0">
@@ -2879,7 +2890,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">25:47</span>
   </div>
   <div class="t">I Ate At EVERY Gordon Ramsay Restaraunt!</div>
-  <div class="meta">3.1M views · 3 months ago</div>
+  <div class="meta">3.1M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qvfh_eVpBCk" target="_blank" rel="noopener" data-pub="1752712357000" data-views="1641380" data-out="0.18" data-r50="" data-analysed="0">
@@ -2951,7 +2962,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:02</span>
   </div>
   <div class="t">Surviving On JAPANESE VENDING MACHINES For 24 HOURS!</div>
-  <div class="meta">2.2M views · 19 days ago</div>
+  <div class="meta">2.2M views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gYbYFtB7Dcc" target="_blank" rel="noopener" data-pub="1790786401000" data-views="2429806" data-out="0.81" data-r50="" data-analysed="0">
@@ -2961,7 +2972,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:51</span>
   </div>
   <div class="t">I Ate ONLY Convenience Store Food In Japan For 24 HOURS!</div>
-  <div class="meta">2.4M views (28d) · 29 days ago</div>
+  <div class="meta">2.4M views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VwwTKDbNCf4" target="_blank" rel="noopener" data-pub="1780118494000" data-views="1630337" data-out="0.52" data-r50="" data-analysed="0">
@@ -2971,7 +2982,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:59</span>
   </div>
   <div class="t">Eating Only COSTCO Food For 24 HOURS!!</div>
-  <div class="meta">1.6M views · 5 months ago</div>
+  <div class="meta">1.6M views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=owbrNQqBQRo" target="_blank" rel="noopener" data-pub="1763655828000" data-views="4111643" data-out="0.69" data-r50="" data-analysed="0">
@@ -2981,7 +2992,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:46</span>
   </div>
   <div class="t">Eating Only DISNEYLAND Food for 24 Hours!</div>
-  <div class="meta">4.1M views · 11 months ago</div>
+  <div class="meta">4.1M views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SWRR8a0QESg" target="_blank" rel="noopener" data-pub="1755218947000" data-views="12249374" data-out="1.83" data-r50="" data-analysed="0">
@@ -3123,7 +3134,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:25</span>
   </div>
   <div class="t">Testing Every Zack D. Films Video! (Again)</div>
-  <div class="meta">2.5M views (28d) · 1 month ago</div>
+  <div class="meta">2.5M views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=beDPvx9H2h8" target="_blank" rel="noopener" data-pub="1785361089000" data-views="8762100" data-out="3.31" data-r50="" data-analysed="0">
@@ -3133,7 +3144,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:58</span>
   </div>
   <div class="t">I Tested Every Zack D. Films Video!</div>
-  <div class="meta">8.8M views · 3 months ago</div>
+  <div class="meta">8.8M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ZyGw7l_ahRI" target="_blank" rel="noopener" data-pub="1750353582000" data-views="6047679" data-out="0.99" data-r50="" data-analysed="0">
@@ -3183,7 +3194,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:43</span>
   </div>
   <div class="t">I Bought The WEIRDEST Amazon Items!!</div>
-  <div class="meta">7.2M views · 2 years ago</div>
+  <div class="meta">7.2M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JyHes5-_Q4U" target="_blank" rel="noopener" data-pub="1680834794000" data-views="1449598" data-out="0.41" data-r50="" data-analysed="0">
@@ -3225,7 +3236,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">24:14</span>
   </div>
   <div class="t">I Tried Facebook Marketplace Food For 24 Hours..</div>
-  <div class="meta">1.8M views · 3 months ago</div>
+  <div class="meta">1.8M views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=TzIYMof330s" target="_blank" rel="noopener" data-pub="1773693507000" data-views="1585156" data-out="0.47" data-r50="" data-analysed="0">
@@ -3235,7 +3246,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">23:34</span>
   </div>
   <div class="t">Giving My Sister My Credit Card For 24 HOURS!</div>
-  <div class="meta">1.6M views · 7 months ago</div>
+  <div class="meta">1.6M views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=DIxpZm_9ayU" target="_blank" rel="noopener" data-pub="1756526248000" data-views="10023751" data-out="1.5" data-r50="" data-analysed="0">
@@ -3335,7 +3346,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:41</span>
   </div>
   <div class="t">Letting The Person In Front Of Me DECIDE What I Eat For 24 HOURS!!</div>
-  <div class="meta">3.9M views · 2 years ago</div>
+  <div class="meta">3.9M views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4bSfsAqDvJ4" target="_blank" rel="noopener" data-pub="1693296650000" data-views="1526754" data-out="0.32" data-r50="" data-analysed="0">
@@ -3395,7 +3406,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:44</span>
   </div>
   <div class="t">MAGIC 8 BALL CONTROLS MY LIFE FOR 24 HOURS!</div>
-  <div class="meta">1.9M views · 3 years ago</div>
+  <div class="meta">1.9M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=6Ctj9mtbdQY" target="_blank" rel="noopener" data-pub="1667194200000" data-views="2458332" data-out="1.03" data-r50="" data-analysed="0">
@@ -3405,7 +3416,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:26</span>
   </div>
   <div class="t">I Said YES To My LITTLE SISTER For 24 Hours..</div>
-  <div class="meta">2.5M views · 3 years ago</div>
+  <div class="meta">2.5M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JdsbCpHeP8U" target="_blank" rel="noopener" data-pub="1666847829000" data-views="3093341" data-out="1.3" data-r50="" data-analysed="0">
@@ -3467,7 +3478,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:40</span>
   </div>
   <div class="t">$1 VS $1,000 Steak</div>
-  <div class="meta">5.8M views · 1 year ago</div>
+  <div class="meta">5.8M views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=HRUaWvxA0xY" target="_blank" rel="noopener" data-pub="1719103012000" data-views="3203543" data-out="0.46" data-r50="" data-analysed="0">
@@ -3517,7 +3528,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:55</span>
   </div>
   <div class="t">$10 HOTEL VS $5,000 HOTEL!!</div>
-  <div class="meta">4.3M views · 3 years ago</div>
+  <div class="meta">4.3M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=q47Bf2yH62o" target="_blank" rel="noopener" data-pub="1669354475000" data-views="2412570" data-out="1.46" data-r50="" data-analysed="0">
@@ -3527,7 +3538,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:47</span>
   </div>
   <div class="t">$50 VS $500 SURVIVAL CAMPING CHALLENGE</div>
-  <div class="meta">2.4M views · 3 years ago</div>
+  <div class="meta">2.4M views · 4 years ago</div>
   
 </a></div>
 </details>
@@ -3683,7 +3694,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:40</span>
   </div>
   <div class="t">I Went To The World&#39;s Most Expensive Grocery Store!</div>
-  <div class="meta">1.2M views · 8 months ago</div>
+  <div class="meta">1.2M views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=i_nmguTaKf8" target="_blank" rel="noopener" data-pub="1711583571000" data-views="4656057" data-out="0.69" data-r50="" data-analysed="0">
@@ -3733,7 +3744,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:24</span>
   </div>
   <div class="t">We Survived OVERNIGHT in a Trampoline Park!</div>
-  <div class="meta">5.1M views · 6 months ago</div>
+  <div class="meta">5.1M views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zsBhVIdoAP8" target="_blank" rel="noopener" data-pub="1770277128000" data-views="3467906" data-out="0.93" data-r50="" data-analysed="0">
@@ -3743,7 +3754,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:34</span>
   </div>
   <div class="t">Blind, Deaf, And Mute Baking Challenge!</div>
-  <div class="meta">3.5M views · 8 months ago</div>
+  <div class="meta">3.5M views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=FKiQBYR5x8c" target="_blank" rel="noopener" data-pub="1768581341000" data-views="10313784" data-out="3.03" data-r50="" data-analysed="0">
@@ -3753,7 +3764,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:57</span>
   </div>
   <div class="t">Eating YouTubers LAST MEALS!</div>
-  <div class="meta">10M views · 9 months ago</div>
+  <div class="meta">10M views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=3IMB4qKqH88" target="_blank" rel="noopener" data-pub="1765602320000" data-views="4640170" data-out="1.07" data-r50="" data-analysed="0">
@@ -3763,7 +3774,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:38</span>
   </div>
   <div class="t">I Spent $50,000 On My Brothers Credit Card!</div>
-  <div class="meta">4.6M views · 10 months ago</div>
+  <div class="meta">4.6M views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Ppo52dRYR8c" target="_blank" rel="noopener" data-pub="1751424778000" data-views="14034557" data-out="2.35" data-r50="" data-analysed="0">
@@ -4023,7 +4034,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:51</span>
   </div>
   <div class="t">Trying EXOTIC SNACKS For The FIRST TIME!!</div>
-  <div class="meta">1.2M views · 3 years ago</div>
+  <div class="meta">1.2M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=V7yAh4nRxCw" target="_blank" rel="noopener" data-pub="1668397437000" data-views="1545982" data-out="0.63" data-r50="" data-analysed="0">
@@ -4033,7 +4044,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:34</span>
   </div>
   <div class="t">BUSTING 24 MYTHS IN 24 HOURS!!</div>
-  <div class="meta">1.5M views · 3 years ago</div>
+  <div class="meta">1.5M views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mBjuhfEeWPo" target="_blank" rel="noopener" data-pub="1666408813000" data-views="6765431" data-out="3.16" data-r50="" data-analysed="0">
@@ -4168,7 +4179,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

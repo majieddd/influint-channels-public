@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1473,7 +1484,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">24:31</span>
   </div>
   <div class="t">I tried Gravel Racing, it was Hard AF</div>
-  <div class="meta">89K views · 5 days ago</div>
+  <div class="meta">89K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Tgo0SY8VegI" target="_blank" rel="noopener" data-pub="1792238404000" data-views="66244" data-out="0.57" data-r50="" data-analysed="0">
@@ -1483,7 +1494,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:01</span>
   </div>
   <div class="t">Did Going Mullet Ruin My Yeti?</div>
-  <div class="meta">66K views · 12 days ago</div>
+  <div class="meta">66K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xzWG1se6Trw" target="_blank" rel="noopener" data-pub="1791633617000" data-views="124355" data-out="1.16" data-r50="" data-analysed="0">
@@ -1493,7 +1504,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:28</span>
   </div>
   <div class="t">Is Exotic $2,500 EXT Suspension That Much Better?</div>
-  <div class="meta">124K views · 19 days ago</div>
+  <div class="meta">124K views · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1TOFQePvAMQ" target="_blank" rel="noopener" data-pub="1791028837000" data-views="107408" data-out="0.93" data-r50="" data-analysed="0">
@@ -1503,7 +1514,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:29</span>
   </div>
   <div class="t">Amflow PX - $3,400 More Than My PR, But Is It Better?</div>
-  <div class="meta">107K views (28d) · 26 days ago</div>
+  <div class="meta">107K views (28d) · 1 month ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=GE2Y6jdhFkY" target="_blank" rel="noopener" data-pub="1790424028000" data-views="133309" data-out="1.24" data-r50="" data-analysed="0">
@@ -1513,7 +1524,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:20</span>
   </div>
   <div class="t">My last Stumpjumper was Boring.. Is the EVO better?</div>
-  <div class="meta">133K views (28d) · 1 month ago</div>
+  <div class="meta">133K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4deQhQiQ8AA" target="_blank" rel="noopener" data-pub="1789819209000" data-views="425160" data-out="4.53" data-r50="" data-analysed="0">
@@ -1523,7 +1534,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">30:49</span>
   </div>
   <div class="t">I Spent $36,012 Building My Dream Garage</div>
-  <div class="meta">425K views (28d) · 1 month ago</div>
+  <div class="meta">425K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=s5WoqRP7iQI" target="_blank" rel="noopener" data-pub="1788609634000" data-views="103825" data-out="0.84" data-r50="" data-analysed="0">
@@ -1533,7 +1544,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">23:00</span>
   </div>
   <div class="t">What Racing In Bentonville Is Actually Like (on my Amflow PR)</div>
-  <div class="meta">104K views (28d) · 1 month ago</div>
+  <div class="meta">104K views (28d) · 2 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4W_BjtpAlGA" target="_blank" rel="noopener" data-pub="1788004829000" data-views="184024" data-out="1.86" data-r50="" data-analysed="0">
@@ -1553,7 +1564,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:31</span>
   </div>
   <div class="t">Ibis Oso HD: 3 Bikes in one, or Bosch dud?</div>
-  <div class="meta">87K views · 2 months ago</div>
+  <div class="meta">87K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iIxsrFf4aj0" target="_blank" rel="noopener" data-pub="1786795208000" data-views="111994" data-out="0.8" data-r50="" data-analysed="0">
@@ -1563,7 +1574,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:32</span>
   </div>
   <div class="t">Did I just find a Yeti loophole?</div>
-  <div class="meta">112K views · 2 months ago</div>
+  <div class="meta">112K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XB_ZPfvoun8" target="_blank" rel="noopener" data-pub="1785585601000" data-views="110156" data-out="1.06" data-r50="" data-analysed="0">
@@ -1573,7 +1584,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:33</span>
   </div>
   <div class="t">I bought the Best Value MTB, but it needs work</div>
-  <div class="meta">110K views (28d) · 2 months ago</div>
+  <div class="meta">110K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v_8iyhTq79Q" target="_blank" rel="noopener" data-pub="1784980802000" data-views="119616" data-out="0.86" data-r50="" data-analysed="0">
@@ -1583,7 +1594,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:55</span>
   </div>
   <div class="t">I built my buddy&#39;s dream Park Bike, then gave it to him</div>
-  <div class="meta">120K views · 3 months ago</div>
+  <div class="meta">120K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A_r8VvM1Asw" target="_blank" rel="noopener" data-pub="1784376032000" data-views="246724" data-out="1.92" data-r50="" data-analysed="0">
@@ -1593,7 +1604,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:57</span>
   </div>
   <div class="t">My new Amflow PR - Crazy Value, but I had to change it</div>
-  <div class="meta">247K views · 3 months ago</div>
+  <div class="meta">247K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VrWOJZi_-Tc" target="_blank" rel="noopener" data-pub="1783771220000" data-views="140396" data-out="1.02" data-r50="" data-analysed="0">
@@ -1603,7 +1614,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:06</span>
   </div>
   <div class="t">I bought a $15,699 Forbidden</div>
-  <div class="meta">140K views · 3 months ago</div>
+  <div class="meta">140K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=U7TYkJ5qvVs" target="_blank" rel="noopener" data-pub="1782907228000" data-views="68811" data-out="0.49" data-r50="" data-analysed="0">
@@ -1623,7 +1634,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">17:13</span>
   </div>
   <div class="t">My &quot;Budget&quot; Aventon Current Smashes the Big Brands</div>
-  <div class="meta">161K views · 4 months ago</div>
+  <div class="meta">161K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Mwip9_sg-Dw" target="_blank" rel="noopener" data-pub="1781956831000" data-views="223292" data-out="1.59" data-r50="" data-analysed="0">
@@ -1633,7 +1644,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:18</span>
   </div>
   <div class="t">Nobody Wants Bosch E-Bikes (Heavy Discounts)</div>
-  <div class="meta">223K views · 4 months ago</div>
+  <div class="meta">223K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tdR0yKYLaqM" target="_blank" rel="noopener" data-pub="1781352013000" data-views="136557" data-out="0.83" data-r50="" data-analysed="0">
@@ -1643,7 +1654,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:20</span>
   </div>
   <div class="t">Has Santa Cruz Lost Its Way?</div>
-  <div class="meta">137K views · 4 months ago</div>
+  <div class="meta">137K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=vlGj4JXVgws" target="_blank" rel="noopener" data-pub="1780747232000" data-views="140849" data-out="0.86" data-r50="" data-analysed="0">
@@ -1653,7 +1664,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:13</span>
   </div>
   <div class="t">Trying to fix a DESTROYED Trek</div>
-  <div class="meta">141K views · 4 months ago</div>
+  <div class="meta">141K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VF9jVw4GUTo" target="_blank" rel="noopener" data-pub="1778932852000" data-views="167770" data-out="1.04" data-r50="" data-analysed="0">
@@ -1663,7 +1674,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:51</span>
   </div>
   <div class="t">I Built the Ultimate Lightweight Trail Bike</div>
-  <div class="meta">168K views · 5 months ago</div>
+  <div class="meta">168K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JH3mYoqvIoE" target="_blank" rel="noopener" data-pub="1778328037000" data-views="187579" data-out="1.16" data-r50="" data-analysed="0">
@@ -1673,7 +1684,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">20:25</span>
   </div>
   <div class="t">I Built the World&#39;s Best E-bike</div>
-  <div class="meta">188K views · 5 months ago</div>
+  <div class="meta">188K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=h1P0t4icdnk" target="_blank" rel="noopener" data-pub="1777723276000" data-views="245926" data-out="1.53" data-r50="" data-analysed="0">
@@ -1693,7 +1704,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:02</span>
   </div>
   <div class="t">Trying to fix a SNAPPED Commencal</div>
-  <div class="meta">163K views · 6 months ago</div>
+  <div class="meta">163K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=rw9Ki0HVogA" target="_blank" rel="noopener" data-pub="1775908896000" data-views="125502" data-out="0.76" data-r50="" data-analysed="0">
@@ -1703,7 +1714,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:45</span>
   </div>
   <div class="t">WARNING! This Pivot Shuttle Amp&#39;d is scary.</div>
-  <div class="meta">126K views · 6 months ago</div>
+  <div class="meta">126K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LIXw7_vf3Mo" target="_blank" rel="noopener" data-pub="1775304030000" data-views="159812" data-out="1.11" data-r50="" data-analysed="0">
@@ -1713,7 +1724,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:15</span>
   </div>
   <div class="t">I bought a $13,500 S-Works Tarmac (then raced it)</div>
-  <div class="meta">160K views · 6 months ago</div>
+  <div class="meta">160K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=MWOT-QND6Jo" target="_blank" rel="noopener" data-pub="1774699275000" data-views="315502" data-out="2.51" data-r50="" data-analysed="0">
@@ -1723,7 +1734,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:54</span>
   </div>
   <div class="t">I Tried Aventon’s eMTB… What’s the Catch?</div>
-  <div class="meta">316K views · 7 months ago</div>
+  <div class="meta">316K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KVNIqrmtAYI" target="_blank" rel="noopener" data-pub="1773489638000" data-views="123762" data-out="0.98" data-r50="" data-analysed="0">
@@ -1733,7 +1744,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:00</span>
   </div>
   <div class="t">I Bought an “Outdated” Mountain Bike</div>
-  <div class="meta">124K views · 7 months ago</div>
+  <div class="meta">124K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WfJ4AWmiBvM" target="_blank" rel="noopener" data-pub="1772888460000" data-views="124121" data-out="0.99" data-r50="" data-analysed="0">
@@ -1743,7 +1754,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:00</span>
   </div>
   <div class="t">I want to get fit, here&#39;s what I&#39;m doing (not trail riding)</div>
-  <div class="meta">124K views · 7 months ago</div>
+  <div class="meta">124K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tWcjZt7SodA" target="_blank" rel="noopener" data-pub="1772110900000" data-views="125793" data-out="0.98" data-r50="" data-analysed="0">
@@ -1753,7 +1764,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:44</span>
   </div>
   <div class="t">My Mountain Bike is too heavy, so let&#39;s fix that.</div>
-  <div class="meta">126K views · 8 months ago</div>
+  <div class="meta">126K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Z5cKraAixWI" target="_blank" rel="noopener" data-pub="1771506064000" data-views="85848" data-out="0.66" data-r50="" data-analysed="0">
@@ -1763,7 +1774,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:23</span>
   </div>
   <div class="t">I Tried the USA-Made Ripley SL, But It’s Missing One Thing</div>
-  <div class="meta">86K views · 8 months ago</div>
+  <div class="meta">86K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1oQidgHrfJI" target="_blank" rel="noopener" data-pub="1771074003000" data-views="251982" data-out="2.02" data-r50="" data-analysed="0">
@@ -1773,7 +1784,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:30</span>
   </div>
   <div class="t">No Excuses: Aluminum vs Carbon, Same Parts</div>
-  <div class="meta">252K views · 8 months ago</div>
+  <div class="meta">252K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NLtqARqP1vE" target="_blank" rel="noopener" data-pub="1770469246000" data-views="112980" data-out="0.87" data-r50="" data-analysed="0">
@@ -1783,7 +1794,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:38</span>
   </div>
   <div class="t">This was a bad idea.</div>
-  <div class="meta">113K views · 8 months ago</div>
+  <div class="meta">113K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QO6Z25RIhjE" target="_blank" rel="noopener" data-pub="1769864460000" data-views="132971" data-out="1.07" data-r50="" data-analysed="0">
@@ -1803,7 +1814,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">10:10</span>
   </div>
   <div class="t">I Spent Weeks Building This Downhill Bike...for You</div>
-  <div class="meta">209K views · 9 months ago</div>
+  <div class="meta">209K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=T80uzSV8JVg" target="_blank" rel="noopener" data-pub="1765630854000" data-views="99647" data-out="0.49" data-r50="" data-analysed="0">
@@ -1813,7 +1824,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:12</span>
   </div>
   <div class="t">I tried to race, but my bike was ILLEGAL</div>
-  <div class="meta">100K views · 10 months ago</div>
+  <div class="meta">100K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=r47AFQjNFu0" target="_blank" rel="noopener" data-pub="1765292505000" data-views="94195" data-out="0.47" data-r50="" data-analysed="0">
@@ -1823,7 +1834,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:19</span>
   </div>
   <div class="t">Have action cameras peaked? DJI Osmo Action 6 MTB Test</div>
-  <div class="meta">94K views · 10 months ago</div>
+  <div class="meta">94K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4ANinjvBNkg" target="_blank" rel="noopener" data-pub="1763816409000" data-views="213014" data-out="1.06" data-r50="" data-analysed="0">
@@ -1833,7 +1844,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:22</span>
   </div>
   <div class="t">Buying My Dream Nukeproof Ended in Disaster</div>
-  <div class="meta">213K views · 11 months ago</div>
+  <div class="meta">213K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AU8iHKEPSfY" target="_blank" rel="noopener" data-pub="1763213003000" data-views="207428" data-out="1.01" data-r50="" data-analysed="0">
@@ -1843,7 +1854,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:29</span>
   </div>
   <div class="t">I built the Most Insane E-Bike</div>
-  <div class="meta">207K views · 11 months ago</div>
+  <div class="meta">207K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qfTj4BWn_AY" target="_blank" rel="noopener" data-pub="1762606901000" data-views="160420" data-out="0.76" data-r50="" data-analysed="0">
@@ -1853,7 +1864,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:50</span>
   </div>
   <div class="t">Fixing my $14,000 Yeti</div>
-  <div class="meta">160K views · 11 months ago</div>
+  <div class="meta">160K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uusreqF632Q" target="_blank" rel="noopener" data-pub="1761998514000" data-views="1146206" data-out="5.69" data-r50="" data-analysed="0">
@@ -1863,7 +1874,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:27</span>
   </div>
   <div class="t">I bought a $14,000 Yeti</div>
-  <div class="meta">1.1M views · 0 years ago</div>
+  <div class="meta">1.1M views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KCIzvH4dwUY" target="_blank" rel="noopener" data-pub="1761393646000" data-views="195746" data-out="0.93" data-r50="" data-analysed="0">
@@ -2243,7 +2254,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:06</span>
   </div>
   <div class="t">I might be done with Rockshox.</div>
-  <div class="meta">569K views · 1 year ago</div>
+  <div class="meta">569K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=OnlNBEabVVs" target="_blank" rel="noopener" data-pub="1731762033000" data-views="203338" data-out="1.22" data-r50="" data-analysed="0">
@@ -2253,7 +2264,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:37</span>
   </div>
   <div class="t">Are TRP DHR Evo brakes worth it?</div>
-  <div class="meta">203K views · 1 year ago</div>
+  <div class="meta">203K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LWSIgUxMa6A" target="_blank" rel="noopener" data-pub="1731157223000" data-views="118330" data-out="0.66" data-r50="" data-analysed="0">
@@ -2263,7 +2274,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">12:20</span>
   </div>
   <div class="t">Will these flexible spokes fix my Santa Cruz Bronson?</div>
-  <div class="meta">118K views · 1 year ago</div>
+  <div class="meta">118K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=UQloqbxW3gA" target="_blank" rel="noopener" data-pub="1729942230000" data-views="153193" data-out="0.76" data-r50="" data-analysed="0">
@@ -2663,7 +2674,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:58</span>
   </div>
   <div class="t">I restored my 20 y/o S-Works mountain bike. - Episode 3</div>
-  <div class="meta">153K views · 4 years ago</div>
+  <div class="meta">153K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=PBT2FlKgySA" target="_blank" rel="noopener" data-pub="1636293619000" data-views="181817" data-out="1.46" data-r50="" data-analysed="0">
@@ -2673,7 +2684,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">6:03</span>
   </div>
   <div class="t">I bought Seth&#39;s used parts to upgrade my bike.</div>
-  <div class="meta">182K views · 4 years ago</div>
+  <div class="meta">182K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=liLaLOb1GWA" target="_blank" rel="noopener" data-pub="1635084030000" data-views="98018" data-out="0.69" data-r50="" data-analysed="0">
@@ -2975,7 +2986,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:13</span>
   </div>
   <div class="t">Trying to fix a DESTROYED Trek</div>
-  <div class="meta">141K views · 4 months ago</div>
+  <div class="meta">141K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Hai-w_y99Fc" target="_blank" rel="noopener" data-pub="1777118436000" data-views="162691" data-out="0.99" data-r50="" data-analysed="0">
@@ -2985,7 +2996,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:02</span>
   </div>
   <div class="t">Trying to fix a SNAPPED Commencal</div>
-  <div class="meta">163K views · 6 months ago</div>
+  <div class="meta">163K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=qfTj4BWn_AY" target="_blank" rel="noopener" data-pub="1762606901000" data-views="160420" data-out="0.76" data-r50="" data-analysed="0">
@@ -2995,7 +3006,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:50</span>
   </div>
   <div class="t">Fixing my $14,000 Yeti</div>
-  <div class="meta">160K views · 11 months ago</div>
+  <div class="meta">160K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=mckYlUc3Ek0" target="_blank" rel="noopener" data-pub="1752321691000" data-views="260799" data-out="1.4" data-r50="" data-analysed="0">
@@ -3045,7 +3056,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:20</span>
   </div>
   <div class="t">Will these flexible spokes fix my Santa Cruz Bronson?</div>
-  <div class="meta">118K views · 1 year ago</div>
+  <div class="meta">118K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=_szXe4AxUn4" target="_blank" rel="noopener" data-pub="1716636621000" data-views="171113" data-out="0.64" data-r50="" data-analysed="0">
@@ -3117,7 +3128,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:33</span>
   </div>
   <div class="t">I bought the Best Value MTB, but it needs work</div>
-  <div class="meta">110K views (28d) · 2 months ago</div>
+  <div class="meta">110K views (28d) · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VrWOJZi_-Tc" target="_blank" rel="noopener" data-pub="1783771220000" data-views="140396" data-out="1.02" data-r50="" data-analysed="0">
@@ -3127,7 +3138,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:06</span>
   </div>
   <div class="t">I bought a $15,699 Forbidden</div>
-  <div class="meta">140K views · 3 months ago</div>
+  <div class="meta">140K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=LIXw7_vf3Mo" target="_blank" rel="noopener" data-pub="1775304030000" data-views="159812" data-out="1.11" data-r50="" data-analysed="0">
@@ -3137,7 +3148,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:15</span>
   </div>
   <div class="t">I bought a $13,500 S-Works Tarmac (then raced it)</div>
-  <div class="meta">160K views · 6 months ago</div>
+  <div class="meta">160K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KVNIqrmtAYI" target="_blank" rel="noopener" data-pub="1773489638000" data-views="123762" data-out="0.98" data-r50="" data-analysed="0">
@@ -3147,7 +3158,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:00</span>
   </div>
   <div class="t">I Bought an “Outdated” Mountain Bike</div>
-  <div class="meta">124K views · 7 months ago</div>
+  <div class="meta">124K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=4ANinjvBNkg" target="_blank" rel="noopener" data-pub="1763816409000" data-views="213014" data-out="1.06" data-r50="" data-analysed="0">
@@ -3157,7 +3168,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:22</span>
   </div>
   <div class="t">Buying My Dream Nukeproof Ended in Disaster</div>
-  <div class="meta">213K views · 11 months ago</div>
+  <div class="meta">213K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=uusreqF632Q" target="_blank" rel="noopener" data-pub="1761998514000" data-views="1146206" data-out="5.69" data-r50="" data-analysed="0">
@@ -3167,7 +3178,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:27</span>
   </div>
   <div class="t">I bought a $14,000 Yeti</div>
-  <div class="meta">1.1M views · 0 years ago</div>
+  <div class="meta">1.1M views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KCIzvH4dwUY" target="_blank" rel="noopener" data-pub="1761393646000" data-views="195746" data-out="0.93" data-r50="" data-analysed="0">
@@ -3237,7 +3248,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">6:03</span>
   </div>
   <div class="t">I bought Seth&#39;s used parts to upgrade my bike.</div>
-  <div class="meta">182K views · 4 years ago</div>
+  <div class="meta">182K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=CbFewn0fZ_E" target="_blank" rel="noopener" data-pub="1615347003000" data-views="79392" data-out="1.18" data-r50="" data-analysed="0">
@@ -3391,7 +3402,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:54</span>
   </div>
   <div class="t">I Tried Aventon’s eMTB… What’s the Catch?</div>
-  <div class="meta">316K views · 7 months ago</div>
+  <div class="meta">316K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Z5cKraAixWI" target="_blank" rel="noopener" data-pub="1771506064000" data-views="85848" data-out="0.66" data-r50="" data-analysed="0">
@@ -3401,7 +3412,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:23</span>
   </div>
   <div class="t">I Tried the USA-Made Ripley SL, But It’s Missing One Thing</div>
-  <div class="meta">86K views · 8 months ago</div>
+  <div class="meta">86K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=T80uzSV8JVg" target="_blank" rel="noopener" data-pub="1765630854000" data-views="99647" data-out="0.49" data-r50="" data-analysed="0">
@@ -3411,7 +3422,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:12</span>
   </div>
   <div class="t">I tried to race, but my bike was ILLEGAL</div>
-  <div class="meta">100K views · 10 months ago</div>
+  <div class="meta">100K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=udP7Kke8XQU" target="_blank" rel="noopener" data-pub="1749902496000" data-views="117854" data-out="0.59" data-r50="" data-analysed="0">
@@ -3483,7 +3494,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">12:37</span>
   </div>
   <div class="t">Are TRP DHR Evo brakes worth it?</div>
-  <div class="meta">203K views · 1 year ago</div>
+  <div class="meta">203K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EMYqrDE-yMk" target="_blank" rel="noopener" data-pub="1725708603000" data-views="119196" data-out="0.66" data-r50="" data-analysed="0">
@@ -3627,7 +3638,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:19</span>
   </div>
   <div class="t">Have action cameras peaked? DJI Osmo Action 6 MTB Test</div>
-  <div class="meta">94K views · 10 months ago</div>
+  <div class="meta">94K views · 11 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EJSgEZZ8DYc" target="_blank" rel="noopener" data-pub="1758974433000" data-views="80185" data-out="0.3" data-r50="" data-analysed="0">
@@ -3697,7 +3708,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:31</span>
   </div>
   <div class="t">Ibis Oso HD: 3 Bikes in one, or Bosch dud?</div>
-  <div class="meta">87K views · 2 months ago</div>
+  <div class="meta">87K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=iIxsrFf4aj0" target="_blank" rel="noopener" data-pub="1786795208000" data-views="111994" data-out="0.8" data-r50="" data-analysed="0">
@@ -3707,7 +3718,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:32</span>
   </div>
   <div class="t">Did I just find a Yeti loophole?</div>
-  <div class="meta">112K views · 2 months ago</div>
+  <div class="meta">112K views · 3 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=v_8iyhTq79Q" target="_blank" rel="noopener" data-pub="1784980802000" data-views="119616" data-out="0.86" data-r50="" data-analysed="0">
@@ -3717,7 +3728,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:55</span>
   </div>
   <div class="t">I built my buddy&#39;s dream Park Bike, then gave it to him</div>
-  <div class="meta">120K views · 3 months ago</div>
+  <div class="meta">120K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=A_r8VvM1Asw" target="_blank" rel="noopener" data-pub="1784376032000" data-views="246724" data-out="1.92" data-r50="" data-analysed="0">
@@ -3727,7 +3738,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:57</span>
   </div>
   <div class="t">My new Amflow PR - Crazy Value, but I had to change it</div>
-  <div class="meta">247K views · 3 months ago</div>
+  <div class="meta">247K views · 4 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=5Qr70n1X32s" target="_blank" rel="noopener" data-pub="1782563089000" data-views="161258" data-out="1.16" data-r50="" data-analysed="0">
@@ -3737,7 +3748,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">17:13</span>
   </div>
   <div class="t">My &quot;Budget&quot; Aventon Current Smashes the Big Brands</div>
-  <div class="meta">161K views · 4 months ago</div>
+  <div class="meta">161K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Mwip9_sg-Dw" target="_blank" rel="noopener" data-pub="1781956831000" data-views="223292" data-out="1.59" data-r50="" data-analysed="0">
@@ -3747,7 +3758,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:18</span>
   </div>
   <div class="t">Nobody Wants Bosch E-Bikes (Heavy Discounts)</div>
-  <div class="meta">223K views · 4 months ago</div>
+  <div class="meta">223K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tdR0yKYLaqM" target="_blank" rel="noopener" data-pub="1781352013000" data-views="136557" data-out="0.83" data-r50="" data-analysed="0">
@@ -3757,7 +3768,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:20</span>
   </div>
   <div class="t">Has Santa Cruz Lost Its Way?</div>
-  <div class="meta">137K views · 4 months ago</div>
+  <div class="meta">137K views · 5 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=VF9jVw4GUTo" target="_blank" rel="noopener" data-pub="1778932852000" data-views="167770" data-out="1.04" data-r50="" data-analysed="0">
@@ -3767,7 +3778,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:51</span>
   </div>
   <div class="t">I Built the Ultimate Lightweight Trail Bike</div>
-  <div class="meta">168K views · 5 months ago</div>
+  <div class="meta">168K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=JH3mYoqvIoE" target="_blank" rel="noopener" data-pub="1778328037000" data-views="187579" data-out="1.16" data-r50="" data-analysed="0">
@@ -3777,7 +3788,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">20:25</span>
   </div>
   <div class="t">I Built the World&#39;s Best E-bike</div>
-  <div class="meta">188K views · 5 months ago</div>
+  <div class="meta">188K views · 6 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=h1P0t4icdnk" target="_blank" rel="noopener" data-pub="1777723276000" data-views="245926" data-out="1.53" data-r50="" data-analysed="0">
@@ -3797,7 +3808,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:45</span>
   </div>
   <div class="t">WARNING! This Pivot Shuttle Amp&#39;d is scary.</div>
-  <div class="meta">126K views · 6 months ago</div>
+  <div class="meta">126K views · 7 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=WfJ4AWmiBvM" target="_blank" rel="noopener" data-pub="1772888460000" data-views="124121" data-out="0.99" data-r50="" data-analysed="0">
@@ -3807,7 +3818,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:00</span>
   </div>
   <div class="t">I want to get fit, here&#39;s what I&#39;m doing (not trail riding)</div>
-  <div class="meta">124K views · 7 months ago</div>
+  <div class="meta">124K views · 8 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=tWcjZt7SodA" target="_blank" rel="noopener" data-pub="1772110900000" data-views="125793" data-out="0.98" data-r50="" data-analysed="0">
@@ -3817,7 +3828,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:44</span>
   </div>
   <div class="t">My Mountain Bike is too heavy, so let&#39;s fix that.</div>
-  <div class="meta">126K views · 8 months ago</div>
+  <div class="meta">126K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=1oQidgHrfJI" target="_blank" rel="noopener" data-pub="1771074003000" data-views="251982" data-out="2.02" data-r50="" data-analysed="0">
@@ -3827,7 +3838,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:30</span>
   </div>
   <div class="t">No Excuses: Aluminum vs Carbon, Same Parts</div>
-  <div class="meta">252K views · 8 months ago</div>
+  <div class="meta">252K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=NLtqARqP1vE" target="_blank" rel="noopener" data-pub="1770469246000" data-views="112980" data-out="0.87" data-r50="" data-analysed="0">
@@ -3837,7 +3848,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:38</span>
   </div>
   <div class="t">This was a bad idea.</div>
-  <div class="meta">113K views · 8 months ago</div>
+  <div class="meta">113K views · 9 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=QO6Z25RIhjE" target="_blank" rel="noopener" data-pub="1769864460000" data-views="132971" data-out="1.07" data-r50="" data-analysed="0">
@@ -3857,7 +3868,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">10:10</span>
   </div>
   <div class="t">I Spent Weeks Building This Downhill Bike...for You</div>
-  <div class="meta">209K views · 9 months ago</div>
+  <div class="meta">209K views · 10 months ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=AU8iHKEPSfY" target="_blank" rel="noopener" data-pub="1763213003000" data-views="207428" data-out="1.01" data-r50="" data-analysed="0">
@@ -3867,7 +3878,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:29</span>
   </div>
   <div class="t">I built the Most Insane E-Bike</div>
-  <div class="meta">207K views · 11 months ago</div>
+  <div class="meta">207K views · 1 year ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=cI4Djkx0xGY" target="_blank" rel="noopener" data-pub="1760184069000" data-views="298350" data-out="1.48" data-r50="" data-analysed="0">
@@ -4067,7 +4078,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:06</span>
   </div>
   <div class="t">I might be done with Rockshox.</div>
-  <div class="meta">569K views · 1 year ago</div>
+  <div class="meta">569K views · 2 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=wi2axU3E6yw" target="_blank" rel="noopener" data-pub="1727524868000" data-views="197426" data-out="1.25" data-r50="" data-analysed="0">
@@ -4227,7 +4238,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:58</span>
   </div>
   <div class="t">I restored my 20 y/o S-Works mountain bike. - Episode 3</div>
-  <div class="meta">153K views · 4 years ago</div>
+  <div class="meta">153K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=liLaLOb1GWA" target="_blank" rel="noopener" data-pub="1635084030000" data-views="98018" data-out="0.69" data-r50="" data-analysed="0">
@@ -4372,7 +4383,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

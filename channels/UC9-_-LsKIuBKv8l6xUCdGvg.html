@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1675,7 +1686,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">21:27</span>
   </div>
   <div class="t">Homemade Truck Camper Walkaround - Tiny Home On Wheels - Toyota Tacoma Camper</div>
-  <div class="meta">61K views · 2 years ago</div>
+  <div class="meta">61K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9bAKKGGj19E" target="_blank" rel="noopener" data-pub="1700416804000" data-views="34812" data-out="3.84" data-r50="" data-analysed="0">
@@ -1685,7 +1696,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">22:38</span>
   </div>
   <div class="t">Living In A Homemade Tacoma Truck Camper Full Time</div>
-  <div class="meta">35K views · 2 years ago</div>
+  <div class="meta">35K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=gzkzeir5CCg" target="_blank" rel="noopener" data-pub="1698598835000" data-views="6194" data-out="0.34" data-r50="" data-analysed="0">
@@ -1805,7 +1816,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">13:22</span>
   </div>
   <div class="t">I GOT THE BEST Jackery Solar Generator! Jackery 2000 Pro</div>
-  <div class="meta">11K views · 3 years ago</div>
+  <div class="meta">11K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=eY_JKnsdHR8" target="_blank" rel="noopener" data-pub="1668362429000" data-views="16464" data-out="0.64" data-r50="" data-analysed="0">
@@ -1815,7 +1826,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">11:35</span>
   </div>
   <div class="t">Rebuilding a Land Cruiser Dream?</div>
-  <div class="meta">16K views · 3 years ago</div>
+  <div class="meta">16K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=zOuwaoiBrnk" target="_blank" rel="noopener" data-pub="1665334845000" data-views="47039" data-out="3.23" data-r50="" data-analysed="0">
@@ -1975,7 +1986,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">14:56</span>
   </div>
   <div class="t">Hot Springs All To Myself! Solo Female Overland with my Toyota Landcruiser</div>
-  <div class="meta">286K views · 4 years ago</div>
+  <div class="meta">286K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fkKRZ0np-cY" target="_blank" rel="noopener" data-pub="1636912810000" data-views="22478" data-out="0.97" data-r50="" data-analysed="0">
@@ -1985,7 +1996,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">16:08</span>
   </div>
   <div class="t">Solo Female Overland Adventure | Alaska Highway | Toyota Landcruiser 100</div>
-  <div class="meta">22K views · 4 years ago</div>
+  <div class="meta">22K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=SDHbijZMV0c" target="_blank" rel="noopener" data-pub="1636308007000" data-views="13370" data-out="0.59" data-r50="" data-analysed="0">
@@ -1995,7 +2006,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">18:07</span>
   </div>
   <div class="t">What&#39;s the BIG DEAL with solo female traveller Overlanding? | Alaska Highway Mile 0</div>
-  <div class="meta">13K views · 4 years ago</div>
+  <div class="meta">13K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=8PF_MQyWytc" target="_blank" rel="noopener" data-pub="1635699611000" data-views="13056" data-out="0.58" data-r50="" data-analysed="0">
@@ -2005,7 +2016,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">15:38</span>
   </div>
   <div class="t">How to plan overlanding route in a new place | Toyota Landcrusier Solo Female Travel</div>
-  <div class="meta">13K views · 4 years ago</div>
+  <div class="meta">13K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xAYUXn4-yNY" target="_blank" rel="noopener" data-pub="1635094827000" data-views="16036" data-out="0.74" data-r50="" data-analysed="0">
@@ -2375,7 +2386,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">9:57</span>
   </div>
   <div class="t">DIY Landcruiser 100 Series Rear Bumper | Coastal Offroad High Clearance 4WD Armor</div>
-  <div class="meta">39K views · 5 years ago</div>
+  <div class="meta">39K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=O2B5UasRCwc" target="_blank" rel="noopener" data-pub="1605493800000" data-views="27488" data-out="0.58" data-r50="" data-analysed="0">
@@ -2385,7 +2396,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">8:20</span>
   </div>
   <div class="t">The Road To Work-Life Balance | Offroading Toyota 90 Series Prado</div>
-  <div class="meta">27K views · 5 years ago</div>
+  <div class="meta">27K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RHFF4zx35MQ" target="_blank" rel="noopener" data-pub="1604887207000" data-views="65569" data-out="1.56" data-r50="" data-analysed="0">
@@ -2395,7 +2406,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">4:37</span>
   </div>
   <div class="t">City Girl - XOverland Overlander Film Fest Winning Short Film</div>
-  <div class="meta">66K views · 5 years ago</div>
+  <div class="meta">66K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=P9sgCTD2dMo" target="_blank" rel="noopener" data-pub="1602974463000" data-views="210605" data-out="6.33" data-r50="" data-analysed="0">
@@ -2735,7 +2746,7 @@ means two things move together on this channel, which is not the same as one cau
     <span class="len">3:22</span>
   </div>
   <div class="t">Hut Lake Gatekeeper Self-Recovery | Jeep Wrangler Rubicon</div>
-  <div class="meta">3K views · 7 years ago</div>
+  <div class="meta">3K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=XVGg5nGwofE" target="_blank" rel="noopener" data-pub="1539055402000" data-views="2882" data-out="0.87" data-r50="" data-analysed="0">
@@ -2875,7 +2886,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">21:27</span>
   </div>
   <div class="t">Homemade Truck Camper Walkaround - Tiny Home On Wheels - Toyota Tacoma Camper</div>
-  <div class="meta">61K views · 2 years ago</div>
+  <div class="meta">61K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=9bAKKGGj19E" target="_blank" rel="noopener" data-pub="1700416804000" data-views="34812" data-out="3.84" data-r50="" data-analysed="0">
@@ -2885,7 +2896,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">22:38</span>
   </div>
   <div class="t">Living In A Homemade Tacoma Truck Camper Full Time</div>
-  <div class="meta">35K views · 2 years ago</div>
+  <div class="meta">35K views · 3 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=urf5jFXaA0E" target="_blank" rel="noopener" data-pub="1702231233000" data-views="22676" data-out="2.99" data-r50="" data-analysed="0">
@@ -2957,7 +2968,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">13:22</span>
   </div>
   <div class="t">I GOT THE BEST Jackery Solar Generator! Jackery 2000 Pro</div>
-  <div class="meta">11K views · 3 years ago</div>
+  <div class="meta">11K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=KtWMyJsClXs" target="_blank" rel="noopener" data-pub="1622394006000" data-views="21702" data-out="0.47" data-r50="" data-analysed="0">
@@ -3039,7 +3050,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">9:57</span>
   </div>
   <div class="t">DIY Landcruiser 100 Series Rear Bumper | Coastal Offroad High Clearance 4WD Armor</div>
-  <div class="meta">39K views · 5 years ago</div>
+  <div class="meta">39K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=EM9CsfNomy4" target="_blank" rel="noopener" data-pub="1607306404000" data-views="23217" data-out="0.49" data-r50="" data-analysed="0">
@@ -3151,7 +3162,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">11:35</span>
   </div>
   <div class="t">Rebuilding a Land Cruiser Dream?</div>
-  <div class="meta">16K views · 3 years ago</div>
+  <div class="meta">16K views · 4 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=twa3hzCgoYA" target="_blank" rel="noopener" data-pub="1753927255000" data-views="22180" data-out="1.39" data-r50="" data-analysed="0">
@@ -3233,7 +3244,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">14:56</span>
   </div>
   <div class="t">Hot Springs All To Myself! Solo Female Overland with my Toyota Landcruiser</div>
-  <div class="meta">286K views · 4 years ago</div>
+  <div class="meta">286K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=fkKRZ0np-cY" target="_blank" rel="noopener" data-pub="1636912810000" data-views="22478" data-out="0.97" data-r50="" data-analysed="0">
@@ -3243,7 +3254,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">16:08</span>
   </div>
   <div class="t">Solo Female Overland Adventure | Alaska Highway | Toyota Landcruiser 100</div>
-  <div class="meta">22K views · 4 years ago</div>
+  <div class="meta">22K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=xAYUXn4-yNY" target="_blank" rel="noopener" data-pub="1635094827000" data-views="16036" data-out="0.74" data-r50="" data-analysed="0">
@@ -3515,7 +3526,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">3:22</span>
   </div>
   <div class="t">Hut Lake Gatekeeper Self-Recovery | Jeep Wrangler Rubicon</div>
-  <div class="meta">3K views · 7 years ago</div>
+  <div class="meta">3K views · 8 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=ajyHG9ZuZHQ" target="_blank" rel="noopener" data-pub="1517992904000" data-views="32826" data-out="10.6" data-r50="" data-analysed="0">
@@ -3749,7 +3760,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">15:38</span>
   </div>
   <div class="t">How to plan overlanding route in a new place | Toyota Landcrusier Solo Female Travel</div>
-  <div class="meta">13K views · 4 years ago</div>
+  <div class="meta">13K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=-r9Edib7bOg" target="_blank" rel="noopener" data-pub="1590732144000" data-views="33603" data-out="3.84" data-r50="" data-analysed="0">
@@ -3981,7 +3992,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">18:07</span>
   </div>
   <div class="t">What&#39;s the BIG DEAL with solo female traveller Overlanding? | Alaska Highway Mile 0</div>
-  <div class="meta">13K views · 4 years ago</div>
+  <div class="meta">13K views · 5 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=pTApQLkkzBU" target="_blank" rel="noopener" data-pub="1632070827000" data-views="17592" data-out="0.74" data-r50="" data-analysed="0">
@@ -4071,7 +4082,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">8:20</span>
   </div>
   <div class="t">The Road To Work-Life Balance | Offroading Toyota 90 Series Prado</div>
-  <div class="meta">27K views · 5 years ago</div>
+  <div class="meta">27K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=RHFF4zx35MQ" target="_blank" rel="noopener" data-pub="1604887207000" data-views="65569" data-out="1.56" data-r50="" data-analysed="0">
@@ -4081,7 +4092,7 @@ formats over the same months is what makes them comparable.</p>
     <span class="len">4:37</span>
   </div>
   <div class="t">City Girl - XOverland Overlander Film Fest Winning Short Film</div>
-  <div class="meta">66K views · 5 years ago</div>
+  <div class="meta">66K views · 6 years ago</div>
   
 </a>
 <a class="v" href="https://www.youtube.com/watch?v=Iv6PQz7zvk4" target="_blank" rel="noopener" data-pub="1602047523000" data-views="8619" data-out="0.26" data-r50="" data-analysed="0">
@@ -4246,7 +4257,7 @@ formats over the same months is what makes them comparable.</p>
 <details class="freshbox">
   <summary>Data freshness — when each of these was last pulled</summary>
   <div class="freshness">
-<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">1 day ago</span></div>
+<div class="fresh"><span class="k">Catalogue</span><span class="v">2026-10-29</span><span class="ago">28 days ago</span></div>
   </div>
 </details>
 <footer>Generated from the yt-audit pipeline · every figure traces to a Slides deck or workbook linked above.</footer>

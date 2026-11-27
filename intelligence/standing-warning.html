@@ -60,6 +60,11 @@ a{color:var(--teal)}
 
 /* profile header */
 .profile{display:flex; gap:22px; align-items:center; margin-bottom:8px}
+/* The name beside the picture is a flex item, and a channel whose name is one
+   long word could not shrink below it: two channel pages were 10 and 15px
+   wider than a phone (2026-11-27). The verifier looks at one channel page,
+   which was neither. */
+.profile>div{min-width:0; overflow-wrap:anywhere}
 .profile img.av{width:92px; height:92px; border-radius:50%; object-fit:cover; background:#123;
                 border:1px solid var(--line)}
 .stats{display:flex; gap:34px; flex-wrap:wrap; margin:26px 0 0; padding:20px 0;
@@ -67,9 +72,15 @@ a{color:var(--teal)}
 .stat .v{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums}
 .stat .k{color:var(--grey); font-size:12px; text-transform:uppercase; letter-spacing:.1em; margin-top:4px}
 
-/* outputs */
-.outs{display:grid; gap:14px}
-.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
+/* outputs
+   A grid item is as wide as its longest unbreakable string unless it is told
+   it may shrink, and a recorded warning can be one string (an address, a
+   path, an error from a service). One such warning made a channel page 485px
+   wide on a 390px phone (2026-11-27): the track is minmax(0,1fr), the card may
+   shrink, and a string with nothing to break on breaks anywhere. */
+.outs{display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.out{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px;
+  min-width:0; overflow-wrap:anywhere}
 .out .top{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
 .out .tool{font-weight:600; font-size:17px}
 .out .when{color:var(--grey); font-size:13px; font-family:ui-monospace,Menlo,monospace}
@@ -1367,7 +1378,7 @@ if(c)c.addEventListener('click',function(){fold(false);});})();
   <div class="src">Source: knowledge base</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Dense information stretches overstimulate and cause cognitive overload that disconnects viewers; insert a calmer, easy-to-listen beat after heavy stretches so the audience can absorb before continuing.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-04): one states the failure mode, the other prescribes the remedy, but both assert the same overload-and-relief mechanism</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-04): one states the failure mode, the other prescribes the remedy, but both assert the same overload-and-relief mechanism</p></div>
   <div class="review" data-id="4a291e7631e0">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1524,7 +1535,7 @@ the question established in their hook at 19 seconds, but the video ends at 57 <
   <div class="src">Source: Mario Joos</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Every kind of repetition — visual (same shot/angle/transition), narrative (identically structured segments), verbal (restating the same point in different words), musical (reusing a loop), and editing (all cuts the same type) — is bad for retention; the exception is educational content where repetition aids recall.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-02): Same list of repetition types; the theory&#39;s &#39;restating the same point in different words&#39; is the warning&#39;s &#39;same meaning as subtext&#39;.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): Same list of repetition types; the theory&#39;s &#39;restating the same point in different words&#39; is the warning&#39;s &#39;same meaning as subtext&#39;.</p></div>
   <div class="review" data-id="912702ff20ae">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1600,7 +1611,7 @@ the question established in their hook at 19 seconds, but the video ends at 57 <
   <div class="src">Source: Mario Joos</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Making everything dramatic flattens the video — when every moment is scored and framed as suspenseful, no moment reads as suspenseful.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-04): one says tense music without real stakes fails, the other says scoring everything as suspenseful flattens suspense; both are the same claim that manufactured tension backfires</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-04): one says tense music without real stakes fails, the other says scoring everything as suspenseful flattens suspense; both are the same claim that manufactured tension backfires</p></div>
   <div class="review" data-id="82f49ff9ac2c">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1638,7 +1649,7 @@ the question established in their hook at 19 seconds, but the video ends at 57 <
   <div class="src">Source: Mario Joos</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Music volume alone can ruin a video&#39;s retention no matter how good the editing is; educational content needs much lower music than entertainment because the spoken information matters more.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-04): one frames it as retention damage, the other as learning/memory damage; the prescription and reasoning are the same</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-04): one frames it as retention damage, the other as learning/memory damage; the prescription and reasoning are the same</p></div>
   <div class="review" data-id="2bb95d8f1b55">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1676,7 +1687,7 @@ the question established in their hook at 19 seconds, but the video ends at 57 <
   <div class="src">Source: Mario Joos</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;In talking-head video the secondary camera angle is a liability if it is a profile shot: viewers came to connect with a face, so side angles read as cinematic but disengage — use the second angle only to refresh visuals, never to linger.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-02): The duplicate was specific: the liability is the PROFILE shot; keep the warning&#39;s broader rule with that example.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): The duplicate was specific: the liability is the PROFILE shot; keep the warning&#39;s broader rule with that example.</p></div>
   <div class="review" data-id="4772c1356384">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -1830,7 +1841,7 @@ the question established in their hook at 19 seconds, but the video ends at 57 <
   <div class="src">Source: Mario Joos</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Telling viewers to watch until the end does not make them watch until the end; verbal CTAs without personal motivation do not change behavior.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-04): one frames it as verbal CTAs lacking personal motivation, the other as lacking curiosity/information; no meaningful distinction is lost</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-04): one frames it as verbal CTAs lacking personal motivation, the other as lacking curiosity/information; no meaningful distinction is lost</p></div>
   <div class="review" data-id="f7dfa8a221b4">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -2376,7 +2387,7 @@ the question established in their hook at 19 seconds, but the video ends at 57 <
   <div class="src">Source: Mario Joos</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;YouTube Studio&#39;s own key-moment bubbles (intro, top moments, spikes, dips) are inaccurate and should be ignored&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-02): The retired claim was the atomic child of 3df6e3c02c98 restating this standalone warning; the parent&#39;s other children stand.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): The retired claim was the atomic child of 3df6e3c02c98 restating this standalone warning; the parent&#39;s other children stand.</p></div>
   <div class="review" data-id="664ef6be868d">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3389,7 +3400,7 @@ In 20 Minutes</blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 0cf8b8fc71fe by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 0cf8b8fc71fe by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="d5aa9e375e58">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3427,7 +3438,7 @@ In 20 Minutes</blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;The more independent examples you find sharing the same angle of expectation (same viewer promise, different creators, different executions), the more likely it is a repeatable format rather than one creator&#39;s win&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 0cf8b8fc71fe by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own. Merged 1 duplicate (2026-09-04): one frames it as convergence increasing likelihood, the other as repetition producing similar results; no distinction is lost</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 0cf8b8fc71fe by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own. Merged 1 duplicate (2026-09-04): one frames it as convergence increasing likelihood, the other as repetition producing similar results; no distinction is lost</p></div>
   <div class="review" data-id="2a4189a33768">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -3514,7 +3525,7 @@ In 20 Minutes</blockquote></div>
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply to different kinds of channel. The question that separates them:</p>
     <p class="q">Is length a CAUSE or a PROXY? Our own corpus says it is a proxy whose sign flips by niche — &#39;title over 60 chars&#39; scores 0.90x vs 1.00x in maker-builds and 0.72x vs 1.00x in roblox, but 1.04x vs 0.97x in motorcycle (n=127, the largest cell in the table). The discriminating question is therefore: does this niche&#39;s demand arrive by BROWSE or by SEARCH? In browse-driven niches the long title is a symptom of two crammed concepts (Brag&#39;s actual mechanism) and reads as noise at feed size; in spec-driven search niches the extra characters are the brand/model/year the viewer typed, so length correlates with matching rather than with confusion. Reframe both claims as &#39;one concept per title&#39; (causal) and drop the character count entirely (non-causal).</p></div>
-  <div class="opnote binding"><b>How it was bound</b><p>Unbound 2026-09-06 by our strategist while resolving contradiction 3be8c553a763: the slope lever (title-length-vs-ctr, not-down) measured a monotone question the store does not answer; the band Laws ae5af522bc95 (CTR) and ee66537ecd72 (views) state the range instead. The claim&#39;s own point, that length creates neither relevance nor desire, is untouched.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Unbound 2026-09-06 by our strategist while resolving contradiction 3be8c553a763: the slope lever (title-length-vs-ctr, not-down) measured a monotone question the store does not answer; the band Laws ae5af522bc95 (CTR) and ee66537ecd72 (views) state the range instead. The claim&#39;s own point, that length creates neither relevance nor desire, is untouched.</p></div>
   <div class="review" data-id="576870c5a845">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4061,7 +4072,7 @@ In 20 Minutes</blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;A fixed intro duration is a false rule: the requirement is fast ORIENTATION, and complex ideas legitimately need more context while simple ideas need less.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-04): no distinction; near-identical advice about rejecting a fixed intro duration</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-04): no distinction; near-identical advice about rejecting a fixed intro duration</p></div>
   <div class="review" data-id="33863b3be9d7">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4336,7 +4347,7 @@ In 20 Minutes</blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 7604cadca891 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 7604cadca891 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="b7b168df90ba">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4374,7 +4385,7 @@ In 20 Minutes</blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 7604cadca891 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 7604cadca891 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="b2f50720e4aa">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4412,7 +4423,7 @@ In 20 Minutes</blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from f581b7301e4d by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from f581b7301e4d by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="ec91f3e7ba45">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4450,7 +4461,7 @@ In 20 Minutes</blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from f581b7301e4d by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from f581b7301e4d by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="7339ec77d345">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4491,7 +4502,7 @@ In 20 Minutes</blockquote></div>
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply at different channel sizes. The question that separates them:</p>
     <p class="q">What is the video&#39;s RUNTIME and format, and is the 60% figure a distribution gate or a descriptive correlate of a specific challenge-entertainment format at ~10-15 minutes? A 60% APV on a 12-minute challenge video and on a 52-minute build video are entirely different demands on the viewer. Restated: (a) within one channel at one roughly fixed length and format, a rising APV is a real improvement signal; (b) no APV number is a cross-channel or cross-length gate on distribution.</p></div>
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from d559fa89a10e by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from d559fa89a10e by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="18e6225096de">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4532,7 +4543,7 @@ In 20 Minutes</blockquote></div>
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply at different channel sizes. The question that separates them:</p>
     <p class="q">What is the video&#39;s RUNTIME and format, and is the 60% figure a distribution gate or a descriptive correlate of a specific challenge-entertainment format at ~10-15 minutes? A 60% APV on a 12-minute challenge video and on a 52-minute build video are entirely different demands on the viewer. Restated: (a) within one channel at one roughly fixed length and format, a rising APV is a real improvement signal; (b) no APV number is a cross-channel or cross-length gate on distribution.</p></div>
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from d559fa89a10e by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from d559fa89a10e by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="7c4b6ae67cfe">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4573,7 +4584,7 @@ In 20 Minutes</blockquote></div>
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply to different kinds of channel. The question that separates them:</p>
     <p class="q">Is the surface LOOP-SCORED (short-form, where completion and rewatch drive redistribution and the final second gates the loop) or watch-time-scored long-form? And is the trim removing a specifically DEAD trailing second, or removing runtime generally? Restated: (a) on short-form, trimming dead trailing frames is a direct lever on the loop metric; (b) on long-form, runtime is not the constraint — our own data has the longer half of the catalogue beating the shorter half on median first-28d views for 6 of 7 channels.</p></div>
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 78c39cd4325b by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 78c39cd4325b by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="63d19591cf7f">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4614,7 +4625,7 @@ In 20 Minutes</blockquote></div>
     <p>Another claim in this base says something incompatible, and it is not a contradiction &mdash;
       the two apply to different kinds of channel. The question that separates them:</p>
     <p class="q">Is the surface LOOP-SCORED (short-form, where completion and rewatch drive redistribution and the final second gates the loop) or watch-time-scored long-form? And is the trim removing a specifically DEAD trailing second, or removing runtime generally? Restated: (a) on short-form, trimming dead trailing frames is a direct lever on the loop metric; (b) on long-form, runtime is not the constraint — our own data has the longer half of the catalogue beating the shorter half on median first-28d views for 6 of 7 channels.</p></div>
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 78c39cd4325b by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 78c39cd4325b by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="b982fe84a518">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -4697,7 +4708,7 @@ form </blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;&#39;Payoff debt&#39; — a package that creates a larger question than the video resolves — is a distinct failure mode from a weak idea, and shows up as satisfaction/comment complaints rather than as low CTR.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-02): Identical.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): Identical.</p></div>
   <div class="review" data-id="571e8b5eb24c">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -5144,7 +5155,7 @@ form </blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;There is no valid universal CTR target: half of channels and videos sit anywhere between 2% and 10%, and low-view or new videos vary more widely, so CTR must be read against the channel&#39;s own history, the traffic source, and watch-time outcome.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-02): Same 2-10% band and the same caveat about low-view and new videos; nothing lost.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): Same 2-10% band and the same caveat about low-view and new videos; nothing lost.</p></div>
   <div class="review" data-id="2e43d71ef393">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -5188,7 +5199,7 @@ form </blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Studio&#39;s outlier score should be treated as a lead rather than a causal explanation — the strategist documenting it explicitly questions how it is calculated.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-02): Identical.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): Identical.</p></div>
   <div class="review" data-id="be073d3543e0">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -5226,7 +5237,7 @@ form </blockquote></div>
   <div class="src">Source: idea-engine research dossier</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Sequential title/thumbnail tests are invalid because they confound audience, time, competition, seasonality, and momentum — packaging must be tested concurrently (native A/B or a controlled shelf test) with variants that are meaningfully different.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-02): Same confound list; the survivor states the rule positively (run package tests concurrently).</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): Same confound list; the survivor states the rule positively (run package tests concurrently).</p></div>
   <div class="review" data-id="6e0b834dff3d">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -5840,7 +5851,7 @@ Evaluation: Maybe focus around the consoles you put in there.  Percentage is sti
   <div class="src">Source: our own channel audits</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 4524d4e423bd by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 4524d4e423bd by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="cb8e757cc820">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -5878,7 +5889,7 @@ Evaluation: Maybe focus around the consoles you put in there.  Percentage is sti
   <div class="src">Source: our own channel audits</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 4524d4e423bd by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 4524d4e423bd by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="ea0f9b715eb4">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -5916,7 +5927,7 @@ Evaluation: Maybe focus around the consoles you put in there.  Percentage is sti
   <div class="src">Source: our own channel audits</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 4524d4e423bd by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 4524d4e423bd by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="b03e8859c43e">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -5954,7 +5965,7 @@ Evaluation: Maybe focus around the consoles you put in there.  Percentage is sti
   <div class="src">Source: Mario Joos (retention courses)</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 3df6e3c02c98 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 3df6e3c02c98 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="2072e8e4e57c">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -5992,7 +6003,7 @@ Evaluation: Maybe focus around the consoles you put in there.  Percentage is sti
   <div class="src">Source: Mario Joos (retention courses)</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 3df6e3c02c98 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 3df6e3c02c98 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="02b294acf34f">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -6030,7 +6041,7 @@ Evaluation: Maybe focus around the consoles you put in there.  Percentage is sti
   <div class="src">Source: Mario Joos (retention courses)</div>
   
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Split from 3df6e3c02c98 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Split from 3df6e3c02c98 by our strategist (directed in chat 2026-09-02, executed by Claude) (2026-09-02); measure on its own.</p></div>
   <div class="review" data-id="e29ca4de5e9c">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -6977,7 +6988,7 @@ Evaluation: Maybe focus around the consoles you put in there.  Percentage is sti
   <div class="src">Source: internal strategy session</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Shorts should be EXTRACTED from long-form footage rather than made standalone; unrelated shorts convert into &#39;ghost subscribers&#39; who never watch the long-form catalogue.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-04): dcd799 adds the filmed-inside-the-shoot variant and spells out the ghost-subscriber mechanism, but the actionable belief and predicted failure are identical</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-04): dcd799 adds the filmed-inside-the-shoot variant and spells out the ghost-subscriber mechanism, but the actionable belief and predicted failure are identical</p></div>
   <div class="review" data-id="dcd799a93b47">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -7015,7 +7026,7 @@ Evaluation: Maybe focus around the consoles you put in there.  Percentage is sti
   <div class="src">Source: internal strategy session</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Daily trail-vlog uploads recruit a subscriber bump at the start of a hike and then flatten: by day 30 reach stops growing and views fall back to the core cohort (from ~125k average to 30–40k), which in turn damages brand-deal rates.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-02): The retired text is the trail-vlog instance, the survivor generalises to any daily series. The only evidence is that one hike, so read the general form as a single case until a second daily series shows the same flatten.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): The retired text is the trail-vlog instance, the survivor generalises to any daily series. The only evidence is that one hike, so read the general form as a single case until a second daily series shows the same flatten.</p></div>
   <div class="review" data-id="c112e6452da9">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
@@ -7397,7 +7408,7 @@ Evaluation: Maybe focus around the consoles you put in there.  Percentage is sti
   <div class="src">Source: idea-engine research dossier</div>
   <div class="lineage"><p><strong>Absorbed</strong> 1 duplicate: &ldquo;Faster editing cannot rescue a weak idea — the promise, proof, and progression must be repaired before production complexity is added.&rdquo;<br><span class="snote">Their readings are counted in the evidence below.</span></p></div>
   
-  <div class="opnote"><b>Reviewed by the team&rsquo;s strategist</b><p>Merged 1 duplicate (2026-09-02): The duplicate ordered the fix: repair promise, proof and progression BEFORE adding production complexity.</p></div>
+  <div class="opnote binding"><b>What has been done to this claim</b><p>Merged 1 duplicate (2026-09-02): The duplicate ordered the fix: repair promise, proof and progression BEFORE adding production complexity.</p></div>
   <div class="review" data-id="6ef49610a74d">
     <button class="rv acc" data-v="accept" type="button" title="Accept — keep and act on this">&#10003;</button>
     <button class="rv rej" data-v="reject" type="button" title="Reject — overrule this claim">&#10007;</button>
